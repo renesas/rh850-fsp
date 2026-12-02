@@ -1,0 +1,1297 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Motor Angle and Speed Calculation with Hall sensors (rm_motor_sense_hall)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Motor Angle and Speed Calculation with Hall sensors (rm_motor_sense_hall)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gadb4a26bdb6e60c6c67af298474f780b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gadb4a26bdb6e60c6c67af298474f780b5">RM_MOTOR_SENSE_HALL_Open</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gadb4a26bdb6e60c6c67af298474f780b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the angle hall sensor module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a3f2c7a6910c5842bc709f6f83848e24a">motor_angle_api_t::open</a>.  <a href="#gadb4a26bdb6e60c6c67af298474f780b5">More...</a><br /></td></tr>
+<tr class="separator:gadb4a26bdb6e60c6c67af298474f780b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7022b4b563ce450ab72a8f8b79d0bea3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga7022b4b563ce450ab72a8f8b79d0bea3">RM_MOTOR_SENSE_HALL_Close</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga7022b4b563ce450ab72a8f8b79d0bea3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables specified Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a81a9a9ac44e41dfb621e866af9bbdd31">motor_angle_api_t::close</a>.  <a href="#ga7022b4b563ce450ab72a8f8b79d0bea3">More...</a><br /></td></tr>
+<tr class="separator:ga7022b4b563ce450ab72a8f8b79d0bea3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6dd96429df444e36a84cf76c288b3f10"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga6dd96429df444e36a84cf76c288b3f10">RM_MOTOR_SENSE_HALL_Reset</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga6dd96429df444e36a84cf76c288b3f10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset variables of Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab587a766d9a1af4c6cd6e3c53ddd79c3">motor_angle_api_t::reset</a>.  <a href="#ga6dd96429df444e36a84cf76c288b3f10">More...</a><br /></td></tr>
+<tr class="separator:ga6dd96429df444e36a84cf76c288b3f10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1325634e8b16fc80b15d72d8e5c8def8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga1325634e8b16fc80b15d72d8e5c8def8">RM_MOTOR_SENSE_HALL_CurrentSet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gaaadf3ada6eb6e89e5ab56934a699f4b2">motor_angle_current_t</a> *const p_st_current, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga66189aa9f5421b6ccf343309fb6b6724">motor_angle_voltage_reference_t</a> *const p_st_voltage)</td></tr>
+<tr class="memdesc:ga1325634e8b16fc80b15d72d8e5c8def8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set d/q-axis Current Data &amp; Voltage Reference. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a978a69f203cfffd51e187f169755eaa4">motor_angle_api_t::currentSet</a>.  <a href="#ga1325634e8b16fc80b15d72d8e5c8def8">More...</a><br /></td></tr>
+<tr class="separator:ga1325634e8b16fc80b15d72d8e5c8def8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga78dd79f002692781f2b78d0d3ac304e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga78dd79f002692781f2b78d0d3ac304e1">RM_MOTOR_SENSE_HALL_SpeedSet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, float const speed_ctrl, float const damp_speed)</td></tr>
+<tr class="memdesc:ga78dd79f002692781f2b78d0d3ac304e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set Speed Information. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a4ecd49f995ddc614685a9fbd4c9d251c">motor_angle_api_t::speedSet</a>.  <a href="#ga78dd79f002692781f2b78d0d3ac304e1">More...</a><br /></td></tr>
+<tr class="separator:ga78dd79f002692781f2b78d0d3ac304e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6cdf31e5724846c119dd8265165832a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga6cdf31e5724846c119dd8265165832a2">RM_MOTOR_SENSE_HALL_FlagPiCtrlSet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, uint32_t const flag_pi)</td></tr>
+<tr class="memdesc:ga6cdf31e5724846c119dd8265165832a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the flag of PI Control runs. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aee8cf65798c25121a03318c5170e0971">motor_angle_api_t::flagPiCtrlSet</a>.  <a href="#ga6cdf31e5724846c119dd8265165832a2">More...</a><br /></td></tr>
+<tr class="separator:ga6cdf31e5724846c119dd8265165832a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2cc655f53b4f79e198bd06b446b24a7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga2cc655f53b4f79e198bd06b446b24a7d">RM_MOTOR_SENSE_HALL_AngleSpeedGet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, float *const p_angle, float *const p_speed, float *const p_phase_err)</td></tr>
+<tr class="memdesc:ga2cc655f53b4f79e198bd06b446b24a7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the current rotor's angle and rotation speed. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#af652b7ebc684dad50f93a4ef954b536c">motor_angle_api_t::angleSpeedGet</a>.  <a href="#ga2cc655f53b4f79e198bd06b446b24a7d">More...</a><br /></td></tr>
+<tr class="separator:ga2cc655f53b4f79e198bd06b446b24a7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaca39b538aee9218fb999136d5a364d79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaca39b538aee9218fb999136d5a364d79">RM_MOTOR_SENSE_HALL_EstimatedComponentGet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, float *const p_ed, float *const p_eq)</td></tr>
+<tr class="memdesc:gaca39b538aee9218fb999136d5a364d79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets estimated d/q-axis component. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa60cfd1a8fbd82009732c6862a859c43">motor_angle_api_t::estimatedComponentGet</a>.  <a href="#gaca39b538aee9218fb999136d5a364d79">More...</a><br /></td></tr>
+<tr class="separator:gaca39b538aee9218fb999136d5a364d79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabdca4d03fb6731ff7321c1222df4e3d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gabdca4d03fb6731ff7321c1222df4e3d3">RM_MOTOR_SENSE_HALL_ParameterUpdate</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gabdca4d03fb6731ff7321c1222df4e3d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of Angle&amp;Speed Estimation. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a188c25bf8640f817a6acb4c63611a979">motor_angle_api_t::parameterUpdate</a>.  <a href="#gabdca4d03fb6731ff7321c1222df4e3d3">More...</a><br /></td></tr>
+<tr class="separator:gabdca4d03fb6731ff7321c1222df4e3d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadf550f3a155ab668ae67aedfca2c94e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gadf550f3a155ab668ae67aedfca2c94e0">RM_MOTOR_SENSE_HALL_InternalCalculate</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gadf550f3a155ab668ae67aedfca2c94e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate internal parameters. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad8c35d7fe9117282136e9526ecf98894">motor_angle_api_t::internalCalculate</a>.  <a href="#gadf550f3a155ab668ae67aedfca2c94e0">More...</a><br /></td></tr>
+<tr class="separator:gadf550f3a155ab668ae67aedfca2c94e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaddb4d9f210be7ef723ff1ef2702a4ffe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaddb4d9f210be7ef723ff1ef2702a4ffe">RM_MOTOR_SENSE_HALL_AngleAdjust</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaddb4d9f210be7ef723ff1ef2702a4ffe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Angle Adjustment Process. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a456d5b097f1c1bac212aa98715820db6">motor_angle_api_t::angleAdjust</a>.  <a href="#gaddb4d9f210be7ef723ff1ef2702a4ffe">More...</a><br /></td></tr>
+<tr class="separator:gaddb4d9f210be7ef723ff1ef2702a4ffe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5a36e0b66c0faa585fad87f91952bc1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga5a36e0b66c0faa585fad87f91952bc1f">RM_MOTOR_SENSE_HALL_EncoderCyclic</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga5a36e0b66c0faa585fad87f91952bc1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encoder Cyclic Process (Call in cyclic timer). Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a1077736b16f4e61a6204e75cde011ca7">motor_angle_api_t::encoderCyclic</a>.  <a href="#ga5a36e0b66c0faa585fad87f91952bc1f">More...</a><br /></td></tr>
+<tr class="separator:ga5a36e0b66c0faa585fad87f91952bc1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaca72d2cf36676497a26d03a8571a7fe5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaca72d2cf36676497a26d03a8571a7fe5">RM_MOTOR_SENSE_HALL_InfoGet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gab8f52c0c73bef6a7ce32984aed2ffbc7">motor_angle_encoder_info_t</a> *const p_info)</td></tr>
+<tr class="memdesc:gaca72d2cf36676497a26d03a8571a7fe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets information of Encoder Angle Module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa8a682372876fe94ff0013cad29941c9">motor_angle_api_t::infoGet</a>.  <a href="#gaca72d2cf36676497a26d03a8571a7fe5">More...</a><br /></td></tr>
+<tr class="separator:gaca72d2cf36676497a26d03a8571a7fe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Calculation process for the motor control on RH850 U2x MCUs. This module implements the <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html">Motor angle Interface</a>. </p>
+<h1><a class="anchor" id="rm-motor-sense-hall-overview"></a>
+Overview</h1>
+<p>The motor angle and speed calculation with hall sensors module is used to calculate rotor angle and rotational speed in an application. This module is designed to be used with the motor current module (rm_motor_current).</p>
+<h2><a class="anchor" id="rm-motor-sense-hall-features"></a>
+Features</h2>
+<p>The motor angle and speed calculation with hall sensors module has the features listed below.</p><ul>
+<li>Calculate rotor angle [radian].</li>
+<li>Calculate rotational speed [radian/second].</li>
+</ul>
+<h2><a class="anchor" id="rm-motor-sense-hall-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-motor-sense-hall-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for rm_motor_sense_hall</h2>
+The following build time configurations are defined in fsp_cfg/rm_motor_sense_hall_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>Enables runtime parameter checking. When enabled, APIs check for NULL pointers and invalid or out-of-range arguments. Disable only if the application guarantees all inputs are valid. Disabling reduces code size but removes runtime safety checks. </td></tr>
+</table>
+ <h2>Configurations for Motor &gt; Motor Angle and Speed Calculation with Hall sensors (rm_motor_sense_hall)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Motor &gt; Motor Angle and Speed Calculation with Hall sensors (rm_motor_sense_hall).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_motor_sense_hall0 </td><td>Name used for this module instance. It is applied as the prefix of the generated control structures and API instance, so it must be a unique, valid C symbol. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Operation setting  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Process Frequency (kHz)</td><td>Must be a valid value</td><td>20.0F </td><td>Frequency (kHz) of the carrier interrupt in which this angle/speed calculation runs. It is the time base used to convert Hall-signal timing (carrier counts) into rotor speed, so it must match the actual PWM carrier or decimated process rate. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Correction parameter of rotor angle</td><td>Must be a valid value</td><td>0.0F </td><td>Fixed offset (radians) added to the estimated rotor angle to compensate for the mounting misalignment between the Hall sensors and the motor's electrical zero. Adjust this to align the reported angle with the true rotor position. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Default counts of carrier interrupt</td><td>Must be a valid non-negative value.</td><td>300U </td><td>Initial number of carrier interrupts assumed for one Hall-signal period before real timing has been measured. It is loaded at open/reset and seeds the first speed estimate; a larger value assumes a slower initial rotation. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Maximum counts of one rotation</td><td>Must be a valid non-negative value.</td><td>500U </td><td>Upper limit (in carrier interrupts) for a single Hall-signal period. The measured count is clamped to this value, which sets the lowest detectable speed and prevents overflow when the motor turns very slowly or is stopped. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Target value for pseudo speed (rad/s)</td><td>Must be a valid non-negative value.</td><td>150.0 </td><td>Peak electrical speed (rad/s) that the open-loop pseudo speed ramps up to during startup, before enough Hall edges are seen to estimate speed. It sets the forced spin-up speed used to get the rotor moving.<br />
+<br />
+If the motor vibrates during startup, decrease this parameter, but not less than 100. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Target time until the pseudo speed update reaches (msec)</td><td>Must be a valid non-negative value.</td><td>300.0 </td><td>Ramp time (ms) for the startup pseudo speed to rise from zero to the target pseudo speed. It determines the per-interrupt speed increment, so a shorter time gives faster startup acceleration.<br />
+<br />
+If the motor vibrates during startup, adjust this parameter together with Operation setting|Target value for pseudo speed so that the pseudo speed step is not too large. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Rotation counts to start speed estimation</td><td>Must be a valid integer</td><td>6 </td><td>Number of Hall-signal transitions to observe for the pattern to stabilize before Hall-based speed estimation is trusted and started. Increase it if early Hall edges are noisy at startup. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Carrier counts at startup</td><td>Must be a valid integer</td><td>400 </td><td>Number of carrier interrupts at startup during which the estimated speed is forced to zero while the pseudo speed drives the motor. Once this many interrupts have elapsed, the pseudo-speed ramp and Hall-based estimation take effect. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed to judge start</td><td>Must be a valid non-negative value.</td><td>100.0 </td><td>Electrical speed threshold (rad/s) below which the module stays in open-loop startup using the pseudo speed. Once the commanded/estimated speed rises above it, normal Hall-based angle and speed estimation is used.<br />
+<br />
+Note: Speed to judge start is recommended to be 1.5 times less than Pseudo speed target </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Hall sensor  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">U phase input port</td><td>Manual Entry</td><td>0 </td><td>Port pin wired to the U-phase Hall sensor signal. It is read every control period to build the Hall pattern used for position and speed sensing.<br />
+Note: The port pin needs to be updated according to the output pin depending on the selected device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">V phase input port</td><td>Manual Entry</td><td>0 </td><td>Port pin wired to the V-phase Hall sensor signal. It is read every control period to build the Hall pattern used for position and speed sensing.<br />
+Note: The port pin needs to be updated according to the output pin depending on the selected device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">W phase input port</td><td>Manual Entry</td><td>0 </td><td>Port pin wired to the W-phase Hall sensor signal. It is read every control period to build the Hall pattern used for position and speed sensing.<br />
+Note: The port pin needs to be updated according to the output pin depending on the selected device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">sensor pattern #1</td><td>Must be a valid integer</td><td>1 </td><td>1st Hall state in the commutation sequence, given as the 3-bit code (bit2=U, bit1=V, bit0=W) read from the Hall pins. The six patterns define the order of states over one electrical revolution and are used to detect rotor position and rotation direction; set them to match your motor's Hall wiring. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">sensor pattern #2</td><td>Must be a valid integer</td><td>5 </td><td>2nd Hall state in the commutation sequence, given as the 3-bit code (bit2=U, bit1=V, bit0=W) read from the Hall pins. The six patterns define the order of states over one electrical revolution and are used to detect rotor position and rotation direction; set them to match your motor's Hall wiring. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">sensor pattern #3</td><td>Must be a valid integer</td><td>4 </td><td>3rd Hall state in the commutation sequence, given as the 3-bit code (bit2=U, bit1=V, bit0=W) read from the Hall pins. The six patterns define the order of states over one electrical revolution and are used to detect rotor position and rotation direction; set them to match your motor's Hall wiring. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">sensor pattern #4</td><td>Must be a valid integer</td><td>6 </td><td>4th Hall state in the commutation sequence, given as the 3-bit code (bit2=U, bit1=V, bit0=W) read from the Hall pins. The six patterns define the order of states over one electrical revolution and are used to detect rotor position and rotation direction; set them to match your motor's Hall wiring. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">sensor pattern #5</td><td>Must be a valid integer</td><td>2 </td><td>5th Hall state in the commutation sequence, given as the 3-bit code (bit2=U, bit1=V, bit0=W) read from the Hall pins. The six patterns define the order of states over one electrical revolution and are used to detect rotor position and rotation direction; set them to match your motor's Hall wiring. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">sensor pattern #6</td><td>Must be a valid integer</td><td>3 </td><td>6th Hall state in the commutation sequence, given as the 3-bit code (bit2=U, bit1=V, bit0=W) read from the Hall pins. The six patterns define the order of states over one electrical revolution and are used to detect rotor position and rotation direction; set them to match your motor's Hall wiring. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="rm-motor_sense_hall-clock-configuration"></a>
+Clock Configuration</h2>
+<h2><a class="anchor" id="rm-motor-sense-hall-pin-configuration"></a>
+Pin Configuration</h2>
+<h1><a class="anchor" id="rm-motor-sense-hall-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="rm-motor-sense-hall-limitations"></a>
+Limitations</h2>
+<p>Basically no limitation exists.</p>
+<h1><a class="anchor" id="rm-motor-sense-hall-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the motor angle and speed calculation with hall sensors in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> motor_sense_hall_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gadb4a26bdb6e60c6c67af298474f780b5">RM_MOTOR_SENSE_HALL_Open</a>(g_mtr_angle0_ctrl.p_ctrl, g_mtr_angle0_ctrl.p_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Basically run this module at A/D conversion finish interrupt. This implementation is an example */</span></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get angle/speed data */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga2cc655f53b4f79e198bd06b446b24a7d">RM_MOTOR_SENSE_HALL_AngleSpeedGet</a>(g_mtr_angle0_ctrl.p_ctrl, &amp;f_get_angle, &amp;f_get_speed, &amp;f_get_phase_err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Reset the module */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga6dd96429df444e36a84cf76c288b3f10">RM_MOTOR_SENSE_HALL_Reset</a>(g_mtr_angle0_ctrl.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the module */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga7022b4b563ce450ab72a8f8b79d0bea3">RM_MOTOR_SENSE_HALL_Close</a>(g_mtr_angle0_ctrl.p_ctrl);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__motor__sense__hall__input"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__input">st_motor_sense_hall_input</a></td></tr>
+<tr class="separator:structst__motor__sense__hall__input"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__sense__hall__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__extended__cfg">st_motor_sense_hall_extended_cfg</a></td></tr>
+<tr class="separator:structst__motor__sense__hall__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__sense__hall__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__instance__ctrl">st_motor_sense_hall_instance_ctrl</a></td></tr>
+<tr class="separator:structst__motor__sense__hall__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaf732580e4606023ad07b911a01bcf363"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__input">st_motor_sense_hall_input</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaf732580e4606023ad07b911a01bcf363">motor_sense_hall_input_t</a></td></tr>
+<tr class="separator:gaf732580e4606023ad07b911a01bcf363"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf28022157a6f8ce9fef7240991441117"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__extended__cfg">st_motor_sense_hall_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaf28022157a6f8ce9fef7240991441117">motor_sense_hall_extended_cfg_t</a></td></tr>
+<tr class="separator:gaf28022157a6f8ce9fef7240991441117"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaba18a5d580dbac6feb27bdddec3c0686"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__instance__ctrl">st_motor_sense_hall_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaba18a5d580dbac6feb27bdddec3c0686">motor_sense_hall_instance_ctrl_t</a></td></tr>
+<tr class="separator:gaba18a5d580dbac6feb27bdddec3c0686"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gabc804af15650229b83bac9a5cae14100"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gabc804af15650229b83bac9a5cae14100">e_motor_sense_hall_direction</a> </td></tr>
+<tr class="separator:gabc804af15650229b83bac9a5cae14100"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7307fdc52e5b69e2a73e6ef4342344dd"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga7307fdc52e5b69e2a73e6ef4342344dd">e_motor_sense_hall_signal_status</a> </td></tr>
+<tr class="separator:ga7307fdc52e5b69e2a73e6ef4342344dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__motor__sense__hall__input" id="structst__motor__sense__hall__input"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__sense__hall__input">&#9670;&nbsp;</a></span>st_motor_sense_hall_input</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_sense_hall_input</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This stucture is provided to receive speed information. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aa0017ed157cce20055b0665b6032a0cb"></a>float</td>
+<td class="fieldname">
+f4_ref_speed_rad_ctrl</td>
+<td class="fielddoc">
+Speed Reference [rad/sec]. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__sense__hall__extended__cfg" id="structst__motor__sense__hall__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__sense__hall__extended__cfg">&#9670;&nbsp;</a></span>st_motor_sense_hall_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_sense_hall_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Optional Motor sense hall extension data structure. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="acd35ee1b72e386c201dd0737a47e615e"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_hall_sensor_u</td>
+<td class="fielddoc">
+Hall U-signal input port. </td></tr>
+<tr><td class="fieldtype">
+<a id="a03730cf24474def3db650bfd9dd5bc5f"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_hall_sensor_v</td>
+<td class="fielddoc">
+Hall V-signal input port. </td></tr>
+<tr><td class="fieldtype">
+<a id="a960d8ff0522ee850615991a10b1088c2"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_hall_sensor_w</td>
+<td class="fielddoc">
+Hall W-signal input port. </td></tr>
+<tr><td class="fieldtype">
+<a id="a722b1f0847e1a336000a4701cd463c24"></a>uint8_t</td>
+<td class="fieldname">
+u1_hall_pattern[MOTOR_SENSE_HALL_SPEED_COUNTS+1U]</td>
+<td class="fielddoc">
+The order of hall signal pattern. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7d28dd07bb23453c5f613c6df9b30899"></a>float</td>
+<td class="fieldname">
+f_pwm_carrier_freq</td>
+<td class="fielddoc">
+PWM carrier frequency (or Decimated frequency at decimation of current process) </td></tr>
+<tr><td class="fieldtype">
+<a id="a303723091249a1026262dbf8978561b6"></a>float</td>
+<td class="fieldname">
+f_angle_correct</td>
+<td class="fielddoc">
+Coefficient to correct angle. </td></tr>
+<tr><td class="fieldtype">
+<a id="a71b465b16402e10bef742de2775b5ccf"></a>uint8_t</td>
+<td class="fieldname">
+u1_trigger_hall_signal_count</td>
+<td class="fielddoc">
+Rotation counts to wait the stability. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa09daa885d5ffcc40ef4ebc1fc3f0b67"></a>float</td>
+<td class="fieldname">
+f4_target_pseudo_speed_rad</td>
+<td class="fielddoc">
+Target value for pseudo speed estimates [radian/second]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1e7764b143555c2df0e15121d995d663"></a>float</td>
+<td class="fieldname">
+f4_reach_time_msec</td>
+<td class="fielddoc">
+Time until the pseudo speed estimate reaches the target value [msec]. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad368981b42adcac23fedf799ef4a395b"></a>uint16_t</td>
+<td class="fieldname">
+u2_trigger_carrier_count</td>
+<td class="fielddoc">
+Estimated speed 0 until this trigger. </td></tr>
+<tr><td class="fieldtype">
+<a id="a10fdf05fe8584268e06f376890032123"></a>uint16_t</td>
+<td class="fieldname">
+u2_default_counts</td>
+<td class="fielddoc">
+Default counts for period of hall signal to reset. </td></tr>
+<tr><td class="fieldtype">
+<a id="a669bb0e0cd9f09c6649a45c42ee9ebc1"></a>uint16_t</td>
+<td class="fieldname">
+u2_maximum_period</td>
+<td class="fielddoc">
+Maximum counts of hall signal period. </td></tr>
+<tr><td class="fieldtype">
+<a id="acece81ebcd586aa3ca28c0067027486b"></a>uint8_t</td>
+<td class="fieldname">
+u1_hall_polepairs</td>
+<td class="fielddoc">
+Hall pole pairs. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7f84ae1dbd48e77bd6d3c4b6d0b04109"></a>float</td>
+<td class="fieldname">
+f4_start_speed_rad</td>
+<td class="fielddoc">
+Speed to judge start [radian/second]. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__sense__hall__instance__ctrl" id="structst__motor__sense__hall__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__sense__hall__instance__ctrl">&#9670;&nbsp;</a></span>st_motor_sense_hall_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_sense_hall_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SENSE_HALL control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a3f2c7a6910c5842bc709f6f83848e24a">motor_angle_api_t::open</a> is called. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a4c622f89f38e8743c53779987e6ae819"></a>uint32_t</td>
+<td class="fieldname">
+open</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aa652f93d013f6152ca36c7efa086fd2c"></a>uint8_t</td>
+<td class="fieldname">
+u1_hall_signal</td>
+<td class="fielddoc">
+Hall signal pattern. </td></tr>
+<tr><td class="fieldtype">
+<a id="a47bf624f44d7bba95ed39356cbaeb762"></a>uint8_t</td>
+<td class="fieldname">
+u1_last_hall_signal</td>
+<td class="fielddoc">
+Last hall signal pattern. </td></tr>
+<tr><td class="fieldtype">
+<a id="a89f4b6da2cf45dbd33a92d928afcfa1d"></a>motor_sense_hall_direction_t</td>
+<td class="fieldname">
+direction</td>
+<td class="fielddoc">
+Rotation direction. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa8644d9e6876cac4a1e58c63ba7ae955"></a>motor_sense_hall_direction_t</td>
+<td class="fieldname">
+last_direction</td>
+<td class="fielddoc">
+Last rotation direction. </td></tr>
+<tr><td class="fieldtype">
+<a id="a67dcf510a1260cee54c959f86b3815d0"></a>uint16_t</td>
+<td class="fieldname">
+u2_carrier_count</td>
+<td class="fielddoc">
+Carrier count. </td></tr>
+<tr><td class="fieldtype">
+<a id="a78ae4452ae2134c20f08815822e1d5f4"></a>uint16_t</td>
+<td class="fieldname">
+u2_hall_period[MOTOR_SENSE_HALL_SPEED_COUNTS]</td>
+<td class="fielddoc">
+Array of carrier count to calculate 2PI. </td></tr>
+<tr><td class="fieldtype">
+<a id="a154c09289b466a9e984cb723a05a93bc"></a>uint8_t</td>
+<td class="fieldname">
+u1_period_counter</td>
+<td class="fielddoc">
+Counter for above array. </td></tr>
+<tr><td class="fieldtype">
+<a id="a51b60136baf6dc101d0591839cf7d078"></a>float</td>
+<td class="fieldname">
+f_angle</td>
+<td class="fielddoc">
+Rotor angle [radian]. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa73b666390976e1f7f216bd44ab8c72f"></a>float</td>
+<td class="fieldname">
+f_angle_per_count</td>
+<td class="fielddoc">
+Angle per 1 count. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae8da92e598b17e4dbeab8c93efec9965"></a>float</td>
+<td class="fieldname">
+f_calculated_speed</td>
+<td class="fielddoc">
+Calculated speed [radian/second]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a553475661846a67649fe525cb530c165"></a>uint8_t</td>
+<td class="fieldname">
+u1_hall_signal_memory</td>
+<td class="fielddoc">
+Memorized hall signal at startup. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac58a314282e64ae3ecafdc6cdfe7e41a"></a>motor_sense_hall_signal_status_t</td>
+<td class="fieldname">
+hall_signal_status</td>
+<td class="fielddoc">
+Hall signal status. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6d417ee6c4ca329f76a7ea892575b9d3"></a>uint8_t</td>
+<td class="fieldname">
+u1_hall_signal_count</td>
+<td class="fielddoc">
+Rotation counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="af91e9a8feea530385fe40d92b4907854"></a>float</td>
+<td class="fieldname">
+f4_pseudo_speed_rad</td>
+<td class="fielddoc">
+Pseudo speed used for startup [radian/second]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3cc8d570629a7e0ce2cc7be75329df9e"></a>float</td>
+<td class="fieldname">
+f4_add_pseudo_speed_rad</td>
+<td class="fielddoc">
+Step of pseudo speed to update [radian/second]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a22c1c70bbbb84b1a1300724a235e7e84"></a>uint16_t</td>
+<td class="fieldname">
+u2_startup_carrier_count</td>
+<td class="fielddoc">
+Counter of carrier interrupt for startup. </td></tr>
+<tr><td class="fieldtype">
+<a id="a78db35054fee1ead748b3108d8858bc2"></a>uint8_t</td>
+<td class="fieldname">
+u1_startup_hall_edge_count</td>
+<td class="fielddoc">
+Counter of changed hall edge for startup. </td></tr>
+<tr><td class="fieldtype">
+<a id="a414b3d588d88f47683fe3089e5b377b1"></a>uint8_t</td>
+<td class="fieldname">
+u1_hall_candidate</td>
+<td class="fielddoc">
+Last raw pattern. </td></tr>
+<tr><td class="fieldtype">
+<a id="a324bb5b0c4a8eb78e14e4f98a5914ff6"></a>uint8_t</td>
+<td class="fieldname">
+u1_hall_stable_count</td>
+<td class="fielddoc">
+Consecutive reads of candidate. </td></tr>
+<tr><td class="fieldtype">
+<a id="a799295875e943be767465b7c65c32694"></a><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaf732580e4606023ad07b911a01bcf363">motor_sense_hall_input_t</a></td>
+<td class="fieldname">
+st_input</td>
+<td class="fielddoc">
+Input parameter structure. </td></tr>
+<tr><td class="fieldtype">
+<a id="a29c4c1aba281a7d21134ab6382f6e12a"></a>uint8_t</td>
+<td class="fieldname">
+u1_flg_pi_ctrl</td>
+<td class="fielddoc">
+Process is controlled by current PI. </td></tr>
+<tr><td class="fieldtype">
+<a id="aecc01e899a79bec0dd4567ede590c11b"></a>uint8_t</td>
+<td class="fieldname">
+u1_startup_flag</td>
+<td class="fielddoc">
+Flag for startup. </td></tr>
+<tr><td class="fieldtype">
+<a id="ade42e533c6ffc6e0b25a06467be7cfd3"></a>float</td>
+<td class="fieldname">
+f_angle_est</td>
+<td class="fielddoc">
+Hall angle estimator. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5eae531b09ec60f2ca84c074af694dc2"></a><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gaf732580e4606023ad07b911a01bcf363"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf732580e4606023ad07b911a01bcf363">&#9670;&nbsp;</a></span>motor_sense_hall_input_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__input">st_motor_sense_hall_input</a>  <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaf732580e4606023ad07b911a01bcf363">motor_sense_hall_input_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This stucture is provided to receive speed information. </p>
+
+</div>
+</div>
+<a id="gaf28022157a6f8ce9fef7240991441117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf28022157a6f8ce9fef7240991441117">&#9670;&nbsp;</a></span>motor_sense_hall_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__extended__cfg">st_motor_sense_hall_extended_cfg</a>  <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaf28022157a6f8ce9fef7240991441117">motor_sense_hall_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional Motor sense hall extension data structure. </p>
+
+</div>
+</div>
+<a id="gaba18a5d580dbac6feb27bdddec3c0686"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba18a5d580dbac6feb27bdddec3c0686">&#9670;&nbsp;</a></span>motor_sense_hall_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#structst__motor__sense__hall__instance__ctrl">st_motor_sense_hall_instance_ctrl</a>  <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gaba18a5d580dbac6feb27bdddec3c0686">motor_sense_hall_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SENSE_HALL control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a3f2c7a6910c5842bc709f6f83848e24a">motor_angle_api_t::open</a> is called. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gabc804af15650229b83bac9a5cae14100"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc804af15650229b83bac9a5cae14100">&#9670;&nbsp;</a></span>e_motor_sense_hall_direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#gabc804af15650229b83bac9a5cae14100">e_motor_sense_hall_direction</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggabc804af15650229b83bac9a5cae14100a6594f3aa23fa5c48b5f0e26ecb9fd334"></a>MOTOR_SENSE_HALL_DIRECTION_CW&#160;</td><td class="fielddoc"><p>Rotation direction clockwise. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabc804af15650229b83bac9a5cae14100af1442b00ffb78b4c4271c0cfd89c8acb"></a>MOTOR_SENSE_HALL_DIRECTION_CCW&#160;</td><td class="fielddoc"><p>Rotation direction counter clockwise. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga7307fdc52e5b69e2a73e6ef4342344dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7307fdc52e5b69e2a73e6ef4342344dd">&#9670;&nbsp;</a></span>e_motor_sense_hall_signal_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___h_a_l_l.html#ga7307fdc52e5b69e2a73e6ef4342344dd">e_motor_sense_hall_signal_status</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga7307fdc52e5b69e2a73e6ef4342344dda1fcafaaeba7e100d529138f9be7f1b6b"></a>MOTOR_SENSE_HALL_SIGNAL_STATUS_INITIAL&#160;</td><td class="fielddoc"><p>Hall signal isn't captured. (Initial) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7307fdc52e5b69e2a73e6ef4342344dda8c9e00b34a92fc67fb0985a7f14e3b7a"></a>MOTOR_SENSE_HALL_SIGNAL_STATUS_CAPTURED&#160;</td><td class="fielddoc"><p>Hall signal is captured. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gadb4a26bdb6e60c6c67af298474f780b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadb4a26bdb6e60c6c67af298474f780b5">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the angle hall sensor module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a3f2c7a6910c5842bc709f6f83848e24a">motor_angle_api_t::open</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Motor Sense Hall successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_HW_CONDITION</td><td>Hall sensor signal is invalid at initial state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7022b4b563ce450ab72a8f8b79d0bea3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7022b4b563ce450ab72a8f8b79d0bea3">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables specified Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a81a9a9ac44e41dfb621e866af9bbdd31">motor_angle_api_t::close</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6dd96429df444e36a84cf76c288b3f10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6dd96429df444e36a84cf76c288b3f10">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset variables of Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab587a766d9a1af4c6cd6e3c53ddd79c3">motor_angle_api_t::reset</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1325634e8b16fc80b15d72d8e5c8def8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1325634e8b16fc80b15d72d8e5c8def8">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_CurrentSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_CurrentSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gaaadf3ada6eb6e89e5ab56934a699f4b2">motor_angle_current_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_st_current</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga66189aa9f5421b6ccf343309fb6b6724">motor_angle_voltage_reference_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_st_voltage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set d/q-axis Current Data &amp; Voltage Reference. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a978a69f203cfffd51e187f169755eaa4">motor_angle_api_t::currentSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga78dd79f002692781f2b78d0d3ac304e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga78dd79f002692781f2b78d0d3ac304e1">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_SpeedSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_SpeedSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>speed_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>damp_speed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set Speed Information. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a4ecd49f995ddc614685a9fbd4c9d251c">motor_angle_api_t::speedSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6cdf31e5724846c119dd8265165832a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6cdf31e5724846c119dd8265165832a2">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_FlagPiCtrlSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_FlagPiCtrlSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>flag_pi</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the flag of PI Control runs. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aee8cf65798c25121a03318c5170e0971">motor_angle_api_t::flagPiCtrlSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2cc655f53b4f79e198bd06b446b24a7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2cc655f53b4f79e198bd06b446b24a7d">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_AngleSpeedGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_AngleSpeedGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_angle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_speed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_phase_err</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets the current rotor's angle and rotation speed. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#af652b7ebc684dad50f93a4ef954b536c">motor_angle_api_t::angleSpeedGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful data get. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Output pointer is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaca39b538aee9218fb999136d5a364d79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaca39b538aee9218fb999136d5a364d79">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_EstimatedComponentGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_EstimatedComponentGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_ed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_eq</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets estimated d/q-axis component. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa60cfd1a8fbd82009732c6862a859c43">motor_angle_api_t::estimatedComponentGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabdca4d03fb6731ff7321c1222df4e3d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabdca4d03fb6731ff7321c1222df4e3d3">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of Angle&amp;Speed Estimation. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a188c25bf8640f817a6acb4c63611a979">motor_angle_api_t::parameterUpdate</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is update. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadf550f3a155ab668ae67aedfca2c94e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadf550f3a155ab668ae67aedfca2c94e0">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_InternalCalculate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_InternalCalculate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculate internal parameters. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad8c35d7fe9117282136e9526ecf98894">motor_angle_api_t::internalCalculate</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaddb4d9f210be7ef723ff1ef2702a4ffe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaddb4d9f210be7ef723ff1ef2702a4ffe">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_AngleAdjust()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_AngleAdjust </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Angle Adjustment Process. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a456d5b097f1c1bac212aa98715820db6">motor_angle_api_t::angleAdjust</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5a36e0b66c0faa585fad87f91952bc1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5a36e0b66c0faa585fad87f91952bc1f">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_EncoderCyclic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_EncoderCyclic </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encoder Cyclic Process (Call in cyclic timer). Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a1077736b16f4e61a6204e75cde011ca7">motor_angle_api_t::encoderCyclic</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaca72d2cf36676497a26d03a8571a7fe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaca72d2cf36676497a26d03a8571a7fe5">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_HALL_InfoGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_HALL_InfoGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gab8f52c0c73bef6a7ce32984aed2ffbc7">motor_angle_encoder_info_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets information of Encoder Angle Module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa8a682372876fe94ff0013cad29941c9">motor_angle_api_t::infoGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

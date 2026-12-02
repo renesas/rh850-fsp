@@ -1,0 +1,895 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP MPU</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___m_p_u.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP MPU<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga9bf108c730c662831b88e3e8dbe49c51"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga9bf108c730c662831b88e3e8dbe49c51">R_BSP_MPUEnable</a> (const <a class="el" href="group___b_s_p___m_p_u.html#gae8446fed999fbdbd780515b38391f571">bsp_mpu_config_t</a> *const p_config)</td></tr>
+<tr class="separator:ga9bf108c730c662831b88e3e8dbe49c51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga998214a871bf2df07f390d83112a917a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga998214a871bf2df07f390d83112a917a">R_BSP_MPUDisable</a> (void)</td></tr>
+<tr class="separator:ga998214a871bf2df07f390d83112a917a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6b693fce9e0c3a1d71c9050dfb958497"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga6b693fce9e0c3a1d71c9050dfb958497">R_BSP_MPURegionCountGet</a> (void)</td></tr>
+<tr class="separator:ga6b693fce9e0c3a1d71c9050dfb958497"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadc7c80461a0f816768f3f6a5492275ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gadc7c80461a0f816768f3f6a5492275ff">R_BSP_MPURegionEnable</a> (<a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const p_region)</td></tr>
+<tr class="separator:gadc7c80461a0f816768f3f6a5492275ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaeaa5940a025501f3f89fa7c73c5f250"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaaeaa5940a025501f3f89fa7c73c5f250">R_BSP_MPURegionDisable</a> (<a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const p_region)</td></tr>
+<tr class="separator:gaaeaa5940a025501f3f89fa7c73c5f250"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0603384f79652d1aa17c3bdcf6613cb7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga0603384f79652d1aa17c3bdcf6613cb7">R_BSP_MPURegionSet</a> (<a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const p_region)</td></tr>
+<tr class="separator:ga0603384f79652d1aa17c3bdcf6613cb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1b4c49e5acd19d4b94778589ea89ce81"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga1b4c49e5acd19d4b94778589ea89ce81">R_BSP_MPURegionGet</a> (<a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const p_region_data, uint8_t r_index)</td></tr>
+<tr class="separator:ga1b4c49e5acd19d4b94778589ea89ce81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga24585be154cd83efec5c0e48f9131bfa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga24585be154cd83efec5c0e48f9131bfa">R_BSP_MPUSetMPIDx</a> (uint8_t no_of_reg, uint8_t value)</td></tr>
+<tr class="separator:ga24585be154cd83efec5c0e48f9131bfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa707cfc5204bb25e244e2437c5d0fddf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaa707cfc5204bb25e244e2437c5d0fddf">R_BSP_MPUExecuteMemProtectionCheck</a> (uint8_t spid, uint32_t lower_add, uint32_t size, <a class="el" href="group___b_s_p___m_p_u.html#ga73d0a9c2a09731b00618635990b93fcb">bsp_mpu_mem_check_status_t</a> *p_status)</td></tr>
+<tr class="separator:gaa707cfc5204bb25e244e2437c5d0fddf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This section provides memory protection unit support. </p>
+<p>Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__bsp__mpu__mem__check__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__mem__check__status">st_bsp_mpu_mem_check_status</a></td></tr>
+<tr class="separator:structst__bsp__mpu__mem__check__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__bsp__mpu__region"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__region">st_bsp_mpu_region</a></td></tr>
+<tr class="separator:structst__bsp__mpu__region"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__bsp__mpu__config"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__config">st_bsp_mpu_config</a></td></tr>
+<tr class="separator:structst__bsp__mpu__config"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gae31acf5ae1d805c367df95357f89d54b"><td class="memItemLeft" align="right" valign="top"><a id="gae31acf5ae1d805c367df95357f89d54b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gae31acf5ae1d805c367df95357f89d54b">BSP_MPU_ENABLE</a></td></tr>
+<tr class="memdesc:gae31acf5ae1d805c367df95357f89d54b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable MPU. <br /></td></tr>
+<tr class="separator:gae31acf5ae1d805c367df95357f89d54b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga624c66d9caadf3dc2bdb2aee2ff03ca9"><td class="memItemLeft" align="right" valign="top"><a id="ga624c66d9caadf3dc2bdb2aee2ff03ca9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga624c66d9caadf3dc2bdb2aee2ff03ca9">BSP_MPU_REGION_ENABLE</a></td></tr>
+<tr class="memdesc:ga624c66d9caadf3dc2bdb2aee2ff03ca9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable specific region in MPU. <br /></td></tr>
+<tr class="separator:ga624c66d9caadf3dc2bdb2aee2ff03ca9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5e74bc084d3f795a261c2e93503a9676"><td class="memItemLeft" align="right" valign="top"><a id="ga5e74bc084d3f795a261c2e93503a9676"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga5e74bc084d3f795a261c2e93503a9676">BSP_MPU_PRIV_MODE_ACCESS_ALL</a></td></tr>
+<tr class="memdesc:ga5e74bc084d3f795a261c2e93503a9676"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable all accesses in Privilege mode. <br /></td></tr>
+<tr class="separator:ga5e74bc084d3f795a261c2e93503a9676"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae5bb283168b39e87faeeaac945812d29"><td class="memItemLeft" align="right" valign="top"><a id="gae5bb283168b39e87faeeaac945812d29"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gae5bb283168b39e87faeeaac945812d29">BSP_MPU_PRIV_MODE_RESTRICT_ACCESS</a></td></tr>
+<tr class="memdesc:gae5bb283168b39e87faeeaac945812d29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restrict access according to the SX, SW, and SR bits in SV mode. <br /></td></tr>
+<tr class="separator:gae5bb283168b39e87faeeaac945812d29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa62fc17957401091068be33b9fd37617"><td class="memItemLeft" align="right" valign="top"><a id="gaa62fc17957401091068be33b9fd37617"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaa62fc17957401091068be33b9fd37617">BSP_MPU_MPID_MASK</a></td></tr>
+<tr class="memdesc:gaa62fc17957401091068be33b9fd37617"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for MPID register. <br /></td></tr>
+<tr class="separator:gaa62fc17957401091068be33b9fd37617"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga501370d5c10e9d382997aaf8fa72ea20"><td class="memItemLeft" align="right" valign="top"><a id="ga501370d5c10e9d382997aaf8fa72ea20"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga501370d5c10e9d382997aaf8fa72ea20">BSP_MPU_MAX_MPID_NUMBER</a></td></tr>
+<tr class="memdesc:ga501370d5c10e9d382997aaf8fa72ea20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max number of MPID register supported in this device. <br /></td></tr>
+<tr class="separator:ga501370d5c10e9d382997aaf8fa72ea20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9b69ca4f222868e7baa247569f834f9b"><td class="memItemLeft" align="right" valign="top"><a id="ga9b69ca4f222868e7baa247569f834f9b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga9b69ca4f222868e7baa247569f834f9b">BSP_MPU_UR_EN</a></td></tr>
+<tr class="memdesc:ga9b69ca4f222868e7baa247569f834f9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reading is enabled for user mode. <br /></td></tr>
+<tr class="separator:ga9b69ca4f222868e7baa247569f834f9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacad9d9478567cec253cc23a817aee878"><td class="memItemLeft" align="right" valign="top"><a id="gacad9d9478567cec253cc23a817aee878"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gacad9d9478567cec253cc23a817aee878">BSP_MPU_UW_EN</a></td></tr>
+<tr class="memdesc:gacad9d9478567cec253cc23a817aee878"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writing is enabled for user mode. <br /></td></tr>
+<tr class="separator:gacad9d9478567cec253cc23a817aee878"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9ecd80bf1bf72e5f17e1cbbee3ee1bbd"><td class="memItemLeft" align="right" valign="top"><a id="ga9ecd80bf1bf72e5f17e1cbbee3ee1bbd"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga9ecd80bf1bf72e5f17e1cbbee3ee1bbd">BSP_MPU_UX_EN</a></td></tr>
+<tr class="memdesc:ga9ecd80bf1bf72e5f17e1cbbee3ee1bbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executing is enabled for user mode. <br /></td></tr>
+<tr class="separator:ga9ecd80bf1bf72e5f17e1cbbee3ee1bbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga63c2db2baaa90e7045213933c4eb6e44"><td class="memItemLeft" align="right" valign="top"><a id="ga63c2db2baaa90e7045213933c4eb6e44"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga63c2db2baaa90e7045213933c4eb6e44">BSP_MPU_SR_EN</a></td></tr>
+<tr class="memdesc:ga63c2db2baaa90e7045213933c4eb6e44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reading is enabled for supervisor mode. <br /></td></tr>
+<tr class="separator:ga63c2db2baaa90e7045213933c4eb6e44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf06b6e43f1857d7ecb6cccec8f520d22"><td class="memItemLeft" align="right" valign="top"><a id="gaf06b6e43f1857d7ecb6cccec8f520d22"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaf06b6e43f1857d7ecb6cccec8f520d22">BSP_MPU_SW_EN</a></td></tr>
+<tr class="memdesc:gaf06b6e43f1857d7ecb6cccec8f520d22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writing is enabled for supervisor mode. <br /></td></tr>
+<tr class="separator:gaf06b6e43f1857d7ecb6cccec8f520d22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaca0240ed4a30443927194b17d52dc5e8"><td class="memItemLeft" align="right" valign="top"><a id="gaca0240ed4a30443927194b17d52dc5e8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaca0240ed4a30443927194b17d52dc5e8">BSP_MPU_SX_EN</a></td></tr>
+<tr class="memdesc:gaca0240ed4a30443927194b17d52dc5e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executing is enabled for supervisor mode. <br /></td></tr>
+<tr class="separator:gaca0240ed4a30443927194b17d52dc5e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac01d3ee4ee9027f9a14224432bb463b8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gac01d3ee4ee9027f9a14224432bb463b8">BSP_MPU_RG_EN</a></td></tr>
+<tr class="separator:gac01d3ee4ee9027f9a14224432bb463b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf8f6b058b9c52b4a93b2fd37dc182017"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaf8f6b058b9c52b4a93b2fd37dc182017">BSP_MPU_WG_EN</a></td></tr>
+<tr class="separator:gaf8f6b058b9c52b4a93b2fd37dc182017"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae28c6483abf4e5dacceff7971c6fdef7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gae28c6483abf4e5dacceff7971c6fdef7">BSP_MPU_REGIONn_CONFIG</a>(n)</td></tr>
+<tr class="separator:gae28c6483abf4e5dacceff7971c6fdef7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab826c7c1f1645b7a4dfc7844ad73aebc"><td class="memItemLeft" align="right" valign="top"><a id="gab826c7c1f1645b7a4dfc7844ad73aebc"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gab826c7c1f1645b7a4dfc7844ad73aebc">BSP_MPU_MPID_0</a></td></tr>
+<tr class="memdesc:gab826c7c1f1645b7a4dfc7844ad73aebc"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 0. <br /></td></tr>
+<tr class="separator:gab826c7c1f1645b7a4dfc7844ad73aebc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5a95648915b3c562423b22a4d7455d93"><td class="memItemLeft" align="right" valign="top"><a id="ga5a95648915b3c562423b22a4d7455d93"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga5a95648915b3c562423b22a4d7455d93">BSP_MPU_MPID_1</a></td></tr>
+<tr class="memdesc:ga5a95648915b3c562423b22a4d7455d93"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 1. <br /></td></tr>
+<tr class="separator:ga5a95648915b3c562423b22a4d7455d93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad5eb82a71a522ea45b021ca549d1749d"><td class="memItemLeft" align="right" valign="top"><a id="gad5eb82a71a522ea45b021ca549d1749d"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gad5eb82a71a522ea45b021ca549d1749d">BSP_MPU_MPID_2</a></td></tr>
+<tr class="memdesc:gad5eb82a71a522ea45b021ca549d1749d"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 2. <br /></td></tr>
+<tr class="separator:gad5eb82a71a522ea45b021ca549d1749d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaef9c70c488fd65322c205ab29c40c9b2"><td class="memItemLeft" align="right" valign="top"><a id="gaef9c70c488fd65322c205ab29c40c9b2"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaef9c70c488fd65322c205ab29c40c9b2">BSP_MPU_MPID_3</a></td></tr>
+<tr class="memdesc:gaef9c70c488fd65322c205ab29c40c9b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 3. <br /></td></tr>
+<tr class="separator:gaef9c70c488fd65322c205ab29c40c9b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga21c3216deabaaa62eeac9384d622c631"><td class="memItemLeft" align="right" valign="top"><a id="ga21c3216deabaaa62eeac9384d622c631"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga21c3216deabaaa62eeac9384d622c631">BSP_MPU_MPID_4</a></td></tr>
+<tr class="memdesc:ga21c3216deabaaa62eeac9384d622c631"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 4. <br /></td></tr>
+<tr class="separator:ga21c3216deabaaa62eeac9384d622c631"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee6de9a7c92a0020490a047adf66a199"><td class="memItemLeft" align="right" valign="top"><a id="gaee6de9a7c92a0020490a047adf66a199"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gaee6de9a7c92a0020490a047adf66a199">BSP_MPU_MPID_5</a></td></tr>
+<tr class="memdesc:gaee6de9a7c92a0020490a047adf66a199"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 5. <br /></td></tr>
+<tr class="separator:gaee6de9a7c92a0020490a047adf66a199"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac99b8a9dc1212f045c5f46e17172a6ee"><td class="memItemLeft" align="right" valign="top"><a id="gac99b8a9dc1212f045c5f46e17172a6ee"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gac99b8a9dc1212f045c5f46e17172a6ee">BSP_MPU_MPID_6</a></td></tr>
+<tr class="memdesc:gac99b8a9dc1212f045c5f46e17172a6ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 6. <br /></td></tr>
+<tr class="separator:gac99b8a9dc1212f045c5f46e17172a6ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab92b8fc45d9232ff53c2430854dc9b91"><td class="memItemLeft" align="right" valign="top"><a id="gab92b8fc45d9232ff53c2430854dc9b91"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gab92b8fc45d9232ff53c2430854dc9b91">BSP_MPU_MPID_7</a></td></tr>
+<tr class="memdesc:gab92b8fc45d9232ff53c2430854dc9b91"><td class="mdescLeft">&#160;</td><td class="mdescRight">MPID value for MPU entry 7. <br /></td></tr>
+<tr class="separator:gab92b8fc45d9232ff53c2430854dc9b91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga73d0a9c2a09731b00618635990b93fcb"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__mem__check__status">st_bsp_mpu_mem_check_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga73d0a9c2a09731b00618635990b93fcb">bsp_mpu_mem_check_status_t</a></td></tr>
+<tr class="separator:ga73d0a9c2a09731b00618635990b93fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9123c6571142313ef904c0682c01bf00"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__region">st_bsp_mpu_region</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a></td></tr>
+<tr class="separator:ga9123c6571142313ef904c0682c01bf00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae8446fed999fbdbd780515b38391f571"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__config">st_bsp_mpu_config</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_p_u.html#gae8446fed999fbdbd780515b38391f571">bsp_mpu_config_t</a></td></tr>
+<tr class="separator:gae8446fed999fbdbd780515b38391f571"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__bsp__mpu__mem__check__status" id="structst__bsp__mpu__mem__check__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__bsp__mpu__mem__check__status">&#9670;&nbsp;</a></span>st_bsp_mpu_mem_check_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_bsp_mpu_mem_check_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>MPU Memory checking status </p>
+</div>
+</div>
+</div>
+<a name="structst__bsp__mpu__region" id="structst__bsp__mpu__region"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__bsp__mpu__region">&#9670;&nbsp;</a></span>st_bsp_mpu_region</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_bsp_mpu_region</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Region definition data structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a39ef90b637d7215a9d2dcef0d55afe79"></a>const char *</td>
+<td class="fieldname">
+name</td>
+<td class="fielddoc">
+Region's name. </td></tr>
+<tr><td class="fieldtype">
+<a id="aabfa389c64c70c9b6060559f5416ad27"></a>uint32_t</td>
+<td class="fieldname">
+start_address</td>
+<td class="fielddoc">
+Region's start address. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7b0bf4eb02fccb0d78cb760ca309cbf0"></a>uint32_t</td>
+<td class="fieldname">
+size</td>
+<td class="fielddoc">
+Region's size. </td></tr>
+<tr><td class="fieldtype">
+<a id="aef8bccf5c2c83ba755714e37234a7ef7"></a>union <a class="el" href="group___b_s_p___m_p_u.html#unionst__bsp__mpu__region_8region__attr">st_bsp_mpu_region</a></td>
+<td class="fieldname">
+region_attr</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ab369be06215cb1aa50c4c3f6028d5e92"></a>uint8_t</td>
+<td class="fieldname">
+no_of_region</td>
+<td class="fielddoc">
+Region's index in MPU. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__bsp__mpu__config" id="structst__bsp__mpu__config"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__bsp__mpu__config">&#9670;&nbsp;</a></span>st_bsp_mpu_config</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_bsp_mpu_config</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>MPU configuration data structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a929346253d5747821200b40959df5dc3"></a><a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *</td>
+<td class="fieldname">
+mpu_region</td>
+<td class="fielddoc">
+Pointer to Regions. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4dbf48b358c18a83d5927204ea08d9f1"></a>uint8_t</td>
+<td class="fieldname">
+num_of_regions</td>
+<td class="fielddoc">
+Total number of regions to be configured. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="gac01d3ee4ee9027f9a14224432bb463b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac01d3ee4ee9027f9a14224432bb463b8">&#9670;&nbsp;</a></span>BSP_MPU_RG_EN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_MPU_RG_EN</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Execution and reading by any SPID is enabled regardless of the settings MPIDn </p>
+
+</div>
+</div>
+<a id="gaf8f6b058b9c52b4a93b2fd37dc182017"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf8f6b058b9c52b4a93b2fd37dc182017">&#9670;&nbsp;</a></span>BSP_MPU_WG_EN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_MPU_WG_EN</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Writing by any SPID is enabled regardless of the settings MPIDn </p>
+
+</div>
+</div>
+<a id="gae28c6483abf4e5dacceff7971c6fdef7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae28c6483abf4e5dacceff7971c6fdef7">&#9670;&nbsp;</a></span>BSP_MPU_REGIONn_CONFIG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_MPU_REGIONn_CONFIG</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">n</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Helper define to initialize the region structure. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga73d0a9c2a09731b00618635990b93fcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga73d0a9c2a09731b00618635990b93fcb">&#9670;&nbsp;</a></span>bsp_mpu_mem_check_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__mem__check__status">st_bsp_mpu_mem_check_status</a>  <a class="el" href="group___b_s_p___m_p_u.html#ga73d0a9c2a09731b00618635990b93fcb">bsp_mpu_mem_check_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MPU Memory checking status </p>
+
+</div>
+</div>
+<a id="ga9123c6571142313ef904c0682c01bf00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9123c6571142313ef904c0682c01bf00">&#9670;&nbsp;</a></span>bsp_mpu_region_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__region">st_bsp_mpu_region</a>  <a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Region definition data structure </p>
+
+</div>
+</div>
+<a id="gae8446fed999fbdbd780515b38391f571"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae8446fed999fbdbd780515b38391f571">&#9670;&nbsp;</a></span>bsp_mpu_config_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___b_s_p___m_p_u.html#structst__bsp__mpu__config">st_bsp_mpu_config</a>  <a class="el" href="group___b_s_p___m_p_u.html#gae8446fed999fbdbd780515b38391f571">bsp_mpu_config_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MPU configuration data structure </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga9bf108c730c662831b88e3e8dbe49c51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9bf108c730c662831b88e3e8dbe49c51">&#9670;&nbsp;</a></span>R_BSP_MPUEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_BSP_MPUEnable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___b_s_p___m_p_u.html#gae8446fed999fbdbd780515b38391f571">bsp_mpu_config_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_config</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function sets up the MPU by clearing non-configured regions and initializing all configured regions. It prepares the MPU for enforcing memory access permissions based on predefined region settings.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_config</td><td>Pointer to MPU configuration structure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Region was enabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Region's index exceeded max regions supported. p_config is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga998214a871bf2df07f390d83112a917a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga998214a871bf2df07f390d83112a917a">&#9670;&nbsp;</a></span>R_BSP_MPUDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_MPUDisable </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function disable the MPU by clearing all the regions.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">None</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6b693fce9e0c3a1d71c9050dfb958497"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6b693fce9e0c3a1d71c9050dfb958497">&#9670;&nbsp;</a></span>R_BSP_MPURegionCountGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t R_BSP_MPURegionCountGet </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function return the number of regions enabled</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">Number</td><td>of regions enabled </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadc7c80461a0f816768f3f6a5492275ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadc7c80461a0f816768f3f6a5492275ff">&#9670;&nbsp;</a></span>R_BSP_MPURegionEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_BSP_MPURegionEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_region</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function enables a specific region.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_region</td><td>Pointer to specific region configuration structure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Region was enabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>r_index exceeded max region supported. p_region is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaaeaa5940a025501f3f89fa7c73c5f250"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaeaa5940a025501f3f89fa7c73c5f250">&#9670;&nbsp;</a></span>R_BSP_MPURegionDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_BSP_MPURegionDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_region</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function disables a specific region.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_region</td><td>Pointer to specific region configuration structure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Region was disabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>r_index exceeded max region supported. p_region is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga0603384f79652d1aa17c3bdcf6613cb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0603384f79652d1aa17c3bdcf6613cb7">&#9670;&nbsp;</a></span>R_BSP_MPURegionSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_BSP_MPURegionSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_region</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function sets up the access rules for a specific region.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_region</td><td>Pointer to specific region configuration structure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Region was configured successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>r_index exceeded max region supported. p_region is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1b4c49e5acd19d4b94778589ea89ce81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1b4c49e5acd19d4b94778589ea89ce81">&#9670;&nbsp;</a></span>R_BSP_MPURegionGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_BSP_MPURegionGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_p_u.html#ga9123c6571142313ef904c0682c01bf00">bsp_mpu_region_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_region_data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>r_index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function gets the current settings for a specific region and store it in the passing argument.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_region_data</td><td>Pointer to specific region configuration structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">r_index</td><td>Index of specific region that user want to get setting.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Get region successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>r_index exceeded max region supported. p_region_data is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga24585be154cd83efec5c0e48f9131bfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga24585be154cd83efec5c0e48f9131bfa">&#9670;&nbsp;</a></span>R_BSP_MPUSetMPIDx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_MPUSetMPIDx </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>no_of_reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function set value for specific MPIDx register (x = 0 to 7)</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">no_of_reg</td><td>MPID register's number </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to be set</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">None</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa707cfc5204bb25e244e2437c5d0fddf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa707cfc5204bb25e244e2437c5d0fddf">&#9670;&nbsp;</a></span>R_BSP_MPUExecuteMemProtectionCheck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_MPUExecuteMemProtectionCheck </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>spid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>lower_add</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_p_u.html#ga73d0a9c2a09731b00618635990b93fcb">bsp_mpu_mem_check_status_t</a> *&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function executes memory protection check for a SPID's specified address area. Checking range is from "lower_add" to "lower_add" + "size" - 1. (Value of SPID for each CPU can be read via register SR0, 1)</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spid</td><td>System protection identifier. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">lower_add</td><td>Value for MPLA register. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">size</td><td>Size of region. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Pointer to the variable that stores the status result. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

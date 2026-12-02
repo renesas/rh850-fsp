@@ -1,0 +1,1348 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: FreeRTOS Port (rm_freertos_port)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___r_m___f_r_e_e_r_t_o_s___p_o_r_t.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="headertitle">
+<div class="title">FreeRTOS Port (rm_freertos_port)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___r_t_o_s___m_o_d_u_l_e_s.html">RTOS</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<p>FreeRTOS Port for RH850 U2x MCUs. </p>
+<h1><a class="anchor" id="rm-freertos-port-overview"></a>
+Overview</h1>
+<p>The FreeRTOS Port provides the standard configuration parameters for FreeRTOS applications.<br />
+ Users can enable specific FreeRTOS features by adjusting the corresponding parameters.<br />
+ These parameters are automatically generated in the <b>FreeRTOSConfig.h</b> file.</p>
+<p>The FreeRTOS Port <b>does not provide</b> any interfaces to the User.<br />
+ Consult the FreeRTOS documentation at <a href="https://www.freertos.org/Documentation">https://www.freertos.org/Documentation</a> for further information.</p>
+<h2><a class="anchor" id="rm-freertos-port-features"></a>
+Features</h2>
+<p>The RH850 FreeRTOS Port supports the following features:</p><ul>
+<li>Standard FreeRTOS configurations.</li>
+<li><p class="startli">FreeRTOS SMP (Symmetric Multiprocessing) Mode:<br />
+ In FreeRTOS SMP mode, a single FreeRTOS kernel can manage multiple CPU Cores simultaneously.<br />
+ Tasks can run on any Core, and the scheduler distributes them dynamically across the available Cores.<br />
+ This mode supports shared memory and improves the performance of Multi-Core embedded systems.<br />
+</p>
+<p class="startli">Key features:</p><ul>
+<li>Single kernel across all Cores.</li>
+<li>Dynamic task scheduling.</li>
+<li>Use the FreeRTOS API vTaskCoreAffinitySet() to support Core affinity.</li>
+<li>Shared system resources.</li>
+</ul>
+<p class="startli">For details on the FreeRTOS SMP startup sequence, please refer to <a class="el" href="group___r_m___f_r_e_e_r_t_o_s___p_o_r_t.html#rm-freertos-port-smp-startup-sequence">FreeRTOS SMP Startup Sequence</a>.</p>
+</li>
+</ul>
+<h2><a class="anchor" id="rm-freertos-port-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-freertos-port-configuration"></a>
+Configuration</h1>
+<p>The FreeRTOS configuration includes two components:</p><ul>
+<li>The 1st is <b>FreeRTOS Port (rm_freertos_port)</b>.<br />
+ For more information on the parameters that need to be configured, please refer to <a class="el" href="group___r_m___f_r_e_e_r_t_o_s___p_o_r_t.html#um_module_middleware_rm_freertos_port">Configurations for RTOS &gt; FreeRTOS Port (rm_freertos_port)</a>.</li>
+<li>The 2nd is <b>New Thread</b>.<br />
+ For more information on the parameters that need to be configured, please refer to <a class="el" href="group___r_m___f_r_e_e_r_t_o_s___p_o_r_t.html#um_config_awsfreertos_thread">Build Time Configurations for all</a>.</li>
+</ul>
+<p>The <b>FreeRTOS Heap 4</b> is required to enable dynamic memory allocation during runtime.</p>
+ <div class="image">
+<img src="freertos_components.png" alt="freertos_components.png"/>
+<div class="caption">
+FreeRTOS Components</div></div>
+<p> The FreeRTOS configuration output is stored in the <b>FreeRTOSConfig.h</b> file. Please note that this configuration output is generated during the project build process or when the <b>Generate Project Content</b> button is clicked in the <b>RH850 Configuration Editor</b>.</p>
+ <div class="image">
+<img src="freertos_output_generated.png" alt="freertos_output_generated.png"/>
+<div class="caption">
+FreeRTOS Output Generated</div></div>
+<p> <a class="anchor" id="um_module_middleware_rm_freertos_port"></a><h2>Configurations for RTOS &gt; FreeRTOS Port (rm_freertos_port)</h2>
+This module can be added to the Stacks tab via New Stack &gt; RTOS &gt; FreeRTOS Port (rm_freertos_port).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">System Tick Kernel</td><td>Unit 0</td><td>Unit 0 </td><td>Configure the OSTM Unit which is used as the default System Tick interrupt source for FreeRTOS. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Floating Point Unit (FPU)</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Enables or disables Floating Point Unit (FPU) support. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Floating Point SIMD (Single Instruction Multiple Data) Unit (FXU)</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Enables or disables Floating Point SIMD (Single Instruction Multiple Data) Unit (FXU) support.<br />
+The 'FXU' is only available on a specific core of the device (e.g. 'Core 0' on U2Bx).<br />
+When FreeRTOS SMP is used, tasks that use FXU instructions must be restricted to FXU-capable cores by using vTaskCoreAffinitySet(). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Memory Protection Unit (MPU)</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Enables or disables Memory Protection Unit (MPU) support. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Memory Protection Unit (MPU)  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Total MPU regions</td><td>Must be an integer greater than or equal to 5</td><td>8 </td><td>Used only when FreeRTOS MPU is enabled.<br />
+Set the number of MPU regions reserved for the FreeRTOS Port.<br />
+FreeRTOS takes the highest-numbered MPU regions.<br />
+Enter a value of 5 or more. The default value is 8.<br />
+For example, with 32 regions available on the device, a value of 8 reserves regions 24 to 31 for FreeRTOS. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use MPU Wrappers</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Version 1</li>
+<li>
+Version 2</li>
+</ul>
+</td><td>Version 1 </td><td>Used only when FreeRTOS MPU is enabled.<br />
+Selects the MPU wrapper implementation.<br />
+ Version 1: Use the legacy V1 MPU wrapper (mpu_wrappers.c).<br />
+ Version 2: Use the newer V2 MPU wrapper (mpu_wrappers_v2.c). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Protected Kernel Object Pool Size</td><td>Must be an integer greater than 0</td><td>10 </td><td>Used only with FreeRTOS MPU wrapper V2.<br />
+<br />
+Specifies the maximum number of protected kernel objects, including tasks, queues, semaphores, mutexes,<br />
+event groups, timers, stream buffers, and message buffers.<br />
+<br />
+The application cannot use more protected kernel objects than this value. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">System Call Stack Size</td><td>Must be an integer greater than 0</td><td>128 </td><td>Used only with FreeRTOS MPU wrapper V2.<br />
+Specifies the system call stack size in words.<br />
+Each task uses a statically allocated buffer of this size when executing system calls.<br />
+For example, 10 tasks with a value of 128 use 1280 words in total for system call stacks. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Enable Access Control List</td><td>Disabled</td><td>Disabled </td><td>Used only with FreeRTOS MPU wrapper V2.<br />
+Only Disabled is supported. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> FreeRTOS Kernel SMP  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">IPIR Channel</td><td>Channel 1</td><td>Channel 1 </td><td>Configure the IPIR channel for inter-processor interrupt in FreeRTOS SMP mode. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Enable SMP Kernel</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable or Disable the SMP mode. </td></tr>
+</table>
+</p>
+<p><a class="anchor" id="um_config_awsfreertos_thread"></a><h2>Build Time Configurations for all</h2>
+The following build time configurations are defined in aws/FreeRTOSConfig.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Custom FreeRTOSConfig.h</td><td>Manual Entry</td><td></td><td>Add a path to your custom FreeRTOSConfig.h file. It can be used to override some or all of the configurations defined here, and to define additional configurations. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Preemption</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Set to Enabled to use the preemptive RTOS scheduler, or Disabled to use the cooperative RTOS scheduler. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use FreeRTOS secure only</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled when running FreeRTOS on the secure side, or Disabled otherwise.<br />
+When this option is Enabled, Use TrustZone must remain Disabled because secure tasks cannot call non-secure code. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Core Affinity</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to use Core Affinity functionality, or Disabled to omit the Core Affinity functionality.<br />
+configUSE_CORE_AFFINITY enables the ability to assign tasks to specific processor cores in a Multi-Core FreeRTOS system. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Tick Core</td><td>Manual Entry</td><td>0 </td><td>configTICK_CORE specifies which processor core will handle the FreeRTOS tick interrupt in a Multi-Core system. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">System Tick Priority</td><td>MCU Specific Options</td><td></td><td>Configure the interrupt priority of the OSTM timer which using configTIMER_INT_PRIORITY (Used for the System Tick of FreeRTOS), with 16 levels available (0 being the highest priority and 15 the lowest).<br />
+Make sure that configTIMER_INT_PRIORITY is less than configMAX_SYSCALL_INTERRUPT_PRIORITY when using FreeRTOS API functions inside an interrupt service routine (ISR). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use TrustZone</td><td>Disabled</td><td>Disabled </td><td>TrustZone support is always Disabled on U2x devices. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Port Optimised Task Selection</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Some FreeRTOS ports have two methods of selecting the next task to execute - a generic method, and a method that is specific to that port.<br />
+<br />
+The Generic method:<br />
+Is used when Use Port Optimized Task Selection is set to 0, or when a port specific method is not implemented.<br />
+Can be used with all FreeRTOS ports.<br />
+Is completely written in C, making it less efficient than a port specific method.<br />
+Does not impose a limit on the maximum number of available priorities.<br />
+<br />
+A port specific method:<br />
+Is not available for all ports.<br />
+Is used when Use Port Optimized Task Selection is Enabled.<br />
+Relies on one or more architecture specific assembly instructions (typically a Count Leading Zeros [CLZ] or equivalent instruction) so can only be used with the architecture for which it was specifically written.<br />
+Is more efficient than the generic method.<br />
+Typically imposes a limit of 32 on the maximum number of available priorities. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Tickless Idle</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set Use Tickless Idle to Enabled to use the low power tickless mode, or Disabled to keep the tick interrupt running at all times. Low power tickless implementations are not provided for all FreeRTOS ports. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Tick Rate Hz</td><td>Must be an integer greater than 0</td><td>1000 </td><td>The frequency of the RTOS tick interrupt.<br />
+The tick interrupt is used to measure time. Therefore a higher tick frequency means time can be measured to a higher resolution. However, a high tick frequency also means that the RTOS kernel will use more CPU time so be less efficient. The RTOS demo applications all use a tick rate of 1000Hz. This is used to test the RTOS kernel and is higher than would normally be required.<br />
+<br />
+More than one task can share the same priority. The RTOS scheduler will share processor time between tasks of the same priority by switching between the tasks during each RTOS tick. A high tick rate frequency will therefore also have the effect of reducing the 'time slice' given to each task. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Max Priorities</td><td>Must be an integer greater than 0</td><td>5 </td><td>The number of priorities available to the application tasks. Any number of tasks can share the same priority.<br />
+Each available priority consumes RAM within the RTOS kernel so this value should not be set any higher than actually required by your application. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Minimal Stack Size</td><td>Must be an integer greater than 0</td><td>128 </td><td>The size of the stack used by the idle task.<br />
+Like the stack size parameter to the xTaskCreate() and xTaskCreateStatic() functions, the stack size is specified in words, not bytes, e.g. the stack size of 100 means 400 bytes.<br />
+<br />
+Refer this formula to calculate the minimal stack size (configMINIMAL_STACK_SIZE): [(task_context_size) * 2] + stack_required_for_taskcode.<br />
+In which, task_context_size is calculated as 36 * 4 bytes = 144 bytes. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Max Task Name Len</td><td>Must be an integer greater than 0</td><td>16 </td><td>The maximum permissible length of the descriptive name given to a task when the task is created. The length is specified in the number of characters including the NULL termination byte. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use 16-bit Ticks</td><td>Disabled</td><td>Disabled </td><td>Time is measured in 'ticks' - which is the number of times the tick interrupt has executed since the RTOS kernel was started. The tick count is held in a variable of type TickType_t.<br />
+Defining configUSE_16_BIT_TICKS as 1 causes TickType_t to be defined (typedef'ed) as an unsigned 16bit type. Defining configUSE_16_BIT_TICKS as 0 causes TickType_t to be defined (typedef'ed) as an unsigned 32bit type.<br />
+<br />
+Using a 16-bit type will greatly improve performance on 8- and 16-bit architectures, but limits the maximum specifiable time period to 65535 'ticks'. Therefore, assuming a tick frequency of 250Hz, the maximum time a task can delay or block when a 16bit counter is used is 262 seconds, compared to 17179869 seconds when using a 32-bit counter. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Idle Should Yield</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>This parameter controls the behaviour of tasks at the idle priority. It only has an effect if:<br />
+The preemptive scheduler is being used.<br />
+The application creates tasks that run at the idle priority.<br />
+If Use Time Slicing is Enabled then tasks that share the same priority will time slice. If none of the tasks get preempted then it might be assumed that each task at a given priority will be allocated an equal amount of processing time - and if the priority is above the idle priority then this is indeed the case.<br />
+When tasks share the idle priority the behaviour can be slightly different. If Idle Should Yield is Enabled then the idle task will yield immediately if any other task at the idle priority is ready to run. This ensures the minimum amount of time is spent in the idle task when application tasks are available for scheduling. This behaviour can however have undesirable effects (depending on the needs of your application) as depicted below:<br />
+<br />
+<br />
+The diagram above shows the execution pattern of four tasks that are all running at the idle priority. Tasks A, B and C are application tasks. Task I is the idle task. A context switch occurs with regular period at times T0, T1, ..., T6. When the idle task yields task A starts to execute - but the idle task has already consumed some of the current time slice. This results in task I and task A effectively sharing the same time slice. The application tasks B and C therefore get more processing time than the application task A.<br />
+<br />
+This situation can be avoided by:<br />
+<br />
+If appropriate, using an idle hook in place of separate tasks at the idle priority.<br />
+Creating all application tasks at a priority greater than the idle priority.<br />
+Setting Idle Should Yield to Disabled.<br />
+Setting Idle Should Yield to Disabled prevents the idle task from yielding processing time until the end of its time slice. This ensure all tasks at the idle priority are allocated an equal amount of processing time (if none of the tasks get pre-empted) - but at the cost of a greater proportion of the total processing time being allocated to the idle task. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Task Notifications</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Setting Use Task Notifications to Enabled will include direct to task notification functionality and its associated API in the build.<br />
+Setting Use Task Notifications to Disabled will exclude direct to task notification functionality and its associated API from the build.<br />
+<br />
+Each task consumes 8 additional bytes of RAM when direct to task notifications are included in the build. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Mutexes</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to include mutex functionality in the build, or Disabled to omit mutex functionality from the build. Readers should familiarise themselves with the differences between mutexes and binary semaphores in relation to the FreeRTOS functionality. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Recursive Mutexes</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to include recursive mutex functionality in the build, or Disabled to omit recursive mutex functionality from the build. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Counting Semaphores</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Set to Enabled to include counting semaphore functionality in the build, or Disabled to omit counting semaphore functionality from the build. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Queue Registry Size</td><td>Must be an integer greater than or equal to 0</td><td>10 </td><td>The queue registry has two purposes, both of which are associated with RTOS kernel aware debugging:<br />
+It allows a textual name to be associated with a queue for easy queue identification within a debugging GUI.<br />
+It contains the information required by a debugger to locate each registered queue and semaphore.<br />
+The queue registry has no purpose unless you are using a RTOS kernel aware debugger. Registry Size defines the maximum number of queues and semaphores that can be registered. Only those queues and semaphores that you want to view using a RTOS kernel aware debugger need be registered. See the API reference documentation for vQueueAddToRegistry() and vQueueUnregisterQueue() for more information. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Queue Sets</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to include queue set functionality (the ability to block, or pend, on multiple queues and semaphores), or Disabled to omit queue set functionality. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Time Slicing</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>If Use Time Slicing is Enabled, FreeRTOS uses prioritised preemptive scheduling with time slicing. That means the RTOS scheduler will always run the highest priority task that is in the Ready state, and will switch between tasks of equal priority on every RTOS tick interrupt. If Use Time Slicing is Disabled then the RTOS scheduler will still run the highest priority task that is in the Ready state, but will not switch between tasks of equal priority just because a tick interrupt has occurred. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Newlib Reentrant</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>If Use Newlib Reentrant is Enabled then a newlib reent structure will be allocated for each created task.<br />
+Note Newlib support has been included by popular demand, but is not used by the FreeRTOS maintainers themselves. FreeRTOS is not responsible for resulting newlib operation. User must be familiar with newlib and must provide system-wide implementations of the necessary stubs. Be warned that (at the time of writing) the current newlib design implements a system-wide malloc() that must be provided with locks. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Enable Backward Compatibility</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>The FreeRTOS.h header file includes a set of #define macros that map the names of data types used in versions of FreeRTOS prior to version 8.0.0 to the names used in FreeRTOS version 8.0.0. The macros allow application code to update the version of FreeRTOS they are built against from a pre 8.0.0 version to a post 8.0.0 version without modification. Setting Enable Backward Compatibility to Disabled in FreeRTOSConfig.h excludes the macros from the build, and in so doing allowing validation that no pre version 8.0.0 names are being used. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Num Thread Local Storage Pointers</td><td>Must be an integer greater than or equal to 0</td><td>5 </td><td>Sets the number of indexes in each task's thread local storage array. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Stack Depth Type</td><td>Manual Entry</td><td>uint32_t </td><td>Sets the type used to specify the stack depth in calls to xTaskCreate(), and various other places stack sizes are used (for example, when returning the stack high water mark).<br />
+Older versions of FreeRTOS specified stack sizes using variables of type UBaseType_t, but that was found to be too restrictive on 8-bit microcontrollers. Stack Depth Type removes that restriction by enabling application developers to specify the type to use. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Message Buffer Length Type</td><td>Manual Entry</td><td>size_t </td><td>FreeRTOS Message buffers use variables of type Message Buffer Length Type to store the length of each message. If Message Buffer Length Type is not defined then it will default to size_t. If the messages stored in a message buffer will never be larger than 255 bytes then defining Message Buffer Length Type to uint8_t will save 3 bytes per message on a 32-bit microcontroller. Likewise if the messages stored in a message buffer will never be larger than 65535 bytes then defining Message Buffer Length Type to uint16_t will save 2 bytes per message on a 32-bit microcontroller. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Library Max Syscall Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>The highest interrupt priority that can be used by any interrupt service routine that makes calls to interrupt safe FreeRTOS API functions.<br />
+DO NOT CALL INTERRUPT SAFE FREERTOS API FUNCTIONS FROM ANY INTERRUPT THAT HAS A HIGHER PRIORITY THAN THIS! (higher priorities are lower numeric values)<br />
+<br />
+Below is explanation for macros that are set based on this value from FreeRTOS website.<br />
+<br />
+In the U2x port, configKERNEL_INTERRUPT_PRIORITY is not used and the kernel runs at the lowest priority.<br />
+<br />
+Note in the following discussion that only API functions that end in "FromISR" can be called from within an interrupt service routine.<br />
+<br />
+configMAX_SYSCALL_INTERRUPT_PRIORITY sets the highest interrupt priority from which interrupt safe FreeRTOS API functions can be called.<br />
+<br />
+A full interrupt nesting model is achieved by setting configMAX_SYSCALL_INTERRUPT_PRIORITY above (that is, at a higher priority level) than configKERNEL_INTERRUPT_PRIORITY. This means the FreeRTOS kernel does not completely disable interrupts, even inside critical sections. Further, this is achieved without the disadvantages of a segmented kernel architecture.<br />
+<br />
+Interrupts that do not call API functions can execute at priorities above configMAX_SYSCALL_INTERRUPT_PRIORITY and therefore never be delayed by the RTOS kernel execution. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Assert</td><td>Manual Entry</td><td>assert(x) </td><td>The semantics of the configASSERT() macro are the same as the standard C assert() macro. An assertion is triggered if the parameter passed into configASSERT() is zero.<br />
+configASSERT() is called throughout the FreeRTOS source files to check how the application is using FreeRTOS. It is highly recommended to develop FreeRTOS applications with configASSERT() defined.<br />
+<br />
+The example definition (shown at the top of the file and replicated below) calls vAssertCalled(), passing in the file name and line number of the triggering configASSERT() call (__FILE__ and __LINE__ are standard macros provided by most compilers). This is just for demonstration as vAssertCalled() is not a FreeRTOS function, configASSERT() can be defined to take whatever action the application writer deems appropriate.<br />
+<br />
+It is normal to define configASSERT() in such a way that it will prevent the application from executing any further. This if for two reasons; stopping the application at the point of the assertion allows the cause of the assertion to be debugged, and executing past a triggered assertion will probably result in a crash anyway.<br />
+<br />
+Note defining configASSERT() will increase both the application code size and execution time. When the application is stable the additional overhead can be removed by simply commenting out the configASSERT() definition in FreeRTOSConfig.h.<br />
+<br />
+/* Define configASSERT() to call vAssertCalled() if the assertion fails. The assertion<br />
+has failed if the value of the parameter passed into configASSERT() equals zero. */<br />
+#define configASSERT( ( x ) ) if( ( x ) == 0 ) vAssertCalled( __FILE__, __LINE__ )<br />
+If running FreeRTOS under the control of a debugger, then configASSERT() can be defined to just disable interrupts and sit in a loop, as demonstrated below. That will have the effect of stopping the code on the line that failed the assert test - pausing the debugger will then immediately take you to the offending line so you can see why it failed.<br />
+<br />
+/* Define configASSERT() to disable interrupts and sit in a loop. */<br />
+#define configASSERT( ( x ) ) if( ( x ) == 0 ) { taskDISABLE_INTERRUPTS(); for( ;; ); } </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Include Application Defined Privileged Functions</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include Application Defined Privileged Functions is only used by FreeRTOS MPU.<br />
+<br />
+If Include Application Defined Privileged Functions is Enabled then the application writer must provide a header file called "application_defined_privileged_functions.h", in which functions the application writer needs to execute in privileged mode can be implemented. Note that, despite having a .h extension, the header file should contain the implementation of the C functions, not just the functions' prototypes.<br />
+<br />
+Functions implemented in "application_defined_privileged_functions.h" must save and restore the processor's privilege state using the prvRaisePrivilege() function and portRESET_PRIVILEGE() macro respectively. For example, if a library provided print function accesses RAM that is outside of the control of the application writer, and therefore cannot be allocated to a memory protected user mode task, then the print function can be encapsulated in a privileged function using the following code:<br />
+<br />
+void MPU_debug_printf( const char *pcMessage )<br />
+{<br />
+/* State the privilege level of the processor when the function was called. */<br />
+BaseType_t xRunningPrivileged = prvRaisePrivilege();<br />
+<br />
+ /* Call the library function, which now has access to all RAM. */<br />
+ debug_printf( pcMessage );<br />
+<br />
+ /* Reset the processor privilege level to its original value. */<br />
+ portRESET_PRIVILEGE( xRunningPrivileged );<br />
+}<br />
+<br />
+This technique should only be used during development, and not deployment, as it circumvents the memory protection. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Application Task Tag</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to use the application task tag functionality, or Disabled to omit the application task tag functionality.<br />
+configUSE_APPLICATION_TASK_TAG enables assigning a custom tag or hook function to each FreeRTOS task, allowing user-defined tracking, debugging, or behavior customization per task. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Event Groups</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Set to Enabled to use the event groups functionality, or Disabled to omit the event groups functionality.<br />
+configUSE_EVENT_GROUPS enables the Event Groups feature, allowing tasks and ISRs to synchronize or communicate using sets of event bits. Each bit represents a distinct event, making it efficient to wait for, set, or clear multiple events within a single group. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Run Multiple Priorities</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Set to Enabled to run tasks with multiple priorities, or Disabled to omit this option.<br />
+configRUN_MULTIPLE_PRIORITIES supports tasks running at different priority levels, allowing higher-priority tasks to preempt lower-priority ones and improving real-time responsiveness. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Task Preemption Disable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to use the task preemption disable functionality, or Disabled to omit the task preemption disable functionality.<br />
+configUSE_TASK_PREEMPTION_DISABLE enables the ability to selectively disable preemption for individual tasks in FreeRTOS. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Passive Idle Hook</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to use the passive idle hook functionality, or Disabled to omit the passive idle hook functionality.<br />
+configUSE_PASSIVE_IDLE_HOOK enables a lightweight idle hook mechanism in FreeRTOS that runs when the system is idle, without impacting power-saving features. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Kernel Provided Static Memory</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled to use the kernel provided static memory, or Disabled to omit the kernel provided static memory.<br />
+configKERNEL_PROVIDED_STATIC_MEMORY enables the use of application-supplied static memory for core FreeRTOS system tasks such as the Idle and Timer tasks. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Port Critical Nesting In TCB</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Set to Enabled to use the critical nesting in TCB, or Disabled to omit the critical nesting in TCB.<br />
+portCRITICAL_NESTING_IN_TCB enables storing the critical nesting count within each task's control block (TCB) in FreeRTOS, allowing tasks to maintain their own interrupt disable state. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Hooks  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Idle Hook</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Set to Enabled if you wish to use an idle hook, or Disabled to omit an idle hook. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Malloc Failed Hook</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>The kernel uses a call to pvPortMalloc() to allocate memory from the heap each time a task, queue or semaphore is created. The official FreeRTOS download includes four sample memory allocation schemes for this purpose. The schemes are implemented in the heap_1.c, heap_2.c, heap_3.c, heap_4.c and heap_5.c source files respectively. Use Malloc Failed Hook is only relevant when one of these three sample schemes is being used.<br />
+The malloc() failed hook function is a hook (or callback) function that, if defined and configured, will be called if pvPortMalloc() ever returns NULL. NULL will be returned only if there is insufficient FreeRTOS heap memory remaining for the requested allocation to succeed.<br />
+<br />
+If Use Malloc Failed Hook is Enabled then the application must define a malloc() failed hook function. If Use Malloc Failed Hook is set to Dosab;ed then the malloc() failed hook function will not be called, even if one is defined. Malloc() failed hook functions must have the name and prototype shown below.<br />
+<br />
+void vApplicationMallocFailedHook( void ); </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Daemon Task Startup Hook</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>If Use Timers and Use Daemon Task Startup Hook are both Enabled then the application must define a hook function that has the exact name and prototype as shown below. The hook function will be called exactly once when the RTOS daemon task (also known as the timer service task) executes for the first time. Any application initialisation code that needs the RTOS to be running can be placed in the hook function.<br />
+void void vApplicationDaemonTaskStartupHook( void ); </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Tick Hook</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled if you wish to use an tick hook, or Disabled to omit an tick hook. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Check For Stack Overflow</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>The stack overflow detection page describes the use of this parameter. This is not recommended if MCU has hardware stack monitor support. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Stats  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Trace Facility</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set to Enabled if you wish to include additional structure members and functions to assist with execution visualisation and tracing. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Stats Formatting Functions</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Set Use Trace Facility and Use Stats Formatting Functions to Enabled to include the vTaskList() and vTaskGetRunTimeStats() functions in the build. Setting either to Disabled will omit vTaskList() and vTaskGetRunTimeStates() from the build. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Generate Run Time Stats</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>The Run Time Stats page describes the use of this parameter. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Memory Allocation  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Clear Memory on Free</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>If set to Enabled, then blocks of memory allocated using pvPortMalloc() will be cleared when freed using vPortFree(). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Support Static Allocation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>If Support Static Allocation is Enabled then RTOS objects can be created using RAM provided by the application writer.<br />
+If Support Static Allocation is Disabled then RTOS objects can only be created using RAM allocated from the FreeRTOS heap.<br />
+<br />
+If Support Static Allocation is left undefined it will default to 0.<br />
+<br />
+If Support Static Allocation is Enabled then the application writer must also provide two callback functions: vApplicationGetIdleTaskMemory() to provide the memory for use by the RTOS Idle task, and (if Use Timers is Enabled) vApplicationGetTimerTaskMemory() to provide memory for use by the RTOS Daemon/Timer Service task. Examples are provided below.<br />
+<br />
+<br />
+/* Support Static Allocation is Enabled, so the application must provide an<br />
+implementation of vApplicationGetIdleTaskMemory() to provide the memory that is<br />
+used by the Idle task. */<br />
+void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer,&lt;br&gt;                                    StackType_t **ppxIdleTaskStackBuffer,&lt;br&gt;                                    uint32_t *pulIdleTaskStackSize )<br />
+{<br />
+/* If the buffers to be provided to the Idle task are declared inside this<br />
+function then they must be declared static - otherwise they will be allocated on<br />
+the stack and so not exists after this function exits. */<br />
+static StaticTask_t xIdleTaskTCB;<br />
+static StackType_t uxIdleTaskStack[ configMINIMAL_STACK_SIZE ];<br />
+<br />
+ /* Pass out a pointer to the StaticTask_t structure in which the Idle task's<br />
+ state will be stored. */<br />
+ *ppxIdleTaskTCBBuffer = <br />
+<br />
+ /* Pass out the array that will be used as the Idle task's stack. */<br />
+ *ppxIdleTaskStackBuffer = uxIdleTaskStack;<br />
+<br />
+ /* Pass out the size of the array pointed to by *ppxIdleTaskStackBuffer.<br />
+ Note that, as the array is necessarily of type StackType_t,<br />
+ configMINIMAL_STACK_SIZE is specified in words, not bytes. */<br />
+ *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;<br />
+}<br />
+/*-----------------------------------------------------------*/<br />
+<br />
+/* Support Static Allocation and Use Timers are both Enabled, so the<br />
+application must provide an implementation of vApplicationGetTimerTaskMemory()<br />
+to provide the memory that is used by the Timer service task. */<br />
+void vApplicationGetTimerTaskMemory( StaticTask_t **ppxTimerTaskTCBBuffer,&lt;br&gt;                                     StackType_t **ppxTimerTaskStackBuffer,&lt;br&gt;                                     uint32_t *pulTimerTaskStackSize )<br />
+{<br />
+/* If the buffers to be provided to the Timer task are declared inside this<br />
+function then they must be declared static - otherwise they will be allocated on<br />
+the stack and so not exists after this function exits. */<br />
+static StaticTask_t xTimerTaskTCB;<br />
+static StackType_t uxTimerTaskStack[ configTIMER_TASK_STACK_DEPTH ];<br />
+<br />
+ /* Pass out a pointer to the StaticTask_t structure in which the Timer<br />
+ task's state will be stored. */<br />
+ *ppxTimerTaskTCBBuffer = <br />
+<br />
+ /* Pass out the array that will be used as the Timer task's stack. */<br />
+ *ppxTimerTaskStackBuffer = uxTimerTaskStack;<br />
+<br />
+ /* Pass out the size of the array pointed to by *ppxTimerTaskStackBuffer.<br />
+ Note that, as the array is necessarily of type StackType_t,<br />
+ configTIMER_TASK_STACK_DEPTH is specified in words, not bytes. */<br />
+ *pulTimerTaskStackSize = configTIMER_TASK_STACK_DEPTH;<br />
+}<br />
+<br />
+Examples of the callback functions that must be provided by the application to<br />
+supply the RAM used by the Idle and Timer Service tasks if Support Static Allocation<br />
+is Enabled.<br />
+<br />
+See the Static Vs Dynamic Memory Allocation page for more information. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Support Dynamic Allocation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>If Support Dynamic Allocation is Enabled then RTOS objects can be created using RAM that is automatically allocated from the FreeRTOS heap.<br />
+If Support Dynamic Allocation is set to 0 then RTOS objects can only be created using RAM provided by the application writer.<br />
+<br />
+See the Static Vs Dynamic Memory Allocation page for more information. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Total Heap Size</td><td>Must be an integer greater than or equal to 0</td><td>1024 </td><td>The total amount of RAM available in the FreeRTOS heap.<br />
+This value will only be used if Support Dynamic Allocation is Enabled and the application makes use of one of the sample memory allocation schemes provided in the FreeRTOS source code download. See the memory configuration section for further details. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Application Allocated Heap</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>By default the FreeRTOS heap is declared by FreeRTOS and placed in memory by the linker. Setting Application Allocated Heap to Enabled allows the heap to instead be declared by the application writer, which allows the application writer to place the heap wherever they like in memory.<br />
+If heap_1.c, heap_2.c or heap_4.c is used, and Application Allocated Heap is Enabled, then the application writer must provide a uint8_t array with the exact name and dimension as shown below. The array will be used as the FreeRTOS heap. How the array is placed at a specific memory location is dependent on the compiler being used - refer to your compiler's documentation.<br />
+<br />
+uint8_t ucHeap[ configTOTAL_HEAP_SIZE ]; </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Timers  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Use Timers</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Set to Enabled to include software timer functionality, or Disabled to omit software timer functionality. See the FreeRTOS software timers page for a full description. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Timer Task Priority</td><td>Must be an integer greater than or equal to 0</td><td>3 </td><td>Sets the priority of the software timer service/daemon task. See the FreeRTOS software timers page for a full description. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Timer Queue Length</td><td>Must be an integer greater than 0</td><td>10 </td><td>Sets the length of the software timer command queue. See the FreeRTOS software timers page for a full description. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Timer Task Stack Depth</td><td>Must be an integer greater than 0</td><td>128 </td><td>Sets the stack depth allocated to the software timer service/daemon task. See the FreeRTOS software timers page for a full description. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Optional Functions  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">vTaskPrioritySet() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include vTaskPrioritySet() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">uxTaskPriorityGet() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include uxTaskPriorityGet() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">vTaskDelete() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include vTaskDelete() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">vTaskSuspend() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include vTaskSuspend() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xResumeFromISR() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include xResumeFromISR() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">vTaskDelayUntil() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include vTaskDelayUntil() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">vTaskDelay() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include vTaskDelay() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xTaskGetSchedulerState() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include xTaskGetSchedulerState() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xTaskGetCurrentTaskHandle() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include xTaskGetCurrentTaskHandle() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">uxTaskGetStackHighWaterMark() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include uxTaskGetStackHighWaterMark() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xTaskGetIdleTaskHandle() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include xTaskGetIdleTaskHandle() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">eTaskGetState() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include eTaskGetState() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xEventGroupSetBitFromISR() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include xEventGroupSetBitFromISR() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xTimerPendFunctionCall() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include xTimerPendFunctionCall() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xTaskAbortDelay() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include xTaskAbortDelay() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xTaskGetHandle() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include xTaskGetHandle() function in build </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">xTaskResumeFromISR() Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Include xTaskResumeFromISR() function in build </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> RH850  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Hardware Stack Monitor</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Include RH850 Stack Monitor </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Logging  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Print String Function</td><td>Manual Entry</td><td>vLoggingPrint(x) </td><td>Function used to print logs for debugging purposes </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Logging Include Time and Task Name</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Exclude time and task name from logging output. Enable to include for better traceability. </td></tr>
+</table>
+</p>
+<dl class="section note"><dt>Note</dt><dd><b>The FreeRTOS Port and libraries use <code>printf</code> by default when logging is enabled.<br />
+ <code>printf</code> requires a heap (BSP Tab -&gt; Property -&gt; RH850 Common -&gt; Heap size (bytes)).</b></dd></dl>
+<h2><a class="anchor" id="rm-freertos-port-mpu-support"></a>
+FreeRTOS MPU Support</h2>
+<p>The RH850 FreeRTOS Port uses the RH850 hardware MPU to protect FreeRTOS kernel code and data from User-mode access.<br />
+ The following configuration is required when using the FreeRTOS MPU.</p>
+<p><b>FreeRTOS Port (rm_freertos_port) (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Required Value  </th></tr>
+<tr>
+<td>General &gt; Use Memory Protection Unit (MPU) </td><td>Disabled </td><td>Enabled </td></tr>
+<tr>
+<td>Memory Protection Unit (MPU) &gt; Total MPU regions </td><td>8 </td><td>Number of highest-numbered MPU regions reserved for the FreeRTOS Port. <sup>(*1)</sup> </td></tr>
+</table>
+<p><b>BSP (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Required Value  </th></tr>
+<tr>
+<td>RH850 Common &gt; CPU MPU &gt; MPU Enable </td><td>MPU enable </td><td>MPU enable </td></tr>
+<tr>
+<td>RH850 Common &gt; CPU MPU &gt; Region &gt; Region [num] (Name = CLUSTER_RAM_[x]) &gt; Access Permission (Supervisor Mode / User Mode) </td><td>ReadWrite / ReadWrite </td><td>ReadWrite / None <sup>(*2)</sup> </td></tr>
+</table>
+<h3><a class="anchor" id="rm-freertos-port-configure-bsp-mpu-regions"></a>
+Configure BSP MPU Regions To Avoid Conflicts</h3>
+<p>Configure the BSP with the lower-numbered MPU region IDs only.<br />
+ Do not configure the highest-numbered MPU region IDs in the BSP.<br />
+ The FreeRTOS Port configures these region IDs when the scheduler starts.</p>
+<p>Calculate the first region ID used by FreeRTOS as follows:</p>
+<div class="fragment"><div class="line">First FreeRTOS region ID =</div><div class="line">    Number of hardware MPU regions - Total MPU regions</div></div><!-- fragment --><p>For example, each Core on an RH850/U2Ax device provides 32 hardware MPU regions, numbered from Region 0 to Region 31.<br />
+ When <b>Total MPU regions</b> is set to 8, use the region IDs as follows on each enabled Core:</p>
+<div class="fragment"><div class="line">First FreeRTOS region ID = 32 - 8 = 24</div><div class="line"></div><div class="line">BSP:      Region 0 to Region 23</div><div class="line">FreeRTOS: Region 24 to Region 31</div></div><!-- fragment --><p>Configure only Region 0 to Region 23 in the BSP.<br />
+ Do not configure Region 24 to Region 31 in the BSP because the FreeRTOS Port uses these region IDs.</p>
+<p>For a Multi-Core project, apply the same region ID rule to each enabled Core.</p>
+<h3><a class="anchor" id="rm-freertos-port-mpu-linker-sections"></a>
+Use The FreeRTOS MPU Linker Sections</h3>
+<p>Use the FreeRTOS MPU sections defined in the RH850 linker script.<br />
+ Do not change the linker script for normal FreeRTOS MPU use.</p>
+<p>The linker script supports the following sections:</p>
+<table class="doxtable">
+<tr>
+<th>Section </th><th>Usage  </th></tr>
+<tr>
+<td><code>privileged_functions*</code> </td><td>Place privileged FreeRTOS kernel code. </td></tr>
+<tr>
+<td><code>privileged_data*</code> </td><td>Place privileged FreeRTOS kernel data. </td></tr>
+<tr>
+<td><code>freertos_mpu_data_cram0*</code> </td><td>Place data accessed by an unprivileged task in Cluster RAM 0. </td></tr>
+<tr>
+<td><code>freertos_mpu_data_cram1*</code> </td><td>Place data accessed by an unprivileged task in Cluster RAM 1. <sup>(*2)</sup> </td></tr>
+<tr>
+<td><code>freertos_mpu_data_cram2*</code> </td><td>Place data accessed by an unprivileged task in Cluster RAM 2. <sup>(*2)</sup> </td></tr>
+<tr>
+<td><code>freertos_mpu_data_cram3*</code> </td><td>Place data accessed by an unprivileged task in Cluster RAM 3. <sup>(*2)</sup> </td></tr>
+</table>
+<p>Use the compiler-specific section placement syntax to place code or data in the required section.</p>
+<dl class="section note"><dt>Note</dt><dd><b>With the GHS compiler, FSP stores the privileged data of the FreeRTOS files with initial values:</b><ul>
+<li>Initialized variables keep the set value, and uninitialized variables get the default value zero.</li>
+<li>If an application file uses <code>PRIVILEGED_DATA</code>, give an initial value to every <code>PRIVILEGED_DATA</code> variable in the file (at least the first variable).<br />
+ GHS takes the storage type of each file from the first variable, and the FreeRTOS files use the initialized storage type.<br />
+ Otherwise, variables with an initial value move out of the section with a compiler warning, and the linker fails with an error for mixed initialized and uninitialized data in one section.</li>
+</ul>
+</dd></dl>
+<p>Place only the data required by an unprivileged task in the corresponding <code>freertos_mpu_data_cram0*</code>, <code>freertos_mpu_data_cram1*</code>, <code>freertos_mpu_data_cram2*</code>, or <code>freertos_mpu_data_cram3*</code> sections.<br />
+ Add the required memory area to the task MPU settings and select the access permission as follows:</p>
+<div class="fragment"><div class="line"><span class="comment">/* Read-only code permission. */</span></div><div class="line">tskMPU_REGION_READ_ONLY</div><div class="line"></div><div class="line"><span class="comment">/* Read-only data permission. */</span></div><div class="line">tskMPU_REGION_READ_ONLY | tskMPU_REGION_EXECUTE_NEVER</div><div class="line"></div><div class="line"><span class="comment">/* Read/write data permission. */</span></div><div class="line">tskMPU_REGION_READ_WRITE | tskMPU_REGION_EXECUTE_NEVER</div><div class="line"></div><div class="line"><span class="comment">/* Read/write executable memory permission. */</span></div><div class="line">tskMPU_REGION_READ_WRITE</div></div><!-- fragment --><p>Use read/write executable memory only when the task must execute code from a writable region.<br />
+ Do not use the following settings:</p>
+<div class="fragment"><div class="line"><span class="comment">/* No read or write permission. */</span></div><div class="line">tskMPU_REGION_EXECUTE_NEVER</div><div class="line"></div><div class="line"><span class="comment">/* Conflicting read and write permissions. */</span></div><div class="line">tskMPU_REGION_READ_ONLY | tskMPU_REGION_READ_WRITE</div></div><!-- fragment --><p>Combine <code>tskMPU_REGION_EXECUTE_NEVER</code> with either <code>tskMPU_REGION_READ_ONLY</code> or <code>tskMPU_REGION_READ_WRITE</code> when configuring a non-executable data region.<br />
+ Do not grant User-mode access to an entire Cluster RAM area through the BSP MPU configuration when FreeRTOS controls task access to data in that area.</p>
+<p>In <b>BSP (Property)</b>, set the User-mode access permission for Cluster RAM 0 to <b>ReadWrite / None</b>.</p>
+<p>Apply the same access permission to the BSP MPU regions for Cluster RAM 1, Cluster RAM 2 and Cluster RAM 3 <sup>(*2)</sup> when these memory areas are available on the selected RH850 device.<br />
+ Granting User-mode access to an entire Cluster RAM area through the BSP MPU configuration can bypass the access restrictions configured for individual FreeRTOS tasks.</p>
+<dl class="section note"><dt>Note</dt><dd><br />
+ <b>(*1)</b> Keep this value within the number of MPU regions available on the selected RH850 device. <br />
+ <br />
+ <b>(*2)</b> Configure the <b>Supervisor Mode / User Mode</b> access permission as <b>ReadWrite / None</b> for each Cluster RAM region used by FreeRTOS tasks. <br />
+ <b>[num]</b> is the region number, and <b>[x]</b> is the Cluster RAM number (0, 1 or 2). <br />
+ Find the region by checking the <b>Name</b> of each <b>Region [num]</b> in <b>BSP (Property)</b>. <br />
+ Cluster RAM availability and the region number of each Cluster RAM area depend on the selected RH850 device.</dd></dl>
+<h2><a class="anchor" id="rm-freertos-port-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The FreeRTOS Port uses the OSTM0 timer as the default source for the RTOS system tick. The timer rate is configured in the FreeRTOS component under <b>General &gt; Tick Rate Hz</b>.</p>
+<h2><a class="anchor" id="rm-freertos-port-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins.</p>
+<h1><a class="anchor" id="rm-freertos-port-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="rm-freertos-port-default-system-tick-ipir-channel"></a>
+Default System Tick and IPIR Channel (SMP mode) in FreeRTOS</h2>
+<p><b>OSTM Unit 0</b> is used as the <b>default</b> System Tick interrupt source in FreeRTOS project, so <b>please avoid using it</b>.</p>
+<p>In FreeRTOS SMP, <b>IPIR Channel 1</b> is configured as the <b>default</b> Inter-Processor interrupt channel.</p>
+<h2><a class="anchor" id="rm-freertos-port-fpu-configuration"></a>
+Consistent Configuration for configENABLE_FPU</h2>
+<p>When configuring <b>Stacks</b> for FreeRTOS, please <b>ensure</b> that the <b>Floating Point Unit (FPU)</b> settings are <b>consistent</b> between:</p>
+<ul>
+<li><b>FreeRTOS Port (rm_freertos_port) -&gt; General -&gt; Floating Point Unit (FPU).</b></li>
+<li><b>New Thread configuration -&gt; General -&gt; Floating Point Unit (FPU).</b></li>
+</ul>
+<h2><a class="anchor" id="rm-freertos-port-fxu-support"></a>
+FXU Support</h2>
+<p>The <b>Floating Point SIMD Unit (FXU)</b> is available on Core 0 of U2B6 and U2B10.</p>
+<p>Other devices have no FXU.</p>
+<p>Enable all settings below to use the FXU in a FreeRTOS Single-Core project on <b>Core 0</b>:</p>
+<ul>
+<li><b>BSP -&gt; Configuration Setting Area -&gt; OPBT 3 -&gt; PE0_FPSIMD_EN[16]</b> (PE0_FPSIMD enable): turns on the FXU hardware.</li>
+<li><b>BSP -&gt; FXU enable</b> (True): turns on and initializes the FXU at startup.</li>
+<li><b>FreeRTOS Port (rm_freertos_port) -&gt; General -&gt; Use Floating Point SIMD (Single Instruction Multiple Data) Unit (FXU)</b> (<b>configENABLE_FXU</b>): saves and restores the FXU settings of each task at every task switch.</li>
+</ul>
+<h2><a class="anchor" id="rm-freertos-port-single-core-startup-sequence"></a>
+FreeRTOS Single-Core Startup Sequence</h2>
+<p>Please refer to the following diagram, which shows the <b>FreeRTOS Single-Core startup sequence</b>:</p>
+ <div class="image">
+<img src="freertos_single_core_startup_sequence.png" alt="freertos_single_core_startup_sequence.png"/>
+<div class="caption">
+FreeRTOS Single-Core Startup Sequence</div></div>
+ <h2><a class="anchor" id="rm-freertos-port-smp-startup-sequence"></a>
+FreeRTOS SMP Startup Sequence</h2>
+<p>For FreeRTOS SMP project, in debugging mode, it is required to execute the program on the Master Core (CPU0) first since only Master Core can configure Guard Protection, other Slave Cores (e.g., Core 1 to Core 6, depending on the specific device) cannot, due to default access permissions assigned exclusively to Master Core. Once secure initialization is complete, trigger Slave Cores to begin their normal boot process. This startup order ensures proper synchronization and allows Master Core to manage thread creation and scheduler initialization.</p>
+<p>When using non-debugger, the device will run Master Core first. After finishing the initialization, Master Core will trigger Slave Cores to begin their normal boot process.</p>
+<p>The configuration required in FreeRTOS SMP project is as below:</p>
+<p><b>FreeRTOS Port (rm_freertos_port) (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Required Value  </th></tr>
+<tr>
+<td>FreeRTOS Kernel SMP &gt; Enable SMP Kernel </td><td>Disabled </td><td>Enabled </td></tr>
+</table>
+<p><b>BSP CPU Config (fsp_common) (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Required Value  </th></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE0 </td><td>Enabled </td><td>Enabled </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE1 </td><td>Enabled </td><td>Enabled </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE2 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE3 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE4 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE5 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE6 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE1 </td><td>Enabled </td><td>Enabled </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE2 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE3 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE4 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE5 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE6 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd><b>(*1): This setting depends on the User's use case and also depends on the number of available Cores in each device. At least two Cores must be used.</b></dd></dl>
+ <div class="image">
+<img src="freertos_smp_startup_sequence.png" alt="freertos_smp_startup_sequence.png"/>
+<div class="caption">
+FreeRTOS SMP Startup Sequence</div></div>
+ <dl class="section note"><dt>Note</dt><dd><b>The default FreeRTOS SMP configuration enables **configENABLE_FPU</b> and disables <b>configENABLE_FXU</b>.<br />
+ Keep <b>configENABLE_FXU</b> disabled in a FreeRTOS SMP project, even when a task is assigned to <code>Core 0</code> with the FreeRTOS API vTaskCoreAffinitySet().<br />
+ Refer to <a class="el" href="group___r_m___f_r_e_e_r_t_o_s___p_o_r_t.html#rm-freertos-port-limitations">Limitations</a>.**</dd></dl>
+<h2><a class="anchor" id="rm-freertos-port-heap-5-usage"></a>
+FreeRTOS Heap 5 Usage</h2>
+<p>When using <b>Heap 5</b> for FreeRTOS project, define the heap memory regions <b>early</b> by calling <code>vPortDefineHeapRegions()</code> inside the user hook <code>rtos_user_init()</code>. This ensures the heap is configured <b>before</b> any RTOS object creation (which may internally call <code>pvPortMalloc()</code>).</p>
+<p>For more details, please refer to FreeRTOS documentation:<br />
+ <a href="https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/01-Memory-management">https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/01-Memory-management</a>.</p>
+<h2><a class="anchor" id="rm-freertos-port-limitations"></a>
+Limitations</h2>
+<ul>
+<li>FreeRTOS MPU Wrapper V2 does not support Access Control Lists. Set <code>configENABLE_ACCESS_CONTROL_LIST</code> to <code>0</code> when using MPU Wrapper V2.</li>
+<li>The FreeRTOS Port supports the FXU only in a FreeRTOS Single-Core project on Core 0. On other Cores, the FXU settings of tasks are not kept, and a FreeRTOS SMP project can show unexpected behavior. Refer to <a class="el" href="group___r_m___f_r_e_e_r_t_o_s___p_o_r_t.html#rm-freertos-port-fxu-support">FXU Support</a>.</li>
+<li>In addition, FSP only provides two project templates "FreeRTOS" (Single-Core) and "No RTOS". The template for "FreeRTOS" (SMP) is not yet supported.<br />
+ When creating and building a FreeRTOS SMP project, please refer to the <b>configuration required</b> in the section <a class="el" href="group___r_m___f_r_e_e_r_t_o_s___p_o_r_t.html#rm-freertos-port-smp-startup-sequence">FreeRTOS SMP Startup Sequence</a>, to ensure proper setup.</li>
+</ul>
+<h1><a class="anchor" id="r-freertos-port-examples"></a>
+Examples</h1>
+<h2><a class="anchor" id="rm-freertos-port-timer-expiration-example"></a>
+Timer Expiration Example</h2>
+<p>This is an example of using the OSTM0-based FreeRTOS system tick for task delays.<br />
+ The task delays for 50 ticks before continuing execution.<br />
+ If the task continues execution, the delay operation is working correctly.</p>
+<p>To try out this example, please create a new FreeRTOS project (Single-Core) with the default configurations of <b>FreeRTOS Port (rm_freertos_port)</b> and <b>New Thread configuration</b>,<br />
+ <b>FreeRTOS Heap 4</b> should be added for <b>New Thread</b>. The table below lists the configurations that are different than default.</p>
+<p><b>New Thread configuration (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Used Value  </th></tr>
+<tr>
+<td>Common &gt; Memory Allocation &gt; Support Dynamic Allocation </td><td>Disabled </td><td>Enabled </td></tr>
+<tr>
+<td>Common &gt; Memory Allocation &gt; Total Heap Size </td><td>1024 </td><td>10240 </td></tr>
+</table>
+<p>Then copy the example source code (freertos_port_timer_expiration_example) into the <b>new_thread0_entry.c</b> file and run.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/**********************************************************************************************************************</span></div><div class="line"><span class="comment"> * Example for Timer Expiration of FreeRTOS port.</span></div><div class="line"><span class="comment"> **********************************************************************************************************************/</span></div><div class="line"></div><div class="line"><span class="comment">/* Variable to store the start/end of Tick. */</span></div><div class="line"><span class="keyword">static</span> uint32_t start = 0U;</div><div class="line"><span class="keyword">static</span> uint32_t end   = 0U;</div><div class="line"></div><div class="line"><span class="comment">/* Example function for FreeRTOS Timer Expiration. */</span></div><div class="line"><span class="keywordtype">void</span> freertos_port_timer_expiration_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(0U == start);</div><div class="line">    assert(0U == end);</div><div class="line"></div><div class="line">    <span class="comment">/* Sleep for 50 ticks. When this returns, it shows that timer expiration is working correctly. */</span></div><div class="line">    start = xTaskGetTickCount();</div><div class="line">    vTaskDelay(50U);</div><div class="line">    end = xTaskGetTickCount();</div><div class="line"></div><div class="line">    <span class="comment">/* Verify the system timer has increased. */</span></div><div class="line">    assert(end &gt; start);</div><div class="line">    assert((49U &lt;= (end - start)) &amp;&amp; (51U &gt;= (end - start)));</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2><a class="anchor" id="rm-freertos-port-time-slicing-example"></a>
+Time Slicing Example</h2>
+<p>This is an example of running two tasks at the same priority.<br />
+ Set up two tasks with the same priority. In a loop, increment a counter in each task.<br />
+ Run them for one second. Verify that the counter values are within 33.33% of each other.</p>
+<p>To try out this example, please create a new FreeRTOS project (Single-Core) with the default configurations of <b>FreeRTOS Port (rm_freertos_port)</b> and <b>New Thread configuration</b>,<br />
+ <b>FreeRTOS Heap 4</b> should be added for <b>New Thread</b>. The table below lists the configurations that are different than default.</p>
+<p><b>New Thread configuration (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Used Value  </th></tr>
+<tr>
+<td>Common &gt; General &gt; Use Time Slicing </td><td>Disabled </td><td>Enabled </td></tr>
+<tr>
+<td>Common &gt; Memory Allocation &gt; Support Dynamic Allocation </td><td>Disabled </td><td>Enabled </td></tr>
+<tr>
+<td>Common &gt; Memory Allocation &gt; Total Heap Size </td><td>1024 </td><td>10240 </td></tr>
+</table>
+<p>Then copy the example source code (freertos_port_time_slicing_example) into the <b>new_thread0_entry.c</b> file and run.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/**********************************************************************************************************************</span></div><div class="line"><span class="comment"> * Example for Time Slicing of FreeRTOS port.</span></div><div class="line"><span class="comment"> **********************************************************************************************************************/</span></div><div class="line"></div><div class="line"><span class="preprocessor">#ifndef TEST_TASK_STACK_SIZE</span></div><div class="line"><span class="preprocessor"> #define TEST_TASK_STACK_SIZE       (256)</span></div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"></div><div class="line"><span class="comment">/* Values range from 0 through configMAX_PRIORITIES-1,</span></div><div class="line"><span class="comment"> * where a value of 0 represents the lowest priority. */</span></div><div class="line"><span class="preprocessor">#define TEST_TASK_PRIORITY_LOWER    (0U)</span></div><div class="line"></div><div class="line"><span class="comment">/* Variable to create a new static task. */</span></div><div class="line"><span class="keyword">static</span> <span class="keyword">volatile</span> <span class="keywordtype">int</span> g_task_0_counter = 0;</div><div class="line"><span class="keyword">static</span> <span class="keyword">volatile</span> <span class="keywordtype">int</span> g_task_1_counter = 0;</div><div class="line"><span class="keyword">static</span> <span class="keywordtype">int</span>          Delta            = 0;</div><div class="line"><span class="keyword">static</span> <span class="keywordtype">int</span>          task_0_counter   = 0;</div><div class="line"><span class="keyword">static</span> <span class="keywordtype">int</span>          task_1_counter   = 0;</div><div class="line"><span class="keyword">static</span> TaskHandle_t g_task0_handle   = NULL;</div><div class="line"><span class="keyword">static</span> TaskHandle_t g_task1_handle   = NULL;</div><div class="line"><span class="keyword">static</span> StaticTask_t g_task0_ctrl;</div><div class="line"><span class="keyword">static</span> StaticTask_t g_task1_ctrl;</div><div class="line"></div><div class="line"><span class="keyword">static</span> StackType_t g_task_0_stack[TEST_TASK_STACK_SIZE];</div><div class="line"><span class="keyword">static</span> StackType_t g_task_1_stack[TEST_TASK_STACK_SIZE];</div><div class="line"></div><div class="line"><span class="comment">/* Example function for FreeRTOS Time Slicing. */</span></div><div class="line"><span class="keywordtype">void</span> freertos_port_time_slicing_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Checking the variable. */</span></div><div class="line">    assert(0U == g_task_0_counter);</div><div class="line">    assert(0U == g_task_1_counter);</div><div class="line"></div><div class="line">    <span class="comment">/* Create two tasks with priorities below the main test task. */</span></div><div class="line">    g_task0_handle = xTaskCreateStatic(task_0_entry,</div><div class="line">                                       <span class="stringliteral">&quot;task 0&quot;</span>,</div><div class="line">                                       TEST_TASK_STACK_SIZE,</div><div class="line">                                       (<span class="keywordtype">void</span> *) 1,</div><div class="line">                                       TEST_TASK_PRIORITY_LOWER,</div><div class="line">                                       (StackType_t *) g_task_0_stack,</div><div class="line">                                       &amp;g_task0_ctrl);</div><div class="line">    assert(NULL != g_task0_handle);</div><div class="line"></div><div class="line">    g_task1_handle = xTaskCreateStatic(task_1_entry,</div><div class="line">                                       <span class="stringliteral">&quot;task 1&quot;</span>,</div><div class="line">                                       TEST_TASK_STACK_SIZE,</div><div class="line">                                       (<span class="keywordtype">void</span> *) 1,</div><div class="line">                                       TEST_TASK_PRIORITY_LOWER,</div><div class="line">                                       (StackType_t *) g_task_1_stack,</div><div class="line">                                       &amp;g_task1_ctrl);</div><div class="line">    assert(NULL != g_task1_handle);</div><div class="line"></div><div class="line">    <span class="comment">/* Run the test for 1 second. */</span></div><div class="line">    vTaskDelay(configTICK_RATE_HZ);</div><div class="line"></div><div class="line">    <span class="comment">/* Clean up. */</span></div><div class="line">    vTaskDelete(g_task0_handle);</div><div class="line">    vTaskDelete(g_task1_handle);</div><div class="line"></div><div class="line">    <span class="comment">/* Get the volatile counters. */</span></div><div class="line">    task_0_counter = g_task_0_counter;</div><div class="line">    task_1_counter = g_task_1_counter;</div><div class="line"></div><div class="line">    <span class="comment">/* The task 0 counter should be within 33.33% of the task 1 counter. */</span></div><div class="line">    <span class="comment">/* NOTE: Apply a 3% tolerance. */</span></div><div class="line">    assert(0 == Delta);</div><div class="line">    Delta = abs(task_0_counter - task_1_counter);</div><div class="line">    assert((task_0_counter / 3) &gt;= Delta);</div><div class="line">}</div><div class="line"></div><div class="line"><span class="comment">/* Task 0. Counting the variable g_task_0_counter. */</span></div><div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> task_0_entry (<span class="keywordtype">void</span> * pvParameters)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(pvParameters);</div><div class="line">    <span class="keywordflow">while</span> (1)</div><div class="line">    {</div><div class="line">        g_task_0_counter++;</div><div class="line">    }</div><div class="line">}</div><div class="line"></div><div class="line"><span class="comment">/* Task 1. Counting the variable g_task_1_counter. */</span></div><div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> task_1_entry (<span class="keywordtype">void</span> * pvParameters)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(pvParameters);</div><div class="line">    <span class="keywordflow">while</span> (1)</div><div class="line">    {</div><div class="line">        g_task_1_counter++;</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2><a class="anchor" id="rm-freertos-port-multiple-tasks-smp-example"></a>
+FreeRTOS Multiple Tasks SMP Example</h2>
+<p>This is an example of running multiple tasks (within Multi-Core assignment) in FreeRTOS SMP.</p>
+<p>To try out this example, please create a new FreeRTOS project (SMP mode) with the default configurations of <b>FreeRTOS Port (rm_freertos_port)</b> and <b>New Thread configuration</b>,<br />
+ <b>FreeRTOS Heap 4</b> should be added for <b>New Thread</b>. The table below lists the configurations that are different than default.</p>
+<p><b>FreeRTOS Port (rm_freertos_port) (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Used Value  </th></tr>
+<tr>
+<td>FreeRTOS Kernel SMP &gt; Enable SMP Kernel </td><td>Disabled </td><td>Enabled </td></tr>
+</table>
+<p><b>New Thread configuration (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Used Value  </th></tr>
+<tr>
+<td>Common &gt; Hooks &gt; Check For Stack Overflow </td><td>Disabled </td><td>Enabled </td></tr>
+<tr>
+<td>Common &gt; Memory Allocation &gt; Support Dynamic Allocation </td><td>Disabled </td><td>Enabled </td></tr>
+<tr>
+<td>Common &gt; Memory Allocation &gt; Total Heap Size </td><td>1024 </td><td>10240 </td></tr>
+</table>
+<p><b>BSP CPU Config (fsp_common) (Property):</b></p>
+<table class="doxtable">
+<tr>
+<th>Parameter </th><th>Default Value </th><th>Required Value  </th></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE0 </td><td>Enabled </td><td>Enabled </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE1 </td><td>Enabled </td><td>Enabled </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE2 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE3 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE4 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE5 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PEx Enable &gt; PE6 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE1 </td><td>Enabled </td><td>Enabled </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE2 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE3 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE4 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE5 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+<tr>
+<td>Module BSP CPU Config (fsp_common) &gt; PE0 Boot Control &gt; PE6 </td><td>Disabled </td><td>Enabled <sup>(*1)</sup> </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd><b>(*1): This setting depends on the User's use case and also depends on the number of available Cores in each device. At least two Cores must be used.</b></dd></dl>
+<p>Then copy the example source code (freertos_port_multi_tasks_example) into the <b>new_thread0_entry.c</b> file and run.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/**********************************************************************************************************************</span></div><div class="line"><span class="comment"> * Example for Multi-Task of FreeRTOS port.</span></div><div class="line"><span class="comment"> **********************************************************************************************************************/</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #define TASK_INIT                (0U)</span></div><div class="line"><span class="preprocessor"> #define TASK_RUN                 (1U)</span></div><div class="line"><span class="preprocessor"> #define TASK_ERROR               (7U)</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #ifndef TEST_TASK_STACK_SIZE</span></div><div class="line"><span class="preprocessor">  #define TEST_TASK_STACK_SIZE    (256)</span></div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="comment">/* Macro value of PEn info. */</span></div><div class="line"><span class="preprocessor"> #define PEn_MAX                  (6U)</span></div><div class="line"><span class="preprocessor"> #define PEn_DISABLED             (0xFFU)</span></div><div class="line"><span class="preprocessor"> #define PEn_USING                (1U)</span></div><div class="line"><span class="preprocessor"> #define PEn_NOT_USING            (0U)</span></div><div class="line"></div><div class="line"><span class="comment">/* Template for create a task. */</span></div><div class="line"><span class="preprocessor"> #define FREERTOS_SMP_INITIAL_TEMPLATE(x)                 \</span></div><div class="line"><span class="preprocessor">    static StaticTask_t g_PE ## x ## _task_ctrl;          \</span></div><div class="line"><span class="preprocessor">    static TaskHandle_t g_PE ## x ## _task_handle = NULL; \</span></div><div class="line"><span class="preprocessor">    static uint8_t      g_PE ## x ## _task_stack[TEST_TASK_STACK_SIZE];</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #define FREERTOS_SMP_FOR_TASK_CTRL(x) \</span></div><div class="line"><span class="preprocessor">    [x] = &amp;g_PE ## x ## _task_ctrl</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #define FREERTOS_SMP_FOR_TASK_STACK(x) \</span></div><div class="line"><span class="preprocessor">    [x] = (StackType_t *) g_PE ## x ## _task_stack</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #define FREERTOS_SMP_FOR_TASK_HANDLE(x) \</span></div><div class="line"><span class="preprocessor">    [x] = &amp;g_PE ## x ## _task_handle</span></div><div class="line"></div><div class="line"><span class="comment">/* Initialize variable for each core in SMP. */</span></div><div class="line"><span class="preprocessor"> #if BSP_PE0_USED</span></div><div class="line">FREERTOS_SMP_INITIAL_TEMPLATE(0);</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE1_USED</span></div><div class="line">FREERTOS_SMP_INITIAL_TEMPLATE(1);</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE2_USED</span></div><div class="line">FREERTOS_SMP_INITIAL_TEMPLATE(2);</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE3_USED</span></div><div class="line">FREERTOS_SMP_INITIAL_TEMPLATE(3);</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE4_USED</span></div><div class="line">FREERTOS_SMP_INITIAL_TEMPLATE(4);</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE5_USED</span></div><div class="line">FREERTOS_SMP_INITIAL_TEMPLATE(5);</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE6_USED</span></div><div class="line">FREERTOS_SMP_INITIAL_TEMPLATE(6);</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="comment">/* Array task ctrl for SMP. */</span></div><div class="line"><span class="keyword">static</span> StaticTask_t * g_PEn_task_ctrl[] =</div><div class="line">{</div><div class="line"><span class="preprocessor"> #if BSP_PE0_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_CTRL(0),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE1_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_CTRL(1),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE2_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_CTRL(2),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE3_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_CTRL(3),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE4_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_CTRL(4),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE5_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_CTRL(5),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE6_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_CTRL(6),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line">};</div><div class="line"></div><div class="line"><span class="comment">/* Array task stack for SMP. */</span></div><div class="line"><span class="keyword">static</span> StackType_t * g_PEn_task_stack[] =</div><div class="line">{</div><div class="line"><span class="preprocessor"> #if BSP_PE0_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_STACK(0),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE1_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_STACK(1),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE2_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_STACK(2),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE3_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_STACK(3),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE4_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_STACK(4),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE5_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_STACK(5),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE6_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_STACK(6),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line">};</div><div class="line"></div><div class="line"><span class="comment">/* Array task handle for SMP. */</span></div><div class="line"><span class="keyword">static</span> TaskHandle_t * g_PEn_task_handle[] =</div><div class="line">{</div><div class="line"><span class="preprocessor"> #if BSP_PE0_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_HANDLE(0),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE1_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_HANDLE(1),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE2_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_HANDLE(2),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE3_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_HANDLE(3),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE4_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_HANDLE(4),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE5_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_HANDLE(5),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE6_USED</span></div><div class="line">    FREERTOS_SMP_FOR_TASK_HANDLE(6),</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    NULL,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line">};</div><div class="line"></div><div class="line"><span class="comment">/* Array to check all cores must be executed. */</span></div><div class="line"><span class="keyword">static</span> uint8_t check_pe[] =</div><div class="line">{</div><div class="line"><span class="preprocessor"> #if BSP_PE0_USED</span></div><div class="line">    [0] = PEn_NOT_USING,</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    [0] = PEn_DISABLED,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE1_USED</span></div><div class="line">    [1] = PEn_NOT_USING,</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    [1] = PEn_DISABLED,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE2_USED</span></div><div class="line">    [2] = PEn_NOT_USING,</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    [2] = PEn_DISABLED,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE3_USED</span></div><div class="line">    [3] = PEn_NOT_USING,</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    [3] = PEn_DISABLED,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE4_USED</span></div><div class="line">    [4] = PEn_NOT_USING,</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    [4] = PEn_DISABLED,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE5_USED</span></div><div class="line">    [5] = PEn_NOT_USING,</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    [5] = PEn_DISABLED,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line"></div><div class="line"><span class="preprocessor"> #if BSP_PE6_USED</span></div><div class="line">    [6] = PEn_NOT_USING,</div><div class="line"><span class="preprocessor"> #else</span></div><div class="line">    [6] = PEn_DISABLED,</div><div class="line"><span class="preprocessor"> #endif</span></div><div class="line">};</div><div class="line"></div><div class="line"><span class="comment">/* Array to contain the task state. */</span></div><div class="line"><span class="keyword">static</span> uint8_t g_task_state[] =</div><div class="line">{</div><div class="line">    [0] = TASK_INIT,</div><div class="line">    [1] = TASK_INIT,</div><div class="line">    [2] = TASK_INIT,</div><div class="line">    [3] = TASK_INIT,</div><div class="line">    [4] = TASK_INIT,</div><div class="line">    [5] = TASK_INIT,</div><div class="line">    [6] = TASK_INIT,</div><div class="line">    [7] = TASK_INIT,</div><div class="line">};</div><div class="line"></div><div class="line"><span class="comment">/* To check error. */</span></div><div class="line"><span class="keyword">static</span> <span class="keywordtype">int</span> flag_error = 0;</div><div class="line"></div><div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> PEn_task_entry (<span class="keywordtype">void</span> * pvParameters)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(pvParameters);</div><div class="line">    vTaskEnterCritical();</div><div class="line"></div><div class="line">    <span class="comment">/* Raise one flag PEn_USING. */</span></div><div class="line">    check_pe[xPortGET_CORE_ID()] = PEn_USING;</div><div class="line"></div><div class="line">    <span class="comment">/* Remark as task PEn run. */</span></div><div class="line">    g_task_state[xPortGET_CORE_ID()] = TASK_RUN;</div><div class="line"></div><div class="line">    vTaskSuspend(*g_PEn_task_handle[xPortGET_CORE_ID()]);</div><div class="line">    vTaskExitCritical();</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (1)</div><div class="line">    {</div><div class="line">        vTaskDelay(1);</div><div class="line">    }</div><div class="line">}</div><div class="line"></div><div class="line"><span class="comment">/* Example function for FreeRTOS Multi-Tasks. */</span></div><div class="line"><span class="keywordtype">void</span> freertos_port_multi_tasks_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Local variable. */</span></div><div class="line">    uint8_t cpu_index = 0;</div><div class="line"></div><div class="line">    <span class="comment">/* Check this thread using PEn. */</span></div><div class="line">    check_pe[xPortGET_CORE_ID()] = PEn_USING;</div><div class="line"></div><div class="line">    <span class="comment">/* Remark as task PE0 run. */</span></div><div class="line">    g_task_state[xPortGET_CORE_ID()] = TASK_RUN;</div><div class="line"></div><div class="line">    <span class="comment">/* Run PEn using for each task. */</span></div><div class="line">    <span class="keywordflow">for</span> (cpu_index = 0; cpu_index &lt;= PEn_MAX; cpu_index++)</div><div class="line">    {</div><div class="line">        <span class="keywordflow">if</span> (check_pe[cpu_index] == PEn_NOT_USING)</div><div class="line">        {</div><div class="line">            *g_PEn_task_handle[cpu_index] = xTaskCreateStatic(PEn_task_entry,</div><div class="line">                                                              <span class="stringliteral">&quot;PEn task&quot;</span>,</div><div class="line">                                                              TEST_TASK_STACK_SIZE,</div><div class="line">                                                              (<span class="keywordtype">void</span> *) 1,</div><div class="line">                                                              0,</div><div class="line">                                                              g_PEn_task_stack[cpu_index],</div><div class="line">                                                              g_PEn_task_ctrl[cpu_index]);</div><div class="line"></div><div class="line">            vTaskCoreAffinitySet(*g_PEn_task_handle[cpu_index], (1 &lt;&lt; cpu_index));</div><div class="line">        }</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Delay time for tasks running (1 second). */</span></div><div class="line">    vTaskDelay(configTICK_RATE_HZ);</div><div class="line"></div><div class="line">    <span class="comment">/* Re-check PEn used in array check_pe[]. */</span></div><div class="line">    <span class="keywordflow">for</span> (cpu_index = 0; cpu_index &lt;= PEn_MAX; cpu_index++)</div><div class="line">    {</div><div class="line">        <span class="keywordflow">if</span> ((check_pe[cpu_index] == PEn_NOT_USING))</div><div class="line">        {</div><div class="line">            flag_error = 1;</div><div class="line">            <span class="keywordflow">break</span>;</div><div class="line">        }</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">if</span> (flag_error)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Check the error here. */</span></div><div class="line">        g_task_state[7] = TASK_ERROR;</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

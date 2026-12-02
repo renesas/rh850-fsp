@@ -1,0 +1,468 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: lwIP Ethernet Driver (rm_lwip_ether)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___r_m___l_w_i_p___e_t_h_e_r.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle">
+<div class="title">lwIP Ethernet Driver (rm_lwip_ether)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___n_e_t_w_o_r_k_i_n_g___m_o_d_u_l_e_s.html">Networking</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga12068ee8c9da22277d4b0aaa7aa7b7f8"><td class="memItemLeft" align="right" valign="top">err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___l_w_i_p___e_t_h_e_r.html#ga12068ee8c9da22277d4b0aaa7aa7b7f8">rm_lwip_ether_init</a> (struct netif *p_netif)</td></tr>
+<tr class="separator:ga12068ee8c9da22277d4b0aaa7aa7b7f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabbffca20ffd67d1b5fc22f1d2c9f5fba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___l_w_i_p___e_t_h_e_r.html#gabbffca20ffd67d1b5fc22f1d2c9f5fba">rm_lwip_ether_input</a> (rm_lwip_ether_instance_t *p_lwip_instance)</td></tr>
+<tr class="separator:gabbffca20ffd67d1b5fc22f1d2c9f5fba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga13538cf250398152be047745e493fa30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___l_w_i_p___e_t_h_e_r.html#ga13538cf250398152be047745e493fa30">rm_lwip_ether_free_tx_buffer</a> (rm_lwip_ether_instance_t *p_lwip_instance)</td></tr>
+<tr class="separator:ga13538cf250398152be047745e493fa30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This module provides a lwIP driver that is implemented using the <a class="el" href="group___e_t_h_e_r___a_p_i.html">Ethernet Interface</a>. </p>
+<h1><a class="anchor" id="rm-lwip-ether-overview"></a>
+Overview</h1>
+<p>Please refer to the <a href="https://www.nongnu.org/lwip">lwIP documentation</a> for further details.</p>
+<h2><a class="anchor" id="rm-lwip-ether-features"></a>
+Features</h2>
+<ul>
+<li>OS and No-OS Supported</li>
+<li>Packet Types Supported<ul>
+<li>ARP</li>
+<li>IPv4/IPv6</li>
+</ul>
+</li>
+<li>UDP (User Datagram Protocol) including experimental UDP-lite extensions</li>
+<li>TCP (Transmission Control Protocol) with congestion control, RTT estimation fast recovery/fast retransmit and sending SACKs</li>
+<li>raw/native API for enhanced performance</li>
+<li>Link status callback</li>
+</ul>
+<h2><a class="anchor" id="rm-lwip-ether-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2C</td><td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-lwip-ether-configuration"></a>
+Configuration</h1>
+<p><h2>Configurations for Networking &gt; LwIP Wrapper to r_ether (rm_lwip_ether)</h2>
+<table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> RTOS  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">RX thread stacksize</td><td>Must be a positive integer</td><td>1024 </td><td>Stack size of RX thread. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">RX thread priority</td><td>Must be a positive integer</td><td>4 </td><td>Priority of RX thread. </td></tr>
+<tr class="tree_none">
+<td>Name</td><td>Name must be a valid C symbol</td><td>g_lwip_ether0 </td><td>Module name. </td></tr>
+<tr class="tree_none">
+<td>Interface Name</td><td>Name must be less than or equal to 2 characters</td><td>U2 </td><td>Interface name. </td></tr>
+<tr class="tree_none">
+<td>MTU</td><td>Must be an integer from 576 to 1500</td><td>1500 </td><td>MTU size. </td></tr>
+<tr class="tree_none">
+<td>Netif flags</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+UP</li>
+<li>
+BROADCAST</li>
+<li>
+LINK_UP</li>
+<li>
+ETHARP</li>
+<li>
+ETHERNET</li>
+<li>
+IGMP</li>
+<li>
+MLD6</li>
+</ul>
+</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+BROADCAST</li>
+<li>
+ETHARP</li>
+</ul>
+</td><td>Flags representing the capabilities of the Ethernet device </td></tr>
+<tr class="tree_none">
+<td>RX buffer pool size</td><td>Must be a positive integer within the range of a 16-bit unsigned value (0-65535)</td><td>30 </td><td>Buffer pool size for zero-copy RX. </td></tr>
+<tr class="tree_none">
+<td>Link check interval</td><td>Must be a positive integer</td><td>100 </td><td>Interval for checking link status. </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-lwip-ether-usage_notes"></a>
+Usage Notes</h1>
+<p>Sample using for OS LwIP (NO_SYS = Disabled):</p><ul>
+<li>Need choose FreeRTOS in RTOS selection when create project in FSP</li>
+<li>In Stacks configuration for lwIP tcpip (lwip_tcpip), Add new lwIP system freertos Ethernet in lwip sys port Driver.</li>
+<li>New Stack Networking &gt; LwIP system FreeRTOS.</li>
+<li>New Stack RTOS &gt; FreeRTOS Heap, add FreeRTOS heap.</li>
+<li>Add New Thread and configure for New Thread in Threads window as below:</li>
+</ul>
+<table class="doxtable">
+<tr>
+<th align="left">Property </th><th align="center">Value  </th></tr>
+<tr>
+<td align="left">Memory Allocation &gt; Support Dynamic Allocation </td><td align="center">Enabled </td></tr>
+<tr>
+<td align="left">Common &gt; General &gt; Use Mutexes </td><td align="center">Enabled </td></tr>
+<tr>
+<td align="left">Common &gt; General &gt; Use Recursive Mutexes </td><td align="center">Enabled </td></tr>
+<tr>
+<td align="left">Common &gt; General &gt; Enable Backward Compatibility </td><td align="center">Enabled </td></tr>
+</table>
+<h2><a class="anchor" id="rm-lwip-ether-limitations"></a>
+Limitations</h2>
+<ul>
+<li>Application protocols: DNS, SNTP, DHCP, MQTT, SMTP, HTTP/HTTPS</li>
+<li><p class="startli">In RH850 devices that do not accept misaligned access, misaligned data allocation is prohibited. If an address calculation results in a misaligned address, a Misalignment Exception (MAE) occurs, as described in the User’s Manual: Hardware of the device.</p>
+<p class="startli">The Ethernet frame header size is 14 bytes. Therefore, when the Ethernet header is removed and the payload address is passed to the upper layer, the resulting payload address may become misaligned. To prevent this, 2 bytes of padding are required to maintain proper data alignment.</p>
+<p class="startli">This padding is automatically added for these devices only.</p>
+<p class="startli">As a result, the Ethernet zero-copy feature in LwIP must be disabled for these devices.</p>
+</li>
+</ul>
+<h1><a class="anchor" id="rm-lwip-ether-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the lwIP Ether Driver in an application.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/***********************************************************************************************************************</span></div><div class="line"><span class="comment"> * Private global variables</span></div><div class="line"><span class="comment"> **********************************************************************************************************************/</span></div><div class="line"></div><div class="line"><span class="keyword">struct </span>netif   g_lwip_netif;</div><div class="line"><span class="keyword">static</span> uint8_t g_lwIP_udp_recv = 0U;</div><div class="line"></div><div class="line"><span class="comment">/* TCP callback functions. */</span></div><div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> udp_receive_callback(<span class="keywordtype">void</span> * arg, <span class="keyword">struct</span> udp_pcb * pcb, <span class="keyword">struct</span> pbuf * p, <span class="keyword">const</span> ip_addr_t * addr, u16_t port);</div><div class="line"></div><div class="line"><span class="keyword">volatile</span> uint8_t g_lwip_example_connected_flag;</div><div class="line"><span class="keyword">volatile</span> uint8_t g_lwip_example_sent_flag;</div><div class="line"><span class="keyword">volatile</span> uint8_t g_lwip_example_recv_flag;</div><div class="line"><span class="keyword">static</span> uint32_t  seed = LWIP_EXAMPLE_RAND_SEED;</div><div class="line"><span class="keywordtype">int</span> rand (<span class="keywordtype">void</span>) {</div><div class="line">    seed = (LWIP_EXAMPLE_LCG_A * seed + LWIP_EXAMPLE_LCG_C) &amp; LWIP_EXAMPLE_LCG_M;</div><div class="line"></div><div class="line">    <span class="keywordflow">return</span> (<span class="keywordtype">int</span>) (seed);</div><div class="line">}</div><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> rm_lwip_ether_example_main () {</div><div class="line">    ip_addr_t  ipaddr;</div><div class="line">    ip_addr_t  netmask;</div><div class="line">    ip_addr_t  gateway;</div><div class="line">    ip4_addr_t target_ip;</div><div class="line"></div><div class="line">    <span class="comment">/* Initializing lwIP core. */</span></div><div class="line">    lwip_init();</div><div class="line"></div><div class="line">    <span class="comment">/* Set ip address of the board. */</span></div><div class="line">    IP4_ADDR(&amp;ipaddr, 192, 168, 10, 19);</div><div class="line">    IP4_ADDR(&amp;netmask, 255, 255, 255, 0);</div><div class="line">    IP4_ADDR(&amp;gateway, 192, 168, 10, 1);</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize netif. Please pass rm_lwip_ether_init() function and the instance of rm_lwip_ether to netif_add(). */</span></div><div class="line">    netif_add(&amp;g_lwip_netif, &amp;ipaddr, &amp;netmask, &amp;gateway, &amp;g_lwip_ether0_instance, <a class="code" href="group___r_m___l_w_i_p___e_t_h_e_r.html#ga12068ee8c9da22277d4b0aaa7aa7b7f8">rm_lwip_ether_init</a>, netif_input);</div><div class="line"></div><div class="line">    <span class="comment">/* Set netif as default and enable */</span></div><div class="line">    netif_set_default(&amp;g_lwip_netif);</div><div class="line">    netif_set_up(&amp;g_lwip_netif);</div><div class="line">    netif_set_link_up(&amp;g_lwip_netif);</div><div class="line">    <span class="keyword">const</span> <span class="keywordtype">char</span> * msg = <span class="stringliteral">&quot;Hello from LwIP!&quot;</span>;</div><div class="line"></div><div class="line">    <span class="comment">/* Host IP connected to Ethernet driver */</span></div><div class="line">    IP4_ADDR(&amp;target_ip, 169, 254, 238, 0);</div><div class="line">    <span class="keyword">struct </span>udp_pcb * udp_pcb = udp_new();</div><div class="line">    <span class="keywordflow">if</span> (udp_pcb == NULL)</div><div class="line">    {</div><div class="line">        <span class="keywordflow">return</span>;</div><div class="line">    }</div><div class="line"></div><div class="line">    udp_bind(udp_pcb, IP_ADDR_ANY, 1234);</div><div class="line">    udp_recv(udp_pcb, udp_receive_callback, NULL);</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (lwip_stats.etharp.recv == 0)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Check ARP packet on WireShark */</span></div><div class="line">        <span class="comment">/* If the host IP is correct, a reply ARP will be sent back to Ethernet */</span></div><div class="line">        etharp_request(&amp;g_lwip_netif, &amp;target_ip);</div><div class="line">        <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(LWIP_EXAMPLE_WAIT, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line">        <a class="code" href="group___r_m___l_w_i_p___e_t_h_e_r.html#gabbffca20ffd67d1b5fc22f1d2c9f5fba">rm_lwip_ether_input</a>(&amp;g_lwip_ether0_instance);</div><div class="line">        sys_check_timeouts();</div><div class="line">    }</div><div class="line"></div><div class="line">    lwip_stats.udp.recv = 0;</div><div class="line">    <span class="keywordflow">while</span> (lwip_stats.udp.recv == 0)</div><div class="line">    {</div><div class="line">        <span class="keyword">struct </span>pbuf * p = pbuf_alloc(PBUF_TRANSPORT, (u16_t) <span class="keyword">sizeof</span>(msg), PBUF_RAM);</div><div class="line">        memcpy(p-&gt;payload, msg, strlen(msg));</div><div class="line">        udp_sendto(udp_pcb, p, &amp;target_ip, 12345);</div><div class="line">        pbuf_free(p);</div><div class="line">        <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(LWIP_EXAMPLE_WAIT, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line">        <a class="code" href="group___r_m___l_w_i_p___e_t_h_e_r.html#gabbffca20ffd67d1b5fc22f1d2c9f5fba">rm_lwip_ether_input</a>(&amp;g_lwip_ether0_instance);</div><div class="line">    }</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> udp_receive_callback (<span class="keywordtype">void</span> * arg, <span class="keyword">struct</span> udp_pcb * pcb, <span class="keyword">struct</span> pbuf * p, <span class="keyword">const</span> ip_addr_t * addr, u16_t port)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(arg);</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(pcb);</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(addr);</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(port);</div><div class="line">    <span class="keywordflow">if</span> (p != NULL)</div><div class="line">    {</div><div class="line">        g_lwIP_udp_recv++;</div><div class="line">        pbuf_free(p);</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><h2 class="groupheader">Function Documentation</h2>
+<a id="ga12068ee8c9da22277d4b0aaa7aa7b7f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga12068ee8c9da22277d4b0aaa7aa7b7f8">&#9670;&nbsp;</a></span>rm_lwip_ether_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">err_t rm_lwip_ether_init </td>
+          <td>(</td>
+          <td class="paramtype">struct netif *&#160;</td>
+          <td class="paramname"><em>p_netif</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize ethernet hardware and lwIP network interface. This function is passed to netif_add() </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_netif</td><td>Pointer lwIP network interface block. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">ERR_IF</td><td>Low-level netif error. </td></tr>
+    <tr><td class="paramname">ERR_OK</td><td>Channel opened successfully. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabbffca20ffd67d1b5fc22f1d2c9f5fba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabbffca20ffd67d1b5fc22f1d2c9f5fba">&#9670;&nbsp;</a></span>rm_lwip_ether_input()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rm_lwip_ether_input </td>
+          <td>(</td>
+          <td class="paramtype">rm_lwip_ether_instance_t *&#160;</td>
+          <td class="paramname"><em>p_lwip_instance</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Function Name: rm_lwip_ether_input Process receive frame in LwIP </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_lwip_instance</td><td>Pointer to lwip instance control block </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga13538cf250398152be047745e493fa30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga13538cf250398152be047745e493fa30">&#9670;&nbsp;</a></span>rm_lwip_ether_free_tx_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rm_lwip_ether_free_tx_buffer </td>
+          <td>(</td>
+          <td class="paramtype">rm_lwip_ether_instance_t *&#160;</td>
+          <td class="paramname"><em>p_lwip_instance</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Function Name: rm_lwip_ether_free_tx_buffer Release transmitted TX pbufs (zero-copy) based on the hardware completion pointer. Frees pbufs from the head of the driver-maintained TX list until the payload matches the buffer returned by txStatusGet(), then updates head/tail accordingly. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_lwip_instance</td><td>Pointer to lwIP instance control block </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

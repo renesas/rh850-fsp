@@ -1,0 +1,559 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Software Interrupt (r_eint_swint)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___e_i_n_t___s_w_i_n_t.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle">
+<div class="title">Software Interrupt (r_eint_swint)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___s_y_s_t_e_m___m_o_d_u_l_e_s.html">System</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gab5eeb47d3fecf6d36f833e4027e10001"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_i_n_t___s_w_i_n_t.html#gab5eeb47d3fecf6d36f833e4027e10001">R_EINT_SwInt_Open</a> (<a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const p_api_ctrl, eint_swint_cfg_t const *const p_cfg)</td></tr>
+<tr class="separator:gab5eeb47d3fecf6d36f833e4027e10001"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac50dbaeba94e1c8a7c87d51cea7479bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_i_n_t___s_w_i_n_t.html#gac50dbaeba94e1c8a7c87d51cea7479bb">R_EINT_SwInt_Trigger</a> (<a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gac50dbaeba94e1c8a7c87d51cea7479bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae7eb6a5ea637693ae7dca627f98dcfb3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_i_n_t___s_w_i_n_t.html#gae7eb6a5ea637693ae7dca627f98dcfb3">R_EINT_SwInt_CallbackSet</a> (<a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gacc52cb1300f5f2021f0103bbb8973f20">eint_swint_callback_args_t</a> *), void const *const p_context, <a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gacc52cb1300f5f2021f0103bbb8973f20">eint_swint_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:gae7eb6a5ea637693ae7dca627f98dcfb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad63398d57ab9816a5ea6f6f9f0dc4fa7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_i_n_t___s_w_i_n_t.html#gad63398d57ab9816a5ea6f6f9f0dc4fa7">R_EINT_SwInt_StatusGet</a> (<a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#ga24e01f0f75efc38bf11f7b81178d4838">eint_swintr_status_t</a> *p_status)</td></tr>
+<tr class="separator:gad63398d57ab9816a5ea6f6f9f0dc4fa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga22db7821029c84b822695d2bb12e0c5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_i_n_t___s_w_i_n_t.html#ga22db7821029c84b822695d2bb12e0c5f">R_EINT_SwInt_Close</a> (<a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga22db7821029c84b822695d2bb12e0c5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Software Interrupt peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html">EINT Software Interrupt Interface</a>. </p>
+<h1><a class="anchor" id="r-eint_swint-overview"></a>
+Overview</h1>
+<p>The software interrupts are initiated by the software running on the system. For example, a software interrupt might be used to trigger a specific task or handle a software exception. Callbacks must be provided which are invoked when a software interrupt generation has completed. The callback argument will contain information about the status to the user defined context.</p>
+<h2><a class="anchor" id="r-eint_swint-features"></a>
+Features</h2>
+<ul>
+<li>Software interrupts are invoked by software to interrupt the usual execution of the currently running program and jump to a predesignated code called the interrupt service routine (ISR) to handle the interrupt request.</li>
+<li><a class="anchor" id="um_r_eint_swint_call_callback_generated_event_via_callback"></a>Callback functions are used to handle the interrupt service routine (ISR). When an interrupt occurs, the corresponding callback function is executed.</li>
+</ul>
+<h2><a class="anchor" id="r-eint-swint-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-eint_swint-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_eint_swint</h2>
+The following build time configurations are defined in fsp_cfg/r_eint_swint_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for System &gt; Software Interrupt (r_eint_swint)</h2>
+This module can be added to the Stacks tab via New Stack &gt; System &gt; Software Interrupt (r_eint_swint).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Name</td><td>Name must be a valid C symbol</td><td>g_eint_swint0 </td><td>Module name. </td></tr>
+<tr class="tree_none">
+<td>Channel</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Software interrupt 0</li>
+<li>
+Software interrupt 1</li>
+<li>
+Software interrupt 2</li>
+<li>
+Software interrupt 3</li>
+</ul>
+</td><td>0 </td><td>Specify the hardware channel. </td></tr>
+<tr class="tree_none">
+<td>Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function can be provided here. If this callback function is provided, it is called from the interrupt service routine (ISR) each time the IRQn triggers </td></tr>
+<tr class="tree_none">
+<td>Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the interrupt priority. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-eint_swint-clock-configuration"></a>
+Clock Configuration</h2>
+<ul>
+<li>None</li>
+</ul>
+<h2><a class="anchor" id="r-eint_swint-pin-configuration"></a>
+Pin Configuration</h2>
+<ul>
+<li>None</li>
+</ul>
+<h1><a class="anchor" id="r-eint_swint-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="r-eint_swint-interrupt-configuration"></a>
+Interrupt Configuration</h2>
+<ul>
+<li>The software interrupt (INTEINTSWn (n = 0 to 3)) for the selected channel used must be enabled in the properties of the selected device.</li>
+<li>Set the priority level for the interrupt mentioned above.</li>
+<li>The interrupt handler, works as a dispatcher for software interrupt functions. It retrieves the software interrupt number and calls the appropriate function</li>
+</ul>
+<h2><a class="anchor" id="r-eint_swint-limitations"></a>
+Limitations</h2>
+<ul>
+<li>None</li>
+</ul>
+<h1><a class="anchor" id="r-eint_swint-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the r_eint_swint in an application. This example shows how this driver can be used for basic generate a software interrupt.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> eint_swint_callback_event1 (<a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#structst__eint__swint__callback__args__t">eint_swint_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    g_eint_swint_callback_event1 = p_args-&gt;<a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#a04fa32a6ed55cbd2065e95e69e6687be">event</a>;</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keywordtype">void</span> eint_swint_callback_event2 (<a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#structst__eint__swint__callback__args__t">eint_swint_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    g_eint_swint_callback_event2 = p_args-&gt;<a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#a04fa32a6ed55cbd2065e95e69e6687be">event</a>;</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keywordtype">void</span> eint_swint_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Initialize for call-back event */</span></div><div class="line">    g_eint_swint_callback_event1 = <a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gga1e7a777fb3baa87ad100a90ece9293a9a41862a597a6d2b942439f941441423ef">EINT_SWINT_ISR_NONE</a>;</div><div class="line">    g_eint_swint_callback_event2 = <a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gga1e7a777fb3baa87ad100a90ece9293a9a41862a597a6d2b942439f941441423ef">EINT_SWINT_ISR_NONE</a>;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize */</span></div><div class="line">    err = <a class="code" href="group___e_i_n_t___s_w_i_n_t.html#gab5eeb47d3fecf6d36f833e4027e10001">R_EINT_SwInt_Open</a>(&amp;g_eint_swint_ctrl, &amp;g_eint_swint_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___e_i_n_t___s_w_i_n_t.html#gac50dbaeba94e1c8a7c87d51cea7479bb">R_EINT_SwInt_Trigger</a>(&amp;g_eint_swint_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Waiting until Software ISR completed */</span></div><div class="line">    <span class="keywordflow">while</span> (<a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gga1e7a777fb3baa87ad100a90ece9293a9a450ec2a490f3c84b8cf00397049fe733">EINT_SWINT_ISR_COMPLETED</a> != g_eint_swint_callback_event1)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    ;</div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___e_i_n_t___s_w_i_n_t.html#gae7eb6a5ea637693ae7dca627f98dcfb3">R_EINT_SwInt_CallbackSet</a>(&amp;g_eint_swint_ctrl, eint_swint_callback_event2, NULL, NULL);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___e_i_n_t___s_w_i_n_t.html#gac50dbaeba94e1c8a7c87d51cea7479bb">R_EINT_SwInt_Trigger</a>(&amp;g_eint_swint_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Waiting until Software ISR completed */</span></div><div class="line">    <span class="keywordflow">while</span> (<a class="code" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gga1e7a777fb3baa87ad100a90ece9293a9a450ec2a490f3c84b8cf00397049fe733">EINT_SWINT_ISR_COMPLETED</a> != g_eint_swint_callback_event2)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    ;</div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___e_i_n_t___s_w_i_n_t.html#ga22db7821029c84b822695d2bb12e0c5f">R_EINT_SwInt_Close</a>(&amp;g_eint_swint_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><h2 class="groupheader">Function Documentation</h2>
+<a id="gab5eeb47d3fecf6d36f833e4027e10001"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab5eeb47d3fecf6d36f833e4027e10001">&#9670;&nbsp;</a></span>R_EINT_SwInt_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_EINT_SwInt_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">eint_swint_cfg_t const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Opens the Software Interrupt Instance.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>The software interrupt intitialize successfull. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IP_CHANNEL_NOT_PRESENT</td><td>Channel is not available on this MCU. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Parameter check failure due to one or more reasons below:<ol type="1">
+<li>p_api_ctrl or p_cfg is NULL.</li>
+<li>Callback parameter is NULL.</li>
+<li>Invalid IRQ number assigned </li>
+</ol>
+</td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac50dbaeba94e1c8a7c87d51cea7479bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac50dbaeba94e1c8a7c87d51cea7479bb">&#9670;&nbsp;</a></span>R_EINT_SwInt_Trigger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_EINT_SwInt_Trigger </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Trigger an software interrupt</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel was reset successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_api_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_EINT_SwInt_Open to initialize the control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>A callback will not be invoked in case an in-progress transfer gets aborted by calling this API. </dd></dl>
+
+</div>
+</div>
+<a id="gae7eb6a5ea637693ae7dca627f98dcfb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae7eb6a5ea637693ae7dca627f98dcfb3">&#9670;&nbsp;</a></span>R_EINT_SwInt_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_EINT_SwInt_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gacc52cb1300f5f2021f0103bbb8973f20">eint_swint_callback_args_t</a> *)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gacc52cb1300f5f2021f0103bbb8973f20">eint_swint_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure. Implements <a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#a9754d5436da91852223d57654c9f2bb7">st_eint_swint_api::callbackSet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad63398d57ab9816a5ea6f6f9f0dc4fa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad63398d57ab9816a5ea6f6f9f0dc4fa7">&#9670;&nbsp;</a></span>R_EINT_SwInt_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_EINT_SwInt_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#ga24e01f0f75efc38bf11f7b81178d4838">eint_swintr_status_t</a> *&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Provides driver status.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Status stored in p_status. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>NULL pointer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga22db7821029c84b822695d2bb12e0c5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga22db7821029c84b822695d2bb12e0c5f">&#9670;&nbsp;</a></span>R_EINT_SwInt_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_EINT_SwInt_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_i_n_t___s_w_i_n_t___a_p_i.html#gaef9003d0badef71fe3aa74912d4d2617">eint_swint_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the software interrupt</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Device closed without issue. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_api_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_EINT_SwInt_Open to initialize the control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>A callback will not be invoked in case an in-progress transfer gets aborted by calling this API. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,1882 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: PMIC API / PMIC Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___r_m___p_m_i_c___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">PMIC API / PMIC Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___p_m_i_c___i_n_t_e_r_f_a_c_e_s.html">Power</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface definition for Power Management IC (PMIC) middleware drivers. </p>
+<p>This interface defines a common API for PMIC devices. Device-specific behavior, register definitions, voltage configuration formats, fault handling, watchdog sequences, and diagnostic support are provided by each PMIC implementation.</p>
+<dl class="section note"><dt>Note</dt><dd>The configuration structure passed to <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#af122601fa9f1dc97235f3f2a3eb4a3f6">pmic_api_t::open</a> must remain valid while the module is open. </dd>
+<dd>
+This API does not define PMIC register bit meanings. Refer to the selected PMIC device datasheet/manual. </dd></dl>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__pmic__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__callback__args">st_pmic_callback_args</a></td></tr>
+<tr class="separator:structst__pmic__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__fault__status__device"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__fault__status__device">st_pmic_fault_status_device</a></td></tr>
+<tr class="separator:structst__pmic__fault__status__device"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__fault__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__fault__status">st_pmic_fault_status</a></td></tr>
+<tr class="separator:structst__pmic__fault__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__power__good__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__power__good__status">st_pmic_power_good_status</a></td></tr>
+<tr class="separator:structst__pmic__power__good__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__output__voltage"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__output__voltage">st_pmic_output_voltage</a></td></tr>
+<tr class="separator:structst__pmic__output__voltage"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__output__voltage__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__output__voltage__cfg">st_pmic_output_voltage_cfg</a></td></tr>
+<tr class="separator:structst__pmic__output__voltage__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__threshold__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__threshold__cfg">st_pmic_threshold_cfg</a></td></tr>
+<tr class="separator:structst__pmic__threshold__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__threshold"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__threshold">st_pmic_threshold</a></td></tr>
+<tr class="separator:structst__pmic__threshold"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__pin__config"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__pin__config">st_pmic_pin_config</a></td></tr>
+<tr class="separator:structst__pmic__pin__config"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__state__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__state__cfg">st_pmic_state_cfg</a></td></tr>
+<tr class="separator:structst__pmic__state__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__pin__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__pin__status">st_pmic_pin_status</a></td></tr>
+<tr class="separator:structst__pmic__pin__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__offset"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__offset">st_pmic_offset</a></td></tr>
+<tr class="separator:structst__pmic__offset"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__wdt__mode"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__wdt__mode">st_pmic_wdt_mode</a></td></tr>
+<tr class="separator:structst__pmic__wdt__mode"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__cfg">st_pmic_cfg</a></td></tr>
+<tr class="separator:structst__pmic__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__api">st_pmic_api</a></td></tr>
+<tr class="separator:structst__pmic__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__instance">st_pmic_instance</a></td></tr>
+<tr class="separator:structst__pmic__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga3b60d5e6afa852777d0d5c576d63dfeb"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaba245968c041fd34af927afaf0f6a093">e_pmic_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga3b60d5e6afa852777d0d5c576d63dfeb">pmic_event_t</a></td></tr>
+<tr class="separator:ga3b60d5e6afa852777d0d5c576d63dfeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaab883ac31e2eb8675b905bda45306192"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga64d6c8a172533bb8f41e3f0cbbf9e14c">e_pmic_algorithm</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaab883ac31e2eb8675b905bda45306192">pmic_algorithm_t</a></td></tr>
+<tr class="separator:gaab883ac31e2eb8675b905bda45306192"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga36665605605d7dcbb559cc46a452b084"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaadb6ac6971829496128cf5c1b9ecfbc4">e_pmic_pin</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga36665605605d7dcbb559cc46a452b084">pmic_pin_t</a></td></tr>
+<tr class="separator:ga36665605605d7dcbb559cc46a452b084"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab817419200aca22949269f41dfa81637"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaac56715e0e5446bb96c0214ce280e309">e_pmic_wdt_timing_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab817419200aca22949269f41dfa81637">pmic_wdt_timing_mode_t</a></td></tr>
+<tr class="separator:gab817419200aca22949269f41dfa81637"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa0c37fc7e958ccdfc8b9a72bc24f6000"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a></td></tr>
+<tr class="separator:gaa0c37fc7e958ccdfc8b9a72bc24f6000"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga91e798169b8ff1e507e37832ce585ad9"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___d_e_v_i_c_e.html#structst__pmic__device__instance">st_pmic_device_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga91e798169b8ff1e507e37832ce585ad9">pmic_device_instance_t</a></td></tr>
+<tr class="separator:ga91e798169b8ff1e507e37832ce585ad9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga54ca9050d1dcf918959cd6e6dfd9e57a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__callback__args">st_pmic_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga54ca9050d1dcf918959cd6e6dfd9e57a">pmic_callback_args_t</a></td></tr>
+<tr class="separator:ga54ca9050d1dcf918959cd6e6dfd9e57a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacd006b798cdfd2184f292d5638b78899"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__fault__status__device">st_pmic_fault_status_device</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd006b798cdfd2184f292d5638b78899">pmic_fault_status_device_t</a></td></tr>
+<tr class="separator:gacd006b798cdfd2184f292d5638b78899"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga09f9f93bd1907d76392a95293b408169"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__fault__status">st_pmic_fault_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga09f9f93bd1907d76392a95293b408169">pmic_fault_status_t</a></td></tr>
+<tr class="separator:ga09f9f93bd1907d76392a95293b408169"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3c5b89c898a4f19d6c577daea1969c44"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__power__good__status">st_pmic_power_good_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga3c5b89c898a4f19d6c577daea1969c44">pmic_power_good_status_t</a></td></tr>
+<tr class="separator:ga3c5b89c898a4f19d6c577daea1969c44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga79072ab7498e4652a2645dedafbd7b7d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__output__voltage">st_pmic_output_voltage</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga79072ab7498e4652a2645dedafbd7b7d">pmic_output_voltage_t</a></td></tr>
+<tr class="separator:ga79072ab7498e4652a2645dedafbd7b7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacd49aff0df7935cc541a89dd29d933ab"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__output__voltage__cfg">st_pmic_output_voltage_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd49aff0df7935cc541a89dd29d933ab">pmic_output_voltage_cfg_t</a></td></tr>
+<tr class="separator:gacd49aff0df7935cc541a89dd29d933ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad0b728902961c6ac2b0bf841c141fe75"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__threshold__cfg">st_pmic_threshold_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gad0b728902961c6ac2b0bf841c141fe75">pmic_threshold_cfg_t</a></td></tr>
+<tr class="separator:gad0b728902961c6ac2b0bf841c141fe75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga38281b5310fa36b5c89f73d61effc84d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__threshold">st_pmic_threshold</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga38281b5310fa36b5c89f73d61effc84d">pmic_threshold_t</a></td></tr>
+<tr class="separator:ga38281b5310fa36b5c89f73d61effc84d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf39a251b201ca3e10e58dc400774f60b"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaf39a251b201ca3e10e58dc400774f60b">pmic_output_pull_down_cfg_t</a></td></tr>
+<tr class="memdesc:gaf39a251b201ca3e10e58dc400774f60b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device-specific output pull-down configuration value.  <a href="#gaf39a251b201ca3e10e58dc400774f60b">More...</a><br /></td></tr>
+<tr class="separator:gaf39a251b201ca3e10e58dc400774f60b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6efe8dcab2368711350cc4bd7ca213e4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__pin__config">st_pmic_pin_config</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga6efe8dcab2368711350cc4bd7ca213e4">pmic_pin_config_t</a></td></tr>
+<tr class="separator:ga6efe8dcab2368711350cc4bd7ca213e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa924dfc10c7a5f3d44dd0915c1b77833"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__state__cfg">st_pmic_state_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa924dfc10c7a5f3d44dd0915c1b77833">pmic_state_cfg_t</a></td></tr>
+<tr class="separator:gaa924dfc10c7a5f3d44dd0915c1b77833"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1e253c9d764ead6b9c43a521ddc33cb6"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__pin__status">st_pmic_pin_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga1e253c9d764ead6b9c43a521ddc33cb6">pmic_pin_status_t</a></td></tr>
+<tr class="separator:ga1e253c9d764ead6b9c43a521ddc33cb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab70c9700b4b51514279501873cfd5e3e"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__offset">st_pmic_offset</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab70c9700b4b51514279501873cfd5e3e">pmic_offset_t</a></td></tr>
+<tr class="separator:gab70c9700b4b51514279501873cfd5e3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa6902785d9c11a140f8aa812f61793fd"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__wdt__mode">st_pmic_wdt_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa6902785d9c11a140f8aa812f61793fd">pmic_wdt_mode_t</a></td></tr>
+<tr class="separator:gaa6902785d9c11a140f8aa812f61793fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga69471095d864ebf0d9f9ad87af55d750"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__cfg">st_pmic_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga69471095d864ebf0d9f9ad87af55d750">pmic_cfg_t</a></td></tr>
+<tr class="separator:ga69471095d864ebf0d9f9ad87af55d750"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6de0ac0420e2d6165fd4e737bfe6f1cd"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__api">st_pmic_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga6de0ac0420e2d6165fd4e737bfe6f1cd">pmic_api_t</a></td></tr>
+<tr class="separator:ga6de0ac0420e2d6165fd4e737bfe6f1cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab3f8a59a7822bf2159b814a5e7d0930d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__instance">st_pmic_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab3f8a59a7822bf2159b814a5e7d0930d">pmic_instance_t</a></td></tr>
+<tr class="separator:gab3f8a59a7822bf2159b814a5e7d0930d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaba245968c041fd34af927afaf0f6a093"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaba245968c041fd34af927afaf0f6a093">e_pmic_event</a> </td></tr>
+<tr class="separator:gaba245968c041fd34af927afaf0f6a093"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga64d6c8a172533bb8f41e3f0cbbf9e14c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga64d6c8a172533bb8f41e3f0cbbf9e14c">e_pmic_algorithm</a> </td></tr>
+<tr class="separator:ga64d6c8a172533bb8f41e3f0cbbf9e14c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaadb6ac6971829496128cf5c1b9ecfbc4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaadb6ac6971829496128cf5c1b9ecfbc4">e_pmic_pin</a> </td></tr>
+<tr class="separator:gaadb6ac6971829496128cf5c1b9ecfbc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaac56715e0e5446bb96c0214ce280e309"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaac56715e0e5446bb96c0214ce280e309">e_pmic_wdt_timing_mode</a> </td></tr>
+<tr class="separator:gaac56715e0e5446bb96c0214ce280e309"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__pmic__callback__args" id="structst__pmic__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__callback__args">&#9670;&nbsp;</a></span>st_pmic_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC callback argument structure. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a140ad5e3c1cc2533c4863d6ba0b8c4a5"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga3b60d5e6afa852777d0d5c576d63dfeb">pmic_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+Event that caused the callback. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7e24a2e302ec02244ba8b1abbb776756"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+User context provided in <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ab1161f7cf6dfb3cb605c1860e596e6f2">pmic_cfg_t::p_context</a>. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__fault__status__device" id="structst__pmic__fault__status__device"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__fault__status__device">&#9670;&nbsp;</a></span>st_pmic_fault_status_device</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_fault_status_device</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Device-specific fault status register request. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aa445780ea82f703e09f3d0cbfe822894"></a>uint16_t</td>
+<td class="fieldname">
+fault_status</td>
+<td class="fielddoc">
+Device-specific fault status register address or identifier. </td></tr>
+<tr><td class="fieldtype">
+<a id="aca7dd362258cbadf5aef8592cf058e7f"></a>uint8_t</td>
+<td class="fieldname">
+fault_status_mask</td>
+<td class="fielddoc">
+Fault bits selected by the caller. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac5ab25f5d4a889622304a678c2979225"></a>uint8_t</td>
+<td class="fieldname">
+fault_current</td>
+<td class="fielddoc">
+Fault bits returned by the device after applying the selected mask. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__fault__status" id="structst__pmic__fault__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__fault__status">&#9670;&nbsp;</a></span>st_pmic_fault_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_fault_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Fault status register list used for fault read or clear operations. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a80216407059427ab73fdb9033a7e00a5"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd006b798cdfd2184f292d5638b78899">pmic_fault_status_device_t</a> *</td>
+<td class="fieldname">
+p_fault_info</td>
+<td class="fielddoc">
+Pointer to an array of fault status entries. </td></tr>
+<tr><td class="fieldtype">
+<a id="a118fc4c2ee83b84c2442505a3cf162ce"></a>uint8_t</td>
+<td class="fieldname">
+fault_count</td>
+<td class="fielddoc">
+Number of entries in <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a80216407059427ab73fdb9033a7e00a5">p_fault_info</a>. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__power__good__status" id="structst__pmic__power__good__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__power__good__status">&#9670;&nbsp;</a></span>st_pmic_power_good_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_power_good_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Power-good status request and snapshot for device-specific output rails. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a3f0d3aaea9a4a7d2a453349be8422851"></a>uint32_t</td>
+<td class="fieldname">
+rail_mask</td>
+<td class="fielddoc">
+Input mask formed by ORing the selected device's power-good rail macros. </td></tr>
+<tr><td class="fieldtype">
+<a id="afb8c0745b773afda837ae1defbbba173"></a>uint32_t</td>
+<td class="fieldname">
+good_mask</td>
+<td class="fielddoc">
+Output mask of selected rails that currently report power good. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__output__voltage" id="structst__pmic__output__voltage"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__output__voltage">&#9670;&nbsp;</a></span>st_pmic_output_voltage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_output_voltage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC output voltage rail configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a1d8e06ef9b0bbefc67d273f3145f7ab1"></a>uint8_t</td>
+<td class="fieldname">
+rail</td>
+<td class="fielddoc">
+Rail index. </td></tr>
+<tr><td class="fieldtype">
+<a id="a49956d706150aac1d3a4baebd0647dec"></a>uint8_t</td>
+<td class="fieldname">
+level</td>
+<td class="fielddoc">
+Voltage level (device-specific enum value). </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__output__voltage__cfg" id="structst__pmic__output__voltage__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__output__voltage__cfg">&#9670;&nbsp;</a></span>st_pmic_output_voltage_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_output_voltage_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC output voltage configuration for one or more rails. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a115b2a519d886d8a4c17afd2ab38c99b"></a>uint8_t</td>
+<td class="fieldname">
+rail_count</td>
+<td class="fielddoc">
+Number of entries in <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a3e4ccb75d49430693c37095e5f865600">p_rails</a>. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3e4ccb75d49430693c37095e5f865600"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga79072ab7498e4652a2645dedafbd7b7d">pmic_output_voltage_t</a> *</td>
+<td class="fieldname">
+p_rails</td>
+<td class="fielddoc">
+Pointer to an array of rail voltage configurations. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__threshold__cfg" id="structst__pmic__threshold__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__threshold__cfg">&#9670;&nbsp;</a></span>st_pmic_threshold_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_threshold_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC threshold configuration for one rail. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a94f4a1328f124590a4940f85ddd5a299"></a>uint8_t</td>
+<td class="fieldname">
+rail</td>
+<td class="fielddoc">
+Rail index (device-specific enum value). </td></tr>
+<tr><td class="fieldtype">
+<a id="a479ccee4f5c64523534e48141d4dde44"></a>uint8_t</td>
+<td class="fieldname">
+warn_uv</td>
+<td class="fielddoc">
+Under-voltage warning threshold (device-specific enum value). </td></tr>
+<tr><td class="fieldtype">
+<a id="a42ec2b3231fee5c5d16666570b243601"></a>uint8_t</td>
+<td class="fieldname">
+warn_ov</td>
+<td class="fielddoc">
+Over-voltage warning threshold (device-specific enum value). </td></tr>
+<tr><td class="fieldtype">
+<a id="aec1b6b6a641d1fba6101cc7ac60a854e"></a>uint8_t</td>
+<td class="fieldname">
+sev_uv</td>
+<td class="fielddoc">
+Severe under-voltage threshold (device-specific enum value). </td></tr>
+<tr><td class="fieldtype">
+<a id="afe8f5e1cce87494b06ee12ae557b8219"></a>uint8_t</td>
+<td class="fieldname">
+sev_ov</td>
+<td class="fielddoc">
+Severe over-voltage threshold (device-specific enum value). </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__threshold" id="structst__pmic__threshold"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__threshold">&#9670;&nbsp;</a></span>st_pmic_threshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_threshold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC threshold configuration for multiple rails. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a47736093b3d7a13f2119cdd5bf03664d"></a>uint8_t</td>
+<td class="fieldname">
+rail_count</td>
+<td class="fielddoc">
+Number of entries in p_thresholds. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae08f659b82bf11aa77508d4809087809"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gad0b728902961c6ac2b0bf841c141fe75">pmic_threshold_cfg_t</a> *</td>
+<td class="fieldname">
+p_thresholds</td>
+<td class="fielddoc">
+Pointer to array of threshold configs. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__pin__config" id="structst__pmic__pin__config"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__pin__config">&#9670;&nbsp;</a></span>st_pmic_pin_config</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_pin_config</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC pin configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a9678a1bcb55f1499194c7c41d40375ee"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga36665605605d7dcbb559cc46a452b084">pmic_pin_t</a></td>
+<td class="fieldname">
+pin</td>
+<td class="fielddoc">
+External pin number or device-specific internal pin/register identifier. </td></tr>
+<tr><td class="fieldtype">
+<a id="abd45ec0d2c7f275d1a1d5d36be5cb16e"></a>uint32_t</td>
+<td class="fieldname">
+value</td>
+<td class="fielddoc">
+Device-specific pin value or action. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__state__cfg" id="structst__pmic__state__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__state__cfg">&#9670;&nbsp;</a></span>st_pmic_state_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_state_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC state configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a88b2c857c9f280e629355dce9fb374b3"></a>uint32_t</td>
+<td class="fieldname">
+pin</td>
+<td class="fielddoc">
+External GPIO pin associated with the PMIC state transition. </td></tr>
+<tr><td class="fieldtype">
+<a id="a268aa30ea48d3cb78f9e5257e3cfefe2"></a>uint32_t</td>
+<td class="fieldname">
+state</td>
+<td class="fielddoc">
+Device-specific target state. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__pin__status" id="structst__pmic__pin__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__pin__status">&#9670;&nbsp;</a></span>st_pmic_pin_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_pin_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC pin status query. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a697da6fc35855f56d78651081a31bb0e"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga36665605605d7dcbb559cc46a452b084">pmic_pin_t</a></td>
+<td class="fieldname">
+pin</td>
+<td class="fielddoc">
+[in] Pin to query. </td></tr>
+<tr><td class="fieldtype">
+<a id="aed47092f76a16a99420e1671a0bbe267"></a>uint32_t</td>
+<td class="fieldname">
+status</td>
+<td class="fielddoc">
+[out] Device-specific pin status. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__offset" id="structst__pmic__offset"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__offset">&#9670;&nbsp;</a></span>st_pmic_offset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_offset</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC signed offset correction value. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a19ce13e4bca63ce6656c59f9c651c40b"></a>uint32_t</td>
+<td class="fieldname">
+type</td>
+<td class="fielddoc">
+[in] Device-specific offset source selector. </td></tr>
+<tr><td class="fieldtype">
+<a id="af1d9d040f500dd5bbeb97a51a313e407"></a>int32_t</td>
+<td class="fieldname">
+offset_mv</td>
+<td class="fielddoc">
+[out] Signed offset correction value, in millivolts. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6a89c4432f55493a3344d12163c25261"></a>uint32_t</td>
+<td class="fieldname">
+raw</td>
+<td class="fielddoc">
+[out] Raw register field value (device-specific, for diagnostics). </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__wdt__mode" id="structst__pmic__wdt__mode"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__wdt__mode">&#9670;&nbsp;</a></span>st_pmic_wdt_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_wdt_mode</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC runtime watchdog window configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aeb22976ecbf90e3526597056da7a8863"></a>uint8_t</td>
+<td class="fieldname">
+slow_count_tick</td>
+<td class="fielddoc">
+Upper watchdog window counter value. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0b90d51605c1feb90e20dc83111ce75c"></a>uint8_t</td>
+<td class="fieldname">
+fast_count_tick</td>
+<td class="fielddoc">
+Lower watchdog window counter value. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad4072650be90dda2d6a35d6fec9a8fd8"></a>bool</td>
+<td class="fieldname">
+enable_wdt</td>
+<td class="fielddoc">
+true to configure/start the watchdog, false to stop it. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__cfg" id="structst__pmic__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__cfg">&#9670;&nbsp;</a></span>st_pmic_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC driver configuration. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a0113d0b9ae6c2d9fa737e9f67ede14a9"><td class="memItemLeft" align="right" valign="top"><a id="a0113d0b9ae6c2d9fa737e9f67ede14a9"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a0113d0b9ae6c2d9fa737e9f67ede14a9">p_callback</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga54ca9050d1dcf918959cd6e6dfd9e57a">pmic_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a0113d0b9ae6c2d9fa737e9f67ede14a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">User callback called from PMIC driver context. <br /></td></tr>
+<tr class="separator:a0113d0b9ae6c2d9fa737e9f67ede14a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1161f7cf6dfb3cb605c1860e596e6f2"><td class="memItemLeft" align="right" valign="top"><a id="ab1161f7cf6dfb3cb605c1860e596e6f2"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ab1161f7cf6dfb3cb605c1860e596e6f2">p_context</a></td></tr>
+<tr class="memdesc:ab1161f7cf6dfb3cb605c1860e596e6f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">User context passed to the callback. <br /></td></tr>
+<tr class="separator:ab1161f7cf6dfb3cb605c1860e596e6f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a063dff7802963ba040e25d6a90b975e3"><td class="memItemLeft" align="right" valign="top"><a id="a063dff7802963ba040e25d6a90b975e3"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a063dff7802963ba040e25d6a90b975e3">p_extend</a></td></tr>
+<tr class="memdesc:a063dff7802963ba040e25d6a90b975e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to device-specific extended configuration. <br /></td></tr>
+<tr class="separator:a063dff7802963ba040e25d6a90b975e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4314ef90c114c7af216b0931c2a8c5e6"><td class="memItemLeft" align="right" valign="top"><a id="a4314ef90c114c7af216b0931c2a8c5e6"></a>
+<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga35d19b23d290fcbc35de1351fbf3fafe">external_irq_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a4314ef90c114c7af216b0931c2a8c5e6">p_irq</a></td></tr>
+<tr class="memdesc:a4314ef90c114c7af216b0931c2a8c5e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional external IRQ instance for PMIC interrupt input. <br /></td></tr>
+<tr class="separator:a4314ef90c114c7af216b0931c2a8c5e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a476a2b0ce441cc4227d74749bb0326a7"><td class="memItemLeft" align="right" valign="top"><a id="a476a2b0ce441cc4227d74749bb0326a7"></a>
+<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a476a2b0ce441cc4227d74749bb0326a7">p_timer</a></td></tr>
+<tr class="memdesc:a476a2b0ce441cc4227d74749bb0326a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional timer instance for PMIC timing operations. <br /></td></tr>
+<tr class="separator:a476a2b0ce441cc4227d74749bb0326a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__api" id="structst__pmic__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__api">&#9670;&nbsp;</a></span>st_pmic_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC API table. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:af122601fa9f1dc97235f3f2a3eb4a3f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#af122601fa9f1dc97235f3f2a3eb4a3f6">open</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga69471095d864ebf0d9f9ad87af55d750">pmic_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:af122601fa9f1dc97235f3f2a3eb4a3f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c03c63cf1e9a997f73bb63296781f8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a0c03c63cf1e9a997f73bb63296781f8f">close</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a0c03c63cf1e9a997f73bb63296781f8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa0244351dbf35e80b994d16f2dfcd9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#aaa0244351dbf35e80b994d16f2dfcd9c">outputVoltageSet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd49aff0df7935cc541a89dd29d933ab">pmic_output_voltage_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:aaa0244351dbf35e80b994d16f2dfcd9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11f91820e6865257b3d1db3500df81b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a11f91820e6865257b3d1db3500df81b6">outputVoltageGet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd49aff0df7935cc541a89dd29d933ab">pmic_output_voltage_cfg_t</a> *const p_cfg)</td></tr>
+<tr class="separator:a11f91820e6865257b3d1db3500df81b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77f8b3a661bc3d22efaac336f7fb2c3f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a77f8b3a661bc3d22efaac336f7fb2c3f">thresholdSet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga38281b5310fa36b5c89f73d61effc84d">pmic_threshold_t</a> const *const p_list)</td></tr>
+<tr class="separator:a77f8b3a661bc3d22efaac336f7fb2c3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9cd7be9391d6c4f496d33f92f1b8b2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ad9cd7be9391d6c4f496d33f92f1b8b2a">faultStatusGet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga09f9f93bd1907d76392a95293b408169">pmic_fault_status_t</a> *const p_status)</td></tr>
+<tr class="separator:ad9cd7be9391d6c4f496d33f92f1b8b2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff4ccb447173a8d35b8973e46062d701"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#aff4ccb447173a8d35b8973e46062d701">faultClear</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga09f9f93bd1907d76392a95293b408169">pmic_fault_status_t</a> *const p_status)</td></tr>
+<tr class="separator:aff4ccb447173a8d35b8973e46062d701"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a131881db43f2c1d197b3b2deee6d63d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a131881db43f2c1d197b3b2deee6d63d9">wdtConfigure</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa6902785d9c11a140f8aa812f61793fd">pmic_wdt_mode_t</a> *const p_config)</td></tr>
+<tr class="separator:a131881db43f2c1d197b3b2deee6d63d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0761393f2dae554cbfe246a80bd5c41a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a0761393f2dae554cbfe246a80bd5c41a">wdtRefresh</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a0761393f2dae554cbfe246a80bd5c41a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca6c34df3ffed7b7c7de24983bb1872d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#aca6c34df3ffed7b7c7de24983bb1872d">write</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, uint16_t const reg, uint8_t const data)</td></tr>
+<tr class="separator:aca6c34df3ffed7b7c7de24983bb1872d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8eae7092d9a68c23c3f11abfabe0522e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a8eae7092d9a68c23c3f11abfabe0522e">read</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, uint16_t const reg, uint8_t *const p_data)</td></tr>
+<tr class="separator:a8eae7092d9a68c23c3f11abfabe0522e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97daf0593b42d5bf07a99752cb44ae9f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a97daf0593b42d5bf07a99752cb44ae9f">spreadSpectrumSet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaab883ac31e2eb8675b905bda45306192">pmic_algorithm_t</a> mode)</td></tr>
+<tr class="separator:a97daf0593b42d5bf07a99752cb44ae9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bdd9d5b089e0e3b53ed3274933a9fca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a1bdd9d5b089e0e3b53ed3274933a9fca">outputPullDownSet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaf39a251b201ca3e10e58dc400774f60b">pmic_output_pull_down_cfg_t</a> const config)</td></tr>
+<tr class="separator:a1bdd9d5b089e0e3b53ed3274933a9fca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a368540b813791fb4a77a32945415f650"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a368540b813791fb4a77a32945415f650">stateSet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa924dfc10c7a5f3d44dd0915c1b77833">pmic_state_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a368540b813791fb4a77a32945415f650"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74d010dde19da5f8976e205a0b412acc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a74d010dde19da5f8976e205a0b412acc">pinCfgSet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga6efe8dcab2368711350cc4bd7ca213e4">pmic_pin_config_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a74d010dde19da5f8976e205a0b412acc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04e5515f29caaf8f06f58e4dd090db75"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a04e5515f29caaf8f06f58e4dd090db75">powerGoodStatusGet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga3c5b89c898a4f19d6c577daea1969c44">pmic_power_good_status_t</a> *const p_status)</td></tr>
+<tr class="separator:a04e5515f29caaf8f06f58e4dd090db75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d789ff86d1532c1f11a97db38cb2e91"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a8d789ff86d1532c1f11a97db38cb2e91">stateGet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, uint32_t *const p_state)</td></tr>
+<tr class="separator:a8d789ff86d1532c1f11a97db38cb2e91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf908b23cdb9a958487ddcde4719486d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#aaf908b23cdb9a958487ddcde4719486d">pinStatusGet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga1e253c9d764ead6b9c43a521ddc33cb6">pmic_pin_status_t</a> *const p_status)</td></tr>
+<tr class="separator:aaf908b23cdb9a958487ddcde4719486d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a463ad44906bbef07148d58d0d3d14326"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#a463ad44906bbef07148d58d0d3d14326">amuxGet</a> )(<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab70c9700b4b51514279501873cfd5e3e">pmic_offset_t</a> *const p_amux)</td></tr>
+<tr class="separator:a463ad44906bbef07148d58d0d3d14326"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="af122601fa9f1dc97235f3f2a3eb4a3f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af122601fa9f1dc97235f3f2a3eb4a3f6">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::open) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga69471095d864ebf0d9f9ad87af55d750">pmic_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open and initialize the PMIC driver instance.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to PMIC configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+
+</div>
+</div>
+<a id="a0c03c63cf1e9a997f73bb63296781f8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c03c63cf1e9a997f73bb63296781f8f">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::close) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the PMIC driver instance.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+
+</div>
+</div>
+<a id="aaa0244351dbf35e80b994d16f2dfcd9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa0244351dbf35e80b994d16f2dfcd9c">&#9670;&nbsp;</a></span>outputVoltageSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::outputVoltageSet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd49aff0df7935cc541a89dd29d933ab">pmic_output_voltage_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set output voltage configuration for one or more PMIC rails.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to output voltage configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Output voltage selection is unsupported for the requested rail.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>The caller must provide valid rail entries and device-specific voltage configuration buffers. </dd></dl>
+
+</div>
+</div>
+<a id="a11f91820e6865257b3d1db3500df81b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11f91820e6865257b3d1db3500df81b6">&#9670;&nbsp;</a></span>outputVoltageGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::outputVoltageGet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd49aff0df7935cc541a89dd29d933ab">pmic_output_voltage_cfg_t</a> *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get output voltage configuration for one or more PMIC rails.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_cfg</td><td>Pointer to output voltage configuration and output buffers.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The caller must provide valid rail entries and device-specific voltage configuration buffers. </dd></dl>
+
+</div>
+</div>
+<a id="a77f8b3a661bc3d22efaac336f7fb2c3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77f8b3a661bc3d22efaac336f7fb2c3f">&#9670;&nbsp;</a></span>thresholdSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::thresholdSet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga38281b5310fa36b5c89f73d61effc84d">pmic_threshold_t</a> const *const p_list)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set UV/OV warning and severe thresholds for one or more PMIC rails.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_list</td><td>Pointer to threshold list configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Threshold configuration is not supported by the selected PMIC device.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Threshold percentage values and register layout are device-specific. Refer to the selected PMIC datasheet/manual for valid threshold ranges. </dd></dl>
+
+</div>
+</div>
+<a id="ad9cd7be9391d6c4f496d33f92f1b8b2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9cd7be9391d6c4f496d33f92f1b8b2a">&#9670;&nbsp;</a></span>faultStatusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::faultStatusGet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga09f9f93bd1907d76392a95293b408169">pmic_fault_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read fault record bits from the selected PMIC device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_status</td><td>Pointer to fault status request and result buffer.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Fault register addresses, masks, and returned bit meanings are device-specific. </dd></dl>
+
+</div>
+</div>
+<a id="aff4ccb447173a8d35b8973e46062d701"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff4ccb447173a8d35b8973e46062d701">&#9670;&nbsp;</a></span>faultClear</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::faultClear) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga09f9f93bd1907d76392a95293b408169">pmic_fault_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clear selected fault record bits on the selected PMIC device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_status</td><td>Fault status entries that select which fault bits to clear and receive readback values.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Fault clear behavior is device-specific. The implementation must follow the PMIC Datasheet. </dd></dl>
+
+</div>
+</div>
+<a id="a131881db43f2c1d197b3b2deee6d63d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a131881db43f2c1d197b3b2deee6d63d9">&#9670;&nbsp;</a></span>wdtConfigure</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::wdtConfigure) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa6902785d9c11a140f8aa812f61793fd">pmic_wdt_mode_t</a> *const p_config)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure, start, or stop the selected PMIC device WDT.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_config</td><td>Pointer to watchdog runtime configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Watchdog timing range, mode support, and refresh sequence are device-specific. </dd></dl>
+
+</div>
+</div>
+<a id="a0761393f2dae554cbfe246a80bd5c41a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0761393f2dae554cbfe246a80bd5c41a">&#9670;&nbsp;</a></span>wdtRefresh</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::wdtRefresh) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Refresh the selected PMIC device watchdog.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Watchdog refresh sequence is device-specific. </dd></dl>
+
+</div>
+</div>
+<a id="aca6c34df3ffed7b7c7de24983bb1872d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca6c34df3ffed7b7c7de24983bb1872d">&#9670;&nbsp;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::write) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, uint16_t const reg, uint8_t const data)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write one byte to a PMIC register.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Device-specific register address. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data byte to write.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>This API provides raw register access. The caller must not write reserved bits. </dd></dl>
+
+</div>
+</div>
+<a id="a8eae7092d9a68c23c3f11abfabe0522e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8eae7092d9a68c23c3f11abfabe0522e">&#9670;&nbsp;</a></span>read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::read) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, uint16_t const reg, uint8_t *const p_data)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read one byte from a PMIC register.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Device-specific register address. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_data</td><td>Pointer to store the read data byte.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+
+</div>
+</div>
+<a id="a97daf0593b42d5bf07a99752cb44ae9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97daf0593b42d5bf07a99752cb44ae9f">&#9670;&nbsp;</a></span>spreadSpectrumSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::spreadSpectrumSet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaab883ac31e2eb8675b905bda45306192">pmic_algorithm_t</a> mode)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure the spread-spectrum modulation of the PMIC switching regulators.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>Spread-spectrum algorithm / mode to apply (e.g. disabled, triangular, pseudo-random).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+
+</div>
+</div>
+<a id="a1bdd9d5b089e0e3b53ed3274933a9fca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bdd9d5b089e0e3b53ed3274933a9fca">&#9670;&nbsp;</a></span>outputPullDownSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::outputPullDownSet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaf39a251b201ca3e10e58dc400774f60b">pmic_output_pull_down_cfg_t</a> const config)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable or disable the output pull-down resistors of the PMIC rails.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>Configuration structure describing which output rails (e.g. LDO2/LDO3/LDO4) have their pull-down enabled or disabled.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+
+</div>
+</div>
+<a id="a368540b813791fb4a77a32945415f650"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a368540b813791fb4a77a32945415f650">&#9670;&nbsp;</a></span>stateSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::stateSet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa924dfc10c7a5f3d44dd0915c1b77833">pmic_state_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the operating state of the PMIC device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to a state configuration structure that describes the target state (e.g. ACTIVE, STANDBY, DEEP-SLEEP, RESET, OFF) and any associated transition options.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+
+</div>
+</div>
+<a id="a74d010dde19da5f8976e205a0b412acc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74d010dde19da5f8976e205a0b412acc">&#9670;&nbsp;</a></span>pinCfgSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::pinCfgSet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga6efe8dcab2368711350cc4bd7ca213e4">pmic_pin_config_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure a PMIC GPIO / control pin.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to a pin configuration structure describing the target pin and its mode (e.g. output low, output high, fault indicator, clock output, watchdog kick input).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FSP_SUCCESS on success, or an implementation-specific FSP error code. </dd></dl>
+
+</div>
+</div>
+<a id="a04e5515f29caaf8f06f58e4dd090db75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04e5515f29caaf8f06f58e4dd090db75">&#9670;&nbsp;</a></span>powerGoodStatusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::powerGoodStatusGet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga3c5b89c898a4f19d6c577daea1969c44">pmic_power_good_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read one power-good snapshot for the selected PMIC rails.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_status</td><td>Rail mask request and power-good result.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Status read successfully; selected rails may still be not good. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>PMIC middleware is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The rail mask is zero or contains unsupported bits. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The selected PMIC device does not provide this operation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Device-specific register access error.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>A zero power-good bit does not distinguish a disabled rail from a rail that failed to become good. On success, good_mask contains only bits selected by rail_mask. On error, good_mask is unchanged. </dd></dl>
+
+</div>
+</div>
+<a id="a8d789ff86d1532c1f11a97db38cb2e91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d789ff86d1532c1f11a97db38cb2e91">&#9670;&nbsp;</a></span>stateGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::stateGet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, uint32_t *const p_state)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read the current device operational state.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_state</td><td>Device-specific STATE_* value; unchanged on error.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>State read successfully, including UNKNOWN. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>PMIC middleware is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The selected device does not provide this operation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Device-specific register access error.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>A communication failure does not imply PMIC_OFF. </dd></dl>
+
+</div>
+</div>
+<a id="aaf908b23cdb9a958487ddcde4719486d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf908b23cdb9a958487ddcde4719486d">&#9670;&nbsp;</a></span>pinStatusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::pinStatusGet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga1e253c9d764ead6b9c43a521ddc33cb6">pmic_pin_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the status of a PMIC pin.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_status</td><td>p_status-&gt;pin is input; p_status-&gt;status is the device-specific pin status output.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Pin status read successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>PMIC middleware is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The pin is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The selected device or pin does not support pin status readback. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Device-specific register access error. </dd></dl>
+
+</div>
+</div>
+<a id="a463ad44906bbef07148d58d0d3d14326"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a463ad44906bbef07148d58d0d3d14326">&#9670;&nbsp;</a></span>amuxGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_pmic_api::amuxGet) (<a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab70c9700b4b51514279501873cfd5e3e">pmic_offset_t</a> *const p_amux)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get a stored signed AMUX offset correction value, in millivolts.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to PMIC middleware control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_amux</td><td>p_amux-&gt;type is input; offset_mv and raw are output.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>AMUX offset read successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>PMIC middleware is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The offset source type is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The selected device or variant does not support the offset source. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Device-specific register access error.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Read only. p_amux-&gt;type is a device-specific source selector (see device documentation). For an AMUX buffer offset source, use offset_mv to correct the voltage measured on the AMUX pin by the MCU ADC. Select the AMUX channel with pinCfgSet(PMIC_PIN_AMUX). </dd></dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__pmic__instance" id="structst__pmic__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__instance">&#9670;&nbsp;</a></span>st_pmic_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC driver instance. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a83463c8c97dc4d4667194cac4ba2470d"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to PMIC middleware control block. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab584436445ac387b5a9b601584fa4692"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga69471095d864ebf0d9f9ad87af55d750">pmic_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to PMIC configuration. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8df2e5ddc90c6d1a0298969d1798dae5"></a><a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga6de0ac0420e2d6165fd4e737bfe6f1cd">pmic_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to PMIC API table. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga3b60d5e6afa852777d0d5c576d63dfeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3b60d5e6afa852777d0d5c576d63dfeb">&#9670;&nbsp;</a></span>pmic_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaba245968c041fd34af927afaf0f6a093">e_pmic_event</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga3b60d5e6afa852777d0d5c576d63dfeb">pmic_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC callback event. </p>
+
+</div>
+</div>
+<a id="gaab883ac31e2eb8675b905bda45306192"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaab883ac31e2eb8675b905bda45306192">&#9670;&nbsp;</a></span>pmic_algorithm_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga64d6c8a172533bb8f41e3f0cbbf9e14c">e_pmic_algorithm</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaab883ac31e2eb8675b905bda45306192">pmic_algorithm_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC spread spectrum algorithm selection. </p>
+
+</div>
+</div>
+<a id="ga36665605605d7dcbb559cc46a452b084"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga36665605605d7dcbb559cc46a452b084">&#9670;&nbsp;</a></span>pmic_pin_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaadb6ac6971829496128cf5c1b9ecfbc4">e_pmic_pin</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga36665605605d7dcbb559cc46a452b084">pmic_pin_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC pin identifiers exposed by the generic PMIC API. </p>
+
+</div>
+</div>
+<a id="gab817419200aca22949269f41dfa81637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab817419200aca22949269f41dfa81637">&#9670;&nbsp;</a></span>pmic_wdt_timing_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaac56715e0e5446bb96c0214ce280e309">e_pmic_wdt_timing_mode</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab817419200aca22949269f41dfa81637">pmic_wdt_timing_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC watchdog timing mode. </p>
+
+</div>
+</div>
+<a id="gaa0c37fc7e958ccdfc8b9a72bc24f6000"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa0c37fc7e958ccdfc8b9a72bc24f6000">&#9670;&nbsp;</a></span>pmic_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa0c37fc7e958ccdfc8b9a72bc24f6000">pmic_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC control block. Allocate an instance of the device-specific control block and cast to this type. </p>
+
+</div>
+</div>
+<a id="ga91e798169b8ff1e507e37832ce585ad9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga91e798169b8ff1e507e37832ce585ad9">&#9670;&nbsp;</a></span>pmic_device_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___d_e_v_i_c_e.html#structst__pmic__device__instance">st_pmic_device_instance</a> <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga91e798169b8ff1e507e37832ce585ad9">pmic_device_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Forward declaration for a device-specific PMIC instance. </p>
+
+</div>
+</div>
+<a id="ga54ca9050d1dcf918959cd6e6dfd9e57a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga54ca9050d1dcf918959cd6e6dfd9e57a">&#9670;&nbsp;</a></span>pmic_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__callback__args">st_pmic_callback_args</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga54ca9050d1dcf918959cd6e6dfd9e57a">pmic_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC callback argument structure. </p>
+
+</div>
+</div>
+<a id="gacd006b798cdfd2184f292d5638b78899"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd006b798cdfd2184f292d5638b78899">&#9670;&nbsp;</a></span>pmic_fault_status_device_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__fault__status__device">st_pmic_fault_status_device</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd006b798cdfd2184f292d5638b78899">pmic_fault_status_device_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Device-specific fault status register request. </p>
+
+</div>
+</div>
+<a id="ga09f9f93bd1907d76392a95293b408169"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga09f9f93bd1907d76392a95293b408169">&#9670;&nbsp;</a></span>pmic_fault_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__fault__status">st_pmic_fault_status</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga09f9f93bd1907d76392a95293b408169">pmic_fault_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Fault status register list used for fault read or clear operations. </p>
+
+</div>
+</div>
+<a id="ga3c5b89c898a4f19d6c577daea1969c44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3c5b89c898a4f19d6c577daea1969c44">&#9670;&nbsp;</a></span>pmic_power_good_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__power__good__status">st_pmic_power_good_status</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga3c5b89c898a4f19d6c577daea1969c44">pmic_power_good_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Power-good status request and snapshot for device-specific output rails. </p>
+
+</div>
+</div>
+<a id="ga79072ab7498e4652a2645dedafbd7b7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga79072ab7498e4652a2645dedafbd7b7d">&#9670;&nbsp;</a></span>pmic_output_voltage_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__output__voltage">st_pmic_output_voltage</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga79072ab7498e4652a2645dedafbd7b7d">pmic_output_voltage_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC output voltage rail configuration. </p>
+
+</div>
+</div>
+<a id="gacd49aff0df7935cc541a89dd29d933ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd49aff0df7935cc541a89dd29d933ab">&#9670;&nbsp;</a></span>pmic_output_voltage_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__output__voltage__cfg">st_pmic_output_voltage_cfg</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gacd49aff0df7935cc541a89dd29d933ab">pmic_output_voltage_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC output voltage configuration for one or more rails. </p>
+
+</div>
+</div>
+<a id="gad0b728902961c6ac2b0bf841c141fe75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad0b728902961c6ac2b0bf841c141fe75">&#9670;&nbsp;</a></span>pmic_threshold_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__threshold__cfg">st_pmic_threshold_cfg</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gad0b728902961c6ac2b0bf841c141fe75">pmic_threshold_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC threshold configuration for one rail. </p>
+
+</div>
+</div>
+<a id="ga38281b5310fa36b5c89f73d61effc84d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga38281b5310fa36b5c89f73d61effc84d">&#9670;&nbsp;</a></span>pmic_threshold_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__threshold">st_pmic_threshold</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga38281b5310fa36b5c89f73d61effc84d">pmic_threshold_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC threshold configuration for multiple rails. </p>
+
+</div>
+</div>
+<a id="gaf39a251b201ca3e10e58dc400774f60b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf39a251b201ca3e10e58dc400774f60b">&#9670;&nbsp;</a></span>pmic_output_pull_down_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaf39a251b201ca3e10e58dc400774f60b">pmic_output_pull_down_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Device-specific output pull-down configuration value. </p>
+<p>PMIC output pull-down configuration. </p>
+
+</div>
+</div>
+<a id="ga6efe8dcab2368711350cc4bd7ca213e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6efe8dcab2368711350cc4bd7ca213e4">&#9670;&nbsp;</a></span>pmic_pin_config_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__pin__config">st_pmic_pin_config</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga6efe8dcab2368711350cc4bd7ca213e4">pmic_pin_config_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC pin configuration. </p>
+
+</div>
+</div>
+<a id="gaa924dfc10c7a5f3d44dd0915c1b77833"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa924dfc10c7a5f3d44dd0915c1b77833">&#9670;&nbsp;</a></span>pmic_state_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__state__cfg">st_pmic_state_cfg</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa924dfc10c7a5f3d44dd0915c1b77833">pmic_state_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC state configuration. </p>
+
+</div>
+</div>
+<a id="ga1e253c9d764ead6b9c43a521ddc33cb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e253c9d764ead6b9c43a521ddc33cb6">&#9670;&nbsp;</a></span>pmic_pin_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__pin__status">st_pmic_pin_status</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga1e253c9d764ead6b9c43a521ddc33cb6">pmic_pin_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC pin status query. </p>
+
+</div>
+</div>
+<a id="gab70c9700b4b51514279501873cfd5e3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab70c9700b4b51514279501873cfd5e3e">&#9670;&nbsp;</a></span>pmic_offset_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__offset">st_pmic_offset</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab70c9700b4b51514279501873cfd5e3e">pmic_offset_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC signed offset correction value. </p>
+
+</div>
+</div>
+<a id="gaa6902785d9c11a140f8aa812f61793fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa6902785d9c11a140f8aa812f61793fd">&#9670;&nbsp;</a></span>pmic_wdt_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__wdt__mode">st_pmic_wdt_mode</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaa6902785d9c11a140f8aa812f61793fd">pmic_wdt_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC runtime watchdog window configuration. </p>
+
+</div>
+</div>
+<a id="ga69471095d864ebf0d9f9ad87af55d750"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga69471095d864ebf0d9f9ad87af55d750">&#9670;&nbsp;</a></span>pmic_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__cfg">st_pmic_cfg</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga69471095d864ebf0d9f9ad87af55d750">pmic_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC driver configuration. </p>
+
+</div>
+</div>
+<a id="ga6de0ac0420e2d6165fd4e737bfe6f1cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6de0ac0420e2d6165fd4e737bfe6f1cd">&#9670;&nbsp;</a></span>pmic_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__api">st_pmic_api</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga6de0ac0420e2d6165fd4e737bfe6f1cd">pmic_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC API table. </p>
+
+</div>
+</div>
+<a id="gab3f8a59a7822bf2159b814a5e7d0930d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3f8a59a7822bf2159b814a5e7d0930d">&#9670;&nbsp;</a></span>pmic_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#structst__pmic__instance">st_pmic_instance</a>  <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gab3f8a59a7822bf2159b814a5e7d0930d">pmic_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC driver instance. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaba245968c041fd34af927afaf0f6a093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba245968c041fd34af927afaf0f6a093">&#9670;&nbsp;</a></span>e_pmic_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaba245968c041fd34af927afaf0f6a093">e_pmic_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC callback event. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaba245968c041fd34af927afaf0f6a093a4889e9b4225000eded6afd158b44b92c"></a>PMIC_EVENT_SUCCESS&#160;</td><td class="fielddoc"><p>Requested operation completed successfully. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaba245968c041fd34af927afaf0f6a093a1408d864bb629ccea0adafa620e6427b"></a>PMIC_EVENT_ERROR&#160;</td><td class="fielddoc"><p>PMIC driver or device-specific error event occurred. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaba245968c041fd34af927afaf0f6a093ac870dac07d9da561b585e2f0ed9f786f"></a>PMIC_EVENT_INTERRUPT&#160;</td><td class="fielddoc"><p>PMIC interrupt notification event occurred. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga64d6c8a172533bb8f41e3f0cbbf9e14c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga64d6c8a172533bb8f41e3f0cbbf9e14c">&#9670;&nbsp;</a></span>e_pmic_algorithm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#ga64d6c8a172533bb8f41e3f0cbbf9e14c">e_pmic_algorithm</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC spread spectrum algorithm selection. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14caa96cd1945edd7d853070fdcb103944b2"></a>PMIC_ALGORITHM_SPREAD_SPECTRUM_DIS&#160;</td><td class="fielddoc"><p>Disable spread spectrum. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14ca1693b330536c2083362e4e9263e98919"></a>PMIC_ALGORITHM_TWO_SLOPE_MODULATION&#160;</td><td class="fielddoc"><p>Two-slope modulation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14ca3a900607ccd764a3c5bc6407e572216a"></a>PMIC_ALGORITHM_RANDOM_DWELL_1_8_CYC&#160;</td><td class="fielddoc"><p>Pseudo-random dwell from 1 to 8 cycles. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14ca58d0a03b78e899ef57f44e4ff54b9f09"></a>PMIC_ALGORITHM_RANDOM_DWELL_4_32_CYC&#160;</td><td class="fielddoc"><p>Pseudo-random dwell between 4 and 32 cycles. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14ca86f27c9067451f2891ee6ff6f27a0e22"></a>PMIC_ALGORITHM_TRIANGULAR_MODULATION&#160;</td><td class="fielddoc"><p>Triangular modulation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14ca2f5cc060e468fbcaac2a748b6d5d71d4"></a>PMIC_ALGORITHM_FIXED_DWELL_4_CYC&#160;</td><td class="fielddoc"><p>Fixed dwell for 4 cycles with pseudo-random frequency. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14ca5d724fc37b15e4b1f5504fc4aa5aa43d"></a>PMIC_ALGORITHM_FIXED_DWELL_8_CYC&#160;</td><td class="fielddoc"><p>Fixed dwell for 8 cycles with pseudo-random frequency. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga64d6c8a172533bb8f41e3f0cbbf9e14cabe2a0d62f881c563ba1860623d7efe54"></a>PMIC_ALGORITHM_FIXED_DWELL_24_CYC&#160;</td><td class="fielddoc"><p>Fixed dwell for 24 cycles with pseudo-random frequency. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaadb6ac6971829496128cf5c1b9ecfbc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaadb6ac6971829496128cf5c1b9ecfbc4">&#9670;&nbsp;</a></span>e_pmic_pin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaadb6ac6971829496128cf5c1b9ecfbc4">e_pmic_pin</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC pin identifiers exposed by the generic PMIC API. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaadb6ac6971829496128cf5c1b9ecfbc4ab735df62250acf635e44dec1959afa70"></a>PMIC_PIN_GPIO&#160;</td><td class="fielddoc"><p>GPIO pin. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaadb6ac6971829496128cf5c1b9ecfbc4a810f318ae3642b67cfc51d2cf4e39edd"></a>PMIC_PIN_RSTB&#160;</td><td class="fielddoc"><p>RSTB pin (test-mode override) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaadb6ac6971829496128cf5c1b9ecfbc4a86fc286961f7382d4f4c4243a714ab23"></a>PMIC_PIN_AMUX&#160;</td><td class="fielddoc"><p>AMUX pin (analog/digital signal output) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaadb6ac6971829496128cf5c1b9ecfbc4a0d1c0395c4f1366ad4ca5dd502a7435b"></a>PMIC_PIN_WDENB&#160;</td><td class="fielddoc"><p>WDENB pin (watchdog enable / power-good output) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaadb6ac6971829496128cf5c1b9ecfbc4ad2ba71129ca6ed5064a7a8f4417a32fd"></a>PMIC_PIN_INTB&#160;</td><td class="fielddoc"><p>INTB pin (test-mode override) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaadb6ac6971829496128cf5c1b9ecfbc4a7003b97714400d7517dab75d6bab1448"></a>PMIC_PIN_SSPB&#160;</td><td class="fielddoc"><p>SSPB pin (test-mode override) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaac56715e0e5446bb96c0214ce280e309"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaac56715e0e5446bb96c0214ce280e309">&#9670;&nbsp;</a></span>e_pmic_wdt_timing_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_m___p_m_i_c___a_p_i.html#gaac56715e0e5446bb96c0214ce280e309">e_pmic_wdt_timing_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC watchdog timing mode. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaac56715e0e5446bb96c0214ce280e309a6d792101a20917d6f75ef8d93ef387ba"></a>PMIC_WDT_TIMING_MODE_DISABLE&#160;</td><td class="fielddoc"><p>Watchdog timing disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaac56715e0e5446bb96c0214ce280e309a1ebed1ccd77d5a9b737f7951272967b8"></a>PMIC_WDT_TIMING_MODE_10US_TICK&#160;</td><td class="fielddoc"><p>Watchdog counter uses a 10 microsecond tick. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaac56715e0e5446bb96c0214ce280e309ac5d159cddb5adf5e13c311d420288fce"></a>PMIC_WDT_TIMING_MODE_100US_TICK&#160;</td><td class="fielddoc"><p>Watchdog counter uses a 100 microsecond tick. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaac56715e0e5446bb96c0214ce280e309a348464d1fc5f5a4cd2d75843ba6e4451"></a>PMIC_WDT_TIMING_MODE_1MS_TICK&#160;</td><td class="fielddoc"><p>Watchdog counter uses a 1 millisecond tick. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaac56715e0e5446bb96c0214ce280e309aff4e900f1e7257d6819f6244c38c175e"></a>PMIC_WDT_TIMING_MODE_10MS_TICK&#160;</td><td class="fielddoc"><p>Watchdog counter uses a 10 millisecond tick. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaac56715e0e5446bb96c0214ce280e309a5c07e630548fdeb298c6e8dd37454df2"></a>PMIC_WDT_TIMING_MODE_100MS_TICK&#160;</td><td class="fielddoc"><p>Watchdog counter uses a 100 millisecond tick. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaac56715e0e5446bb96c0214ce280e309a24b62799f94399ec6c0f946adbb85f8f"></a>PMIC_WDT_TIMING_MODE_1S_TICK&#160;</td><td class="fielddoc"><p>Watchdog counter uses a 1 second tick. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

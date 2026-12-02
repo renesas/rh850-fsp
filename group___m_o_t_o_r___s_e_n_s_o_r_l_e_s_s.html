@@ -1,0 +1,997 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Motor Sensorless Vector Control (rm_motor_sensorless)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle">
+<div class="title">Motor Sensorless Vector Control (rm_motor_sensorless)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga6825d930d49b00b475d84b435da23a03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga6825d930d49b00b475d84b435da23a03">RM_MOTOR_SENSORLESS_Open</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_p_i.html#ga9a063538332f09ea9d1c7413e197942b">motor_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga6825d930d49b00b475d84b435da23a03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga23cbbc2134c7357859a9a810a5aa2dcd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga23cbbc2134c7357859a9a810a5aa2dcd">RM_MOTOR_SENSORLESS_Close</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga23cbbc2134c7357859a9a810a5aa2dcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables specified Motor Sensorless Control block. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a352f81888898ab5defadafc94597b474">motor_api_t::close</a>.  <a href="#ga23cbbc2134c7357859a9a810a5aa2dcd">More...</a><br /></td></tr>
+<tr class="separator:ga23cbbc2134c7357859a9a810a5aa2dcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga31f166c241521b3d83e8b20c53b8e374"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga31f166c241521b3d83e8b20c53b8e374">RM_MOTOR_SENSORLESS_Reset</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga31f166c241521b3d83e8b20c53b8e374"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset Motor Sensorless Control block. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a634ba2a856e5e120ce8b2f585726280c">motor_api_t::reset</a>.  <a href="#ga31f166c241521b3d83e8b20c53b8e374">More...</a><br /></td></tr>
+<tr class="separator:ga31f166c241521b3d83e8b20c53b8e374"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabf12d514070de65a4f2d27ac585a17b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gabf12d514070de65a4f2d27ac585a17b6">RM_MOTOR_SENSORLESS_Run</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gabf12d514070de65a4f2d27ac585a17b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run Motor (Start motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a712f44185cec72371e46ca13c2a6d5dd">motor_api_t::run</a>.  <a href="#gabf12d514070de65a4f2d27ac585a17b6">More...</a><br /></td></tr>
+<tr class="separator:gabf12d514070de65a4f2d27ac585a17b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf7780babe25d9defb5b8d423b526aea2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gaf7780babe25d9defb5b8d423b526aea2">RM_MOTOR_SENSORLESS_Stop</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaf7780babe25d9defb5b8d423b526aea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop Motor (Stop motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#aaec30308e7f213096be53afdc61a3271">motor_api_t::stop</a>.  <a href="#gaf7780babe25d9defb5b8d423b526aea2">More...</a><br /></td></tr>
+<tr class="separator:gaf7780babe25d9defb5b8d423b526aea2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1fe3c7c943b0296c70bb4f8f8490fddf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga1fe3c7c943b0296c70bb4f8f8490fddf">RM_MOTOR_SENSORLESS_ErrorSet</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gab8ceab9517ba048e82d4d13b8dc952f1">motor_error_t</a> const error)</td></tr>
+<tr class="memdesc:ga1fe3c7c943b0296c70bb4f8f8490fddf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set error information. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a97295a91248b67cf30205d68ee413bfd">motor_api_t::errorSet</a>.  <a href="#ga1fe3c7c943b0296c70bb4f8f8490fddf">More...</a><br /></td></tr>
+<tr class="separator:ga1fe3c7c943b0296c70bb4f8f8490fddf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gada67cd9968dfc0db075478fa69565e2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gada67cd9968dfc0db075478fa69565e2f">RM_MOTOR_SENSORLESS_SpeedSet</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, float const speed_rpm)</td></tr>
+<tr class="memdesc:gada67cd9968dfc0db075478fa69565e2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set speed reference[rpm]. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a9664e037276bd57681d47daba0b1ab2b">motor_api_t::speedSet</a>.  <a href="#gada67cd9968dfc0db075478fa69565e2f">More...</a><br /></td></tr>
+<tr class="separator:gada67cd9968dfc0db075478fa69565e2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaef47adefadf91147d95fba13f058190f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gaef47adefadf91147d95fba13f058190f">RM_MOTOR_SENSORLESS_StatusGet</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, uint8_t *const p_status)</td></tr>
+<tr class="memdesc:gaef47adefadf91147d95fba13f058190f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get current control status. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#af1cb76afb916aa1ae294f2252dd74004">motor_api_t::statusGet</a>.  <a href="#gaef47adefadf91147d95fba13f058190f">More...</a><br /></td></tr>
+<tr class="separator:gaef47adefadf91147d95fba13f058190f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga84c1eb58db8f6cbad123ca3413aa7b2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga84c1eb58db8f6cbad123ca3413aa7b2a">RM_MOTOR_SENSORLESS_AngleGet</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, float *const p_angle_rad)</td></tr>
+<tr class="memdesc:ga84c1eb58db8f6cbad123ca3413aa7b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get current rotor angle. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#af48c01e55b697e04a6d52fdb0199046a">motor_api_t::angleGet</a>.  <a href="#ga84c1eb58db8f6cbad123ca3413aa7b2a">More...</a><br /></td></tr>
+<tr class="separator:ga84c1eb58db8f6cbad123ca3413aa7b2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga737b83c18e18f49488b90bdb71b0eef9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga737b83c18e18f49488b90bdb71b0eef9">RM_MOTOR_SENSORLESS_SpeedGet</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, float *const p_speed_rpm)</td></tr>
+<tr class="memdesc:ga737b83c18e18f49488b90bdb71b0eef9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get rotational speed. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a45e043284fe43c83cf50bdfc76e516f6">motor_api_t::speedGet</a>.  <a href="#ga737b83c18e18f49488b90bdb71b0eef9">More...</a><br /></td></tr>
+<tr class="separator:ga737b83c18e18f49488b90bdb71b0eef9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga526e1f2e08b5b8ec13ec92e4481e10af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga526e1f2e08b5b8ec13ec92e4481e10af">RM_MOTOR_SENSORLESS_ErrorCheck</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, uint16_t *const p_error)</td></tr>
+<tr class="memdesc:ga526e1f2e08b5b8ec13ec92e4481e10af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the occurrence of Error. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a71b3ea58ba85e385a6b61fd2027f6990">motor_api_t::errorCheck</a>.  <a href="#ga526e1f2e08b5b8ec13ec92e4481e10af">More...</a><br /></td></tr>
+<tr class="separator:ga526e1f2e08b5b8ec13ec92e4481e10af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga36f325fde67d3386cebab2bfa20137b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga36f325fde67d3386cebab2bfa20137b9">RM_MOTOR_SENSORLESS_PositionSet</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaffa19dc6165df64828559c1fc97f10da">motor_speed_position_data_t</a> const *const p_position)</td></tr>
+<tr class="memdesc:ga36f325fde67d3386cebab2bfa20137b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set position reference. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a953d59f97c790b65540acf365decb8fb">motor_api_t::positionSet</a>.  <a href="#ga36f325fde67d3386cebab2bfa20137b9">More...</a><br /></td></tr>
+<tr class="separator:ga36f325fde67d3386cebab2bfa20137b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga29ca45eae3dd41fd2b8b539abb56e410"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga29ca45eae3dd41fd2b8b539abb56e410">RM_MOTOR_SENSORLESS_WaitStopFlagGet</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_p_i.html#gabf840058e99859bf80747dfa0f96af51">motor_wait_stop_flag_t</a> *const p_flag)</td></tr>
+<tr class="memdesc:ga29ca45eae3dd41fd2b8b539abb56e410"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get wait stop flag. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#aef2d275b0455ef7c552b398bc5d59b11">motor_api_t::waitStopFlagGet</a>.  <a href="#ga29ca45eae3dd41fd2b8b539abb56e410">More...</a><br /></td></tr>
+<tr class="separator:ga29ca45eae3dd41fd2b8b539abb56e410"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2a909a8c9577747bedfd2111c724c87a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga2a909a8c9577747bedfd2111c724c87a">RM_MOTOR_SENSORLESS_FunctionSelect</a> (<a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_p_i.html#ga934fe65e4d12355f35f8220575a4c69f">motor_function_select_t</a> const function)</td></tr>
+<tr class="memdesc:ga2a909a8c9577747bedfd2111c724c87a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select function. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a6a0c07db15ac64a6e74b49a0926510c7">motor_api_t::functionSelect</a>.  <a href="#ga2a909a8c9577747bedfd2111c724c87a">More...</a><br /></td></tr>
+<tr class="separator:ga2a909a8c9577747bedfd2111c724c87a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Usual control of a SPM motor on RH850 U2x MCUs. This module implements the <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html">Motor Sensorless Vector Control (rm_motor_sensorless)</a>. </p>
+<h1><a class="anchor" id="rm-motor_sensorless-overview"></a>
+Overview</h1>
+<p>The motor sensorless vector control is used to control a motor rotation in an application. This module is implemented with using SPM motor. User can start/stop motor rotation simply.</p>
+<h2><a class="anchor" id="rm-motor_sensorless-features"></a>
+Features</h2>
+<p>The Motor Sensorless Module has below features.</p><ul>
+<li>Start/Stop a motor rotation</li>
+<li>Error detection (over current, over speed, over voltage, low voltage)</li>
+<li>Support multiple motor configuration set at the same time.</li>
+</ul>
+<h2><a class="anchor" id="rm-motor_sensorless-target-hardware"></a>
+Target Hardware</h2>
+<p>The target hardware of this Motor Sensorless Module includes U2x HW device, Power supply, Inverter circuit and BLDC motor.</p>
+<h2><a class="anchor" id="rm-motor_sensorless-block-diagram"></a>
+Block Diagram</h2>
+<p>The below figures show block diagram of sensorless vector motor control. The 1st shows as an open-loop state, 2nd as a PI feedback loop state.</p>
+ <div class="image">
+<img src="rm_motor_sensorless_openloop.png" alt="rm_motor_sensorless_openloop.png"/>
+<div class="caption">
+Block diagram of sensorless vector control (open-loop)</div></div>
+  <div class="image">
+<img src="rm_motor_sensorless_PI.png" alt="rm_motor_sensorless_PI.png"/>
+<div class="caption">
+Block diagram of sensorless vector control (PI feedback loop)</div></div>
+ <h2><a class="anchor" id="rm-motor_sensorless-modulation"></a>
+Modulation</h2>
+<ul>
+<li>Sine wave modulation The modulation factor "m" is defined as follows.</li>
+</ul>
+ <div class="image">
+<img src="rm_motor_sensorless_moduration.png" alt="rm_motor_sensorless_moduration.png"/>
+<div class="caption">
+Modulation factor</div></div>
+<ul>
+<li>Space vector modulation In vector control of a permanent magnet synchronous motor, generally, the desired voltage command value of each phase is generated sinusoidally. However, if the generated value is used as-is for the modulation wave for PWM generation, voltage utilization as applied to the motor (in terms of line voltage) is limited to a maximum of 86.7 percents with respect to inverter bus voltage. As such, as shown in the following expression, the average of the maximum and minimum values is calculated for the voltage command value of each phase, and the value obtained by subtracting the average from the voltage command value of each phase is used as the modulation wave. As a result, the maximum amplitude of the modulation wave is multiplied by (square root 3)/2, while voltage utilization becomes 100 percents and line voltage is unchanged.</li>
+</ul>
+ <div class="image">
+<img src="rm_motor_sensorless_svpwm.png" alt="rm_motor_sensorless_svpwm.png"/>
+<div class="caption">
+Space vector modulation</div></div>
+ <h2><a class="anchor" id="rm-motor_sensorless-state-transition"></a>
+State transition</h2>
+<p>The below figure shows a state transition diagram. Internal state is managed by "SYSTEM MODE".</p>
+ <div class="image">
+<img src="rm_motor_sensorless_mode_transition.png" alt="rm_motor_sensorless_mode_transition.png"/>
+<div class="caption">
+State transition diagram</div></div>
+<p> (1) SYSTEM MODE "SYSTEM MODE" indicates the operating states of the system. The state transits on occurrence of each event (EVENT). "SYSTEM MODE" has 3 states that are motor drive stop (INACTIVE), motor drive (ACTIVE), and abnormal condition (ERROR).</p>
+<p>(2) EVENT When "EVENT" occurs in each "SYSTEM MODE", "SYSTEM MODE" changes as shown the table in above figure, according to that "EVENT". The occurrence factors of each event are shown below.</p>
+<table class="doxtable">
+<tr>
+<th>EVENT name </th><th>Occurrence factor  </th></tr>
+<tr>
+<td>STOP </td><td>by user operation </td></tr>
+<tr>
+<td>RUN </td><td>by user operation </td></tr>
+<tr>
+<td>ERROR </td><td>when the system detects an error </td></tr>
+<tr>
+<td>RESET </td><td>by user operation </td></tr>
+</table>
+<h2><a class="anchor" id="rm-motor_sensorless-flowchart"></a>
+Flowchart</h2>
+<p>The below figures show flowcharts of motor sensorless module.</p>
+ <div class="image">
+<img src="rm_motor_sensorless_main_flowchart.png" alt="rm_motor_sensorless_main_flowchart.png"/>
+<div class="caption">
+Main process</div></div>
+  <div class="image">
+<img src="rm_motor_sensorless_current_cyclic_flowchart.png" alt="rm_motor_sensorless_current_cyclic_flowchart.png"/>
+<div class="caption">
+Current control process</div></div>
+  <div class="image">
+<img src="rm_motor_sensorless_speed_cyclic_flowchart.png" alt="rm_motor_sensorless_speed_cyclic_flowchart.png"/>
+<div class="caption">
+Speed control process</div></div>
+ <h2><a class="anchor" id="rm-motor-sensorless-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-motor_sensorless-configuration"></a>
+Configuration</h1>
+<p>Vector Control with Sensorless algorithm has supported two configuration options for current control loop:</p>
+<ul>
+<li>Motor Current Controller (rm_motor_current): when configuring, current loop is totally processed by software.</li>
+<li>Motor HW Enhanced Controller (rm_motor_hw_enhanced): when configuring, current loop arithmetic is processed by hardware using Enhanced Motor control Unit 3 S (r_emu3s)</li>
+</ul>
+<p><h2>Build Time Configurations for rm_motor_sensorless</h2>
+The following build time configurations are defined in fsp_cfg/rm_motor_sensorless_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>Enables runtime parameter checking. When enabled, APIs check for NULL pointers and invalid or out-of-range arguments. Disable only if the application guarantees all inputs are valid. Disabling reduces code size but removes runtime safety checks. </td></tr>
+<tr class="tree_none">
+<td>Hardware Enhanced Processing Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Hardware Enhanced module support. </td></tr>
+<tr class="tree_none">
+<td>Current Processing Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Current module support. </td></tr>
+</table>
+ <h2>Configurations for Motor &gt; Motor Sensorless Vector Control (rm_motor_sensorless)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Motor &gt; Motor Sensorless Vector Control (rm_motor_sensorless).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_motor_sensorless0 </td><td>Name used for this module instance. It is applied as the prefix of the generated control structures and API instance, so it must be a unique, valid C symbol. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Processing type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Motor Hardware Enhanced Processing</li>
+<li>
+Motor Current Processing</li>
+</ul>
+</td><td>Motor Hardware Enhanced Processing </td><td>Selects where the current-control processing runs: the Motor Current software module or the Motor Hardware Enhanced peripheral. This must match the lower-level current stack added below the module. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of over current (Arms)</td><td>Must be a valid value</td><td>1.67F </td><td>Over-current protection setting, entered as motor phase RMS current in amperes (Arms). The generated internal comparison limit is calculated as this value multiplied by sqrt(2) and 1.5. If the measured current exceeds the internal limit, an over-current error is flagged and the motor is stopped. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of over voltage (V)</td><td>Must be a valid value</td><td>28.0F </td><td>Over-voltage protection threshold in volts (V) for the DC bus voltage. If the measured voltage rises above this value, an over-voltage error is flagged and the motor is stopped. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of over speed (rpm)</td><td>Must be a valid value</td><td>3000.0F </td><td>Over-speed protection threshold in revolutions per minute (rpm). If the estimated rotor speed exceeds this value, an over-speed error is flagged and the motor is stopped. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of low voltage (V)</td><td>Must be a valid value</td><td>14.0F </td><td>Low-voltage protection threshold in volts (V) for the DC bus voltage. If the measured voltage drops below this value, a low-voltage error is flagged and the motor is stopped. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Motor Parameter  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pole pairs</td><td>Must be a valid positive integer value.</td><td>4 </td><td>Pole pairs </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Resistance (ohm)</td><td>Must be a valid value</td><td>1.25F </td><td>Resistance </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inductance of d-axis (H)</td><td>Must be a valid value</td><td>0.0013F </td><td>Inductance of d-axis </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inductance of q-axis (H)</td><td>Must be a valid value</td><td>0.0013F </td><td>Inductance of q-axis </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Permanent magnetic flux (Wb)</td><td>Must be a valid value</td><td>0.01119F </td><td>Permanent magnetic flux </td></tr>
+<tr>
+<td>Motor Parameter &gt; Rotor inertia (kgm^2)</td><td>Must be a valid value</td><td>0.000003666F </td><td>Rotor inertia </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function. If this callback function is provided, it is called at speed control cyclic and current control cyclic interrupt. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="rm-motor_sensorless-clock-configuration"></a>
+Clock Configuration</h2>
+<p>This module doesn't depend on clock setting, because this module is a simple status transition process.</p>
+<h2><a class="anchor" id="rm-motor_sensorless-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins. Please set used pins on configuration of each hardware modules.</p>
+<h1><a class="anchor" id="rm-motor_sensorless-usage_notes"></a>
+Usage Notes</h1>
+<h2>Multiple motor configuration</h2>
+<p>When users use multiple motor configuration, each motor should run on a independent core.</p>
+<h2><a class="anchor" id="rm-motor_sensorless-limitations"></a>
+Limitations</h2>
+<ul>
+<li>Startup speed should be larger than 300 rpm.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor_sensorless-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the Motor Sensorless in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> motor_sensorless_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga6825d930d49b00b475d84b435da23a03">RM_MOTOR_SENSORLESS_Open</a>(g_motor_sensorless0.p_ctrl, g_motor_sensorless0.p_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set speed reference before motor run */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gada67cd9968dfc0db075478fa69565e2f">RM_MOTOR_SENSORLESS_SpeedSet</a>(g_motor_sensorless0.p_ctrl, DEF_SENSORLESS_TEST_OVSPD_LIM);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start motor rotation */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gabf12d514070de65a4f2d27ac585a17b6">RM_MOTOR_SENSORLESS_Run</a>(g_motor_sensorless0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get current status */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gaef47adefadf91147d95fba13f058190f">RM_MOTOR_SENSORLESS_StatusGet</a>(g_motor_sensorless0.p_ctrl, &amp;smpl_status);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get current rotor angle */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga84c1eb58db8f6cbad123ca3413aa7b2a">RM_MOTOR_SENSORLESS_AngleGet</a>(g_motor_sensorless0.p_ctrl, &amp;smpl_angle);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get current motor speed */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga737b83c18e18f49488b90bdb71b0eef9">RM_MOTOR_SENSORLESS_SpeedGet</a>(g_motor_sensorless0.p_ctrl, &amp;smpl_speed);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Check error */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga526e1f2e08b5b8ec13ec92e4481e10af">RM_MOTOR_SENSORLESS_ErrorCheck</a>(g_motor_sensorless0.p_ctrl, &amp;smpl_error);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop motor rotation */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#gaf7780babe25d9defb5b8d423b526aea2">RM_MOTOR_SENSORLESS_Stop</a>(g_motor_sensorless0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop motor rotation */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga1fe3c7c943b0296c70bb4f8f8490fddf">RM_MOTOR_SENSORLESS_ErrorSet</a>(g_motor_sensorless0.p_ctrl, <a class="code" href="group___m_o_t_o_r___a_p_i.html#gga941800ab2740eaf196aa38766b3ab873a1716b7025199b9a6062ff6bc5698e3f2">MOTOR_ERROR_OVER_CURRENT_HW</a>);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Reset Speed Control */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga31f166c241521b3d83e8b20c53b8e374">RM_MOTOR_SENSORLESS_Reset</a>(g_motor_sensorless0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close Speed Control */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_o_r_l_e_s_s.html#ga23cbbc2134c7357859a9a810a5aa2dcd">RM_MOTOR_SENSORLESS_Close</a>(g_motor_sensorless0.p_ctrl);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><h2 class="groupheader">Function Documentation</h2>
+<a id="ga6825d930d49b00b475d84b435da23a03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6825d930d49b00b475d84b435da23a03">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga9a063538332f09ea9d1c7413e197942b">motor_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure the MOTOR in register start mode. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a0b43a2b1c7ceb0f02042e7770c5408d2">motor_api_t::open</a>.</p>
+<p>This function should only be called once as MOTOR configuration registers can only be written to once so subsequent calls will have no effect.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>MOTOR successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="ga23cbbc2134c7357859a9a810a5aa2dcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga23cbbc2134c7357859a9a810a5aa2dcd">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables specified Motor Sensorless Control block. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a352f81888898ab5defadafc94597b474">motor_api_t::close</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="ga31f166c241521b3d83e8b20c53b8e374"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga31f166c241521b3d83e8b20c53b8e374">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset Motor Sensorless Control block. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a634ba2a856e5e120ce8b2f585726280c">motor_api_t::reset</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabf12d514070de65a4f2d27ac585a17b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabf12d514070de65a4f2d27ac585a17b6">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_Run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_Run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run Motor (Start motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a712f44185cec72371e46ca13c2a6d5dd">motor_api_t::run</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully started. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf7780babe25d9defb5b8d423b526aea2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf7780babe25d9defb5b8d423b526aea2">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_Stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_Stop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stop Motor (Stop motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#aaec30308e7f213096be53afdc61a3271">motor_api_t::stop</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully stopped. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1fe3c7c943b0296c70bb4f8f8490fddf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1fe3c7c943b0296c70bb4f8f8490fddf">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_ErrorSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_ErrorSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gab8ceab9517ba048e82d4d13b8dc952f1">motor_error_t</a> const&#160;</td>
+          <td class="paramname"><em>error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set error information. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a97295a91248b67cf30205d68ee413bfd">motor_api_t::errorSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully set error information. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gada67cd9968dfc0db075478fa69565e2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada67cd9968dfc0db075478fa69565e2f">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_SpeedSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_SpeedSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>speed_rpm</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set speed reference[rpm]. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a9664e037276bd57681d47daba0b1ab2b">motor_api_t::speedSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully set speed reference. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaef47adefadf91147d95fba13f058190f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaef47adefadf91147d95fba13f058190f">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get current control status. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#af1cb76afb916aa1ae294f2252dd74004">motor_api_t::statusGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully got current control status. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Data received pointer is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga84c1eb58db8f6cbad123ca3413aa7b2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga84c1eb58db8f6cbad123ca3413aa7b2a">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_AngleGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_AngleGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_angle_rad</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get current rotor angle. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#af48c01e55b697e04a6d52fdb0199046a">motor_api_t::angleGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully got current rotor angle. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Data received pointer is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga737b83c18e18f49488b90bdb71b0eef9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga737b83c18e18f49488b90bdb71b0eef9">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_SpeedGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_SpeedGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_speed_rpm</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get rotational speed. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a45e043284fe43c83cf50bdfc76e516f6">motor_api_t::speedGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully got rotational speed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Data received pointer is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga526e1f2e08b5b8ec13ec92e4481e10af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga526e1f2e08b5b8ec13ec92e4481e10af">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_ErrorCheck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_ErrorCheck </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t *const&#160;</td>
+          <td class="paramname"><em>p_error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check the occurrence of Error. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a71b3ea58ba85e385a6b61fd2027f6990">motor_api_t::errorCheck</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully error checked process. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Data received pointer is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga36f325fde67d3386cebab2bfa20137b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga36f325fde67d3386cebab2bfa20137b9">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_PositionSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_PositionSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaffa19dc6165df64828559c1fc97f10da">motor_speed_position_data_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_position</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set position reference. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a953d59f97c790b65540acf365decb8fb">motor_api_t::positionSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga29ca45eae3dd41fd2b8b539abb56e410"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga29ca45eae3dd41fd2b8b539abb56e410">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_WaitStopFlagGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_WaitStopFlagGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#gabf840058e99859bf80747dfa0f96af51">motor_wait_stop_flag_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_flag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get wait stop flag. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#aef2d275b0455ef7c552b398bc5d59b11">motor_api_t::waitStopFlagGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2a909a8c9577747bedfd2111c724c87a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a909a8c9577747bedfd2111c724c87a">&#9670;&nbsp;</a></span>RM_MOTOR_SENSORLESS_FunctionSelect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSORLESS_FunctionSelect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga73470821c0b02f097f60128e0021a6e2">motor_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_p_i.html#ga934fe65e4d12355f35f8220575a4c69f">motor_function_select_t</a> const&#160;</td>
+          <td class="paramname"><em>function</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Select function. Implements <a class="el" href="group___m_o_t_o_r___a_p_i.html#a6a0c07db15ac64a6e74b49a0926510c7">motor_api_t::functionSelect</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

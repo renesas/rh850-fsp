@@ -1,0 +1,842 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP MCU Reset</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___m_c_u___r_e_s_e_t.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP MCU Reset<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gae985621fff060c8297e1e8f337557a32"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga819f6f7f5943b59f9d52d139d6e0d3d9">bsp_reset_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gae985621fff060c8297e1e8f337557a32">R_BSP_McuResetGetFlags</a> (void)</td></tr>
+<tr class="separator:gae985621fff060c8297e1e8f337557a32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae7525ea02709506d7660c1eb0138ef88"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gabc9c91a29849d4a6c1ef1fc10bf36124">bsp_chip_standby_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gae7525ea02709506d7660c1eb0138ef88">R_BSP_GetChipStandbyMode</a> (void)</td></tr>
+<tr class="separator:gae7525ea02709506d7660c1eb0138ef88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadfe3f3c7e28fb374063daef5f631835b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gadfe3f3c7e28fb374063daef5f631835b">R_BSP_McuResetClearFlags</a> (void)</td></tr>
+<tr class="separator:gadfe3f3c7e28fb374063daef5f631835b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad70e74d034d01a63354deefde52b4a20"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gad70e74d034d01a63354deefde52b4a20">R_BSP_McuSoftwareSystemReset</a> (void)</td></tr>
+<tr class="separator:gad70e74d034d01a63354deefde52b4a20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga037bdd4a8d1aa561b96886b2211cebc1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga037bdd4a8d1aa561b96886b2211cebc1">R_BSP_McuSoftwareApplicationReset</a> (void)</td></tr>
+<tr class="separator:ga037bdd4a8d1aa561b96886b2211cebc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga866e20d6b5328b28148b61eb57d9e30f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga866e20d6b5328b28148b61eb57d9e30f">R_BSP_ECMResetSourceConfig</a> (<a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga819f6f7f5943b59f9d52d139d6e0d3d9">bsp_reset_t</a> reset_src)</td></tr>
+<tr class="separator:ga866e20d6b5328b28148b61eb57d9e30f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This section provides MCU reset support. </p>
+<p>Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga3be80f0e7f4bd6dc69e80d800d2551dc"><td class="memItemLeft" align="right" valign="top"><a id="ga3be80f0e7f4bd6dc69e80d800d2551dc"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga3be80f0e7f4bd6dc69e80d800d2551dc">BSP_RESET_FLAG_MASK</a></td></tr>
+<tr class="memdesc:ga3be80f0e7f4bd6dc69e80d800d2551dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for all reset flags. <br /></td></tr>
+<tr class="separator:ga3be80f0e7f4bd6dc69e80d800d2551dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8deae4c7c3878751b87df0b5cd01af29"><td class="memItemLeft" align="right" valign="top"><a id="ga8deae4c7c3878751b87df0b5cd01af29"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga8deae4c7c3878751b87df0b5cd01af29">BSP_RESET_KEYCODE_DISABLE</a></td></tr>
+<tr class="memdesc:ga8deae4c7c3878751b87df0b5cd01af29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keycode to disable reset register protection. <br /></td></tr>
+<tr class="separator:ga8deae4c7c3878751b87df0b5cd01af29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga92a3feb38897df30e6fc5edfdb4cd909"><td class="memItemLeft" align="right" valign="top"><a id="ga92a3feb38897df30e6fc5edfdb4cd909"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga92a3feb38897df30e6fc5edfdb4cd909">BSP_RESET_KEYCODE_ENABLE</a></td></tr>
+<tr class="memdesc:ga92a3feb38897df30e6fc5edfdb4cd909"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keycode to enable reset register protection. <br /></td></tr>
+<tr class="separator:ga92a3feb38897df30e6fc5edfdb4cd909"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab527b1c9ed6ae25ba3dd9ec9d9a6cc8c"><td class="memItemLeft" align="right" valign="top"><a id="gab527b1c9ed6ae25ba3dd9ec9d9a6cc8c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gab527b1c9ed6ae25ba3dd9ec9d9a6cc8c">BSP_RESET_RESKCPROT0_RESET</a></td></tr>
+<tr class="memdesc:gab527b1c9ed6ae25ba3dd9ec9d9a6cc8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default reset value for RESKCPROT0. <br /></td></tr>
+<tr class="separator:gab527b1c9ed6ae25ba3dd9ec9d9a6cc8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa2319f0f4133d33cd88a1a7ffdcb1936"><td class="memItemLeft" align="right" valign="top"><a id="gaa2319f0f4133d33cd88a1a7ffdcb1936"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gaa2319f0f4133d33cd88a1a7ffdcb1936">BSP_RESET_ECM_RESET_SRC_SYS</a></td></tr>
+<tr class="memdesc:gaa2319f0f4133d33cd88a1a7ffdcb1936"><td class="mdescLeft">&#160;</td><td class="mdescRight">ECM reset source mapped to System Reset. <br /></td></tr>
+<tr class="separator:gaa2319f0f4133d33cd88a1a7ffdcb1936"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga857746d8d66fc0ff47fbea34da0582f9"><td class="memItemLeft" align="right" valign="top"><a id="ga857746d8d66fc0ff47fbea34da0582f9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga857746d8d66fc0ff47fbea34da0582f9">BSP_RESET_ECM_RESET_SRC_APP</a></td></tr>
+<tr class="memdesc:ga857746d8d66fc0ff47fbea34da0582f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">ECM reset source mapped to Application Reset. <br /></td></tr>
+<tr class="separator:ga857746d8d66fc0ff47fbea34da0582f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5b9276f2b4e5312d387f4831c387792d"><td class="memItemLeft" align="right" valign="top"><a id="ga5b9276f2b4e5312d387f4831c387792d"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga5b9276f2b4e5312d387f4831c387792d">BSP_RESET_SOFTWARE_RESET_TRIGGEG</a></td></tr>
+<tr class="memdesc:ga5b9276f2b4e5312d387f4831c387792d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trigger bit for software reset. <br /></td></tr>
+<tr class="separator:ga5b9276f2b4e5312d387f4831c387792d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad0d1a2645ce1a2568bcacf162dfbdc7b"><td class="memItemLeft" align="right" valign="top"><a id="gad0d1a2645ce1a2568bcacf162dfbdc7b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gad0d1a2645ce1a2568bcacf162dfbdc7b">BSP_RESET_HW_BIST_0_MASK</a></td></tr>
+<tr class="memdesc:gad0d1a2645ce1a2568bcacf162dfbdc7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for HW BIST 0. <br /></td></tr>
+<tr class="separator:gad0d1a2645ce1a2568bcacf162dfbdc7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga670e497864b1af4d680bdf53bb799db2"><td class="memItemLeft" align="right" valign="top"><a id="ga670e497864b1af4d680bdf53bb799db2"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga670e497864b1af4d680bdf53bb799db2">BSP_RESET_HW_BIST_1_MASK</a></td></tr>
+<tr class="memdesc:ga670e497864b1af4d680bdf53bb799db2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for HW BIST 1. <br /></td></tr>
+<tr class="separator:ga670e497864b1af4d680bdf53bb799db2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga64390b5bb7e570524a1949692f6fd1b2"><td class="memItemLeft" align="right" valign="top"><a id="ga64390b5bb7e570524a1949692f6fd1b2"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga64390b5bb7e570524a1949692f6fd1b2">BSP_RESET_HW_BIST_2_MASK</a></td></tr>
+<tr class="memdesc:ga64390b5bb7e570524a1949692f6fd1b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for HW BIST 2. <br /></td></tr>
+<tr class="separator:ga64390b5bb7e570524a1949692f6fd1b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad5d8ba73bb7b22e6382db8edf46d1fb9"><td class="memItemLeft" align="right" valign="top"><a id="gad5d8ba73bb7b22e6382db8edf46d1fb9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gad5d8ba73bb7b22e6382db8edf46d1fb9">BSP_OPBT3_VALUE</a></td></tr>
+<tr class="memdesc:gad5d8ba73bb7b22e6382db8edf46d1fb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to OPBT3 register value. <br /></td></tr>
+<tr class="separator:gad5d8ba73bb7b22e6382db8edf46d1fb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga27f672d4f1bba75156a4406f09df9376"><td class="memItemLeft" align="right" valign="top"><a id="ga27f672d4f1bba75156a4406f09df9376"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga27f672d4f1bba75156a4406f09df9376">BSP_OPBT3_BIT_15_MASK</a></td></tr>
+<tr class="memdesc:ga27f672d4f1bba75156a4406f09df9376"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for OPBT3 bit 15. <br /></td></tr>
+<tr class="separator:ga27f672d4f1bba75156a4406f09df9376"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaad7339186de655ef1d619d3291936b54"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gaad7339186de655ef1d619d3291936b54">BSP_RESET_MODULE_HELPER_MACRO</a>(reg,  module)</td></tr>
+<tr class="separator:gaad7339186de655ef1d619d3291936b54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga79eaaa5c362457bfd7d7061becf3f573"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga79eaaa5c362457bfd7d7061becf3f573">BSP_RESET_MODULE_ASSERT_REG</a>(module)</td></tr>
+<tr class="separator:ga79eaaa5c362457bfd7d7061becf3f573"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabbd907fe1cbd0b2be0e03de9b0331ae7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gabbd907fe1cbd0b2be0e03de9b0331ae7">BSP_RESET_MODULE_STATUS_REG</a>(module)</td></tr>
+<tr class="separator:gabbd907fe1cbd0b2be0e03de9b0331ae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7580a55253b66e1aa775ddeb615b3098"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga7580a55253b66e1aa775ddeb615b3098">BSP_RESET_MODULE_RESET_EXPAND</a>(module_expand,  bit_expand)</td></tr>
+<tr class="separator:ga7580a55253b66e1aa775ddeb615b3098"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae547e5e002912e4161a5cf7482851820"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gae547e5e002912e4161a5cf7482851820">BSP_RESET_MODULE_RESET_STATUS_EXPAND</a>(module_expand,  bit_expand)</td></tr>
+<tr class="separator:gae547e5e002912e4161a5cf7482851820"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae4a75476173ecfa7ac118782ccf9e03b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gae4a75476173ecfa7ac118782ccf9e03b">R_BSP_MODULE_RESET_FLAG</a>(module,  bit)</td></tr>
+<tr class="memdesc:gae4a75476173ecfa7ac118782ccf9e03b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Macro Function Module Reset Flag. This Macro Function reads module reset status flag of a specific module channel.  <a href="#gae4a75476173ecfa7ac118782ccf9e03b">More...</a><br /></td></tr>
+<tr class="separator:gae4a75476173ecfa7ac118782ccf9e03b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a58da7d234d76391525604f55753949"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga4a58da7d234d76391525604f55753949">R_BSP_MODULE_RESET</a>(module,  bit)</td></tr>
+<tr class="memdesc:ga4a58da7d234d76391525604f55753949"><td class="mdescLeft">&#160;</td><td class="mdescRight">Macro Function Module Reset. This Macro Function triggers module reset for a specific module channel.  <a href="#ga4a58da7d234d76391525604f55753949">More...</a><br /></td></tr>
+<tr class="separator:ga4a58da7d234d76391525604f55753949"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga819f6f7f5943b59f9d52d139d6e0d3d9"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gad0f0669bc1f43ef5dec4ba5e7b99d3bd">e_bsp_reset</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga819f6f7f5943b59f9d52d139d6e0d3d9">bsp_reset_t</a></td></tr>
+<tr class="separator:ga819f6f7f5943b59f9d52d139d6e0d3d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabc9c91a29849d4a6c1ef1fc10bf36124"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga4251071a9b60fa382e5c8ec8b5557267">e_bsp_chip_standby_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gabc9c91a29849d4a6c1ef1fc10bf36124">bsp_chip_standby_mode_t</a></td></tr>
+<tr class="separator:gabc9c91a29849d4a6c1ef1fc10bf36124"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gad0f0669bc1f43ef5dec4ba5e7b99d3bd"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gad0f0669bc1f43ef5dec4ba5e7b99d3bd">e_bsp_reset</a> </td></tr>
+<tr class="separator:gad0f0669bc1f43ef5dec4ba5e7b99d3bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4251071a9b60fa382e5c8ec8b5557267"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga4251071a9b60fa382e5c8ec8b5557267">e_bsp_chip_standby_mode</a> </td></tr>
+<tr class="separator:ga4251071a9b60fa382e5c8ec8b5557267"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="gaad7339186de655ef1d619d3291936b54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaad7339186de655ef1d619d3291936b54">&#9670;&nbsp;</a></span>BSP_RESET_MODULE_HELPER_MACRO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_RESET_MODULE_HELPER_MACRO</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">reg, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">module&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Helper: concatenate register prefix and module name </p>
+
+</div>
+</div>
+<a id="ga79eaaa5c362457bfd7d7061becf3f573"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga79eaaa5c362457bfd7d7061becf3f573">&#9670;&nbsp;</a></span>BSP_RESET_MODULE_ASSERT_REG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_RESET_MODULE_ASSERT_REG</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">module</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Assert reset register for module </p>
+
+</div>
+</div>
+<a id="gabbd907fe1cbd0b2be0e03de9b0331ae7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabbd907fe1cbd0b2be0e03de9b0331ae7">&#9670;&nbsp;</a></span>BSP_RESET_MODULE_STATUS_REG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_RESET_MODULE_STATUS_REG</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">module</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Status register for module reset </p>
+
+</div>
+</div>
+<a id="ga7580a55253b66e1aa775ddeb615b3098"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7580a55253b66e1aa775ddeb615b3098">&#9670;&nbsp;</a></span>BSP_RESET_MODULE_RESET_EXPAND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_RESET_MODULE_RESET_EXPAND</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">module_expand, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">bit_expand&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write reset bit for a module </p>
+
+</div>
+</div>
+<a id="gae547e5e002912e4161a5cf7482851820"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae547e5e002912e4161a5cf7482851820">&#9670;&nbsp;</a></span>BSP_RESET_MODULE_RESET_STATUS_EXPAND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_RESET_MODULE_RESET_STATUS_EXPAND</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">module_expand, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">bit_expand&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read reset status bit for a module </p>
+
+</div>
+</div>
+<a id="gae4a75476173ecfa7ac118782ccf9e03b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae4a75476173ecfa7ac118782ccf9e03b">&#9670;&nbsp;</a></span>R_BSP_MODULE_RESET_FLAG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define R_BSP_MODULE_RESET_FLAG</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">module, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">bit&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Macro Function Module Reset Flag. This Macro Function reads module reset status flag of a specific module channel. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">module</td><td>Specific module that need to be reset. (BSP_RESET_MODULE_ + {module_name}) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bit</td><td>Bits of register SWMRESS that need to be read. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4a58da7d234d76391525604f55753949"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a58da7d234d76391525604f55753949">&#9670;&nbsp;</a></span>R_BSP_MODULE_RESET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define R_BSP_MODULE_RESET</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">module, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">bit&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Macro Function Module Reset. This Macro Function triggers module reset for a specific module channel. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">module</td><td>Specific module that need to be reset. (BSP_RESET_MODULE_ + {module_name}) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bit</td><td>Bits of register SWMRESA that need to be written. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga819f6f7f5943b59f9d52d139d6e0d3d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga819f6f7f5943b59f9d52d139d6e0d3d9">&#9670;&nbsp;</a></span>bsp_reset_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gad0f0669bc1f43ef5dec4ba5e7b99d3bd">e_bsp_reset</a>  <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga819f6f7f5943b59f9d52d139d6e0d3d9">bsp_reset_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset flag information </p>
+
+</div>
+</div>
+<a id="gabc9c91a29849d4a6c1ef1fc10bf36124"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc9c91a29849d4a6c1ef1fc10bf36124">&#9670;&nbsp;</a></span>bsp_chip_standby_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga4251071a9b60fa382e5c8ec8b5557267">e_bsp_chip_standby_mode</a>  <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gabc9c91a29849d4a6c1ef1fc10bf36124">bsp_chip_standby_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset flag information </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gad0f0669bc1f43ef5dec4ba5e7b99d3bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad0f0669bc1f43ef5dec4ba5e7b99d3bd">&#9670;&nbsp;</a></span>e_bsp_reset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gad0f0669bc1f43ef5dec4ba5e7b99d3bd">e_bsp_reset</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset flag information </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda39326a1f9b92b7ebbe9b09c11a3cc7de"></a>BSP_RESET_POWER_ON&#160;</td><td class="fielddoc"><p>Power On Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda96190b33539f9e40e76ffc3d177b98f9"></a>BSP_RESET_EXTERNAL&#160;</td><td class="fielddoc"><p>External Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda9834bf6dd8f49fce44687bddddf8f6e4"></a>BSP_RESET_VMON&#160;</td><td class="fielddoc"><p>VMON Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda740bbcb737cf8a77830ff6335b735826"></a>BSP_RESET_ECM_SYSTEM&#160;</td><td class="fielddoc"><p>ECM System Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda045099a23dafcf51331928a8ff3928ce"></a>BSP_RESET_ECM_APPLICATION&#160;</td><td class="fielddoc"><p>ECM Application Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda6fb28ba71e5495177210c18734f99998"></a>BSP_RESET_WDT&#160;</td><td class="fielddoc"><p>WDTBA Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bdae67dc2f8bfb38fda1a6f87b506cd7a51"></a>BSP_RESET_SYSTEM&#160;</td><td class="fielddoc"><p>Software System Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda77af36fd5b4f09b0f61990341319570d"></a>BSP_RESET_ICUM_SYSTEM&#160;</td><td class="fielddoc"><p>ICUM Software System Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bdaefb9a731d95cb574c13d463aef145bdb"></a>BSP_RESET_APPLICATION&#160;</td><td class="fielddoc"><p>Software Application Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda9f4a3c509090b28662ed9395e84fdad4"></a>BSP_RESET_ICUM_APPLICATION&#160;</td><td class="fielddoc"><p>ICUM Software Application Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda75fd3d7db7e17b88c05589e29ac6cb54"></a>BSP_RESET_DEEPSTOP&#160;</td><td class="fielddoc"><p>DeepSTOP Reset Flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0f0669bc1f43ef5dec4ba5e7b99d3bda091c9369ff731a78e2d56a12968d173d"></a>BSP_RESET_NONE&#160;</td><td class="fielddoc"><p>Do not have reset. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4251071a9b60fa382e5c8ec8b5557267"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4251071a9b60fa382e5c8ec8b5557267">&#9670;&nbsp;</a></span>e_bsp_chip_standby_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga4251071a9b60fa382e5c8ec8b5557267">e_bsp_chip_standby_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset flag information </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga4251071a9b60fa382e5c8ec8b5557267abc6f2281a5c704c51465ac2bf71a67eb"></a>BSP_CHIP_STANDBY_MODE_HW_BIST_FLAG_CLEARED&#160;</td><td class="fielddoc"><p>The flag is cleared before reading the RESF register. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4251071a9b60fa382e5c8ec8b5557267a55fe73e810948e7ae8307406a2c744fa"></a>BSP_CHIP_STANDBY_MODE_RUN_MODE&#160;</td><td class="fielddoc"><p>RUN mode after Power On Reset and System Reset 1/2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4251071a9b60fa382e5c8ec8b5557267a1dc9925f055241bba0c70505dd374dac"></a>BSP_CHIP_STANDBY_MODE_RUN_MODE_AFTER_DEEP_STOP&#160;</td><td class="fielddoc"><p>RUN mode after DeepStop mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4251071a9b60fa382e5c8ec8b5557267acd3305b8c87b049be834ce79c50774a5"></a>BSP_CHIP_STANDBY_MODE_CYCLIC&#160;</td><td class="fielddoc"><p>CYCLIC mode after DeepStop mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4251071a9b60fa382e5c8ec8b5557267a7c36df04dc0339f4bf9dd124da1e16e5"></a>BSP_CHIP_STANDBY_MODE_HWBIST_SKIPPED&#160;</td><td class="fielddoc"><p>HW BIST skipped by OPBT3 bit 15. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gae985621fff060c8297e1e8f337557a32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae985621fff060c8297e1e8f337557a32">&#9670;&nbsp;</a></span>R_BSP_McuResetGetFlags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga819f6f7f5943b59f9d52d139d6e0d3d9">bsp_reset_t</a> R_BSP_McuResetGetFlags </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Retrieves the reset source flags from the reset status register.</p>
+<p>This function reads the RESF register to determine the source of the last reset.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">bsp_reset_t</td><td>The reset source flags. Possible values:<ul>
+<li>BSP_RESET_POWER_ON: Power-on reset.</li>
+<li>BSP_RESET_POWER_OFF_STANDBY: Power Off Standby Reset. (U2B24/U2B20 (SBMD=0), U2B10/U2B6 only)</li>
+<li>BSP_RESET_EXTERNAL: External reset.</li>
+<li>BSP_RESET_VMON: Voltage monitor reset.</li>
+<li>BSP_RESET_ECM_SYSTEM: ECM system reset.</li>
+<li>BSP_RESET_ECM_APPLICATION: ECM application reset.</li>
+<li>BSP_RESET_WDT: Watchdog timer reset.</li>
+<li>BSP_RESET_SYSTEM: Software system reset.</li>
+<li>BSP_RESET_ICUM_SYSTEM: ICUM Software system reset.</li>
+<li>BSP_RESET_APPLICATION: Software application reset.</li>
+<li>BSP_RESET_ICUM_APPLICATION: ICUM Software application reset.</li>
+<li>BSP_RESET_DEEPSTOP: DeepSTOP reset.</li>
+<li>BSP_RESET_NONE: No reset flags set.</li>
+</ul>
+</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Function declarations </p>
+
+</div>
+</div>
+<a id="gae7525ea02709506d7660c1eb0138ef88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae7525ea02709506d7660c1eb0138ef88">&#9670;&nbsp;</a></span>R_BSP_GetChipStandbyMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#gabc9c91a29849d4a6c1ef1fc10bf36124">bsp_chip_standby_mode_t</a> R_BSP_GetChipStandbyMode </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Retrieves the chip standby mode via HW BIST bit from the reset status register.</p>
+<p>This function reads the RESF register to determine the chip standby mode via HW BIST bit.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">bsp_chip_standby_mode_t</td><td>The chip standby mode. Possible values:<ul>
+<li>BSP_CHIP_STANDBY_MODE_RUN_MODE: RUN mode after Power On Reset and System Reset 1/2.</li>
+<li>BSP_CHIP_STANDBY_MODE_RUN_MODE_AFTER_DEEP_STOP: RUN mode after DeepStop mode</li>
+<li>BSP_CHIP_STANDBY_MODE_CYCLIC: CYCLIC mode after DeepStop mode.</li>
+<li>BSP_CHIP_STANDBY_MODE_HWBIST_SKIPPED: HW BIST skipped by OPBT3 bit 15.</li>
+<li>BSP_CHIP_STANDBY_MODE_HW_BIST_FLAG_CLEARED: The flag is cleared before reading the RESF register. </li>
+</ul>
+</td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadfe3f3c7e28fb374063daef5f631835b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadfe3f3c7e28fb374063daef5f631835b">&#9670;&nbsp;</a></span>R_BSP_McuResetClearFlags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_McuResetClearFlags </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function writes to the RESFC register to clear all reset flags</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">None</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad70e74d034d01a63354deefde52b4a20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad70e74d034d01a63354deefde52b4a20">&#9670;&nbsp;</a></span>R_BSP_McuSoftwareSystemReset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_McuSoftwareSystemReset </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function enables write access to protected registers, triggers a software system reset, and then disables write access.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">None</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga037bdd4a8d1aa561b96886b2211cebc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga037bdd4a8d1aa561b96886b2211cebc1">&#9670;&nbsp;</a></span>R_BSP_McuSoftwareApplicationReset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_McuSoftwareApplicationReset </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function enables write access to protected registers, triggers a software application reset, and then disables write access.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">None</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga866e20d6b5328b28148b61eb57d9e30f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga866e20d6b5328b28148b61eb57d9e30f">&#9670;&nbsp;</a></span>R_BSP_ECMResetSourceConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_BSP_ECMResetSourceConfig </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u___r_e_s_e_t.html#ga819f6f7f5943b59f9d52d139d6e0d3d9">bsp_reset_t</a>&#160;</td>
+          <td class="paramname"><em>reset_src</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This function choose reset source for ECM. It can be either System Reset 2 or Application Reset. Other input will return FSP_ERR_UNSUPPORTED.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">reset_src</td><td>Reset source for ECM reset</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Reset source for ECM was set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupport reset source. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

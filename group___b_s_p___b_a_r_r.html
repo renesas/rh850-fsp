@@ -1,0 +1,807 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP Barrier-Synchronization</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___b_a_r_r.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP Barrier-Synchronization<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga4d996d212360be01144aac8c920d1d91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga4d996d212360be01144aac8c920d1d91">R_BSP_BarrChannelInit</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel)</td></tr>
+<tr class="memdesc:ga4d996d212360be01144aac8c920d1d91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Init a channel for synchronization process.  <a href="#ga4d996d212360be01144aac8c920d1d91">More...</a><br /></td></tr>
+<tr class="separator:ga4d996d212360be01144aac8c920d1d91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad8a2cca32a0bb6131ee188aee1424271"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gad8a2cca32a0bb6131ee188aee1424271">R_BSP_BarrChannelEnableSet</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel, uint32_t pe_bitmask)</td></tr>
+<tr class="memdesc:gad8a2cca32a0bb6131ee188aee1424271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable cores (PEs) to join the synchronization process on the specified channel.  <a href="#gad8a2cca32a0bb6131ee188aee1424271">More...</a><br /></td></tr>
+<tr class="separator:gad8a2cca32a0bb6131ee188aee1424271"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3ef55cc93a7673ef0c9e9519fa6d042f"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga3ef55cc93a7673ef0c9e9519fa6d042f">R_BSP_BarrChannelEnableGet</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel)</td></tr>
+<tr class="memdesc:ga3ef55cc93a7673ef0c9e9519fa6d042f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return all CPUs participating in barrier synchronization on the specified channel.  <a href="#ga3ef55cc93a7673ef0c9e9519fa6d042f">More...</a><br /></td></tr>
+<tr class="separator:ga3ef55cc93a7673ef0c9e9519fa6d042f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa3af0deb06d27728bdde5589a5be5928"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gaa3af0deb06d27728bdde5589a5be5928">R_BSP_BarrChannelStatusSet</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel, uint8_t peid, uint8_t status)</td></tr>
+<tr class="memdesc:gaa3af0deb06d27728bdde5589a5be5928"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the status of a specified core (PE).  <a href="#gaa3af0deb06d27728bdde5589a5be5928">More...</a><br /></td></tr>
+<tr class="separator:gaa3af0deb06d27728bdde5589a5be5928"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac383f03954f99590ab28a1e894d55ccc"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gac383f03954f99590ab28a1e894d55ccc">R_BSP_BarrChannelStatusGet</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel, uint8_t peid)</td></tr>
+<tr class="memdesc:gac383f03954f99590ab28a1e894d55ccc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current status of a specified core (PE).  <a href="#gac383f03954f99590ab28a1e894d55ccc">More...</a><br /></td></tr>
+<tr class="separator:gac383f03954f99590ab28a1e894d55ccc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf4759b8d90eb006910dd1091625b4a70"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf4759b8d90eb006910dd1091625b4a70">R_BSP_BarrChannelStatusClear</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel, uint8_t peid)</td></tr>
+<tr class="memdesc:gaf4759b8d90eb006910dd1091625b4a70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the status of a specified core (PE).  <a href="#gaf4759b8d90eb006910dd1091625b4a70">More...</a><br /></td></tr>
+<tr class="separator:gaf4759b8d90eb006910dd1091625b4a70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a840acef02e44ccac12e2cdc9efc0b3"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga4a840acef02e44ccac12e2cdc9efc0b3">R_BSP_GetCoreID</a> (void)</td></tr>
+<tr class="memdesc:ga4a840acef02e44ccac12e2cdc9efc0b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current core (PE) ID.  <a href="#ga4a840acef02e44ccac12e2cdc9efc0b3">More...</a><br /></td></tr>
+<tr class="separator:ga4a840acef02e44ccac12e2cdc9efc0b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1e123bede002491e5bac76bd17f9ad10"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga1e123bede002491e5bac76bd17f9ad10">R_BSP_PESyncCheck</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel)</td></tr>
+<tr class="memdesc:ga1e123bede002491e5bac76bd17f9ad10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check synchronization status of all PEs on the given Barrier Synchronization channel.  <a href="#ga1e123bede002491e5bac76bd17f9ad10">More...</a><br /></td></tr>
+<tr class="separator:ga1e123bede002491e5bac76bd17f9ad10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga65bf58ffd38a1b228b9166ce850bb3ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga65bf58ffd38a1b228b9166ce850bb3ca">R_BSP_PESyncEnable</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel, uint32_t pe_bitmask)</td></tr>
+<tr class="memdesc:ga65bf58ffd38a1b228b9166ce850bb3ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable a PE to join the synchronization process.  <a href="#ga65bf58ffd38a1b228b9166ce850bb3ca">More...</a><br /></td></tr>
+<tr class="separator:ga65bf58ffd38a1b228b9166ce850bb3ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga606014c70256cea77abfc05f2e82b413"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga606014c70256cea77abfc05f2e82b413">R_BSP_PESyncComplete</a> (<a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a> channel, uint8_t peid)</td></tr>
+<tr class="memdesc:ga606014c70256cea77abfc05f2e82b413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if all specified PEs have completed synchronization.  <a href="#ga606014c70256cea77abfc05f2e82b413">More...</a><br /></td></tr>
+<tr class="separator:ga606014c70256cea77abfc05f2e82b413"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This section provides barrier and synchronization support. </p>
+<p>Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga9a8e1a5487ad10b379748e2c03bc753d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga9a8e1a5487ad10b379748e2c03bc753d">BSP_BARRIER_SYNCHRONIZATION_INITIALIZE</a></td></tr>
+<tr class="memdesc:ga9a8e1a5487ad10b379748e2c03bc753d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barrier initialize value.  <a href="#ga9a8e1a5487ad10b379748e2c03bc753d">More...</a><br /></td></tr>
+<tr class="separator:ga9a8e1a5487ad10b379748e2c03bc753d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga17f0784dc224432ad225d39e1d146549"><td class="memItemLeft" align="right" valign="top"><a id="ga17f0784dc224432ad225d39e1d146549"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga17f0784dc224432ad225d39e1d146549">BSP_BARRIER_SYNCHRONIZATION_COMPLETION</a></td></tr>
+<tr class="memdesc:ga17f0784dc224432ad225d39e1d146549"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barrier completion value. <br /></td></tr>
+<tr class="separator:ga17f0784dc224432ad225d39e1d146549"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5a341390ecac9a0b6d132da52333842c"><td class="memItemLeft" align="right" valign="top"><a id="ga5a341390ecac9a0b6d132da52333842c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga5a341390ecac9a0b6d132da52333842c">BSP_BARRIER_SYNCHRONIZATION_CLEAR</a></td></tr>
+<tr class="memdesc:ga5a341390ecac9a0b6d132da52333842c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barrier clear value. <br /></td></tr>
+<tr class="separator:ga5a341390ecac9a0b6d132da52333842c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga59944cd2c19148bc6a3e4efa8cb98681"><td class="memItemLeft" align="right" valign="top"><a id="ga59944cd2c19148bc6a3e4efa8cb98681"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga59944cd2c19148bc6a3e4efa8cb98681">BSP_BARRIER_NOT_ENABLE_PE</a></td></tr>
+<tr class="memdesc:ga59944cd2c19148bc6a3e4efa8cb98681"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barrier not enabled for PE. <br /></td></tr>
+<tr class="separator:ga59944cd2c19148bc6a3e4efa8cb98681"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaf28eccda57a2c9b5658526a9bf0accb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gaaf28eccda57a2c9b5658526a9bf0accb">R_BARR_BASE</a></td></tr>
+<tr class="memdesc:gaaf28eccda57a2c9b5658526a9bf0accb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base address of barrier registers.  <a href="#gaaf28eccda57a2c9b5658526a9bf0accb">More...</a><br /></td></tr>
+<tr class="separator:gaaf28eccda57a2c9b5658526a9bf0accb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafa608f9c1ef9c2a9c7aa9ee0a1e6e770"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gafa608f9c1ef9c2a9c7aa9ee0a1e6e770">BSP_REG_BRnINIT</a>(n)</td></tr>
+<tr class="memdesc:gafa608f9c1ef9c2a9c7aa9ee0a1e6e770"><td class="mdescLeft">&#160;</td><td class="mdescRight">BRnINIT register for channel n.  <a href="#gafa608f9c1ef9c2a9c7aa9ee0a1e6e770">More...</a><br /></td></tr>
+<tr class="separator:gafa608f9c1ef9c2a9c7aa9ee0a1e6e770"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0745b1dc7eb2a2ca1d9c35b12c5a9a88"><td class="memItemLeft" align="right" valign="top"><a id="ga0745b1dc7eb2a2ca1d9c35b12c5a9a88"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga0745b1dc7eb2a2ca1d9c35b12c5a9a88">BSP_REG_BRnEN</a>(n)</td></tr>
+<tr class="memdesc:ga0745b1dc7eb2a2ca1d9c35b12c5a9a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">BRnEN register for channel n. <br /></td></tr>
+<tr class="separator:ga0745b1dc7eb2a2ca1d9c35b12c5a9a88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab7e40a350194630b413f8631831cc476"><td class="memItemLeft" align="right" valign="top"><a id="gab7e40a350194630b413f8631831cc476"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gab7e40a350194630b413f8631831cc476">BSP_REG_BRnCHKS</a>(n)</td></tr>
+<tr class="memdesc:gab7e40a350194630b413f8631831cc476"><td class="mdescLeft">&#160;</td><td class="mdescRight">BRnCHKS register for channel n. <br /></td></tr>
+<tr class="separator:gab7e40a350194630b413f8631831cc476"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac8f8f18b5de712cf3f8f8d8a69a17cd3"><td class="memItemLeft" align="right" valign="top"><a id="gac8f8f18b5de712cf3f8f8d8a69a17cd3"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gac8f8f18b5de712cf3f8f8d8a69a17cd3">BSP_REG_BRnSYNCS</a>(n)</td></tr>
+<tr class="memdesc:gac8f8f18b5de712cf3f8f8d8a69a17cd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">BRnSYNCS register for channel n. <br /></td></tr>
+<tr class="separator:gac8f8f18b5de712cf3f8f8d8a69a17cd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2cc446959c55ca93a98fdcb9d13af885"><td class="memItemLeft" align="right" valign="top"><a id="ga2cc446959c55ca93a98fdcb9d13af885"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga2cc446959c55ca93a98fdcb9d13af885">BSP_REG_BRnCHKm</a>(n,  m)</td></tr>
+<tr class="memdesc:ga2cc446959c55ca93a98fdcb9d13af885"><td class="mdescLeft">&#160;</td><td class="mdescRight">BRnCHKm register for channel n and PE m. <br /></td></tr>
+<tr class="separator:ga2cc446959c55ca93a98fdcb9d13af885"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0a4c7769bd0f6f7f02c07c2c91ca69fd"><td class="memItemLeft" align="right" valign="top"><a id="ga0a4c7769bd0f6f7f02c07c2c91ca69fd"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#ga0a4c7769bd0f6f7f02c07c2c91ca69fd">BSP_REG_BRnSYNCm</a>(n,  m)</td></tr>
+<tr class="memdesc:ga0a4c7769bd0f6f7f02c07c2c91ca69fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">BRnSYNCm register for channel n and PE m. <br /></td></tr>
+<tr class="separator:ga0a4c7769bd0f6f7f02c07c2c91ca69fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaf1b49509420eb30c633c5b591474b18e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___b_s_p___b_a_r_r.html#gaff399014993e35278fca6aa2d02b46d9">e_bsp_barrier_sync_channel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a></td></tr>
+<tr class="separator:gaf1b49509420eb30c633c5b591474b18e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaff399014993e35278fca6aa2d02b46d9"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___b_a_r_r.html#gaff399014993e35278fca6aa2d02b46d9">e_bsp_barrier_sync_channel</a> </td></tr>
+<tr class="separator:gaff399014993e35278fca6aa2d02b46d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ga9a8e1a5487ad10b379748e2c03bc753d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9a8e1a5487ad10b379748e2c03bc753d">&#9670;&nbsp;</a></span>BSP_BARRIER_SYNCHRONIZATION_INITIALIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_BARRIER_SYNCHRONIZATION_INITIALIZE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Barrier initialize value. </p>
+<p>Barrier Synchronization control values </p>
+
+</div>
+</div>
+<a id="gaaf28eccda57a2c9b5658526a9bf0accb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaf28eccda57a2c9b5658526a9bf0accb">&#9670;&nbsp;</a></span>R_BARR_BASE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define R_BARR_BASE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Base address of barrier registers. </p>
+<p>Barrier register base address </p>
+
+</div>
+</div>
+<a id="gafa608f9c1ef9c2a9c7aa9ee0a1e6e770"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa608f9c1ef9c2a9c7aa9ee0a1e6e770">&#9670;&nbsp;</a></span>BSP_REG_BRnINIT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_REG_BRnINIT</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">n</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>BRnINIT register for channel n. </p>
+<p>Barrier register access macros </p>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gaf1b49509420eb30c633c5b591474b18e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf1b49509420eb30c633c5b591474b18e">&#9670;&nbsp;</a></span>bsp_barrier_sync_channel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___b_s_p___b_a_r_r.html#gaff399014993e35278fca6aa2d02b46d9">e_bsp_barrier_sync_channel</a>  <a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Barrier Synchronization channel </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaff399014993e35278fca6aa2d02b46d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaff399014993e35278fca6aa2d02b46d9">&#9670;&nbsp;</a></span>e_bsp_barrier_sync_channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___b_s_p___b_a_r_r.html#gaff399014993e35278fca6aa2d02b46d9">e_bsp_barrier_sync_channel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Barrier Synchronization channel </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a89ecfc5c288ef6385709e5d84f8f67c2"></a>BSP_BARRIER_SYNC_CHANNEL_0&#160;</td><td class="fielddoc"><p>Barrier sync channel 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a12b9fee6f6486b20bd1e83c851ac04b7"></a>BSP_BARRIER_SYNC_CHANNEL_1&#160;</td><td class="fielddoc"><p>Barrier sync channel 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9ac0d8a71a1b17a7d3e7013428fc91ae25"></a>BSP_BARRIER_SYNC_CHANNEL_2&#160;</td><td class="fielddoc"><p>Barrier sync channel 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a8afda1fa8b851cd79f53c8a7be0df3a8"></a>BSP_BARRIER_SYNC_CHANNEL_3&#160;</td><td class="fielddoc"><p>Barrier sync channel 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a9adc415ae240240cfb87636aead59b01"></a>BSP_BARRIER_SYNC_CHANNEL_4&#160;</td><td class="fielddoc"><p>Barrier sync channel 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9ae11b6b13971835ffb4d3b8be19ecdc6a"></a>BSP_BARRIER_SYNC_CHANNEL_5&#160;</td><td class="fielddoc"><p>Barrier sync channel 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a267bb36d7bf2e69ba9019fb1abf03199"></a>BSP_BARRIER_SYNC_CHANNEL_6&#160;</td><td class="fielddoc"><p>Barrier sync channel 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a94fe250adf1049f239a54f9e10fe403a"></a>BSP_BARRIER_SYNC_CHANNEL_7&#160;</td><td class="fielddoc"><p>Barrier sync channel 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9afd745a979472d32b48da2a3620bce29e"></a>BSP_BARRIER_SYNC_CHANNEL_8&#160;</td><td class="fielddoc"><p>Barrier sync channel 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9aa37c48893c9d739b55072d08d987736f"></a>BSP_BARRIER_SYNC_CHANNEL_9&#160;</td><td class="fielddoc"><p>Barrier sync channel 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a94dd6d6e8750e0d798f938d3042ce8df"></a>BSP_BARRIER_SYNC_CHANNEL_10&#160;</td><td class="fielddoc"><p>Barrier sync channel 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a1fce3ea6c9889b2050383576a3e1ae5f"></a>BSP_BARRIER_SYNC_CHANNEL_11&#160;</td><td class="fielddoc"><p>Barrier sync channel 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a90be6ea66b1b192360a852c1657b6d9f"></a>BSP_BARRIER_SYNC_CHANNEL_12&#160;</td><td class="fielddoc"><p>Barrier sync channel 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9aa24213c9e1c0292bd7c14e693760208e"></a>BSP_BARRIER_SYNC_CHANNEL_13&#160;</td><td class="fielddoc"><p>Barrier sync channel 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9ad766f1eb37fc927106d0be4d405d0a5c"></a>BSP_BARRIER_SYNC_CHANNEL_14&#160;</td><td class="fielddoc"><p>Barrier sync channel 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff399014993e35278fca6aa2d02b46d9a9ef4871c62c381e672e673031c1cf599"></a>BSP_BARRIER_SYNC_CHANNEL_15&#160;</td><td class="fielddoc"><p>Barrier sync channel 15. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga4d996d212360be01144aac8c920d1d91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d996d212360be01144aac8c920d1d91">&#9670;&nbsp;</a></span>R_BSP_BarrChannelInit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_BarrChannelInit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Init a channel for synchronization process. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad8a2cca32a0bb6131ee188aee1424271"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad8a2cca32a0bb6131ee188aee1424271">&#9670;&nbsp;</a></span>R_BSP_BarrChannelEnableSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_BarrChannelEnableSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>pe_bitmask</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable cores (PEs) to join the synchronization process on the specified channel. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+    <tr><td class="paramname">pe_bitmask</td><td>Bitmask of PEs. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3ef55cc93a7673ef0c9e9519fa6d042f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3ef55cc93a7673ef0c9e9519fa6d042f">&#9670;&nbsp;</a></span>R_BSP_BarrChannelEnableGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t R_BSP_BarrChannelEnableGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return all CPUs participating in barrier synchronization on the specified channel. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Channels participating in barrier synchronization </dd></dl>
+
+</div>
+</div>
+<a id="gaa3af0deb06d27728bdde5589a5be5928"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa3af0deb06d27728bdde5589a5be5928">&#9670;&nbsp;</a></span>R_BSP_BarrChannelStatusSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_BarrChannelStatusSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>peid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the status of a specified core (PE). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+    <tr><td class="paramname">peid</td><td>Processing Element ID (0-n). </td></tr>
+    <tr><td class="paramname">status</td><td>Status to be set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac383f03954f99590ab28a1e894d55ccc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac383f03954f99590ab28a1e894d55ccc">&#9670;&nbsp;</a></span>R_BSP_BarrChannelStatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t R_BSP_BarrChannelStatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>peid</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the current status of a specified core (PE). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+    <tr><td class="paramname">peid</td><td>Processing Element ID (0-n).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Status of specified Barrier Synchronization channel </dd></dl>
+
+</div>
+</div>
+<a id="gaf4759b8d90eb006910dd1091625b4a70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4759b8d90eb006910dd1091625b4a70">&#9670;&nbsp;</a></span>R_BSP_BarrChannelStatusClear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_BarrChannelStatusClear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>peid</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clear the status of a specified core (PE). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+    <tr><td class="paramname">peid</td><td>Processing Element ID (0-n). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4a840acef02e44ccac12e2cdc9efc0b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a840acef02e44ccac12e2cdc9efc0b3">&#9670;&nbsp;</a></span>R_BSP_GetCoreID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t R_BSP_GetCoreID </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the current core (PE) ID. </p>
+<p>Returns the ID of the core executing this function.</p>
+<dl class="section return"><dt>Returns</dt><dd>Core ID (0-n). </dd></dl>
+
+</div>
+</div>
+<a id="ga1e123bede002491e5bac76bd17f9ad10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e123bede002491e5bac76bd17f9ad10">&#9670;&nbsp;</a></span>R_BSP_PESyncCheck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_PESyncCheck </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check synchronization status of all PEs on the given Barrier Synchronization channel. </p>
+<p>Used by a PE to verify if other cores have completed sync.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga65bf58ffd38a1b228b9166ce850bb3ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga65bf58ffd38a1b228b9166ce850bb3ca">&#9670;&nbsp;</a></span>R_BSP_PESyncEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_PESyncEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>pe_bitmask</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable a PE to join the synchronization process. </p>
+<p>Sets the bit corresponding to the PE ID to signal readiness.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+    <tr><td class="paramname">pe_bitmask</td><td>Bitmask of PEs. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga606014c70256cea77abfc05f2e82b413"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga606014c70256cea77abfc05f2e82b413">&#9670;&nbsp;</a></span>R_BSP_PESyncComplete()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_PESyncComplete </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___b_a_r_r.html#gaf1b49509420eb30c633c5b591474b18e">bsp_barrier_sync_channel_t</a>&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>peid</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if all specified PEs have completed synchronization. </p>
+<p>Compares current sync status with the expected PE bitmask.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>Barrier Synchronization channel. </td></tr>
+    <tr><td class="paramname">peid</td><td>Processing Element ID (0-n). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

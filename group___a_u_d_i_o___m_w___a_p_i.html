@@ -1,0 +1,861 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Audio Middleware Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___a_u_d_i_o___m_w___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Audio Middleware Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___a_u_d_i_o___i_n_t_e_r_f_a_c_e_s.html">Audio</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for audio functions. </p>
+<h1><a class="anchor" id="AUDIO_API_SUMMARY"></a>
+Summary</h1>
+<p>The Audio interface provides APIs to configure, control, and monitor audio functions. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__audio__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__status">st_audio_status</a></td></tr>
+<tr class="separator:structst__audio__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__audio__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__callback__args">st_audio_callback_args</a></td></tr>
+<tr class="separator:structst__audio__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__audio__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__cfg">st_audio_cfg</a></td></tr>
+<tr class="separator:structst__audio__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__audio__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__api">st_audio_api</a></td></tr>
+<tr class="separator:structst__audio__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__audio__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__instance">st_audio_instance</a></td></tr>
+<tr class="separator:structst__audio__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gafca0f0e8959ac61e834e9ade83a4f11d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga30bc759a3a252a47f57bc8d2dbb8fad5">e_audio_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gafca0f0e8959ac61e834e9ade83a4f11d">audio_event_t</a></td></tr>
+<tr class="separator:gafca0f0e8959ac61e834e9ade83a4f11d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga154c1a13452a2aa12ec00dcaf4eee7d2"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga146659d8eb569b255e76faf9fdd22270">e_audio_mute</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga154c1a13452a2aa12ec00dcaf4eee7d2">audio_mute_t</a></td></tr>
+<tr class="separator:ga154c1a13452a2aa12ec00dcaf4eee7d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa6d58299c332a75fb586dd26f699cf7e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga6ef9d1508e6b4aba83b2222dd47a83b0">e_audio_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gaa6d58299c332a75fb586dd26f699cf7e">audio_mode_t</a></td></tr>
+<tr class="separator:gaa6d58299c332a75fb586dd26f699cf7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3e61f90730492bbc7f821f7df7b4487d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__status">st_audio_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga3e61f90730492bbc7f821f7df7b4487d">audio_status_t</a></td></tr>
+<tr class="separator:ga3e61f90730492bbc7f821f7df7b4487d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga73adea9d83d1515c9d84465a8172397a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__callback__args">st_audio_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a></td></tr>
+<tr class="separator:ga73adea9d83d1515c9d84465a8172397a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae0ac53e838cbcf6890b355671dd5a2bf"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a></td></tr>
+<tr class="separator:gae0ac53e838cbcf6890b355671dd5a2bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga22cada99872f9afe1ac971f4a2b876ac"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__cfg">st_audio_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga22cada99872f9afe1ac971f4a2b876ac">audio_cfg_t</a></td></tr>
+<tr class="separator:ga22cada99872f9afe1ac971f4a2b876ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2a443b6393b6440b25617c921ec3b4d4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__api">st_audio_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga2a443b6393b6440b25617c921ec3b4d4">audio_api_t</a></td></tr>
+<tr class="separator:ga2a443b6393b6440b25617c921ec3b4d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga07fa2e2088dfb5bb41e09b09e4466bfa"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__instance">st_audio_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga07fa2e2088dfb5bb41e09b09e4466bfa">audio_instance_t</a></td></tr>
+<tr class="separator:ga07fa2e2088dfb5bb41e09b09e4466bfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga30bc759a3a252a47f57bc8d2dbb8fad5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga30bc759a3a252a47f57bc8d2dbb8fad5">e_audio_event</a> </td></tr>
+<tr class="separator:ga30bc759a3a252a47f57bc8d2dbb8fad5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga146659d8eb569b255e76faf9fdd22270"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga146659d8eb569b255e76faf9fdd22270">e_audio_mute</a> </td></tr>
+<tr class="separator:ga146659d8eb569b255e76faf9fdd22270"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6ef9d1508e6b4aba83b2222dd47a83b0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga6ef9d1508e6b4aba83b2222dd47a83b0">e_audio_mode</a> </td></tr>
+<tr class="separator:ga6ef9d1508e6b4aba83b2222dd47a83b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__audio__status" id="structst__audio__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__audio__status">&#9670;&nbsp;</a></span>st_audio_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_audio_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Current audio status. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a3e811c43c978407ee83eef11d5ba4622"></a><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gaa6d58299c332a75fb586dd26f699cf7e">audio_mode_t</a></td>
+<td class="fieldname">
+mode</td>
+<td class="fielddoc">
+Current audio operating mode. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__audio__callback__args" id="structst__audio__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__audio__callback__args">&#9670;&nbsp;</a></span>st_audio_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_audio_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Callback function parameter data </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a3b8c5e4f346b261e502dc7df2b59c02f"></a><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gafca0f0e8959ac61e834e9ade83a4f11d">audio_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+The event can be used to identify what caused the callback. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7baace6a6eccd3ff56cb9dd64f9d0298"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+<p>Placeholder for user data. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__audio__cfg" id="structst__audio__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__audio__cfg">&#9670;&nbsp;</a></span>st_audio_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_audio_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>User configuration structure, used in open function </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a5f2b7b9de40e1458a29c9b2f4cf0a43d"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a5f2b7b9de40e1458a29c9b2f4cf0a43d">p_callback</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a> *p_args)</td></tr>
+<tr class="separator:a5f2b7b9de40e1458a29c9b2f4cf0a43d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae60d14b7baea1f248969a63a84b96546"><td class="memItemLeft" align="right" valign="top"><a id="ae60d14b7baea1f248969a63a84b96546"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ae60d14b7baea1f248969a63a84b96546">p_context</a></td></tr>
+<tr class="memdesc:ae60d14b7baea1f248969a63a84b96546"><td class="mdescLeft">&#160;</td><td class="mdescRight">Placeholder for user data. <br /></td></tr>
+<tr class="separator:ae60d14b7baea1f248969a63a84b96546"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e1102106b03b89107a7c792a87310fb"><td class="memItemLeft" align="right" valign="top"><a id="a6e1102106b03b89107a7c792a87310fb"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a6e1102106b03b89107a7c792a87310fb">p_extend</a></td></tr>
+<tr class="memdesc:a6e1102106b03b89107a7c792a87310fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extension parameter for hardware specific settings. <br /></td></tr>
+<tr class="separator:a6e1102106b03b89107a7c792a87310fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a5f2b7b9de40e1458a29c9b2f4cf0a43d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f2b7b9de40e1458a29c9b2f4cf0a43d">&#9670;&nbsp;</a></span>p_callback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(*  st_audio_cfg::p_callback) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a> *p_args)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback function invoked for audio events. Set to NULL if no completion notification is required. </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__audio__api" id="structst__audio__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__audio__api">&#9670;&nbsp;</a></span>st_audio_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_audio_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Audio functions implemented by the Audio drivers will follow this API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a81a856f8718c04fdf0312c24b2410cd6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a81a856f8718c04fdf0312c24b2410cd6">open</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga22cada99872f9afe1ac971f4a2b876ac">audio_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a81a856f8718c04fdf0312c24b2410cd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a769f8acb0ae8b17c5b0cd07814dc419f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a769f8acb0ae8b17c5b0cd07814dc419f">playback</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, void const *const p_buffer, uint32_t length)</td></tr>
+<tr class="separator:a769f8acb0ae8b17c5b0cd07814dc419f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69c79d6581074b25b544402406063a71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a69c79d6581074b25b544402406063a71">stop</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a69c79d6581074b25b544402406063a71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b916f09e65237d8f8bdb91fe07a6275"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a3b916f09e65237d8f8bdb91fe07a6275">record</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, void *const p_buffer, uint32_t length)</td></tr>
+<tr class="separator:a3b916f09e65237d8f8bdb91fe07a6275"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a270dba8c3411bc2ae3fbab1ceecc55e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a270dba8c3411bc2ae3fbab1ceecc55e7">statusGet</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga3e61f90730492bbc7f821f7df7b4487d">audio_status_t</a> *const p_status)</td></tr>
+<tr class="separator:a270dba8c3411bc2ae3fbab1ceecc55e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abab76fcb88a99e9af7fdf9ff18a298e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#abab76fcb88a99e9af7fdf9ff18a298e7">mute</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga154c1a13452a2aa12ec00dcaf4eee7d2">audio_mute_t</a> const mute_enable)</td></tr>
+<tr class="separator:abab76fcb88a99e9af7fdf9ff18a298e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f0dce0babffd0b95391fdb9c6db4f59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a1f0dce0babffd0b95391fdb9c6db4f59">close</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a1f0dce0babffd0b95391fdb9c6db4f59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea1e59de15130ae30c521acb14706b23"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#aea1e59de15130ae30c521acb14706b23">callbackSet</a> )(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a> *), void *const p_context, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:aea1e59de15130ae30c521acb14706b23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a81a856f8718c04fdf0312c24b2410cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81a856f8718c04fdf0312c24b2410cd6">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::open) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga22cada99872f9afe1ac971f4a2b876ac">audio_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initial configuration.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. Must be declared by user. Elements set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. All elements of this structure must be set by user. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a769f8acb0ae8b17c5b0cd07814dc419f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a769f8acb0ae8b17c5b0cd07814dc419f">&#9670;&nbsp;</a></span>playback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::playback) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, void const *const p_buffer, uint32_t length)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Playback Audio Data.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a81a856f8718c04fdf0312c24b2410cd6">audio_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_buffer</td><td>Pointer to the audio buffer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>Number of bytes in the buffer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a69c79d6581074b25b544402406063a71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69c79d6581074b25b544402406063a71">&#9670;&nbsp;</a></span>stop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::stop) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stop Audio Data.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a81a856f8718c04fdf0312c24b2410cd6">audio_api_t::open</a> call for this instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3b916f09e65237d8f8bdb91fe07a6275"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b916f09e65237d8f8bdb91fe07a6275">&#9670;&nbsp;</a></span>record</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::record) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, void *const p_buffer, uint32_t length)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Record Audio Data.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a81a856f8718c04fdf0312c24b2410cd6">audio_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_buffer</td><td>Pointer to the audio buffer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>Number of bytes in the buffer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a270dba8c3411bc2ae3fbab1ceecc55e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a270dba8c3411bc2ae3fbab1ceecc55e7">&#9670;&nbsp;</a></span>statusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::statusGet) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga3e61f90730492bbc7f821f7df7b4487d">audio_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get output status of Audio.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a81a856f8718c04fdf0312c24b2410cd6">audio_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Current status of this audio. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abab76fcb88a99e9af7fdf9ff18a298e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abab76fcb88a99e9af7fdf9ff18a298e7">&#9670;&nbsp;</a></span>mute</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::mute) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga154c1a13452a2aa12ec00dcaf4eee7d2">audio_mute_t</a> const mute_enable)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable or disable mute.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a81a856f8718c04fdf0312c24b2410cd6">audio_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mute_enable</td><td>Whether to enable or disable mute. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1f0dce0babffd0b95391fdb9c6db4f59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f0dce0babffd0b95391fdb9c6db4f59">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::close) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Allows middleware to be reconfigured and may reduce power consumption.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#a81a856f8718c04fdf0312c24b2410cd6">audio_api_t::open</a> call for this instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aea1e59de15130ae30c521acb14706b23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea1e59de15130ae30c521acb14706b23">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_audio_api::callbackSet) (<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a> *), void *const p_context, <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a> *const p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the audio control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_working_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__audio__instance" id="structst__audio__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__audio__instance">&#9670;&nbsp;</a></span>st_audio_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_audio_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a73067690c4bd422f91cf3233ef07b84d"></a><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a09103edd69f8313a04456250ab3d675b"></a><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga22cada99872f9afe1ac971f4a2b876ac">audio_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa476516c3d060fa4c20d4dfb41b0b581"></a><a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga2a443b6393b6440b25617c921ec3b4d4">audio_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gafca0f0e8959ac61e834e9ade83a4f11d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafca0f0e8959ac61e834e9ade83a4f11d">&#9670;&nbsp;</a></span>audio_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga30bc759a3a252a47f57bc8d2dbb8fad5">e_audio_event</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gafca0f0e8959ac61e834e9ade83a4f11d">audio_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+
+</div>
+</div>
+<a id="ga154c1a13452a2aa12ec00dcaf4eee7d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga154c1a13452a2aa12ec00dcaf4eee7d2">&#9670;&nbsp;</a></span>audio_mute_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga146659d8eb569b255e76faf9fdd22270">e_audio_mute</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga154c1a13452a2aa12ec00dcaf4eee7d2">audio_mute_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mute audio samples. </p>
+
+</div>
+</div>
+<a id="gaa6d58299c332a75fb586dd26f699cf7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa6d58299c332a75fb586dd26f699cf7e">&#9670;&nbsp;</a></span>audio_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga6ef9d1508e6b4aba83b2222dd47a83b0">e_audio_mode</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gaa6d58299c332a75fb586dd26f699cf7e">audio_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Audio operating modes </p>
+
+</div>
+</div>
+<a id="ga3e61f90730492bbc7f821f7df7b4487d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3e61f90730492bbc7f821f7df7b4487d">&#9670;&nbsp;</a></span>audio_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__status">st_audio_status</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga3e61f90730492bbc7f821f7df7b4487d">audio_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Current audio status. </p>
+
+</div>
+</div>
+<a id="ga73adea9d83d1515c9d84465a8172397a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga73adea9d83d1515c9d84465a8172397a">&#9670;&nbsp;</a></span>audio_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__callback__args">st_audio_callback_args</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga73adea9d83d1515c9d84465a8172397a">audio_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback function parameter data </p>
+
+</div>
+</div>
+<a id="gae0ac53e838cbcf6890b355671dd5a2bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0ac53e838cbcf6890b355671dd5a2bf">&#9670;&nbsp;</a></span>audio_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#gae0ac53e838cbcf6890b355671dd5a2bf">audio_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Audio control block. Allocate an instance specific control block to pass into the Audio API calls.</p><ul>
+<li>audio_instance_ctrl_t </li>
+</ul>
+
+</div>
+</div>
+<a id="ga22cada99872f9afe1ac971f4a2b876ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga22cada99872f9afe1ac971f4a2b876ac">&#9670;&nbsp;</a></span>audio_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__cfg">st_audio_cfg</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga22cada99872f9afe1ac971f4a2b876ac">audio_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>User configuration structure, used in open function </p>
+
+</div>
+</div>
+<a id="ga2a443b6393b6440b25617c921ec3b4d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a443b6393b6440b25617c921ec3b4d4">&#9670;&nbsp;</a></span>audio_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__api">st_audio_api</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga2a443b6393b6440b25617c921ec3b4d4">audio_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Audio functions implemented by the Audio drivers will follow this API. </p>
+
+</div>
+</div>
+<a id="ga07fa2e2088dfb5bb41e09b09e4466bfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga07fa2e2088dfb5bb41e09b09e4466bfa">&#9670;&nbsp;</a></span>audio_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#structst__audio__instance">st_audio_instance</a>  <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga07fa2e2088dfb5bb41e09b09e4466bfa">audio_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga30bc759a3a252a47f57bc8d2dbb8fad5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga30bc759a3a252a47f57bc8d2dbb8fad5">&#9670;&nbsp;</a></span>e_audio_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga30bc759a3a252a47f57bc8d2dbb8fad5">e_audio_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga30bc759a3a252a47f57bc8d2dbb8fad5ad777308afaf62adf8ec9c7e4499f95df"></a>AUDIO_EVENT_PLAYBACK_COMPLETE&#160;</td><td class="fielddoc"><p>Communication playback is complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga30bc759a3a252a47f57bc8d2dbb8fad5a220807fca392e3d94fc70b03f7ed1c0a"></a>AUDIO_EVENT_RECORD_COMPLETE&#160;</td><td class="fielddoc"><p>Communication record is complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga30bc759a3a252a47f57bc8d2dbb8fad5a84086afd0895c9f57a052139cacdc5d3"></a>AUDIO_EVENT_STOP&#160;</td><td class="fielddoc"><p>Communication is stopped. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga146659d8eb569b255e76faf9fdd22270"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga146659d8eb569b255e76faf9fdd22270">&#9670;&nbsp;</a></span>e_audio_mute</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga146659d8eb569b255e76faf9fdd22270">e_audio_mute</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mute audio samples. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga146659d8eb569b255e76faf9fdd22270af8ce894604d501ddfe09a08e0d780d71"></a>AUDIO_MUTE_OFF&#160;</td><td class="fielddoc"><p>Disable mute. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga146659d8eb569b255e76faf9fdd22270a512a1af76d88deb299f8b97a80a6f102"></a>AUDIO_MUTE_ON&#160;</td><td class="fielddoc"><p>Enable mute. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga6ef9d1508e6b4aba83b2222dd47a83b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6ef9d1508e6b4aba83b2222dd47a83b0">&#9670;&nbsp;</a></span>e_audio_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___a_u_d_i_o___m_w___a_p_i.html#ga6ef9d1508e6b4aba83b2222dd47a83b0">e_audio_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Audio operating modes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6ef9d1508e6b4aba83b2222dd47a83b0ae3ece7f35509b365eec343a54ff69a2f"></a>AUDIO_MODE_NONE&#160;</td><td class="fielddoc"><p>No operation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6ef9d1508e6b4aba83b2222dd47a83b0a4b605924a4893d5245d3b646b627414c"></a>AUDIO_MODE_PLAYBACK&#160;</td><td class="fielddoc"><p>Playback mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6ef9d1508e6b4aba83b2222dd47a83b0ae73d509f144cb7ac61f67e0bf3f241f6"></a>AUDIO_MODE_RECORD&#160;</td><td class="fielddoc"><p>Record mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

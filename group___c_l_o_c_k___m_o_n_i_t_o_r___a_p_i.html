@@ -1,0 +1,541 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Clock Monitor Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
+  <div class="headertitle">
+<div class="title">Clock Monitor Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_n_i_t_o_r_i_n_g___i_n_t_e_r_f_a_c_e_s.html">Monitoring</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for Clock Monitor functions. </p>
+<h1><a class="anchor" id="CLOCK_MONITOR_API_Summary"></a>
+Summary</h1>
+<p>The Clock Monitor interface for the Clock Monitor peripheral functionality, including verifying whether the frequency of a clock is within the specified range. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__clock__monitor__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__cfg">st_clock_monitor_cfg</a></td></tr>
+<tr class="separator:structst__clock__monitor__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__clock__monitor__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__api">st_clock_monitor_api</a></td></tr>
+<tr class="separator:structst__clock__monitor__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__clock__monitor__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__instance">st_clock_monitor_instance</a></td></tr>
+<tr class="separator:structst__clock__monitor__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gae111039feecf8e4c065eccd9f942c1b4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__cfg">st_clock_monitor_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gae111039feecf8e4c065eccd9f942c1b4">clock_monitor_cfg_t</a></td></tr>
+<tr class="separator:gae111039feecf8e4c065eccd9f942c1b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa94ff353ae498fd31ccdc106f19aff1c"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a></td></tr>
+<tr class="separator:gaa94ff353ae498fd31ccdc106f19aff1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga506c46cca79c4aa26eb7b2054357c42d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__api">st_clock_monitor_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#ga506c46cca79c4aa26eb7b2054357c42d">clock_monitor_api_t</a></td></tr>
+<tr class="separator:ga506c46cca79c4aa26eb7b2054357c42d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafec7a8deb17968f2adbf74184d06e592"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__instance">st_clock_monitor_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gafec7a8deb17968f2adbf74184d06e592">clock_monitor_instance_t</a></td></tr>
+<tr class="separator:gafec7a8deb17968f2adbf74184d06e592"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__clock__monitor__cfg" id="structst__clock__monitor__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__clock__monitor__cfg">&#9670;&nbsp;</a></span>st_clock_monitor_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_clock_monitor_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration parameters. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ad581bf0725f2aa81dbff36b9702ee074"></a>void const  *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Pointer to the user-provided context. <p>Placeholder for user data. Passed to the user callback in wdt_callback_args_t. </p>
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ad9c87880f313bbd00ec832b47cb2bf3b"></a>void const  *</td>
+<td class="fieldname">
+p_extend</td>
+<td class="fielddoc">
+Placeholder for user extension. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__clock__monitor__api" id="structst__clock__monitor__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__clock__monitor__api">&#9670;&nbsp;</a></span>st_clock_monitor_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_clock_monitor_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Functions implemented at the HAL layer will follow this API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a41aa47627d874908e6a98227b928804f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a41aa47627d874908e6a98227b928804f">open</a> )(<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gae111039feecf8e4c065eccd9f942c1b4">clock_monitor_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a41aa47627d874908e6a98227b928804f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae199133452445199946eabf0e79d1004"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#ae199133452445199946eabf0e79d1004">enable</a> )(<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ae199133452445199946eabf0e79d1004"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e88e3c040e64444bfb7138a1b324695"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a1e88e3c040e64444bfb7138a1b324695">reset</a> )(<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a1e88e3c040e64444bfb7138a1b324695"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e2ea79e8210e5063ba3a949b07d5300"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a8e2ea79e8210e5063ba3a949b07d5300">selfTest</a> )(<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a8e2ea79e8210e5063ba3a949b07d5300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8576ad73841565cb9d63aac73e3a9794"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a8576ad73841565cb9d63aac73e3a9794">close</a> )(<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a8576ad73841565cb9d63aac73e3a9794"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a41aa47627d874908e6a98227b928804f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41aa47627d874908e6a98227b928804f">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_clock_monitor_api::open) (<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gae111039feecf8e4c065eccd9f942c1b4">clock_monitor_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initial configuration. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. Must be declared by user. Elements set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. All elements of this structure must be set by user. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae199133452445199946eabf0e79d1004"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae199133452445199946eabf0e79d1004">&#9670;&nbsp;</a></span>enable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_clock_monitor_api::enable) (<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enables clock monitor channel. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a41aa47627d874908e6a98227b928804f">clock_monitor_api_t::open</a> call for this channel. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1e88e3c040e64444bfb7138a1b324695"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e88e3c040e64444bfb7138a1b324695">&#9670;&nbsp;</a></span>reset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_clock_monitor_api::reset) (<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset each channel. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a41aa47627d874908e6a98227b928804f">clock_monitor_api_t::open</a> call for this channel. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8e2ea79e8210e5063ba3a949b07d5300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e2ea79e8210e5063ba3a949b07d5300">&#9670;&nbsp;</a></span>selfTest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_clock_monitor_api::selfTest) (<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Self-diagnosis of the clock monitor. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a41aa47627d874908e6a98227b928804f">clock_monitor_api_t::open</a> call for this channel. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8576ad73841565cb9d63aac73e3a9794"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8576ad73841565cb9d63aac73e3a9794">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_clock_monitor_api::close) (<a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Allows driver to be reconfigured and may reduce power consumption. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#a41aa47627d874908e6a98227b928804f">clock_monitor_api_t::open</a> call for this channel. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__clock__monitor__instance" id="structst__clock__monitor__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__clock__monitor__instance">&#9670;&nbsp;</a></span>st_clock_monitor_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_clock_monitor_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ab3454561f1446ab598926527aec83de2"></a><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad59f86f6796529b8824f0f0f9baca3f1"></a><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gae111039feecf8e4c065eccd9f942c1b4">clock_monitor_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3e4f5df510ce8b6d8a5e6263e6f9ec76"></a><a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#ga506c46cca79c4aa26eb7b2054357c42d">clock_monitor_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gae111039feecf8e4c065eccd9f942c1b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae111039feecf8e4c065eccd9f942c1b4">&#9670;&nbsp;</a></span>clock_monitor_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__cfg">st_clock_monitor_cfg</a>  <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gae111039feecf8e4c065eccd9f942c1b4">clock_monitor_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration parameters. </p>
+
+</div>
+</div>
+<a id="gaa94ff353ae498fd31ccdc106f19aff1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa94ff353ae498fd31ccdc106f19aff1c">&#9670;&nbsp;</a></span>clock_monitor_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gaa94ff353ae498fd31ccdc106f19aff1c">clock_monitor_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Control block. Allocate an instance specific control block to pass into the API calls. </p>
+
+</div>
+</div>
+<a id="ga506c46cca79c4aa26eb7b2054357c42d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga506c46cca79c4aa26eb7b2054357c42d">&#9670;&nbsp;</a></span>clock_monitor_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__api">st_clock_monitor_api</a>  <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#ga506c46cca79c4aa26eb7b2054357c42d">clock_monitor_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Functions implemented at the HAL layer will follow this API. </p>
+
+</div>
+</div>
+<a id="gafec7a8deb17968f2adbf74184d06e592"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafec7a8deb17968f2adbf74184d06e592">&#9670;&nbsp;</a></span>clock_monitor_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#structst__clock__monitor__instance">st_clock_monitor_instance</a>  <a class="el" href="group___c_l_o_c_k___m_o_n_i_t_o_r___a_p_i.html#gafec7a8deb17968f2adbf74184d06e592">clock_monitor_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

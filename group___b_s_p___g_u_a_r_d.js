@@ -1,0 +1,25 @@
+var group___b_s_p___g_u_a_r_d =
+[
+    [ "BSP_PBG_CHANNEL_00", "group___b_s_p___g_u_a_r_d.html#ga0753301f1a568d1e7f8c262ce5a49223", null ],
+    [ "BSP_PBG_CHANNEL_01", "group___b_s_p___g_u_a_r_d.html#ga025b86fcccd238d2418d392f92c4c2f8", null ],
+    [ "BSP_PBG_CHANNEL_02", "group___b_s_p___g_u_a_r_d.html#gafae7eff44c582c3112575be3e3c2a995", null ],
+    [ "BSP_PBG_CHANNEL_03", "group___b_s_p___g_u_a_r_d.html#gabcbdcf08f728aa9f2cc4edb6e79be16b", null ],
+    [ "BSP_PBG_CHANNEL_04", "group___b_s_p___g_u_a_r_d.html#ga13a9acaefdd497ab215c03ca181cbc86", null ],
+    [ "BSP_PBG_CHANNEL_05", "group___b_s_p___g_u_a_r_d.html#ga4ded82834c3ec141c2ae2c47af4a19cd", null ],
+    [ "BSP_PBG_CHANNEL_06", "group___b_s_p___g_u_a_r_d.html#ga662d7e347d277f4b118df96fb7ab9b2e", null ],
+    [ "BSP_PBG_CHANNEL_07", "group___b_s_p___g_u_a_r_d.html#ga835011dc108ede7207d626bfd4177f88", null ],
+    [ "BSP_PBG_CHANNEL_08", "group___b_s_p___g_u_a_r_d.html#gab0ce10a504f4981c3188503c578f2715", null ],
+    [ "BSP_PBG_CHANNEL_09", "group___b_s_p___g_u_a_r_d.html#ga5bc7dcebd477374ddac659c03cdac1d8", null ],
+    [ "BSP_PBG_CHANNEL_10", "group___b_s_p___g_u_a_r_d.html#ga0e19784052598d78eb6f24fc9536ded3", null ],
+    [ "BSP_PBG_CHANNEL_11", "group___b_s_p___g_u_a_r_d.html#gac906022d60bed95f5f566df8e2fae364", null ],
+    [ "BSP_PBG_CHANNEL_12", "group___b_s_p___g_u_a_r_d.html#ga820fbfed1c3794ed9098004228e8b691", null ],
+    [ "BSP_PBG_CHANNEL_13", "group___b_s_p___g_u_a_r_d.html#ga73465f6d56c152b61c5f71bd514c61d1", null ],
+    [ "BSP_PBG_CHANNEL_14", "group___b_s_p___g_u_a_r_d.html#gaca3d8923d72a17e03d621b5a7f95258d", null ],
+    [ "BSP_PBG_CHANNEL_15", "group___b_s_p___g_u_a_r_d.html#ga40edf09efdd235b421205e180f3b6790", null ],
+    [ "BSP_PRV_PBG_WRITE_ENABLE", "group___b_s_p___g_u_a_r_d.html#ga948f3585c6ae1eb957ea81489db49382", null ],
+    [ "R_BSP_GuardEnableAccessAll", "group___b_s_p___g_u_a_r_d.html#gac54b2313124cd9f215e95174c0fbc7e8", null ],
+    [ "R_BSP_GuardAccessEnable", "group___b_s_p___g_u_a_r_d.html#ga0b1552830159bd8dff6073d5f99f275e", null ],
+    [ "R_BSP_GuardAccessDisable", "group___b_s_p___g_u_a_r_d.html#gafc6540831c7ce886b7624aac4bd092eb", null ],
+    [ "R_BSP_GuardProtectionSetting", "group___b_s_p___g_u_a_r_d.html#ga31e49a165d67759f80cd379ffd9ff9da", null ],
+    [ "R_BSP_GuardProtectionStatus", "group___b_s_p___g_u_a_r_d.html#ga3cc38e9cfa2facb373cc930c03560f77", null ]
+];

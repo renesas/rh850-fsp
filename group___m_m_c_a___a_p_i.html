@@ -1,0 +1,2296 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: MMC Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___m_m_c_a___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">MMC Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___s_t_o_r_a_g_e___i_n_t_e_r_f_a_c_e_s.html">Storage</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for accessing eMMC only. </p>
+<h1><a class="anchor" id="MMCA_API_SUMMARY"></a>
+Summary</h1>
+<p>The r_mmca interface provides standard eMMC media functionality Standard JESD-A441. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__mmca__boot__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__cfg">st_mmca_boot_cfg</a></td></tr>
+<tr class="separator:structst__mmca__boot__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__boot__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__info">st_mmca_boot_info</a></td></tr>
+<tr class="separator:structst__mmca__boot__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__boot__access__guard"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__access__guard">st_mmca_boot_access_guard</a></td></tr>
+<tr class="separator:structst__mmca__boot__access__guard"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:unionu__mmc__response"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#unionu__mmc__response">u_mmc_response</a></td></tr>
+<tr class="separator:unionu__mmc__response"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structu__mmc__response_8card__status_8status__b"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structu__mmc__response_8card__status_8status__b">u_mmc_response.card_status.status_b</a></td></tr>
+<tr class="separator:structu__mmc__response_8card__status_8status__b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structu__mmc__response_8card__response_8reg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structu__mmc__response_8card__response_8reg">u_mmc_response.card_response.reg</a></td></tr>
+<tr class="separator:structu__mmc__response_8card__response_8reg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structu__mmc__response_8card__response_8csd__v1__b"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structu__mmc__response_8card__response_8csd__v1__b">u_mmc_response.card_response.csd_v1_b</a></td></tr>
+<tr class="separator:structu__mmc__response_8card__response_8csd__v1__b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structu__mmc__response_8card__response_8cid"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structu__mmc__response_8card__response_8cid">u_mmc_response.card_response.cid</a></td></tr>
+<tr class="separator:structu__mmc__response_8card__response_8cid"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structu__mmc__response_8ocr_8r3__b"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structu__mmc__response_8ocr_8r3__b">u_mmc_response.ocr.r3_b</a></td></tr>
+<tr class="separator:structu__mmc__response_8ocr_8r3__b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:unionu__mmca__clock__control"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#unionu__mmca__clock__control">u_mmca_clock_control</a></td></tr>
+<tr class="separator:unionu__mmca__clock__control"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__status">st_mmca_status</a></td></tr>
+<tr class="separator:structst__mmca__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__device"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__device">st_mmca_device</a></td></tr>
+<tr class="separator:structst__mmca__device"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__callback__args">st_mmca_callback_args</a></td></tr>
+<tr class="separator:structst__mmca__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__cfg">st_mmca_cfg</a></td></tr>
+<tr class="separator:structst__mmca__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__api">st_mmca_api</a></td></tr>
+<tr class="separator:structst__mmca__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__mmca__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__instance">st_mmca_instance</a></td></tr>
+<tr class="separator:structst__mmca__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gac800abb6b36f7c4c1f2bccbc2fce0be7"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga47c72376a2c412b150a1b2eeb4678d81">e_mmca_bus_width</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#gac800abb6b36f7c4c1f2bccbc2fce0be7">mmca_bus_width_t</a></td></tr>
+<tr class="separator:gac800abb6b36f7c4c1f2bccbc2fce0be7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae65d12d928a28aff7b0b71d4fa315514"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__cfg">st_mmca_boot_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#gae65d12d928a28aff7b0b71d4fa315514">mmca_boot_cfg_t</a></td></tr>
+<tr class="separator:gae65d12d928a28aff7b0b71d4fa315514"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga04ceed586d687f1c2940b09c20390826"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#gae5835e495088a8a58b8463607663ff2c">e_mmca_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga04ceed586d687f1c2940b09c20390826">mmca_event_t</a></td></tr>
+<tr class="separator:ga04ceed586d687f1c2940b09c20390826"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad5e8eb560b174d81da1b36d264d51b9e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga940953bc9b44a3501c530e428fbfa6a6">e_mmca_r1_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#gad5e8eb560b174d81da1b36d264d51b9e">mmca_r1_state_t</a></td></tr>
+<tr class="separator:gad5e8eb560b174d81da1b36d264d51b9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga43392a83f231fb31d97ee1481503d81a"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga9ad3bb28082da73d29af5ded0bce40a8">e_mmca_high_speed_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga43392a83f231fb31d97ee1481503d81a">mmca_high_speed_mode_t</a></td></tr>
+<tr class="separator:ga43392a83f231fb31d97ee1481503d81a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga76e0d6ba943ab3e1c1f216f658225778"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga75be3e1ebe6be6be849d4548648485c0">e_mmca_bkops_auto_enabled</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga76e0d6ba943ab3e1c1f216f658225778">mmca_bkops_auto_enabled_t</a></td></tr>
+<tr class="separator:ga76e0d6ba943ab3e1c1f216f658225778"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga69d25f11282ff4e8532f54987766267c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__info">st_mmca_boot_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga69d25f11282ff4e8532f54987766267c">mmca_boot_info_t</a></td></tr>
+<tr class="separator:ga69d25f11282ff4e8532f54987766267c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa0fbf57ae5e85cf2a6e431df60b33bfd"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__access__guard">st_mmca_boot_access_guard</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#gaa0fbf57ae5e85cf2a6e431df60b33bfd">mmca_boot_access_guard_t</a></td></tr>
+<tr class="separator:gaa0fbf57ae5e85cf2a6e431df60b33bfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8f2159245dc5f7a0ee9f139673320433"><td class="memItemLeft" align="right" valign="top">typedef union <a class="el" href="group___m_m_c_a___a_p_i.html#unionu__mmc__response">u_mmc_response</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga8f2159245dc5f7a0ee9f139673320433">mmc_response_t</a></td></tr>
+<tr class="separator:ga8f2159245dc5f7a0ee9f139673320433"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga87b9d7f4430f723849f11f87ce9625f3"><td class="memItemLeft" align="right" valign="top">typedef union <a class="el" href="group___m_m_c_a___a_p_i.html#unionu__mmca__clock__control">u_mmca_clock_control</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga87b9d7f4430f723849f11f87ce9625f3">mmca_clock_control_t</a></td></tr>
+<tr class="separator:ga87b9d7f4430f723849f11f87ce9625f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2b6f67b887e8928a49a5f9b612184644"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__status">st_mmca_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga2b6f67b887e8928a49a5f9b612184644">mmca_status_t</a></td></tr>
+<tr class="separator:ga2b6f67b887e8928a49a5f9b612184644"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga14542ce5c09f8a1bdd619e657c3667fb"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__device">st_mmca_device</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga14542ce5c09f8a1bdd619e657c3667fb">mmca_device_t</a></td></tr>
+<tr class="separator:ga14542ce5c09f8a1bdd619e657c3667fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga55fb8ac2ec0f3f663b1537833c3db5ca"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__callback__args">st_mmca_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga55fb8ac2ec0f3f663b1537833c3db5ca">mmca_callback_args_t</a></td></tr>
+<tr class="separator:ga55fb8ac2ec0f3f663b1537833c3db5ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4d3676787b2592f62ede4a4377bdae9a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__cfg">st_mmca_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga4d3676787b2592f62ede4a4377bdae9a">mmca_cfg_t</a></td></tr>
+<tr class="separator:ga4d3676787b2592f62ede4a4377bdae9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6880f570300ace37c91416e928416f4e"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a></td></tr>
+<tr class="separator:ga6880f570300ace37c91416e928416f4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad4bd73b2d1800ee8e9a2f43e49cabfd2"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__api">st_mmca_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#gad4bd73b2d1800ee8e9a2f43e49cabfd2">mmca_api_t</a></td></tr>
+<tr class="separator:gad4bd73b2d1800ee8e9a2f43e49cabfd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga90f9a1c888a24db2c3b654d256140ecf"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__instance">st_mmca_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga90f9a1c888a24db2c3b654d256140ecf">mmca_instance_t</a></td></tr>
+<tr class="separator:ga90f9a1c888a24db2c3b654d256140ecf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga47c72376a2c412b150a1b2eeb4678d81"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga47c72376a2c412b150a1b2eeb4678d81">e_mmca_bus_width</a> </td></tr>
+<tr class="separator:ga47c72376a2c412b150a1b2eeb4678d81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae5835e495088a8a58b8463607663ff2c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#gae5835e495088a8a58b8463607663ff2c">e_mmca_event</a> </td></tr>
+<tr class="separator:gae5835e495088a8a58b8463607663ff2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga940953bc9b44a3501c530e428fbfa6a6"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga940953bc9b44a3501c530e428fbfa6a6">e_mmca_r1_state</a> </td></tr>
+<tr class="separator:ga940953bc9b44a3501c530e428fbfa6a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9ad3bb28082da73d29af5ded0bce40a8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga9ad3bb28082da73d29af5ded0bce40a8">e_mmca_high_speed_mode</a> </td></tr>
+<tr class="separator:ga9ad3bb28082da73d29af5ded0bce40a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga75be3e1ebe6be6be849d4548648485c0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ga75be3e1ebe6be6be849d4548648485c0">e_mmca_bkops_auto_enabled</a> </td></tr>
+<tr class="separator:ga75be3e1ebe6be6be849d4548648485c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__mmca__boot__cfg" id="structst__mmca__boot__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__boot__cfg">&#9670;&nbsp;</a></span>st_mmca_boot_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_boot_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration for writing to EXT_CSD. All fields are raw values per eMMC specification </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aa109e4e23c1cb39c0479aaa57e0b0be5"></a>uint8_t</td>
+<td class="fieldname">
+boot_ack</td>
+<td class="fielddoc">
+0: disable, 1: enable (EXT_CSD[179].bit6) </td></tr>
+<tr><td class="fieldtype">
+<a id="a7d3c8fe128aa45fc4876c39fe99b2352"></a>uint8_t</td>
+<td class="fieldname">
+boot_partition_enable</td>
+<td class="fielddoc">
+3-bit (EXT_CSD[179].bits5:3) </td></tr>
+<tr><td class="fieldtype">
+<a id="a1596c117ea1de0aabbd3ec259d6f4f84"></a>uint8_t</td>
+<td class="fieldname">
+boot_partition_access</td>
+<td class="fielddoc">
+3-bit (EXT_CSD[179].bits2:0) </td></tr>
+<tr><td class="fieldtype">
+<a id="abedb55fbb96eb888af21592a3aa86b10"></a>uint8_t</td>
+<td class="fieldname">
+boot_bus_width</td>
+<td class="fielddoc">
+3-bit (EXT_CSD[177].bits2:0): 0=x1, 1=x4, 2=x8 </td></tr>
+<tr><td class="fieldtype">
+<a id="ab829a5887f9954133c298d96e5da1e2e"></a>uint8_t</td>
+<td class="fieldname">
+reset_boot_bus_width</td>
+<td class="fielddoc">
+3-bit (EXT_CSD[177].bits5:3) </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__mmca__boot__info" id="structst__mmca__boot__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__boot__info">&#9670;&nbsp;</a></span>st_mmca_boot_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_boot_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>MMCA boot information </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a7c13a4e0a3487f91f0d96ca03b3e9f9d"></a>uint32_t</td>
+<td class="fieldname">
+boot_size</td>
+<td class="fielddoc">
+Boot partition sector size. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2fde9b2ebf2bf27dd4402facc12dd7a4"></a>uint8_t</td>
+<td class="fieldname">
+boot_ack</td>
+<td class="fielddoc">
+Boot acknowledge. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6d1a971caa66f83a58e4a4a4f8e2f8b6"></a>uint8_t</td>
+<td class="fieldname">
+boot_enab</td>
+<td class="fielddoc">
+Boot partition enable. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9800497619add07e8b9d78590ca1b9b6"></a>uint8_t</td>
+<td class="fieldname">
+boot_acc</td>
+<td class="fielddoc">
+Boot partition access. </td></tr>
+<tr><td class="fieldtype">
+<a id="adfd5d2fb81b1255c2c7c4bd4082c00ac"></a>uint8_t</td>
+<td class="fieldname">
+reset_boot_width</td>
+<td class="fielddoc">
+Reset or retain boot bus width. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6399c22f33965c70a103fbc59aaac805"></a>uint8_t</td>
+<td class="fieldname">
+boot_width</td>
+<td class="fielddoc">
+Current boot bus width. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__mmca__boot__access__guard" id="structst__mmca__boot__access__guard"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__boot__access__guard">&#9670;&nbsp;</a></span>st_mmca_boot_access_guard</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_boot_access_guard</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>MMCA boot access guard parameter </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a6435fd89d94abae85e1f47ea3525532b"></a>uint8_t</td>
+<td class="fieldname">
+saved_boot_cfg</td>
+<td class="fielddoc">
+EXT_CSD[179] value before modification. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4b7ca141b8a57027ef3d0c463a6f6cd6"></a>uint8_t</td>
+<td class="fieldname">
+valid</td>
+<td class="fielddoc">
+1: guard is valid and needs restore </td></tr>
+</table>
+
+</div>
+</div>
+<a name="unionu__mmc__response" id="unionu__mmc__response"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#unionu__mmc__response">&#9670;&nbsp;</a></span>u_mmc_response</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">union u_mmc_response</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Structure for decoding the response of a command. For advanced use only. </p>
+</div>
+</div>
+</div>
+<a name="structu__mmc__response_8card__status_8status__b" id="structu__mmc__response_8card__status_8status__b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structu__mmc__response_8card__status_8status__b">&#9670;&nbsp;</a></span>u_mmc_response.card_status.status_b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct u_mmc_response.card_status.status_b</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>MMCA Card Status Register. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a5fcf7f748057cc58fc394cb063d28789"></a>uint32_t</td>
+<td class="fieldname">
+reserved_test: 2</td>
+<td class="fielddoc">
+Reserved for manufacturer Test Mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="afbc75a85c66ac5c99ac663e9cccd4825"></a>uint32_t</td>
+<td class="fieldname">
+reserved_app: 2</td>
+<td class="fielddoc">
+Reserved for Application Specific commands. </td></tr>
+<tr><td class="fieldtype">
+<a id="ace10d7baf718c25610556c65020657dd"></a>uint32_t</td>
+<td class="fieldname">
+reserved_4: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="abc087c09d82f2da5cca8a038c4566129"></a>uint32_t</td>
+<td class="fieldname">
+app_cmd: 1</td>
+<td class="fielddoc">
+The card will expect ACMD, or an indication that the command has been interpreted as ACMD. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad1b61d69743e7a8e595c814d1c95f64b"></a>uint32_t</td>
+<td class="fieldname">
+urgent_bkops: 1</td>
+<td class="fielddoc">
+Extension Functions may set this bit to get host to deal with events. </td></tr>
+<tr><td class="fieldtype">
+<a id="aced0b0ec4cd522953b2e07deca7d682a"></a>uint32_t</td>
+<td class="fieldname">
+switch_error: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="af553cf1f90c26139024cd4b54d366dc7"></a>uint32_t</td>
+<td class="fieldname">
+ready_for_data: 1</td>
+<td class="fielddoc">
+Corresponds to the buffer empty signaling on the bus. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7d59fcd4d3e3baa6506c256523bb3797"></a>unsigned int</td>
+<td class="fieldname">
+current_state: 4</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a96aa2157f1d2d8510cb5c2c546a3816c"></a>uint32_t</td>
+<td class="fieldname">
+erase_reset: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a8bce27cff48584f32f838b465e3c2135"></a>uint32_t</td>
+<td class="fieldname">
+reserved_14: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a86ad809637be72e3f2a6f9cdfdbec83c"></a>uint32_t</td>
+<td class="fieldname">
+wp_erase_skip: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aa6f16e963baac9d0308b20cf2b515b1e"></a>uint32_t</td>
+<td class="fieldname">
+cid_csd_overwrite: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a1e46e1861cfdae9068a5a4114c60ab03"></a>uint32_t</td>
+<td class="fieldname">
+overrun: 2</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="acb5e100e5a9a3e7f6d1fd97512215282"></a>uint32_t</td>
+<td class="fieldname">
+error: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aed48dd0e01ac95a64759bc4e83fc6551"></a>uint32_t</td>
+<td class="fieldname">
+cc_error: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ad81613b28003c1e975c391fe279f77f4"></a>uint32_t</td>
+<td class="fieldname">
+card_ecc_failed: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aa7da39b3b22eddd3282a01402adfd88c"></a>uint32_t</td>
+<td class="fieldname">
+illegal_command: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a33245e3653ef05461e43e304879c68ef"></a>uint32_t</td>
+<td class="fieldname">
+com_crc_error: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ad82588afedaf7b8f6dfbfd39246ee1e9"></a>uint32_t</td>
+<td class="fieldname">
+lock_unlock_failed: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a5836b1f9f773ed0f4310965d9e535bb8"></a>uint32_t</td>
+<td class="fieldname">
+card_is_locked: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a1f02290c1964e9444e0fd28d8b2276b0"></a>uint32_t</td>
+<td class="fieldname">
+wp_violation: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a059a4db6132080f57f3970fa07e5b7e6"></a>uint32_t</td>
+<td class="fieldname">
+erase_param: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a8494e5e44a71e43a98676018c5837ecc"></a>uint32_t</td>
+<td class="fieldname">
+erase_seq_error: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aafcf6d77590e6525248eaf5910ee8066"></a>uint32_t</td>
+<td class="fieldname">
+block_len_error: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="af34fea74afa9da3a9b8d13b4cdeb4203"></a>uint32_t</td>
+<td class="fieldname">
+address_error: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a4fb901c70a0fdc05b55d95985f3300b0"></a>uint32_t</td>
+<td class="fieldname">
+out_of_range: 1</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structu__mmc__response_8card__response_8reg" id="structu__mmc__response_8card__response_8reg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structu__mmc__response_8card__response_8reg">&#9670;&nbsp;</a></span>u_mmc_response.card_response.reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct u_mmc_response.card_response.reg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>All structures in this union must be packed since some bitfields span more than one 32-bit word. </p>
+</div>
+</div>
+</div>
+<a name="structu__mmc__response_8card__response_8csd__v1__b" id="structu__mmc__response_8card__response_8csd__v1__b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structu__mmc__response_8card__response_8csd__v1__b">&#9670;&nbsp;</a></span>u_mmc_response.card_response.csd_v1_b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct u_mmc_response.card_response.csd_v1_b</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>All structures in this union must be packed since some bitfields span more than one 32-bit word. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a575ff40bb3e54ed543733d42734cc49f"></a>uint32_t</td>
+<td class="fieldname">
+reserved_8: 2</td>
+<td class="fielddoc">
+[9:8] </td></tr>
+<tr><td class="fieldtype">
+<a id="ae1be1ad3f7b1f94564a04230bf02809b"></a>uint32_t</td>
+<td class="fieldname">
+file_format: 2</td>
+<td class="fielddoc">
+[11:10] file format </td></tr>
+<tr><td class="fieldtype">
+<a id="a2b5effe359fe3fe0c2d8cf9e0801204a"></a>uint32_t</td>
+<td class="fieldname">
+tmp_write_protect: 1</td>
+<td class="fielddoc">
+[12] temporary write protection </td></tr>
+<tr><td class="fieldtype">
+<a id="a44e5d14d20ea72dd2751115c367e0ca2"></a>uint32_t</td>
+<td class="fieldname">
+perm_write_protect: 1</td>
+<td class="fielddoc">
+[13] permanent write protection </td></tr>
+<tr><td class="fieldtype">
+<a id="a12cba3ee81cf4a793796a51b6327c678"></a>uint32_t</td>
+<td class="fieldname">
+copy: 1</td>
+<td class="fielddoc">
+[14] copy flag </td></tr>
+<tr><td class="fieldtype">
+<a id="ad400824cc24793ad844bd15bd2100da1"></a>uint32_t</td>
+<td class="fieldname">
+file_format_grp: 1</td>
+<td class="fielddoc">
+[15] file format group </td></tr>
+<tr><td class="fieldtype">
+<a id="af679c918efd7778b9b9aa847ea8e74e0"></a>uint32_t</td>
+<td class="fieldname">
+content_prot_app: 1</td>
+<td class="fielddoc">
+[16] Content protection application </td></tr>
+<tr><td class="fieldtype">
+<a id="af8f0c56f2000d7be72a3cef37a7004df"></a>uint32_t</td>
+<td class="fieldname">
+reserved_17: 2</td>
+<td class="fielddoc">
+[20:17] </td></tr>
+<tr><td class="fieldtype">
+<a id="a2d08ec5c68e430b8e92f6decc8a2c6bb"></a>uint32_t</td>
+<td class="fieldname">
+write_bl_partial: 1</td>
+<td class="fielddoc">
+[21] partial blocks for write allowed </td></tr>
+<tr><td class="fieldtype">
+<a id="a729276dfee47bb3a3f2bc04de7579ae0"></a>uint32_t</td>
+<td class="fieldname">
+write_bl_len: 4</td>
+<td class="fielddoc">
+[25:22] max. write data block length </td></tr>
+<tr><td class="fieldtype">
+<a id="ace1738fba342cee27da7a97473753fd3"></a>uint32_t</td>
+<td class="fieldname">
+r2w_factor: 3</td>
+<td class="fielddoc">
+[28:26] write speed factor </td></tr>
+<tr><td class="fieldtype">
+<a id="a7a92d5b15769dab9752d9a75e21461bd"></a>uint32_t</td>
+<td class="fieldname">
+default_ecc: 2</td>
+<td class="fielddoc">
+[30:29] write speed factor </td></tr>
+<tr><td class="fieldtype">
+<a id="a4d532882ad636637456199ed9ac25fe9"></a>uint32_t</td>
+<td class="fieldname">
+wp_grp_enable: 1</td>
+<td class="fielddoc">
+[31] write protect group enable </td></tr>
+<tr><td class="fieldtype">
+<a id="a3ed55834133e64e33df1c262cf36c651"></a>uint32_t</td>
+<td class="fieldname">
+wp_grp_size: 7</td>
+<td class="fielddoc">
+[36:32] write protect group size </td></tr>
+<tr><td class="fieldtype">
+<a id="ad7c3c7e045cdbc3d8a1d717a14bf303b"></a>uint32_t</td>
+<td class="fieldname">
+erase_grp_mult: 5</td>
+<td class="fielddoc">
+[41:37] erase group size multiplier </td></tr>
+<tr><td class="fieldtype">
+<a id="a5e6448b7176dfd24df3c5b8c8847dfaa"></a>uint32_t</td>
+<td class="fieldname">
+erase_grp_size: 5</td>
+<td class="fielddoc">
+[46:42] erase sector size </td></tr>
+<tr><td class="fieldtype">
+<a id="af27782f17a536292f0537f583810066d"></a>uint32_t</td>
+<td class="fieldname">
+c_size_mult: 3</td>
+<td class="fielddoc">
+[49:47] device size multiplier </td></tr>
+<tr><td class="fieldtype">
+<a id="aefc683016e61e2c30edcf2ee389c384f"></a>uint32_t</td>
+<td class="fieldname">
+vdd_w_curr_max: 3</td>
+<td class="fielddoc">
+[52:50] max. write current for vdd max </td></tr>
+<tr><td class="fieldtype">
+<a id="af8a44496c228a5617f9da6b999b5efef"></a>uint32_t</td>
+<td class="fieldname">
+vdd_w_curr_min: 3</td>
+<td class="fielddoc">
+[55:53] max. write current for vdd min </td></tr>
+<tr><td class="fieldtype">
+<a id="ab06e494d8b4f1a776e32c80062b48425"></a>uint32_t</td>
+<td class="fieldname">
+vdd_r_curr_max: 3</td>
+<td class="fielddoc">
+[58:56] max. read current for vdd max </td></tr>
+<tr><td class="fieldtype">
+<a id="a5317b63d36bdea5a3011481984d368eb"></a>uint32_t</td>
+<td class="fieldname">
+vdd_r_curr_min: 3</td>
+<td class="fielddoc">
+[61:59] max. read current for vdd min </td></tr>
+<tr><td class="fieldtype">
+<a id="ad41aec6aff13c084130c5283102f3bc0"></a>uint32_t</td>
+<td class="fieldname">
+c_size: 12</td>
+<td class="fielddoc">
+[73:62] device size </td></tr>
+<tr><td class="fieldtype">
+<a id="a4648ee2bd6fae6795d44aa224540bbd7"></a>uint32_t</td>
+<td class="fieldname">
+reserved_74: 2</td>
+<td class="fielddoc">
+[75:74] </td></tr>
+<tr><td class="fieldtype">
+<a id="aa8ebcbde8ed449c7d9567ff8d6845084"></a>uint32_t</td>
+<td class="fieldname">
+dsr_imp: 1</td>
+<td class="fielddoc">
+[76] dsr implemented </td></tr>
+<tr><td class="fieldtype">
+<a id="a3c76208ba2084b34aab29aeea51f416a"></a>uint32_t</td>
+<td class="fieldname">
+read_blk_misalign: 1</td>
+<td class="fielddoc">
+[77] read block misalignment </td></tr>
+<tr><td class="fieldtype">
+<a id="ad8fd29265585fc6cba8a4f4cb786cc7d"></a>uint32_t</td>
+<td class="fieldname">
+write_blk_misalign: 1</td>
+<td class="fielddoc">
+[78] write block misalignment </td></tr>
+<tr><td class="fieldtype">
+<a id="ac3c1d5c695d70c07ba1463c4a6340956"></a>uint32_t</td>
+<td class="fieldname">
+read_bl_partial: 1</td>
+<td class="fielddoc">
+[79] partial blocks for read allowed </td></tr>
+<tr><td class="fieldtype">
+<a id="a0fac839bf56ab0ff3f3b47a58d1ad502"></a>uint32_t</td>
+<td class="fieldname">
+read_bl_len: 4</td>
+<td class="fielddoc">
+[83:80] max read data block length </td></tr>
+<tr><td class="fieldtype">
+<a id="a9df62e693988eb4e1e1444ece0578579"></a>uint32_t</td>
+<td class="fieldname">
+ccc: 12</td>
+<td class="fielddoc">
+[95:84] card command classes </td></tr>
+<tr><td class="fieldtype">
+<a id="a87a66d99979da16a499f037eafcc7b4f"></a>uint32_t</td>
+<td class="fieldname">
+tran_speed: 8</td>
+<td class="fielddoc">
+[103:96] max. data transfer rate </td></tr>
+<tr><td class="fieldtype">
+<a id="a9863e0ff8347e3c4e1b590403a2ea050"></a>uint32_t</td>
+<td class="fieldname">
+nsac: 8</td>
+<td class="fielddoc">
+[111:104] data read access-time-2 clk cycles </td></tr>
+<tr><td class="fieldtype">
+<a id="a9e029b0a4d60efb4f2101f81cbba10f7"></a>uint32_t</td>
+<td class="fieldname">
+taac: 8</td>
+<td class="fielddoc">
+[119:112] data read access-time-1 </td></tr>
+<tr><td class="fieldtype">
+<a id="a163ecd8859336b61c540a5994730ca5b"></a>uint32_t</td>
+<td class="fieldname">
+reserved_120: 6</td>
+<td class="fielddoc">
+[121:120] </td></tr>
+<tr><td class="fieldtype">
+<a id="a53e5fea375c060e90d7ebdcc5ffb516b"></a>uint32_t</td>
+<td class="fieldname">
+spec_vers: 4</td>
+<td class="fielddoc">
+[125:122] system specification version </td></tr>
+<tr><td class="fieldtype">
+<a id="afa2c39de3292c0aa5c90eff1b745591b"></a>uint32_t</td>
+<td class="fieldname">
+csd_structure: 2</td>
+<td class="fielddoc">
+[127:126] csd structure </td></tr>
+<tr><td class="fieldtype">
+<a id="a067ec626ef4f251c4a8fc2cf428567ff"></a>uint32_t</td>
+<td class="fieldname">
+reserved_128: 8</td>
+<td class="fielddoc">
+[135:128] </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structu__mmc__response_8card__response_8cid" id="structu__mmc__response_8card__response_8cid"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structu__mmc__response_8card__response_8cid">&#9670;&nbsp;</a></span>u_mmc_response.card_response.cid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct u_mmc_response.card_response.cid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>All structures in this union must be packed since some bitfields span more than one 32-bit word. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a6387440024b33c651a2b2191ff01674f"></a>uint32_t</td>
+<td class="fieldname">
+mfg_id: 8</td>
+<td class="fielddoc">
+[127:120] Manufacturer ID </td></tr>
+<tr><td class="fieldtype">
+<a id="a1c7ff99a0c1e68e9dadaeb7a6522d271"></a>uint32_t</td>
+<td class="fieldname">
+reserved_114: 6</td>
+<td class="fielddoc">
+[119:114] Reserved </td></tr>
+<tr><td class="fieldtype">
+<a id="a66f7c3a8b73e1d5e52cb7131b356840b"></a>uint32_t</td>
+<td class="fieldname">
+cbx: 2</td>
+<td class="fielddoc">
+[113:112] Device/BGA </td></tr>
+<tr><td class="fieldtype">
+<a id="a4bb7a4effdb4e854584d86516d91ff3f"></a>uint32_t</td>
+<td class="fieldname">
+oem_id: 8</td>
+<td class="fielddoc">
+[111:104] OEM ID </td></tr>
+<tr><td class="fieldtype">
+<a id="af5625f45195c610c4ab60fdc118a2cdb"></a>uint64_t</td>
+<td class="fieldname">
+product_name: 48</td>
+<td class="fielddoc">
+[103:56] Product name (6 chars) </td></tr>
+<tr><td class="fieldtype">
+<a id="a7c237298b1430430943169271d06a381"></a>uint32_t</td>
+<td class="fieldname">
+product_revision: 8</td>
+<td class="fielddoc">
+[55:48] Product revision </td></tr>
+<tr><td class="fieldtype">
+<a id="a87da425e91c92b2f5d360a2c60693425"></a>uint32_t</td>
+<td class="fieldname">
+serial_number: 32</td>
+<td class="fielddoc">
+[47:16] Serial number </td></tr>
+<tr><td class="fieldtype">
+<a id="a25a970279835c63298f20df616a40d82"></a>uint32_t</td>
+<td class="fieldname">
+mfg_date: 8</td>
+<td class="fielddoc">
+[15:8] Manufacturing date </td></tr>
+<tr><td class="fieldtype">
+<a id="af5ad59c5401fea3f2df0703d958fdc97"></a>uint32_t</td>
+<td class="fieldname">
+crc: 7</td>
+<td class="fielddoc">
+[7:1] CRC7 Checksum </td></tr>
+<tr><td class="fieldtype">
+<a id="a54609813aa0aae363bbb9f793a7121a6"></a>uint32_t</td>
+<td class="fieldname">
+reserved_0: 1</td>
+<td class="fielddoc">
+[0:0] Not used, always "1" </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structu__mmc__response_8ocr_8r3__b" id="structu__mmc__response_8ocr_8r3__b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structu__mmc__response_8ocr_8r3__b">&#9670;&nbsp;</a></span>u_mmc_response.ocr.r3_b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct u_mmc_response.ocr.r3_b</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>OCR register </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a54609813aa0aae363bbb9f793a7121a6"></a>uint32_t</td>
+<td class="fieldname">
+reserved_0: 7</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aeb9b7664ddc3284c5c1a7472b59fe6a1"></a>uint32_t</td>
+<td class="fieldname">
+reserved_lvr: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a575ff40bb3e54ed543733d42734cc49f"></a>uint32_t</td>
+<td class="fieldname">
+reserved_8: 7</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a20ba3489cc64d8c73d9985ad894af686"></a>uint32_t</td>
+<td class="fieldname">
+v_27_28: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 2.7-2.8. </td></tr>
+<tr><td class="fieldtype">
+<a id="afcd17f55245dcba0a2915a48b8763b05"></a>uint32_t</td>
+<td class="fieldname">
+v_28_29: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 2.8-2.9. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9fb5825dcb65b26b09f6d040a93e7990"></a>uint32_t</td>
+<td class="fieldname">
+v_29_30: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 2.9-3.0. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab5631e68902ca95c596811b7825c8f5c"></a>uint32_t</td>
+<td class="fieldname">
+v_30_31: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 3.0-3.1. </td></tr>
+<tr><td class="fieldtype">
+<a id="a20d2132b8ffac6819eb2410b8543d66b"></a>uint32_t</td>
+<td class="fieldname">
+v_31_32: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 3.1-3.2. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae98d3889583dceebd068ea94f3a785ee"></a>uint32_t</td>
+<td class="fieldname">
+v_32_33: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 3.2-3.3. </td></tr>
+<tr><td class="fieldtype">
+<a id="a135b90d484cf8b2ccd0aaf5f1af931bf"></a>uint32_t</td>
+<td class="fieldname">
+v_33_34: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 3.3-3.4. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6bbb853575a81fb8901af5926db2150a"></a>uint32_t</td>
+<td class="fieldname">
+v_34_35: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 3.4-3.5. </td></tr>
+<tr><td class="fieldtype">
+<a id="abd1041b5dff3b81f0bf921abf1b1ba22"></a>uint32_t</td>
+<td class="fieldname">
+v_35_36: 1</td>
+<td class="fielddoc">
+Operation VDD Voltage 3.5-3.6. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac0249b9ebf954a3d2f44efeb5cb4b302"></a>uint32_t</td>
+<td class="fieldname">
+s18A: 1</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac5cd9f7d2d071ba60a975f4d1fff703c"></a>uint32_t</td>
+<td class="fieldname">
+reserved_25: 5</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a9388ee3f1dade6d09301b16b2326f8ce"></a>uint32_t</td>
+<td class="fieldname">
+card_capacity_status: 1</td>
+<td class="fielddoc">
+Access mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="afbdc861c0547bac3fce62ba4235c8f6e"></a>uint32_t</td>
+<td class="fieldname">
+power_up_status: 1</td>
+<td class="fielddoc">
+Power up status bit. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="unionu__mmca__clock__control" id="unionu__mmca__clock__control"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#unionu__mmca__clock__control">&#9670;&nbsp;</a></span>u_mmca_clock_control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">union u_mmca_clock_control</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>MMCA clock control data </p>
+</div>
+</div>
+</div>
+<a name="structst__mmca__status" id="structst__mmca__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__status">&#9670;&nbsp;</a></span>st_mmca_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Current status of the MMCA module (host). </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a1c96c8c7f75ca591b7148f649c7661dc"></a>bool</td>
+<td class="fieldname">
+initialized_mmc</td>
+<td class="fielddoc">
+<p>False if card was removed (only applies if MCU supports card detection and SDnCD pin is connected), true otherwise.</p>
+<p>If ready is false, call <a class="el" href="group___m_m_c_a___a_p_i.html#ada5faaeb2822fd28dcc2f5414588cbb7">mmca_api_t::mediaInit</a> to reinitialize it </p>
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a3eb8098f18d859c1eb58ef498e8a672e"></a>bool</td>
+<td class="fieldname">
+transfer_in_progress</td>
+<td class="fielddoc">
+true = Card is busy </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__mmca__device" id="structst__mmca__device"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__device">&#9670;&nbsp;</a></span>st_mmca_device</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_device</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Information obtained from the media device. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a53ab97453ca2182ee6f01fcfd9a9c7c6"></a>uint32_t</td>
+<td class="fieldname">
+sector_count</td>
+<td class="fielddoc">
+Sector count. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1a820952c7f86e77ef8819481d1e43e7"></a>uint32_t</td>
+<td class="fieldname">
+sector_size_bytes</td>
+<td class="fielddoc">
+Sector size. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3684adce2249115a8e21dc55997c9eef"></a>uint32_t</td>
+<td class="fieldname">
+erase_sector_count</td>
+<td class="fielddoc">
+Minimum erasable unit (in 512 byte sectors) </td></tr>
+<tr><td class="fieldtype">
+<a id="a0ca888c0931870407dff6a5b174eb9ce"></a>bool</td>
+<td class="fieldname">
+hpi_enabled</td>
+<td class="fielddoc">
+True if High Priority Interrupt (HPI) is currently enabled. </td></tr>
+<tr><td class="fieldtype">
+<a id="a98bd2f20269b7449a8e9db5ec2e1d783"></a>bool</td>
+<td class="fieldname">
+hpi_supported</td>
+<td class="fielddoc">
+True if device supports HPI feature. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae1f23620e3a76a9e25e6d4eb4b993a53"></a>bool</td>
+<td class="fieldname">
+hpi_implementation</td>
+<td class="fielddoc">
+HPI implementation type (defined by device spec) </td></tr>
+<tr><td class="fieldtype">
+<a id="ace8e2872952da0e7150c9859a673ab30"></a>uint32_t</td>
+<td class="fieldname">
+correctly_prg_sectors</td>
+<td class="fielddoc">
+Number of sectors that were correctly programmed during last write. </td></tr>
+<tr><td class="fieldtype">
+<a id="a327fe7ef81aa294dbc7efa07087da4d8"></a>bool</td>
+<td class="fieldname">
+operation_interrupted</td>
+<td class="fielddoc">
+True if the last operation was interrupted. </td></tr>
+<tr><td class="fieldtype">
+<a id="a60e9089ab5b967fa3a2fd94afc94ed9d"></a>uint8_t</td>
+<td class="fieldname">
+interrupted_command</td>
+<td class="fielddoc">
+Command index of the last interrupted operation. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3ce29ddf6752a1b170132bea8c972996"></a>bool</td>
+<td class="fieldname">
+bkops_enabled</td>
+<td class="fielddoc">
+True if background operations (BKOPS) are enabled. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1b0e70c7e6a42872035b3757de496bc8"></a>uint8_t</td>
+<td class="fieldname">
+bkops_status</td>
+<td class="fielddoc">
+Current background operations status reported by the device. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7f287da912f76b89e0e9336ecf237ac4"></a>bool</td>
+<td class="fieldname">
+bkops_supported</td>
+<td class="fielddoc">
+Background Operation supported. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__mmca__callback__args" id="structst__mmca__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__callback__args">&#9670;&nbsp;</a></span>st_mmca_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Callback function parameter data </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a2a5cb5077b0b6bf75d51159380d6656b"></a><a class="el" href="group___m_m_c_a___a_p_i.html#ga8f2159245dc5f7a0ee9f139673320433">mmc_response_t</a></td>
+<td class="fieldname">
+response</td>
+<td class="fielddoc">
+Response from card, only valid if MMCA_EVENT_RESPONSE is set in event. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3496daf51dc6a468f8cef38ec09eefbb"></a><a class="el" href="group___m_m_c_a___a_p_i.html#ga04ceed586d687f1c2940b09c20390826">mmca_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+The event can be used to identify what caused the callback. </td></tr>
+<tr><td class="fieldtype">
+<a id="aeca9d38ea42701c6fb83f85f3aa0ea9f"></a>void const  *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Placeholder for user data. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__mmca__cfg" id="structst__mmca__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__cfg">&#9670;&nbsp;</a></span>st_mmca_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration for MMCA channel </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a07127721d23411968f014768622f3de6"><td class="memItemLeft" align="right" valign="top"><a id="a07127721d23411968f014768622f3de6"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a07127721d23411968f014768622f3de6">channel</a></td></tr>
+<tr class="memdesc:a07127721d23411968f014768622f3de6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channel of MMC host interface. <br /></td></tr>
+<tr class="separator:a07127721d23411968f014768622f3de6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac86be62fca9c8a6300e4d01799923cce"><td class="memItemLeft" align="right" valign="top"><a id="ac86be62fca9c8a6300e4d01799923cce"></a>
+<a class="el" href="group___m_m_c_a___a_p_i.html#gac800abb6b36f7c4c1f2bccbc2fce0be7">mmca_bus_width_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ac86be62fca9c8a6300e4d01799923cce">bus_width</a></td></tr>
+<tr class="memdesc:ac86be62fca9c8a6300e4d01799923cce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device bus width is 1, 4 or 8 bits wide. <br /></td></tr>
+<tr class="separator:ac86be62fca9c8a6300e4d01799923cce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6e3f7dcb9a3d62b2db7d388f61eb327"><td class="memItemLeft" align="right" valign="top"><a id="ac6e3f7dcb9a3d62b2db7d388f61eb327"></a>
+<a class="el" href="group___m_m_c_a___a_p_i.html#ga43392a83f231fb31d97ee1481503d81a">mmca_high_speed_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ac6e3f7dcb9a3d62b2db7d388f61eb327">high_speed_mode</a></td></tr>
+<tr class="memdesc:ac6e3f7dcb9a3d62b2db7d388f61eb327"><td class="mdescLeft">&#160;</td><td class="mdescRight">High speed mode selection. <br /></td></tr>
+<tr class="separator:ac6e3f7dcb9a3d62b2db7d388f61eb327"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e5d290b93d345b25f68f3717b9a6663"><td class="memItemLeft" align="right" valign="top"><a id="a8e5d290b93d345b25f68f3717b9a6663"></a>
+<a class="el" href="group___m_m_c_a___a_p_i.html#ga87b9d7f4430f723849f11f87ce9625f3">mmca_clock_control_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a8e5d290b93d345b25f68f3717b9a6663">clock_control</a></td></tr>
+<tr class="memdesc:a8e5d290b93d345b25f68f3717b9a6663"><td class="mdescLeft">&#160;</td><td class="mdescRight">MMCA clock control. <br /></td></tr>
+<tr class="separator:a8e5d290b93d345b25f68f3717b9a6663"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c94fa13e8446e111108b468915e9a79"><td class="memItemLeft" align="right" valign="top"><a id="a5c94fa13e8446e111108b468915e9a79"></a>
+<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a5c94fa13e8446e111108b468915e9a79">p_lower_lvl_transfer</a></td></tr>
+<tr class="memdesc:a5c94fa13e8446e111108b468915e9a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMA or DTS transfer instances. <br /></td></tr>
+<tr class="separator:a5c94fa13e8446e111108b468915e9a79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8370a3fc24c29cd9f0261e9afbe44e31"><td class="memItemLeft" align="right" valign="top"><a id="a8370a3fc24c29cd9f0261e9afbe44e31"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a8370a3fc24c29cd9f0261e9afbe44e31">p_callback</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga55fb8ac2ec0f3f663b1537833c3db5ca">mmca_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a8370a3fc24c29cd9f0261e9afbe44e31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback function. <br /></td></tr>
+<tr class="separator:a8370a3fc24c29cd9f0261e9afbe44e31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92635d125feb180c2bf2173bf2f422d2"><td class="memItemLeft" align="right" valign="top"><a id="a92635d125feb180c2bf2173bf2f422d2"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a92635d125feb180c2bf2173bf2f422d2">p_context</a></td></tr>
+<tr class="memdesc:a92635d125feb180c2bf2173bf2f422d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined context passed into callback function. <br /></td></tr>
+<tr class="separator:a92635d125feb180c2bf2173bf2f422d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d488e396aa7ff2475b97aaf84c2a571"><td class="memItemLeft" align="right" valign="top"><a id="a9d488e396aa7ff2475b97aaf84c2a571"></a>
+<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a9d488e396aa7ff2475b97aaf84c2a571">p_transfer</a></td></tr>
+<tr class="memdesc:a9d488e396aa7ff2475b97aaf84c2a571"><td class="mdescLeft">&#160;</td><td class="mdescRight">To use DMA during read/write, link a DMA instance here. Set to NULL if unused. <br /></td></tr>
+<tr class="separator:a9d488e396aa7ff2475b97aaf84c2a571"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fc3f02396efdcbc7a2a7ebfac83f5bd"><td class="memItemLeft" align="right" valign="top"><a id="a2fc3f02396efdcbc7a2a7ebfac83f5bd"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a2fc3f02396efdcbc7a2a7ebfac83f5bd">p_extend</a></td></tr>
+<tr class="memdesc:a2fc3f02396efdcbc7a2a7ebfac83f5bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">MMC hardware dependent configuration. <br /></td></tr>
+<tr class="separator:a2fc3f02396efdcbc7a2a7ebfac83f5bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64a6dbb0a8f79f430771c3a8fa426b54"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a64a6dbb0a8f79f430771c3a8fa426b54">block_size</a></td></tr>
+<tr class="memdesc:a64a6dbb0a8f79f430771c3a8fa426b54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block size.  <a href="#a64a6dbb0a8f79f430771c3a8fa426b54">More...</a><br /></td></tr>
+<tr class="separator:a64a6dbb0a8f79f430771c3a8fa426b54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6309e4f8945c170d705105700b609e0"><td class="memItemLeft" align="right" valign="top"><a id="ad6309e4f8945c170d705105700b609e0"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ad6309e4f8945c170d705105700b609e0">mmc_response_irq</a></td></tr>
+<tr class="memdesc:ad6309e4f8945c170d705105700b609e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">MMC request IRQ number. <br /></td></tr>
+<tr class="separator:ad6309e4f8945c170d705105700b609e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af095815684901d550a8caaed4337785e"><td class="memItemLeft" align="right" valign="top"><a id="af095815684901d550a8caaed4337785e"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#af095815684901d550a8caaed4337785e">dma_req_irq</a></td></tr>
+<tr class="memdesc:af095815684901d550a8caaed4337785e"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMA request IRQ number. <br /></td></tr>
+<tr class="separator:af095815684901d550a8caaed4337785e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3c7f53b9b4b6d379db217aab819ca39"><td class="memItemLeft" align="right" valign="top"><a id="ac3c7f53b9b4b6d379db217aab819ca39"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ac3c7f53b9b4b6d379db217aab819ca39">mmc_response_ipl</a></td></tr>
+<tr class="memdesc:ac3c7f53b9b4b6d379db217aab819ca39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Card (MMC device) interrupt priority. <br /></td></tr>
+<tr class="separator:ac3c7f53b9b4b6d379db217aab819ca39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1fcc2873bf0d25172b044898f304f34"><td class="memItemLeft" align="right" valign="top"><a id="aa1fcc2873bf0d25172b044898f304f34"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#aa1fcc2873bf0d25172b044898f304f34">dma_req_ipl</a></td></tr>
+<tr class="memdesc:aa1fcc2873bf0d25172b044898f304f34"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMA request interrupt priority. <br /></td></tr>
+<tr class="separator:aa1fcc2873bf0d25172b044898f304f34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a64a6dbb0a8f79f430771c3a8fa426b54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64a6dbb0a8f79f430771c3a8fa426b54">&#9670;&nbsp;</a></span>block_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t st_mmca_cfg::block_size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Block size. </p>
+<p>Block size in bytes. Block size must be 512 bytes eMMC devices, but it can be changed via mmca. </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__mmca__api" id="structst__mmca__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__api">&#9670;&nbsp;</a></span>st_mmca_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>MMC functions implemented at the HAL layer API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a1fa8c40b71a56b2cbf015aad65ee2774"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a1fa8c40b71a56b2cbf015aad65ee2774">open</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga4d3676787b2592f62ede4a4377bdae9a">mmca_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a1fa8c40b71a56b2cbf015aad65ee2774"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0c9b50fc3fbd8993781cf8eb837ea8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#af0c9b50fc3fbd8993781cf8eb837ea8f">close</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:af0c9b50fc3fbd8993781cf8eb837ea8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada5faaeb2822fd28dcc2f5414588cbb7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ada5faaeb2822fd28dcc2f5414588cbb7">mediaInit</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga14542ce5c09f8a1bdd619e657c3667fb">mmca_device_t</a> *const p_device)</td></tr>
+<tr class="separator:ada5faaeb2822fd28dcc2f5414588cbb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a575f57c2ab766a3a60faf33c9c0cb3b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a575f57c2ab766a3a60faf33c9c0cb3b6">read</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const start_sector, uint32_t const sector_count)</td></tr>
+<tr class="separator:a575f57c2ab766a3a60faf33c9c0cb3b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2522d111b3ac7ae1d015559321352b68"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a2522d111b3ac7ae1d015559321352b68">write</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, uint8_t const *const p_source, uint32_t const start_sector, uint32_t const sector_count)</td></tr>
+<tr class="separator:a2522d111b3ac7ae1d015559321352b68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a625bcca81ea0601dee1bbc6b7b5ae3b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a625bcca81ea0601dee1bbc6b7b5ae3b7">erase</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, uint32_t const start_sector, uint32_t const sector_count)</td></tr>
+<tr class="separator:a625bcca81ea0601dee1bbc6b7b5ae3b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28517bd5a29b040f4e9e52fcbf7ff894"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a28517bd5a29b040f4e9e52fcbf7ff894">statusGet</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga2b6f67b887e8928a49a5f9b612184644">mmca_status_t</a> *const p_status)</td></tr>
+<tr class="separator:a28517bd5a29b040f4e9e52fcbf7ff894"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5dbab4d5d5eb9174286fbee82d05d6d5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a5dbab4d5d5eb9174286fbee82d05d6d5">callbackSet</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___m_m_c_a___a_p_i.html#ga55fb8ac2ec0f3f663b1537833c3db5ca">mmca_callback_args_t</a> *p_args), void const *const p_context, <a class="el" href="group___m_m_c_a___a_p_i.html#ga55fb8ac2ec0f3f663b1537833c3db5ca">mmca_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:a5dbab4d5d5eb9174286fbee82d05d6d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1cfd395bc79504e84f8ff4f3a55652d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a1cfd395bc79504e84f8ff4f3a55652d7">hpiTrigger</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:a1cfd395bc79504e84f8ff4f3a55652d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f39b4d31af70bd8e9c05fdabcc3bd74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a3f39b4d31af70bd8e9c05fdabcc3bd74">writeAsync</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint8_t const *const p_source, uint32_t const start_sector, uint32_t const sector_count)</td></tr>
+<tr class="separator:a3f39b4d31af70bd8e9c05fdabcc3bd74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae23f5bd6f6ade1fa148364456dd00fb1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ae23f5bd6f6ade1fa148364456dd00fb1">eraseAsync</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint32_t const start_sector, uint32_t const sector_count)</td></tr>
+<tr class="separator:ae23f5bd6f6ade1fa148364456dd00fb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c1a710e34eaebc9c033ad59b4d27bd8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a8c1a710e34eaebc9c033ad59b4d27bd8">bkopsManual</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:a8c1a710e34eaebc9c033ad59b4d27bd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a727dd4b075d3492cca42c51e9298b6a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a727dd4b075d3492cca42c51e9298b6a3">bkopsAutoSet</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga76e0d6ba943ab3e1c1f216f658225778">mmca_bkops_auto_enabled_t</a> enable)</td></tr>
+<tr class="separator:a727dd4b075d3492cca42c51e9298b6a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74b9e0cddc975ca0135f57786affb3c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a74b9e0cddc975ca0135f57786affb3c9">bkopsStatusGet</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint8_t *const p_status)</td></tr>
+<tr class="separator:a74b9e0cddc975ca0135f57786affb3c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23a5a6d05fb4e1eddf7f295e3a86b5c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a23a5a6d05fb4e1eddf7f295e3a86b5c9">bootInfo</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga69d25f11282ff4e8532f54987766267c">mmca_boot_info_t</a> *p_boot_info)</td></tr>
+<tr class="separator:a23a5a6d05fb4e1eddf7f295e3a86b5c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbf85cc3bcfb936ecfe1a492c357a8df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#afbf85cc3bcfb936ecfe1a492c357a8df">bootConfigure</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#gae65d12d928a28aff7b0b71d4fa315514">mmca_boot_cfg_t</a> const *const p_boot_cfg)</td></tr>
+<tr class="separator:afbf85cc3bcfb936ecfe1a492c357a8df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74959bea6bc4a5d254a4b5ffcbf6670d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#a74959bea6bc4a5d254a4b5ffcbf6670d">bootPartitionAccessBegin</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint8_t partition_access, <a class="el" href="group___m_m_c_a___a_p_i.html#gaa0fbf57ae5e85cf2a6e431df60b33bfd">mmca_boot_access_guard_t</a> *const p_guard)</td></tr>
+<tr class="separator:a74959bea6bc4a5d254a4b5ffcbf6670d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4fd846b427da072af521e0e46c67d42"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_m_c_a___a_p_i.html#ab4fd846b427da072af521e0e46c67d42">bootPartitionAccessEnd</a> )(<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#gaa0fbf57ae5e85cf2a6e431df60b33bfd">mmca_boot_access_guard_t</a> *const p_guard)</td></tr>
+<tr class="separator:ab4fd846b427da072af521e0e46c67d42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a1fa8c40b71a56b2cbf015aad65ee2774"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fa8c40b71a56b2cbf015aad65ee2774">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::open) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga4d3676787b2592f62ede4a4377bdae9a">mmca_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open the MMC driver.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to MMC instance configuration structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af0c9b50fc3fbd8993781cf8eb837ea8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0c9b50fc3fbd8993781cf8eb837ea8f">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::close) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close open MMC device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open MMC instance control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ada5faaeb2822fd28dcc2f5414588cbb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5faaeb2822fd28dcc2f5414588cbb7">&#9670;&nbsp;</a></span>mediaInit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::mediaInit) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga14542ce5c09f8a1bdd619e657c3667fb">mmca_device_t</a> *const p_device)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initializes an MMC device. If the device is a card, the card must be plugged in prior to calling this API. This API blocks until the device initialization procedure is complete.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_device</td><td>Pointer to store device information. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a575f57c2ab766a3a60faf33c9c0cb3b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a575f57c2ab766a3a60faf33c9c0cb3b6">&#9670;&nbsp;</a></span>read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::read) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const start_sector, uint32_t const sector_count)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read data from an MMCA channel.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open MMCA instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_dest</td><td>Pointer to data buffer to read data to. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">start_sector</td><td>First sector address to read. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector_count</td><td>Number of sectors to read. All sectors must be in the range of <a class="el" href="group___m_m_c_a___a_p_i.html#a53ab97453ca2182ee6f01fcfd9a9c7c6" title="Sector count. ">mmca_device_t::sector_count</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2522d111b3ac7ae1d015559321352b68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2522d111b3ac7ae1d015559321352b68">&#9670;&nbsp;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::write) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, uint8_t const *const p_source, uint32_t const start_sector, uint32_t const sector_count)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write data from an MMCA channel.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open MMCA instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_dest</td><td>Pointer to data buffer to write data to. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">start_sector</td><td>First sector address to read. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector_count</td><td>Number of sectors to read. All sectors must be in the range of <a class="el" href="group___m_m_c_a___a_p_i.html#a53ab97453ca2182ee6f01fcfd9a9c7c6" title="Sector count. ">mmca_device_t::sector_count</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a625bcca81ea0601dee1bbc6b7b5ae3b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a625bcca81ea0601dee1bbc6b7b5ae3b7">&#9670;&nbsp;</a></span>erase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::erase) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_ctrl, uint32_t const start_sector, uint32_t const sector_count)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Erase sectors. The sector size for erase is fixed at 512 bytes.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open eMMC instance control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">start_sector</td><td>First sector to erase. Must be a multiple of <a class="el" href="group___m_m_c_a___a_p_i.html#a3684adce2249115a8e21dc55997c9eef" title="Minimum erasable unit (in 512 byte sectors) ">mmca_device_t::erase_sector_count</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector_count</td><td>Number of sectors to erase. Must be a multiple of <a class="el" href="group___m_m_c_a___a_p_i.html#a3684adce2249115a8e21dc55997c9eef" title="Minimum erasable unit (in 512 byte sectors) ">mmca_device_t::erase_sector_count</a>. All sectors must be in the range of <a class="el" href="group___m_m_c_a___a_p_i.html#a53ab97453ca2182ee6f01fcfd9a9c7c6" title="Sector count. ">mmca_device_t::sector_count</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a28517bd5a29b040f4e9e52fcbf7ff894"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28517bd5a29b040f4e9e52fcbf7ff894">&#9670;&nbsp;</a></span>statusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::statusGet) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga2b6f67b887e8928a49a5f9b612184644">mmca_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Provides driver status.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open eMMC instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Pointer to current driver status. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5dbab4d5d5eb9174286fbee82d05d6d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dbab4d5d5eb9174286fbee82d05d6d5">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::callbackSet) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___m_m_c_a___a_p_i.html#ga55fb8ac2ec0f3f663b1537833c3db5ca">mmca_callback_args_t</a> *p_args), void const *const p_context, <a class="el" href="group___m_m_c_a___a_p_i.html#ga55fb8ac2ec0f3f663b1537833c3db5ca">mmca_callback_args_t</a> *const p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___m_m_c_a___a_p_i.html#a1fa8c40b71a56b2cbf015aad65ee2774">mmca_api_t::open</a> call. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function to register </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_working_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1cfd395bc79504e84f8ff4f3a55652d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cfd395bc79504e84f8ff4f3a55652d7">&#9670;&nbsp;</a></span>hpiTrigger</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::hpiTrigger) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Trigger HPI (High Priority Interrupt) to abort or interrupt an ongoing command sequence.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open eMMC instance control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3f39b4d31af70bd8e9c05fdabcc3bd74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f39b4d31af70bd8e9c05fdabcc3bd74">&#9670;&nbsp;</a></span>writeAsync</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::writeAsync) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint8_t const *const p_source, uint32_t const start_sector, uint32_t const sector_count)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write multiple sectors asynchronously. The write operation is non-blocking and completion is notified through the callback function if registered.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open eMMC instance control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_source</td><td>Pointer to buffer containing data to be written. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">start_sector</td><td>Logical start sector address to begin the write. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector_count</td><td>Number of sectors to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae23f5bd6f6ade1fa148364456dd00fb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae23f5bd6f6ade1fa148364456dd00fb1">&#9670;&nbsp;</a></span>eraseAsync</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::eraseAsync) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint32_t const start_sector, uint32_t const sector_count)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Erase multiple sectors asynchronously. The erase operation is non-blocking and completion is notified through the callback function if registered.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to an open eMMC instance control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">start_sector</td><td>Logical start sector address to begin the erase. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector_count</td><td>Number of sectors to erase. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8c1a710e34eaebc9c033ad59b4d27bd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c1a710e34eaebc9c033ad59b4d27bd8">&#9670;&nbsp;</a></span>bkopsManual</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::bkopsManual) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Manual start Background Operation for an MMCA channel.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a727dd4b075d3492cca42c51e9298b6a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a727dd4b075d3492cca42c51e9298b6a3">&#9670;&nbsp;</a></span>bkopsAutoSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::bkopsAutoSet) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga76e0d6ba943ab3e1c1f216f658225778">mmca_bkops_auto_enabled_t</a> enable)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Manual start Background Operation for an MMCA channel.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">enable</td><td>Enable or disable automatic background operations. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a74b9e0cddc975ca0135f57786affb3c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74b9e0cddc975ca0135f57786affb3c9">&#9670;&nbsp;</a></span>bkopsStatusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::bkopsStatusGet) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint8_t *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Background Operation Status of an MMCA channel.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Pointer to the variable to store the status. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a23a5a6d05fb4e1eddf7f295e3a86b5c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23a5a6d05fb4e1eddf7f295e3a86b5c9">&#9670;&nbsp;</a></span>bootInfo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::bootInfo) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#ga69d25f11282ff4e8532f54987766267c">mmca_boot_info_t</a> *p_boot_info)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reads boot-related information from EXT_CSD.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_boot_info</td><td>Pointer to boot information structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afbf85cc3bcfb936ecfe1a492c357a8df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbf85cc3bcfb936ecfe1a492c357a8df">&#9670;&nbsp;</a></span>bootConfigure</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::bootConfigure) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#gae65d12d928a28aff7b0b71d4fa315514">mmca_boot_cfg_t</a> const *const p_boot_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configures boot-related settings in EXT_CSD.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_boot_cfg</td><td>Pointer to boot configuration structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a74959bea6bc4a5d254a4b5ffcbf6670d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74959bea6bc4a5d254a4b5ffcbf6670d">&#9670;&nbsp;</a></span>bootPartitionAccessBegin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::bootPartitionAccessBegin) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, uint8_t partition_access, <a class="el" href="group___m_m_c_a___a_p_i.html#gaa0fbf57ae5e85cf2a6e431df60b33bfd">mmca_boot_access_guard_t</a> *const p_guard)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Begin temporary access to a specific partition in Normal mode by updating PARTITION_ACCESS (EXT_CSD[179] bits[2:0]).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">partition_access</td><td>Target PARTITION_ACCESS value (0..7). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_guard</td><td>Pointer to guard structure to store the original BOOT_CONFIG. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab4fd846b427da072af521e0e46c67d42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4fd846b427da072af521e0e46c67d42">&#9670;&nbsp;</a></span>bootPartitionAccessEnd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_mmca_api::bootPartitionAccessEnd) (<a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___m_m_c_a___a_p_i.html#gaa0fbf57ae5e85cf2a6e431df60b33bfd">mmca_boot_access_guard_t</a> *const p_guard)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>End temporary access by restoring BOOT_CONFIG (EXT_CSD[179]) to the value saved by <a class="el" href="group___m_m_c_a.html#ga684193789cf5e9a65bdc73d095e3515e">R_MMCA_Boot_PartitionAccessBegin()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to MMC instance control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_guard</td><td>Pointer to guard containing the saved BOOT_CONFIG. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__mmca__instance" id="structst__mmca__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__mmca__instance">&#9670;&nbsp;</a></span>st_mmca_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_mmca_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a54b215108fa9f8dfda68f18d520e72bc"></a><a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="afe26b6872dbbcde5119f4b46f07f1677"></a><a class="el" href="group___m_m_c_a___a_p_i.html#ga4d3676787b2592f62ede4a4377bdae9a">mmca_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a47f63f2359dcd9e16164daaa6ed1e2ee"></a><a class="el" href="group___m_m_c_a___a_p_i.html#gad4bd73b2d1800ee8e9a2f43e49cabfd2">mmca_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gac800abb6b36f7c4c1f2bccbc2fce0be7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac800abb6b36f7c4c1f2bccbc2fce0be7">&#9670;&nbsp;</a></span>mmca_bus_width_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga47c72376a2c412b150a1b2eeb4678d81">e_mmca_bus_width</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#gac800abb6b36f7c4c1f2bccbc2fce0be7">mmca_bus_width_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMC data bus is 1, 4 or 8 bits wide. </p>
+
+</div>
+</div>
+<a id="gae65d12d928a28aff7b0b71d4fa315514"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae65d12d928a28aff7b0b71d4fa315514">&#9670;&nbsp;</a></span>mmca_boot_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__cfg">st_mmca_boot_cfg</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#gae65d12d928a28aff7b0b71d4fa315514">mmca_boot_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration for writing to EXT_CSD. All fields are raw values per eMMC specification </p>
+
+</div>
+</div>
+<a id="ga04ceed586d687f1c2940b09c20390826"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga04ceed586d687f1c2940b09c20390826">&#9670;&nbsp;</a></span>mmca_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#gae5835e495088a8a58b8463607663ff2c">e_mmca_event</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga04ceed586d687f1c2940b09c20390826">mmca_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Interrupt Events </p>
+
+</div>
+</div>
+<a id="gad5e8eb560b174d81da1b36d264d51b9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad5e8eb560b174d81da1b36d264d51b9e">&#9670;&nbsp;</a></span>mmca_r1_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga940953bc9b44a3501c530e428fbfa6a6">e_mmca_r1_state</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#gad5e8eb560b174d81da1b36d264d51b9e">mmca_r1_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Card state when receiving the prior command. </p>
+
+</div>
+</div>
+<a id="ga43392a83f231fb31d97ee1481503d81a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga43392a83f231fb31d97ee1481503d81a">&#9670;&nbsp;</a></span>mmca_high_speed_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga9ad3bb28082da73d29af5ded0bce40a8">e_mmca_high_speed_mode</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga43392a83f231fb31d97ee1481503d81a">mmca_high_speed_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMCA High Speed Mode </p>
+
+</div>
+</div>
+<a id="ga76e0d6ba943ab3e1c1f216f658225778"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga76e0d6ba943ab3e1c1f216f658225778">&#9670;&nbsp;</a></span>mmca_bkops_auto_enabled_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga75be3e1ebe6be6be849d4548648485c0">e_mmca_bkops_auto_enabled</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga76e0d6ba943ab3e1c1f216f658225778">mmca_bkops_auto_enabled_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMCA Background Operation Auto enabled. </p>
+
+</div>
+</div>
+<a id="ga69d25f11282ff4e8532f54987766267c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga69d25f11282ff4e8532f54987766267c">&#9670;&nbsp;</a></span>mmca_boot_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__info">st_mmca_boot_info</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga69d25f11282ff4e8532f54987766267c">mmca_boot_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMCA boot information </p>
+
+</div>
+</div>
+<a id="gaa0fbf57ae5e85cf2a6e431df60b33bfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa0fbf57ae5e85cf2a6e431df60b33bfd">&#9670;&nbsp;</a></span>mmca_boot_access_guard_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__boot__access__guard">st_mmca_boot_access_guard</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#gaa0fbf57ae5e85cf2a6e431df60b33bfd">mmca_boot_access_guard_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMCA boot access guard parameter </p>
+
+</div>
+</div>
+<a id="ga8f2159245dc5f7a0ee9f139673320433"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8f2159245dc5f7a0ee9f139673320433">&#9670;&nbsp;</a></span>mmc_response_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef union <a class="el" href="group___m_m_c_a___a_p_i.html#unionu__mmc__response">u_mmc_response</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga8f2159245dc5f7a0ee9f139673320433">mmc_response_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Structure for decoding the response of a command. For advanced use only. </p>
+
+</div>
+</div>
+<a id="ga87b9d7f4430f723849f11f87ce9625f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga87b9d7f4430f723849f11f87ce9625f3">&#9670;&nbsp;</a></span>mmca_clock_control_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef union <a class="el" href="group___m_m_c_a___a_p_i.html#unionu__mmca__clock__control">u_mmca_clock_control</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga87b9d7f4430f723849f11f87ce9625f3">mmca_clock_control_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMCA clock control data </p>
+
+</div>
+</div>
+<a id="ga2b6f67b887e8928a49a5f9b612184644"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2b6f67b887e8928a49a5f9b612184644">&#9670;&nbsp;</a></span>mmca_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__status">st_mmca_status</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga2b6f67b887e8928a49a5f9b612184644">mmca_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Current status of the MMCA module (host). </p>
+
+</div>
+</div>
+<a id="ga14542ce5c09f8a1bdd619e657c3667fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga14542ce5c09f8a1bdd619e657c3667fb">&#9670;&nbsp;</a></span>mmca_device_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__device">st_mmca_device</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga14542ce5c09f8a1bdd619e657c3667fb">mmca_device_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Information obtained from the media device. </p>
+
+</div>
+</div>
+<a id="ga55fb8ac2ec0f3f663b1537833c3db5ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga55fb8ac2ec0f3f663b1537833c3db5ca">&#9670;&nbsp;</a></span>mmca_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__callback__args">st_mmca_callback_args</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga55fb8ac2ec0f3f663b1537833c3db5ca">mmca_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback function parameter data </p>
+
+</div>
+</div>
+<a id="ga4d3676787b2592f62ede4a4377bdae9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d3676787b2592f62ede4a4377bdae9a">&#9670;&nbsp;</a></span>mmca_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__cfg">st_mmca_cfg</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga4d3676787b2592f62ede4a4377bdae9a">mmca_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration for MMCA channel </p>
+
+</div>
+</div>
+<a id="ga6880f570300ace37c91416e928416f4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6880f570300ace37c91416e928416f4e">&#9670;&nbsp;</a></span>mmca_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___m_m_c_a___a_p_i.html#ga6880f570300ace37c91416e928416f4e">mmca_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMC control block. Allocate an instance specific control block to pass into the MMC API calls. </p>
+
+</div>
+</div>
+<a id="gad4bd73b2d1800ee8e9a2f43e49cabfd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad4bd73b2d1800ee8e9a2f43e49cabfd2">&#9670;&nbsp;</a></span>mmca_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__api">st_mmca_api</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#gad4bd73b2d1800ee8e9a2f43e49cabfd2">mmca_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMC functions implemented at the HAL layer API. </p>
+
+</div>
+</div>
+<a id="ga90f9a1c888a24db2c3b654d256140ecf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga90f9a1c888a24db2c3b654d256140ecf">&#9670;&nbsp;</a></span>mmca_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_m_c_a___a_p_i.html#structst__mmca__instance">st_mmca_instance</a>  <a class="el" href="group___m_m_c_a___a_p_i.html#ga90f9a1c888a24db2c3b654d256140ecf">mmca_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga47c72376a2c412b150a1b2eeb4678d81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga47c72376a2c412b150a1b2eeb4678d81">&#9670;&nbsp;</a></span>e_mmca_bus_width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga47c72376a2c412b150a1b2eeb4678d81">e_mmca_bus_width</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMC data bus is 1, 4 or 8 bits wide. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga47c72376a2c412b150a1b2eeb4678d81a95b8be3791ed95383a24acaf7c125815"></a>MMCA_BUS_WIDTH_1_BIT&#160;</td><td class="fielddoc"><p>Data bus is 1 bit wide. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga47c72376a2c412b150a1b2eeb4678d81ac36cac2d256fe925f810ca4bca112ef8"></a>MMCA_BUS_WIDTH_4_BIT&#160;</td><td class="fielddoc"><p>Data bus is 4 bits wide. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga47c72376a2c412b150a1b2eeb4678d81a7fc99f1cf8e0e74abbfaed6e33887496"></a>MMCA_BUS_WIDTH_8_BIT&#160;</td><td class="fielddoc"><p>Data bus is 8 bits wide. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae5835e495088a8a58b8463607663ff2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae5835e495088a8a58b8463607663ff2c">&#9670;&nbsp;</a></span>e_mmca_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_m_c_a___a_p_i.html#gae5835e495088a8a58b8463607663ff2c">e_mmca_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Interrupt Events </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2cafb67c634201c0977f01c53f59dfc0007"></a>MMCA_EVENT_CMD12_AND_BUFFER_READ&#160;</td><td class="fielddoc"><p>Automatic CMD12 Issuance &amp; Buffer Read Complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2cae7d97506329d42e72b8f572876837267"></a>MMCA_EVENT_CMD12_RESPONSE_BUSY_COMPLETE&#160;</td><td class="fielddoc"><p>Automatic CMD12 Issuance Response Busy Complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2cad92af630404d9f273c3766dcbcc91e22"></a>MMCA_EVENT_CMD12_RESPONSE_COMPLETE&#160;</td><td class="fielddoc"><p>Automatic CMD12 Response Complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2caa9024988d842d7b498c61889e159d0b5"></a>MMCA_EVENT_DATA_TRANSMISSION_COMPLETE&#160;</td><td class="fielddoc"><p>Data Transmission Complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca8a5f0d1977eec215fbcec9662f92e255"></a>MMCA_EVENT_BUFFER_READ_COMPLETE&#160;</td><td class="fielddoc"><p>Buffer Read Complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2cad923081509e960dc6bf83c6db7599eed"></a>MMCA_EVENT_BUFFER_WRITE_READY&#160;</td><td class="fielddoc"><p>Buffer Write Ready. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca4c9033e2f1941abeb922475d6af397a1"></a>MMCA_EVENT_BUFFER_READ_READY&#160;</td><td class="fielddoc"><p>Buffer Read Ready. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca60aafbd649f8474af31a56794279a75b"></a>MMCA_EVENT_RESPONSE_BUSY_COMPLETE&#160;</td><td class="fielddoc"><p>Response Busy Complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca95768de7f1457078b983e8f12ca5e762"></a>MMCA_EVENT_COMMAND_RESPONSE_COMPLETE&#160;</td><td class="fielddoc"><p>Command/Response Complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca55f87c6604cdaf09778ebadf945b996c"></a>MMCA_EVENT_COMMAND_ERROR&#160;</td><td class="fielddoc"><p>Command Issuance Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca6e6cfff6dc52af49942e85fdfe78ab5b"></a>MMCA_EVENT_BUFFER_ACCESS_ERROR&#160;</td><td class="fielddoc"><p>Buffer Access Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca033aaa614d519eef7af99c917c35f85c"></a>MMCA_EVENT_WRITE_DATA_ERROR&#160;</td><td class="fielddoc"><p>Write Data Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2caa67ebf543e7106b91e9fbd3c11a4fa46"></a>MMCA_EVENT_READ_ERROR&#160;</td><td class="fielddoc"><p>Read Data Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca6b7b86680bed2351e3491aa9d4ed45bd"></a>MMCA_EVENT_RESPONSE_INDEX_ERROR&#160;</td><td class="fielddoc"><p>Response Index Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca420c714febdaa9f3f068605ee0134a80"></a>MMCA_EVENT_RESPONSE_ERROR&#160;</td><td class="fielddoc"><p>Response Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca92456ae05a148a9b7ab6f4c0f3550a3e"></a>MMCA_EVENT_CRC_STATUS_TIMEOUT&#160;</td><td class="fielddoc"><p>CRC Status Timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca0843186971d1029f9d3f9d8fb4bcb601"></a>MMCA_EVENT_WRITE_DATA_TIMEOUT&#160;</td><td class="fielddoc"><p>Write Data Timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2cad3fe910f0edfcc55c25978509f2bb04c"></a>MMCA_EVENT_READ_TIMEOUT&#160;</td><td class="fielddoc"><p>Read Data Timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2caca116ac2f7ea0c6f7354dca5f3c292f3"></a>MMCA_EVENT_RESPONSE_BUSY_TIMEOUT&#160;</td><td class="fielddoc"><p>Response Busy Timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca2ddb250d1133d5eb096216f636628b67"></a>MMCA_EVENT_RESPONSE_TIMEOUT&#160;</td><td class="fielddoc"><p>Response Timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca827d21bab909963f89aae92f2577a10d"></a>MMCA_EVENT_DMA_TX_COMPLETED&#160;</td><td class="fielddoc"><p>Buffer Write Complete (DMAC) - synthetic, not a hardware register bit. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca0dc864770e8c6dcac65d9880a03fa53f"></a>MMCA_EVENT_DMA_RX_COMPLETED&#160;</td><td class="fielddoc"><p>Buffer Read Complete (DMAC) - synthetic, not a hardware register bit. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae5835e495088a8a58b8463607663ff2ca6fc9e764a341a6c7bae66fafa631679e"></a>MMCA_EVENT_INITIALIZATION&#160;</td><td class="fielddoc"><p>Initialize event. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga940953bc9b44a3501c530e428fbfa6a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga940953bc9b44a3501c530e428fbfa6a6">&#9670;&nbsp;</a></span>e_mmca_r1_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga940953bc9b44a3501c530e428fbfa6a6">e_mmca_r1_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Card state when receiving the prior command. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a35a413003de486c0e0cf6677112dd438"></a>MMCA_R1_STATE_IDLE&#160;</td><td class="fielddoc"><p>Idle State - Card identification mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a096fc720f303f12355961c83bed47b6c"></a>MMCA_R1_STATE_READY&#160;</td><td class="fielddoc"><p>Ready State - Card identification mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a1701f5ae841978e7dcb733b11b758dec"></a>MMCA_R1_STATE_IDENT&#160;</td><td class="fielddoc"><p>Identification State - Card identification mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6ac5daa28385cc86dd4575f363c511e990"></a>MMCA_R1_STATE_STBY&#160;</td><td class="fielddoc"><p>Stand-by State - Data Transfer mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a1d34177d91fc98dda6220cbc77af7400"></a>MMCA_R1_STATE_TRAN&#160;</td><td class="fielddoc"><p>Transfer State - Data Transfer mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a72153e716f171f4d73e8f51ec614d11a"></a>MMCA_R1_STATE_DATA&#160;</td><td class="fielddoc"><p>Sending-data State - Data Transfer mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6aeb2f498b51821815aa92231b3affdc21"></a>MMCA_R1_STATE_RCV&#160;</td><td class="fielddoc"><p>Receive-data State - Data Transfer mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a489db9654536d542bdbccbab38798862"></a>MMCA_R1_STATE_PRG&#160;</td><td class="fielddoc"><p>Programming State - Data Transfer mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6aaeaa931127b7cb28e8529d0906667693"></a>MMCA_R1_STATE_DIS&#160;</td><td class="fielddoc"><p>Disconnect State - Data Transfer mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a28e43e322da1fa6b0e9f1f4c17f465b0"></a>MMCA_R1_STATE_PRE_IDLE&#160;</td><td class="fielddoc"><p>Pre-Idle State - Boot mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a1ccac6ca2065701ea10b0bf40078dc4d"></a>MMCA_R1_STATE_PRE_BOOT&#160;</td><td class="fielddoc"><p>Pre-boot State - Boot mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga940953bc9b44a3501c530e428fbfa6a6a05c38e5c881cfbf78a24f9d19263fe50"></a>MMCA_R1_STATE_BOOT&#160;</td><td class="fielddoc"><p>Boot State - Boot mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga9ad3bb28082da73d29af5ded0bce40a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9ad3bb28082da73d29af5ded0bce40a8">&#9670;&nbsp;</a></span>e_mmca_high_speed_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga9ad3bb28082da73d29af5ded0bce40a8">e_mmca_high_speed_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMCA High Speed Mode </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga9ad3bb28082da73d29af5ded0bce40a8a5b82195575306c1e39ccde9f35b8c887"></a>MMCA_HIGH_SPEED_MODE_DISABLED&#160;</td><td class="fielddoc"><p>Disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9ad3bb28082da73d29af5ded0bce40a8af8ccc1b527fa55470d7e46ec7f11aef0"></a>MMCA_HIGH_SPEED_MODE_ENABLED&#160;</td><td class="fielddoc"><p>Enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga75be3e1ebe6be6be849d4548648485c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga75be3e1ebe6be6be849d4548648485c0">&#9670;&nbsp;</a></span>e_mmca_bkops_auto_enabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_m_c_a___a_p_i.html#ga75be3e1ebe6be6be849d4548648485c0">e_mmca_bkops_auto_enabled</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MMCA Background Operation Auto enabled. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga75be3e1ebe6be6be849d4548648485c0a95f3c66b689b2006eaddac6417a1ad77"></a>MMCA_BKOPS_AUTO_DISABLE&#160;</td><td class="fielddoc"><p>Background Operation Auto is disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga75be3e1ebe6be6be849d4548648485c0a07a5b8d5deda7bd88e9dd5271eec5062"></a>MMCA_BKOPS_AUTO_ENABLED&#160;</td><td class="fielddoc"><p>Background Operation Auto is enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

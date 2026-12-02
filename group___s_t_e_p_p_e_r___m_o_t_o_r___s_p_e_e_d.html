@@ -1,0 +1,860 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Stepper Motor Speed Controller (rm_stepper_motor_speed)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Stepper Motor Speed Controller (rm_stepper_motor_speed)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gadd3f6f83f92989becf713a80736f42a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gadd3f6f83f92989becf713a80736f42a6">RM_STEPPER_MOTOR_SPEED_Open</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaa61011f33a188113dd6e0e7025e2addc">stepper_motor_speed_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gadd3f6f83f92989becf713a80736f42a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open and configure the Stepper Motor Speed Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#afa8e3525b28d9ad19ad165872e690ffd">stepper_motor_speed_api_t::open</a>.  <a href="#gadd3f6f83f92989becf713a80736f42a6">More...</a><br /></td></tr>
+<tr class="separator:gadd3f6f83f92989becf713a80736f42a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga42a1b538bcbc32d77202a01a6537fa9f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga42a1b538bcbc32d77202a01a6537fa9f">RM_STEPPER_MOTOR_SPEED_Close</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga42a1b538bcbc32d77202a01a6537fa9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable specified Stepper Motor Speed Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a8ae831a4e3d6b19cf4857f66dd4f3450">stepper_motor_speed_api_t::close</a>.  <a href="#ga42a1b538bcbc32d77202a01a6537fa9f">More...</a><br /></td></tr>
+<tr class="separator:ga42a1b538bcbc32d77202a01a6537fa9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae2e69cc8d90dbb4a03a83726e1239a24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gae2e69cc8d90dbb4a03a83726e1239a24">RM_STEPPER_MOTOR_SPEED_Reset</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gae2e69cc8d90dbb4a03a83726e1239a24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the variables of Stepper Motor Speed Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a98f1ac7bd32649edc3026a2e05375beb">stepper_motor_speed_api_t::reset</a>.  <a href="#gae2e69cc8d90dbb4a03a83726e1239a24">More...</a><br /></td></tr>
+<tr class="separator:gae2e69cc8d90dbb4a03a83726e1239a24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacaac0873239db289997d852375d0dca1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gacaac0873239db289997d852375d0dca1">RM_STEPPER_MOTOR_SPEED_Run</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gacaac0873239db289997d852375d0dca1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run(Start) the Stepper Motor Speed Control. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#af1055607cd4ffeda906312300546aedf">stepper_motor_speed_api_t::run</a>.  <a href="#gacaac0873239db289997d852375d0dca1">More...</a><br /></td></tr>
+<tr class="separator:gacaac0873239db289997d852375d0dca1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga71c024d3bcfb6f09f7f5c6ad04f7cbc7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga71c024d3bcfb6f09f7f5c6ad04f7cbc7">RM_STEPPER_MOTOR_SPEED_SpeedReferenceSet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl, float const speed_reference_rpm)</td></tr>
+<tr class="memdesc:ga71c024d3bcfb6f09f7f5c6ad04f7cbc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set Speed Reference Data. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a124676e27fbb4ef3dd4aa0730f6df4a7">stepper_motor_speed_api_t::speedReferenceSet</a>.  <a href="#ga71c024d3bcfb6f09f7f5c6ad04f7cbc7">More...</a><br /></td></tr>
+<tr class="separator:ga71c024d3bcfb6f09f7f5c6ad04f7cbc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga57bc680ec91e63b5d0598101c719c032"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga57bc680ec91e63b5d0598101c719c032">RM_STEPPER_MOTOR_SPEED_PositionReferenceSet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaa117c9b225a2123309bdfad2403e0940">stepper_motor_speed_position_data_t</a> const *const p_position_data)</td></tr>
+<tr class="memdesc:ga57bc680ec91e63b5d0598101c719c032"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set Position Reference Data. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#af240242e93af374eed9331bb0443ded2">stepper_motor_speed_api_t::positionReferenceSet</a>.  <a href="#ga57bc680ec91e63b5d0598101c719c032">More...</a><br /></td></tr>
+<tr class="separator:ga57bc680ec91e63b5d0598101c719c032"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf4dec855fe8ae39521dda17b404709e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gaf4dec855fe8ae39521dda17b404709e0">RM_STEPPER_MOTOR_SPEED_ParameterSet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl, stepper_motor_speed_input_t const *const p_st_input)</td></tr>
+<tr class="memdesc:gaf4dec855fe8ae39521dda17b404709e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set Input parameters. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#af97b216a496258506a2225f9684fadce">stepper_motor_speed_api_t::parameterSet</a>.  <a href="#gaf4dec855fe8ae39521dda17b404709e0">More...</a><br /></td></tr>
+<tr class="separator:gaf4dec855fe8ae39521dda17b404709e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa598fa8368368d7aca26ec1d41669e4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gaa598fa8368368d7aca26ec1d41669e4d">RM_STEPPER_MOTOR_SPEED_SpeedControl</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaa598fa8368368d7aca26ec1d41669e4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the d/q-axis current reference. (Main process of Speed Control) Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a4a798caebf1fccd52edbe8c8bf64f76c">stepper_motor_speed_api_t::speedControl</a>.  <a href="#gaa598fa8368368d7aca26ec1d41669e4d">More...</a><br /></td></tr>
+<tr class="separator:gaa598fa8368368d7aca26ec1d41669e4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee5ffaff7ea334cebfe0beae4424b869"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gaee5ffaff7ea334cebfe0beae4424b869">RM_STEPPER_MOTOR_SPEED_ParameterGet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl, stepper_motor_speed_output_t *const p_st_output)</td></tr>
+<tr class="memdesc:gaee5ffaff7ea334cebfe0beae4424b869"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Speed Control Parameters. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a9a9001773d33e24ff59eadb7c41d08ef">stepper_motor_speed_api_t::parameterGet</a>.  <a href="#gaee5ffaff7ea334cebfe0beae4424b869">More...</a><br /></td></tr>
+<tr class="separator:gaee5ffaff7ea334cebfe0beae4424b869"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga74620621c633c6f75f66823da70c4778"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga74620621c633c6f75f66823da70c4778">RM_STEPPER_MOTOR_SPEED_ParameterUpdate</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaa61011f33a188113dd6e0e7025e2addc">stepper_motor_speed_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga74620621c633c6f75f66823da70c4778"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of Speed Control Calculation. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#afbc741bdff2ddd341e61b53852ce86d3">stepper_motor_speed_api_t::parameterUpdate</a>.  <a href="#ga74620621c633c6f75f66823da70c4778">More...</a><br /></td></tr>
+<tr class="separator:ga74620621c633c6f75f66823da70c4778"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Calculation process for the Stepper motor control on RH850 U2x MCUs. This module implements the <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html">Stepper Motor speed Interface</a>. </p>
+<h1><a class="anchor" id="rm-stepper_motor_speed-overview"></a>
+Overview</h1>
+<p>The Stepper motor speed is used to control the speed of stepper motor rotation in an application. This module should be called cyclically in an application (e.g. in cyclic timer interrupt). This module caliculates d/q-axis current reference with input speed reference, current rotational speed, and d/q-axis current.</p>
+<h2><a class="anchor" id="rm-stepper_motor_speed-features"></a>
+Features</h2>
+<p>The motor speed module has below features.</p><ul>
+<li>Calculate d/q-axis electric current reference.</li>
+<li>Flux weakening process at high speed rotation.</li>
+<li>Low pass filter of input rotational speed.</li>
+<li>Extended observer function when using resolver sensor.</li>
+</ul>
+<h2><a class="anchor" id="rm-stepper-motor-speed-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="1">RH850U2B</td><td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-stepper_motor_speed-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for rm_stepper_motor_speed</h2>
+The following build time configurations are defined in fsp_cfg/rm_stepper_motor_speed_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>Enables runtime parameter checking. When enabled, APIs check for NULL pointers and invalid or out-of-range arguments. Disable only if the application guarantees all inputs are valid. Disabling reduces code size but removes runtime safety checks. </td></tr>
+<tr class="tree_none">
+<td>Position Support</td><td>Enabled</td><td>Enabled </td><td>Enables support for the position-control algorithm and the optional Stepper Motor Position module. Enable this option when the motor stack uses resolver-based position control. Disable it when only speed control is required. </td></tr>
+</table>
+ <h2>Configurations for Motor &gt; Stepper Motor Speed Controller (rm_stepper_motor_speed)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Motor &gt; Stepper Motor Speed Controller (rm_stepper_motor_speed).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_stepper_motor_speed0 </td><td>Name used for this module instance. It is applied as the prefix of the generated control structures and API instance, so it must be a unique, valid C symbol. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed control period (sec)</td><td>Must be a valid non-negative value</td><td>0.0005F </td><td>Execution period of the speed-control loop, in seconds. Set this value to match the actual period of the attached periodic timer. An incorrect value affects controller gains, acceleration behavior, filter response, and speed estimation. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Step of speed climbing (rpm)</td><td>Must be a valid non-negative value</td><td>0.5F </td><td>Maximum change in the speed reference for each speed-control cycle, in mechanical rpm. A smaller value produces smoother acceleration and lower current demand, while a larger value gives a faster response but can cause excessive current or loss of synchronism. The generated configuration converts this value to the electrical domain using the number of pole pairs or rotor teeth. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Maximum rotational speed (rpm)</td><td>Must be a valid non-negative value</td><td>2650.0F </td><td>Maximum permitted mechanical rotational speed in rpm. The speed command is limited using this setting. Set it below the safe speed ratings of the motor, resolver, coupling, and connected load. The generated configuration converts it to the electrical domain using the number of pole pairs or rotor teeth. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of q-axis current (A)</td><td>Must be a valid non-negative value</td><td>1.67F </td><td>Maximum magnitude of the q-axis current command, in amperes. This setting limits torque-producing current. Select a value that does not exceed the current ratings of the motor, inverter, current sensor, and power supply. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Input Voltage (V)</td><td>Must be a valid non-negative value</td><td>24.0F </td><td>Nominal DC-bus voltage supplied to the inverter, in volts. This value is used by the speed-control and flux-weakening calculations. Enter a value representative of the actual DC-bus voltage during normal operation. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Low pass filter</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Enables the low-pass filter applied in the speed-control processing. Enable it to reduce speed feedback noise and obtain a smoother current command. Filtering adds response delay, so verify the result on the actual motor and mechanical load. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed LPF omega</td><td>Must be a valid non-negative value</td><td>10.0F </td><td>Design omega for the speed low-pass filter. A higher value provides a faster response but passes more measurement noise. A lower value provides stronger smoothing but adds more delay. This setting is used when the speed low-pass filter is enabled. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Flux weakening</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Enables flux-weakening control. Enable it when operation above the base speed is required and the available DC-bus voltage cannot produce the requested motor voltage. Verify motor current, torque, temperature, and inverter voltage margin before enabling it. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Control method</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+PID</li>
+<li>
+IPD</li>
+</ul>
+</td><td>PID </td><td>Selects the speed-control method. PID includes proportional, integral, and derivative-form control behavior, while IPD applies the proportional and derivative terms to the feedback path to reduce command overshoot. Tune the controller for the selected method and mechanical load. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Control type</td><td>Resolver</td><td>Resolver </td><td></td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Open-Loop  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Step of d-axis current climbing</td><td>Must be a valid non-negative value</td><td>0.3F </td><td>Amount by which the open-loop d-axis current reference increases during each speed-control cycle. A larger value establishes the alignment current faster but can cause a current transient or mechanical shock. A smaller value produces a smoother startup. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Reference of d-axis current</td><td>Must be a valid non-negative value</td><td>0.3F </td><td>Target d-axis current used during open-loop rotor alignment and startup, in amperes. Set it high enough to establish a stable rotor position but below the safe continuous or short-term current ratings of the motor and inverter. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Angle Adjust Wait Time</td><td>Value must be non-negative</td><td>10000 </td><td>Number of speed-control cycles to remain in the rotor-angle adjustment state before offset sampling begins. Increase this value if the rotor or current response requires more time to settle. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Idle State Wait Time</td><td>Value must be non-negative</td><td>500 </td><td>Number of speed-control cycles to wait after angle adjustment before switching to closed-loop control. Increase it when additional settling time is required to avoid a current or torque transient during the control-mode transition. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Angle Offset Samples Number</td><td>Value must be non-negative</td><td>200 </td><td>Number of resolver-position samples used to calculate the rotor-angle offset. A larger value improves averaging and noise rejection but increases the calibration time. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Design parameter  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed PI loop omega</td><td>Must be a valid non-negative value</td><td>5.0F </td><td>Natural frequency or target bandwidth used to calculate the speed-control gains. A higher value gives a faster speed response but can increase overshoot, vibration, current demand, and sensitivity to feedback noise. Tune it together with the load inertia and current control loop. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed PI loop zeta</td><td>Must be a valid non-negative value</td><td>1.0F </td><td>Damping ratio used to calculate the speed-control gains. A value near 1.0 provides a well-damped response. Lower values can produce a faster but more oscillatory response, while higher values generally produce a more heavily damped response. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Motor Parameter  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pole pairs or Rotor teeth</td><td>Must be a valid positive value.</td><td>50 </td><td>Number of motor pole pairs or rotor teeth used to convert between electrical and mechanical angle and speed. For a stepper motor, calculate the rotor-tooth count as Nr = steps per revolution / (2 x number of phase windings). Enter the value from the motor datasheet. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Resistance (ohm)</td><td>Must be a valid non-negative value</td><td>1.2F </td><td>Per-phase motor winding resistance in ohms. It is used by the speed controller, extended observer, flux-weakening processing, and motor model. Enter the datasheet value or measure it at a representative operating temperature. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inductance of d-axis (H)</td><td>Must be a valid non-negative value</td><td>0.0026F </td><td>Motor d-axis (direct-axis) winding inductance, in henries (H). This parameter is typically obtained from motor characterization or measurement, as Ld may not be provided in standard motor datasheets. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inductance of q-axis (H)</td><td>Must be a valid non-negative value</td><td>0.0026F </td><td>Motor q-axis (quadrature-axis) winding inductance, in henries (H). This parameter is typically obtained from motor characterization or measurement, as Lq may not be provided in standard motor datasheets. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Permanent magnetic flux (Wb)</td><td>Must be a valid non-negative value</td><td>0.0043F </td><td>Permanent-magnet flux linkage in webers. This value represents the rotor-magnet back-EMF constant and is used by the motor model and flux-weakening calculations. Obtain it from the motor manufacturer or identify it by measurement. </td></tr>
+<tr>
+<td>Motor Parameter &gt; Rotor inertia (kgm^2)</td><td>Must be a valid non-negative value</td><td>0.0000075F </td><td>Combined moment of inertia of the motor rotor and load reflected to the motor shaft, in kg*m^2. It is used to calculate the speed-control gains. Include couplings, gears, and other rotating components when applicable. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Nominal current RMS (Arms)</td><td>Must be a valid non-negative value</td><td>1.4142F </td><td>Nominal RMS phase current of the motor, in amperes. Enter the rated continuous current from the motor datasheet. The value must not exceed the continuous-current ratings of the motor, inverter, current sensor, and power supply. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>User callback function invoked from the periodic timer interrupt after speed-control processing. Use it for application processing synchronized with the speed-control cycle. Leave as NULL if no callback is required, and keep processing short because it runs in interrupt context. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Input data</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Optional application-defined speed-control input structure. Enter the name of a valid C object without the address operator. When configured, the module reads commands and control inputs directly from this structure, so the application does not need to call the corresponding Set API. Leave as NULL when this interface is unused. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Output data</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Optional application-defined speed-control output structure. Enter the name of a valid C object without the address operator. When configured, the module writes speed-control results directly to this structure, so the application does not need to call the corresponding Get API. Leave as NULL when this interface is unused. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="rm-stepper_motor_speed-clock-configuration"></a>
+Clock Configuration</h2>
+<p>This module doesn't depend on clock setting, because this module is a simple calculation process.</p>
+<h2><a class="anchor" id="rm-stepper_motor_speed-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins.</p>
+<h1><a class="anchor" id="rm-stepper_motor_speed-usage_notes"></a>
+Usage Notes</h1>
+<h2>Angle Offset Calibration Process</h2>
+<ul>
+<li>The angle offset calibration process requires cooperative operation across three middleware layers. <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___r_e_s_o_l_v_e_r.html">Stepper Motor Resolver Vector Control (rm_stepper_motor_resolver)</a> acts as the primary state controller for the overall calibration sequence, while <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___c_u_r_r_e_n_t.html">Stepper Motor Current Controller (rm_stepper_motor_current)</a> handles dq-axis current regulation at the execution layer.</li>
+<li>The role of <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html">Stepper Motor Speed Controller (rm_stepper_motor_speed)</a> in this process is to issue dq-axis current commands down to the <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___c_u_r_r_e_n_t.html">Stepper Motor Current Controller (rm_stepper_motor_current)</a> layer, while simultaneously collecting and computing the angle offset value based on position feedback received from the <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___c_u_r_r_e_n_t.html">Stepper Motor Current Controller (rm_stepper_motor_current)</a> layer passing by <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___r_e_s_o_l_v_e_r.html">Stepper Motor Resolver Vector Control (rm_stepper_motor_resolver)</a> layer.</li>
+</ul>
+<h2><a class="anchor" id="rm-stepper_motor_speed-limitations"></a>
+Limitations</h2>
+<p>Basically no limitation exists.</p>
+<h1><a class="anchor" id="rm-stepper_motor_speed-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the Stepper motor speed in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> stepper_motor_speed_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module. */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gadd3f6f83f92989becf713a80736f42a6">RM_STEPPER_MOTOR_SPEED_Open</a>(g_example_stepper_motor_speed0.p_ctrl, g_example_stepper_motor_speed0.p_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set speed reference before get current reference */</span></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga71c024d3bcfb6f09f7f5c6ad04f7cbc7">RM_STEPPER_MOTOR_SPEED_SpeedReferenceSet</a>(g_example_stepper_motor_speed0.p_ctrl, 104.72F);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set position reference before get current reference</span></div><div class="line"><span class="comment">     * (Basically Exclusive to SpeedReferenceSet. This is only sample) */</span></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga57bc680ec91e63b5d0598101c719c032">RM_STEPPER_MOTOR_SPEED_PositionReferenceSet</a>(g_example_stepper_motor_speed0.p_ctrl, &amp;g_posref_sample);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Basically run this module at cyclic interrupt (e.g.TAUD/OSTM timer).</span></div><div class="line"><span class="comment">     * This implementation is an example. */</span></div><div class="line"></div><div class="line">    <span class="comment">// while (true)</span></div><div class="line">    {</div><div class="line">        <span class="comment">/* Application work here. */</span></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Set input parameter data before get current reference */</span></div><div class="line">        (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gaf4dec855fe8ae39521dda17b404709e0">RM_STEPPER_MOTOR_SPEED_ParameterSet</a>(g_example_stepper_motor_speed0.p_ctrl,</div><div class="line">                                                   &amp;g_stepper_motor_test_speed_input);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Activate Speed Process */</span></div><div class="line">        (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gacaac0873239db289997d852375d0dca1">RM_STEPPER_MOTOR_SPEED_Run</a>(g_example_stepper_motor_speed0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Perform Speed Control Process */</span></div><div class="line">        (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gaa598fa8368368d7aca26ec1d41669e4d">RM_STEPPER_MOTOR_SPEED_SpeedControl</a>(g_example_stepper_motor_speed0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Get output parameters */</span></div><div class="line">        (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gaee5ffaff7ea334cebfe0beae4424b869">RM_STEPPER_MOTOR_SPEED_ParameterGet</a>(g_example_stepper_motor_speed0.p_ctrl,</div><div class="line">                                                   &amp;g_stepper_motor_test_speed_output);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Update parameters */</span></div><div class="line">        (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga74620621c633c6f75f66823da70c4778">RM_STEPPER_MOTOR_SPEED_ParameterUpdate</a>(g_example_stepper_motor_speed0.p_ctrl,</div><div class="line">                                                      g_example_stepper_motor_speed0.p_cfg);</div><div class="line"></div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Reset Stepper Motor Speed Control */</span></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gae2e69cc8d90dbb4a03a83726e1239a24">RM_STEPPER_MOTOR_SPEED_Reset</a>(g_example_stepper_motor_speed0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close Speed Control */</span></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga42a1b538bcbc32d77202a01a6537fa9f">RM_STEPPER_MOTOR_SPEED_Close</a>(g_example_stepper_motor_speed0.p_ctrl);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga1ad205a7e82e5c62ca993d564e4ae3e8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga1ad205a7e82e5c62ca993d564e4ae3e8">e_stepper_motor_speed_control_type</a> </td></tr>
+<tr class="separator:ga1ad205a7e82e5c62ca993d564e4ae3e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gade3a0029fbc8f6889ff5908ff48229b8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gade3a0029fbc8f6889ff5908ff48229b8">e_stepper_motor_speed_flux_weaken</a> </td></tr>
+<tr class="separator:gade3a0029fbc8f6889ff5908ff48229b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad347f1555859cb37794a0808b1d3b715"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gad347f1555859cb37794a0808b1d3b715">e_stepper_motor_speed_lpf_switch</a> </td></tr>
+<tr class="separator:gad347f1555859cb37794a0808b1d3b715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga1ad205a7e82e5c62ca993d564e4ae3e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1ad205a7e82e5c62ca993d564e4ae3e8">&#9670;&nbsp;</a></span>e_stepper_motor_speed_control_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#ga1ad205a7e82e5c62ca993d564e4ae3e8">e_stepper_motor_speed_control_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1ad205a7e82e5c62ca993d564e4ae3e8ab7a78c62978f3216424ba3bd1c245443"></a>STEPPER_MOTOR_SPEED_CONTROL_TYPE_RESOLVER&#160;</td><td class="fielddoc"><p>Resolver type. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gade3a0029fbc8f6889ff5908ff48229b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade3a0029fbc8f6889ff5908ff48229b8">&#9670;&nbsp;</a></span>e_stepper_motor_speed_flux_weaken</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gade3a0029fbc8f6889ff5908ff48229b8">e_stepper_motor_speed_flux_weaken</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggade3a0029fbc8f6889ff5908ff48229b8aaa35ace39ad75058833c8b1f48abe27b"></a>STEPPER_MOTOR_SPEED_FLUX_WEAKEN_DISABLE&#160;</td><td class="fielddoc"><p>Disable flux-weakening control. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggade3a0029fbc8f6889ff5908ff48229b8a362a7bb4084dd419d8ab3c0c3f8fd8cf"></a>STEPPER_MOTOR_SPEED_FLUX_WEAKEN_ENABLE&#160;</td><td class="fielddoc"><p>Enable flux-weakening control. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gad347f1555859cb37794a0808b1d3b715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad347f1555859cb37794a0808b1d3b715">&#9670;&nbsp;</a></span>e_stepper_motor_speed_lpf_switch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d.html#gad347f1555859cb37794a0808b1d3b715">e_stepper_motor_speed_lpf_switch</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad347f1555859cb37794a0808b1d3b715a1250f06f01f0dfc21b54443030650b17"></a>STEPPER_MOTOR_SPEED_LPF_DISABLE&#160;</td><td class="fielddoc"><p>Disable speed low pass filter. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad347f1555859cb37794a0808b1d3b715a8789b4dee5b046bb83727893e58fad42"></a>STEPPER_MOTOR_SPEED_LPF_ENABLE&#160;</td><td class="fielddoc"><p>Enable speed low pass filter. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gadd3f6f83f92989becf713a80736f42a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadd3f6f83f92989becf713a80736f42a6">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaa61011f33a188113dd6e0e7025e2addc">stepper_motor_speed_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Open and configure the Stepper Motor Speed Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#afa8e3525b28d9ad19ad165872e690ffd">stepper_motor_speed_api_t::open</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Stepper Motor Speed Module successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="ga42a1b538bcbc32d77202a01a6537fa9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga42a1b538bcbc32d77202a01a6537fa9f">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disable specified Stepper Motor Speed Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a8ae831a4e3d6b19cf4857f66dd4f3450">stepper_motor_speed_api_t::close</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="gae2e69cc8d90dbb4a03a83726e1239a24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae2e69cc8d90dbb4a03a83726e1239a24">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset the variables of Stepper Motor Speed Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a98f1ac7bd32649edc3026a2e05375beb">stepper_motor_speed_api_t::reset</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="gacaac0873239db289997d852375d0dca1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacaac0873239db289997d852375d0dca1">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_Run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_Run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run(Start) the Stepper Motor Speed Control. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#af1055607cd4ffeda906312300546aedf">stepper_motor_speed_api_t::run</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully start. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga71c024d3bcfb6f09f7f5c6ad04f7cbc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga71c024d3bcfb6f09f7f5c6ad04f7cbc7">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_SpeedReferenceSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_SpeedReferenceSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>speed_reference_rpm</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set Speed Reference Data. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a124676e27fbb4ef3dd4aa0730f6df4a7">stepper_motor_speed_api_t::speedReferenceSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is set. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga57bc680ec91e63b5d0598101c719c032"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga57bc680ec91e63b5d0598101c719c032">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_PositionReferenceSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_PositionReferenceSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaa117c9b225a2123309bdfad2403e0940">stepper_motor_speed_position_data_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_position_data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set Position Reference Data. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#af240242e93af374eed9331bb0443ded2">stepper_motor_speed_api_t::positionReferenceSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is set. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input structure pointer is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf4dec855fe8ae39521dda17b404709e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4dec855fe8ae39521dda17b404709e0">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_ParameterSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_ParameterSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">stepper_motor_speed_input_t const *const&#160;</td>
+          <td class="paramname"><em>p_st_input</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set Input parameters. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#af97b216a496258506a2225f9684fadce">stepper_motor_speed_api_t::parameterSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is set. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Output pointer is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa598fa8368368d7aca26ec1d41669e4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa598fa8368368d7aca26ec1d41669e4d">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_SpeedControl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_SpeedControl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculates the d/q-axis current reference. (Main process of Speed Control) Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a4a798caebf1fccd52edbe8c8bf64f76c">stepper_motor_speed_api_t::speedControl</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful data calculation. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaee5ffaff7ea334cebfe0beae4424b869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaee5ffaff7ea334cebfe0beae4424b869">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_ParameterGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_ParameterGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">stepper_motor_speed_output_t *const&#160;</td>
+          <td class="paramname"><em>p_st_output</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get Speed Control Parameters. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a9a9001773d33e24ff59eadb7c41d08ef">stepper_motor_speed_api_t::parameterGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully the flag is gotten. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Output pointer is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga74620621c633c6f75f66823da70c4778"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga74620621c633c6f75f66823da70c4778">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_SPEED_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_SPEED_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga07eafac36b577d7171deceb2788692a0">stepper_motor_speed_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gaa61011f33a188113dd6e0e7025e2addc">stepper_motor_speed_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of Speed Control Calculation. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___s_p_e_e_d___a_p_i.html#afbc741bdff2ddd341e61b53852ce86d3">stepper_motor_speed_api_t::parameterUpdate</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data was updated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Configuration parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

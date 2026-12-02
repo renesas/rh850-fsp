@@ -1,0 +1,1871 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: CAN Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_a_n___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">CAN Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___i_n_t_e_r_f_a_c_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for CAN peripheral. </p>
+<h1><a class="anchor" id="CAN_INTERFACE_SUMMARY"></a>
+Summary</h1>
+<p>The CAN interface provides common APIs for CAN HAL drivers. CAN interface supports following features.</p><ul>
+<li>Full-duplex CAN communication</li>
+<li>Generic CAN parameter setting</li>
+<li>Interrupt driven transmit/receive processing</li>
+<li>Callback function support with returning event code</li>
+<li>Hardware resource locking during a transaction</li>
+<li>Frame settings </li>
+</ul>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__can__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#structst__can__info">st_can_info</a></td></tr>
+<tr class="separator:structst__can__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__bit__timing__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#structst__can__bit__timing__cfg">st_can_bit_timing_cfg</a></td></tr>
+<tr class="separator:structst__can__bit__timing__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__frame"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#structst__can__frame">st_can_frame</a></td></tr>
+<tr class="separator:structst__can__frame"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#structst__can__callback__args">st_can_callback_args</a></td></tr>
+<tr class="separator:structst__can__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#structst__can__cfg">st_can_cfg</a></td></tr>
+<tr class="separator:structst__can__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#structst__can__api">st_can_api</a></td></tr>
+<tr class="separator:structst__can__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#structst__can__instance">st_can_instance</a></td></tr>
+<tr class="separator:structst__can__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga3d38c7de954e26c877ebc4c23294f86f"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga40183033ff83f87bc3e6a9f093ac8b35">e_can_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga3d38c7de954e26c877ebc4c23294f86f">can_event_t</a></td></tr>
+<tr class="separator:ga3d38c7de954e26c877ebc4c23294f86f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac9574eacfef77e04dd62d70ecfeaba33"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#gae59b702c6bc8a172bc853762b756b2c5">e_can_operation_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a></td></tr>
+<tr class="separator:gac9574eacfef77e04dd62d70ecfeaba33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacb8274bfccc08ed7f1fc19b1b08df6c2"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga360bd7aa828b67db8146d157891c68f3">e_can_test_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a></td></tr>
+<tr class="separator:gacb8274bfccc08ed7f1fc19b1b08df6c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1e9e8bd713621eba0bf1fc78f116dd8c"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga90dd9a03d3b2085e8efe41a33c516707">e_can_buffer_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga1e9e8bd713621eba0bf1fc78f116dd8c">can_buffer_type_t</a></td></tr>
+<tr class="separator:ga1e9e8bd713621eba0bf1fc78f116dd8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga693896dc85ea92a4702dc5f2c078bd78"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga7e216923f732347dc7c31415bbdd2cec">e_can_buffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a></td></tr>
+<tr class="separator:ga693896dc85ea92a4702dc5f2c078bd78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga53c4e33251303d21001492ce38ca51ff"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#gafa03233d444f138fe1971c41e8838287">e_can_frame_format</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga53c4e33251303d21001492ce38ca51ff">can_frame_format_t</a></td></tr>
+<tr class="separator:ga53c4e33251303d21001492ce38ca51ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7b952bcd72536b6ec50e3d30ca408436"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga1fbaaa3eebd435ab1f199d46d65313b0">e_can_frame_options</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga7b952bcd72536b6ec50e3d30ca408436">can_frames_options_t</a></td></tr>
+<tr class="separator:ga7b952bcd72536b6ec50e3d30ca408436"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaba764f3ca6f2fb94c219dd5d255aaa05"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__info">st_can_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gaba764f3ca6f2fb94c219dd5d255aaa05">can_info_t</a></td></tr>
+<tr class="separator:gaba764f3ca6f2fb94c219dd5d255aaa05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3684a5e8b534faca2b60e2044c149a27"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga331d231ddc4b651bb88bca1a130b4c1a">e_can_id_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga3684a5e8b534faca2b60e2044c149a27">can_id_mode_t</a></td></tr>
+<tr class="separator:ga3684a5e8b534faca2b60e2044c149a27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga862e59de4e22576a8dcb236b8a78a91c"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga2541c7bb2aee1a7eb39c74c8aa70fff2">e_can_frame_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga862e59de4e22576a8dcb236b8a78a91c">can_frame_type_t</a></td></tr>
+<tr class="separator:ga862e59de4e22576a8dcb236b8a78a91c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga00bb706b50526912b21f136367dda167"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__bit__timing__cfg">st_can_bit_timing_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga00bb706b50526912b21f136367dda167">can_bit_timing_cfg_t</a></td></tr>
+<tr class="separator:ga00bb706b50526912b21f136367dda167"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa9aad99ad0c67e0573a43f5266c7b89d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__frame">st_can_frame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a></td></tr>
+<tr class="separator:gaa9aad99ad0c67e0573a43f5266c7b89d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga95034135dee995fd6699f77dbd23b98e"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__callback__args">st_can_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga95034135dee995fd6699f77dbd23b98e">can_callback_args_t</a></td></tr>
+<tr class="separator:ga95034135dee995fd6699f77dbd23b98e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa1c6dfccb6194d9657c92e4a5725a589"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__cfg">st_can_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gaa1c6dfccb6194d9657c92e4a5725a589">can_cfg_t</a></td></tr>
+<tr class="separator:gaa1c6dfccb6194d9657c92e4a5725a589"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6e2484e96eefbe59327b13e2589a0049"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a></td></tr>
+<tr class="separator:ga6e2484e96eefbe59327b13e2589a0049"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3f5769d95c1b6d7d0b6fa9ba607d4895"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__api">st_can_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga3f5769d95c1b6d7d0b6fa9ba607d4895">can_api_t</a></td></tr>
+<tr class="separator:ga3f5769d95c1b6d7d0b6fa9ba607d4895"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae0ccd59928a45a119e6132114f4438aa"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__instance">st_can_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gae0ccd59928a45a119e6132114f4438aa">can_instance_t</a></td></tr>
+<tr class="separator:gae0ccd59928a45a119e6132114f4438aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga40183033ff83f87bc3e6a9f093ac8b35"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga40183033ff83f87bc3e6a9f093ac8b35">e_can_event</a> </td></tr>
+<tr class="separator:ga40183033ff83f87bc3e6a9f093ac8b35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae59b702c6bc8a172bc853762b756b2c5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gae59b702c6bc8a172bc853762b756b2c5">e_can_operation_mode</a> </td></tr>
+<tr class="separator:gae59b702c6bc8a172bc853762b756b2c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga360bd7aa828b67db8146d157891c68f3"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga360bd7aa828b67db8146d157891c68f3">e_can_test_mode</a> </td></tr>
+<tr class="separator:ga360bd7aa828b67db8146d157891c68f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga90dd9a03d3b2085e8efe41a33c516707"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga90dd9a03d3b2085e8efe41a33c516707">e_can_buffer_type</a> </td></tr>
+<tr class="separator:ga90dd9a03d3b2085e8efe41a33c516707"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7e216923f732347dc7c31415bbdd2cec"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga7e216923f732347dc7c31415bbdd2cec">e_can_buffer</a> </td></tr>
+<tr class="separator:ga7e216923f732347dc7c31415bbdd2cec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafa03233d444f138fe1971c41e8838287"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#gafa03233d444f138fe1971c41e8838287">e_can_frame_format</a> </td></tr>
+<tr class="separator:gafa03233d444f138fe1971c41e8838287"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1fbaaa3eebd435ab1f199d46d65313b0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga1fbaaa3eebd435ab1f199d46d65313b0">e_can_frame_options</a> </td></tr>
+<tr class="separator:ga1fbaaa3eebd435ab1f199d46d65313b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga331d231ddc4b651bb88bca1a130b4c1a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga331d231ddc4b651bb88bca1a130b4c1a">e_can_id_mode</a> </td></tr>
+<tr class="separator:ga331d231ddc4b651bb88bca1a130b4c1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2541c7bb2aee1a7eb39c74c8aa70fff2"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ga2541c7bb2aee1a7eb39c74c8aa70fff2">e_can_frame_type</a> </td></tr>
+<tr class="separator:ga2541c7bb2aee1a7eb39c74c8aa70fff2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__can__info" id="structst__can__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__info">&#9670;&nbsp;</a></span>st_can_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN status info </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a2c6bdf613068d91d6975f0362c9e4f47"></a>uint32_t</td>
+<td class="fieldname">
+status</td>
+<td class="fielddoc">
+Useful information from the CAN status register. </td></tr>
+<tr><td class="fieldtype">
+<a id="a86d67e578b4d4e1eb936bed676d8189f"></a>uint32_t</td>
+<td class="fieldname">
+rx_single_status[4]</td>
+<td class="fielddoc">
+RX Single Buffer New Data flags. (1: buffer contain data, 0: buffer doesn't have data) </td></tr>
+<tr><td class="fieldtype">
+<a id="ab9992b84c03ab20eea49eb4810b58dd8"></a>uint32_t</td>
+<td class="fieldname">
+rx_fifo_status</td>
+<td class="fielddoc">
+RX FIFO Empty flags. </td></tr>
+<tr><td class="fieldtype">
+<a id="af63b69425048fc1aa62ebbc9371b8576"></a>uint8_t</td>
+<td class="fieldname">
+error_count_transmit</td>
+<td class="fielddoc">
+Transmit error count. </td></tr>
+<tr><td class="fieldtype">
+<a id="a57b5bca411b9a3f0b0fd78101418a3e5"></a>uint8_t</td>
+<td class="fieldname">
+error_count_receive</td>
+<td class="fielddoc">
+Receive error count. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6d3580f535d0b2fc84f6713acab7c137"></a>uint32_t</td>
+<td class="fieldname">
+error_code</td>
+<td class="fielddoc">
+Error code, cleared after reading. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__bit__timing__cfg" id="structst__can__bit__timing__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__bit__timing__cfg">&#9670;&nbsp;</a></span>st_can_bit_timing_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_bit_timing_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN bit rate configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a364ba69922ec9dd24bf58b66b70c1696"></a>uint32_t</td>
+<td class="fieldname">
+baud_rate_prescaler</td>
+<td class="fielddoc">
+Baud rate prescaler. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2103dd3dfe0bdbdead25686d8bed780d"></a>uint32_t</td>
+<td class="fieldname">
+time_segment_1</td>
+<td class="fielddoc">
+Time segment 1 control. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac2c14e7339008b2bd3d23f2d01c6c858"></a>uint32_t</td>
+<td class="fieldname">
+time_segment_2</td>
+<td class="fielddoc">
+Time segment 2 control. </td></tr>
+<tr><td class="fieldtype">
+<a id="a08b7503d40ba28f67fcc8bb5e70cd995"></a>uint32_t</td>
+<td class="fieldname">
+synchronization_jump_width</td>
+<td class="fielddoc">
+Synchronization jump width. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__frame" id="structst__can__frame"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__frame">&#9670;&nbsp;</a></span>st_can_frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_frame</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN data Frame </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a13784c1380d171e4ccbfdc6185078cd2"></a>uint32_t</td>
+<td class="fieldname">
+id</td>
+<td class="fielddoc">
+CAN ID. </td></tr>
+<tr><td class="fieldtype">
+<a id="aef2e753d6c6f6eba2d56d2d7d711f538"></a><a class="el" href="group___c_a_n___a_p_i.html#ga3684a5e8b534faca2b60e2044c149a27">can_id_mode_t</a></td>
+<td class="fieldname">
+id_mode</td>
+<td class="fielddoc">
+Standard or Extended ID (IDE). </td></tr>
+<tr><td class="fieldtype">
+<a id="acba797d84774d428a54753a25ab7ee92"></a><a class="el" href="group___c_a_n___a_p_i.html#ga862e59de4e22576a8dcb236b8a78a91c">can_frame_type_t</a></td>
+<td class="fieldname">
+type</td>
+<td class="fielddoc">
+Frame type (RTR). Remote request substitution (RRS) in FD and XL Frame. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8deccaa803bf0b90e83cbf5ad7c7c813"></a><a class="el" href="group___c_a_n___a_p_i.html#ga53c4e33251303d21001492ce38ca51ff">can_frame_format_t</a></td>
+<td class="fieldname">
+format</td>
+<td class="fielddoc">
+Frame format (CC, FD, XL). </td></tr>
+<tr><td class="fieldtype">
+<a id="ada65a98776d1720ab5b4168aa56387d4"></a><a class="el" href="group___c_a_n___a_p_i.html#ga7b952bcd72536b6ec50e3d30ca408436">can_frames_options_t</a></td>
+<td class="fieldname">
+options</td>
+<td class="fielddoc">
+Frame options. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5b3758d87599f379d7c926998c18f799"></a>uint16_t</td>
+<td class="fieldname">
+data_length_code</td>
+<td class="fielddoc">
+Data Length. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad9bd5779d0efeaa6e2c280480d008a92"></a>uint8_t</td>
+<td class="fieldname">
+vcid</td>
+<td class="fielddoc">
+Virtual CAN Network ID (VCID). Only used in XL frame. </td></tr>
+<tr><td class="fieldtype">
+<a id="a256c15ccf6999c557393438184ea10ec"></a>uint8_t</td>
+<td class="fieldname">
+sdt</td>
+<td class="fielddoc">
+SDU Type (SDT). Only used in XL Frame. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa1333bcd063271e9defb0c68d9d69b54"></a>uint32_t</td>
+<td class="fieldname">
+accept_field</td>
+<td class="fielddoc">
+CANXL Acceptance Field (AF). Only used in XL Frame. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5eb54b4429c46f892162bd3253b755f8"></a>uint32_t</td>
+<td class="fieldname">
+labels</td>
+<td class="fielddoc">
+Frame Label. </td></tr>
+<tr><td class="fieldtype">
+<a id="a489a654a57bafa6017859f3340bc8855"></a>uint64_t</td>
+<td class="fieldname">
+timestamp</td>
+<td class="fielddoc">
+Frame time stamp. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3d6d9c8f6b0fa634dc791c50c250fc32"></a>uint8_t</td>
+<td class="fieldname">
+data[CAN_DATA_BUFFER_LENGTH]</td>
+<td class="fielddoc">
+Frame data. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__callback__args" id="structst__can__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__callback__args">&#9670;&nbsp;</a></span>st_can_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN callback parameter definition </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a4d23e68ab30c9ecb06b305962b9501fc"></a>uint32_t</td>
+<td class="fieldname">
+channel</td>
+<td class="fielddoc">
+Device channel number. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2429a4adff612062e57ad21bbac3faf6"></a><a class="el" href="group___c_a_n___a_p_i.html#ga3d38c7de954e26c877ebc4c23294f86f">can_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+Event code. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1bf712931d8228e92bb62911b3c9ea02"></a>uint32_t</td>
+<td class="fieldname">
+error</td>
+<td class="fielddoc">
+Error code. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab494349f69d289dcf4f203877ab6a39a"></a>union <a class="el" href="group___c_a_n___a_p_i.html#unionst__can__callback__args_8____unnamed____">st_can_callback_args</a></td>
+<td class="fieldname">
+__unnamed__</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac47508ea12b0e8979ccb4d7cfae097fd"></a>uint32_t</td>
+<td class="fieldname">
+label</td>
+<td class="fielddoc">
+Label of frame. </td></tr>
+<tr><td class="fieldtype">
+<a id="af666e5c07acc57e05534872ec7f47765"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Context provided to user during callback. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__cfg" id="structst__can__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__cfg">&#9670;&nbsp;</a></span>st_can_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN Configuration </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:acdd128300524a430a2bf39deb46d2130"><td class="memItemLeft" align="right" valign="top"><a id="acdd128300524a430a2bf39deb46d2130"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#acdd128300524a430a2bf39deb46d2130">channel</a></td></tr>
+<tr class="memdesc:acdd128300524a430a2bf39deb46d2130"><td class="mdescLeft">&#160;</td><td class="mdescRight">CAN channel. <br /></td></tr>
+<tr class="separator:acdd128300524a430a2bf39deb46d2130"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65bfbca4679fc63fd17ef9c9552cbab5"><td class="memItemLeft" align="right" valign="top"><a id="a65bfbca4679fc63fd17ef9c9552cbab5"></a>
+<a class="el" href="group___c_a_n___a_p_i.html#ga00bb706b50526912b21f136367dda167">can_bit_timing_cfg_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a65bfbca4679fc63fd17ef9c9552cbab5">p_bit_timing</a></td></tr>
+<tr class="memdesc:a65bfbca4679fc63fd17ef9c9552cbab5"><td class="mdescLeft">&#160;</td><td class="mdescRight">CAN bit timing. <br /></td></tr>
+<tr class="separator:a65bfbca4679fc63fd17ef9c9552cbab5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40bdd5c29e6e2c5c27a398fb17b5e6f4"><td class="memItemLeft" align="right" valign="top"><a id="a40bdd5c29e6e2c5c27a398fb17b5e6f4"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a40bdd5c29e6e2c5c27a398fb17b5e6f4">p_callback</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga95034135dee995fd6699f77dbd23b98e">can_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a40bdd5c29e6e2c5c27a398fb17b5e6f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback function. <br /></td></tr>
+<tr class="separator:a40bdd5c29e6e2c5c27a398fb17b5e6f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52b9ed5a04463f5e67a2bfd1346efd32"><td class="memItemLeft" align="right" valign="top"><a id="a52b9ed5a04463f5e67a2bfd1346efd32"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a52b9ed5a04463f5e67a2bfd1346efd32">p_context</a></td></tr>
+<tr class="memdesc:a52b9ed5a04463f5e67a2bfd1346efd32"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined callback context. <br /></td></tr>
+<tr class="separator:a52b9ed5a04463f5e67a2bfd1346efd32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4ab1a2e6fda81f48ced44fe4ca8291a"><td class="memItemLeft" align="right" valign="top"><a id="ad4ab1a2e6fda81f48ced44fe4ca8291a"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ad4ab1a2e6fda81f48ced44fe4ca8291a">p_extend</a></td></tr>
+<tr class="memdesc:ad4ab1a2e6fda81f48ced44fe4ca8291a"><td class="mdescLeft">&#160;</td><td class="mdescRight">CAN hardware dependent configuration. <br /></td></tr>
+<tr class="separator:ad4ab1a2e6fda81f48ced44fe4ca8291a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a8c6e09ca19ea524347f28153f6f30d"><td class="memItemLeft" align="right" valign="top"><a id="a7a8c6e09ca19ea524347f28153f6f30d"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a7a8c6e09ca19ea524347f28153f6f30d">ipl</a></td></tr>
+<tr class="memdesc:a7a8c6e09ca19ea524347f28153f6f30d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error/Transmit/Receive interrupt priority. <br /></td></tr>
+<tr class="separator:a7a8c6e09ca19ea524347f28153f6f30d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f0c57edca15a645de83f0769fbc29ba"><td class="memItemLeft" align="right" valign="top"><a id="a6f0c57edca15a645de83f0769fbc29ba"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a6f0c57edca15a645de83f0769fbc29ba">error_irq</a></td></tr>
+<tr class="memdesc:a6f0c57edca15a645de83f0769fbc29ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error IRQ number. <br /></td></tr>
+<tr class="separator:a6f0c57edca15a645de83f0769fbc29ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd9835cf65e32cd6535883c34951f2df"><td class="memItemLeft" align="right" valign="top"><a id="acd9835cf65e32cd6535883c34951f2df"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#acd9835cf65e32cd6535883c34951f2df">rx_irq</a></td></tr>
+<tr class="memdesc:acd9835cf65e32cd6535883c34951f2df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receive IRQ number. <br /></td></tr>
+<tr class="separator:acd9835cf65e32cd6535883c34951f2df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f0f1191863ab00648a6847ce0a4c028"><td class="memItemLeft" align="right" valign="top"><a id="a2f0f1191863ab00648a6847ce0a4c028"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a2f0f1191863ab00648a6847ce0a4c028">tx_irq</a></td></tr>
+<tr class="memdesc:a2f0f1191863ab00648a6847ce0a4c028"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit IRQ number. <br /></td></tr>
+<tr class="separator:a2f0f1191863ab00648a6847ce0a4c028"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a49df073176e27d40305b42269be5cb"><td class="memItemLeft" align="right" valign="top"><a id="a8a49df073176e27d40305b42269be5cb"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a8a49df073176e27d40305b42269be5cb">vm_ipl</a></td></tr>
+<tr class="memdesc:a8a49df073176e27d40305b42269be5cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error/Transmit/Receive virtual machine interrupt priority. <br /></td></tr>
+<tr class="separator:a8a49df073176e27d40305b42269be5cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa391dc74353ecff98d3e3e79a0cc0da8"><td class="memItemLeft" align="right" valign="top"><a id="aa391dc74353ecff98d3e3e79a0cc0da8"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#aa391dc74353ecff98d3e3e79a0cc0da8">tx_vm_irq</a></td></tr>
+<tr class="memdesc:aa391dc74353ecff98d3e3e79a0cc0da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit Virtual machine IRQ number. <br /></td></tr>
+<tr class="separator:aa391dc74353ecff98d3e3e79a0cc0da8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2f1a736e9e96281cf92abd7e52c414e"><td class="memItemLeft" align="right" valign="top"><a id="ac2f1a736e9e96281cf92abd7e52c414e"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ac2f1a736e9e96281cf92abd7e52c414e">rx_vm_irq</a></td></tr>
+<tr class="memdesc:ac2f1a736e9e96281cf92abd7e52c414e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receive Virtual machine IRQ number. <br /></td></tr>
+<tr class="separator:ac2f1a736e9e96281cf92abd7e52c414e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1ea139b28a3c51157bddc7efbf22719"><td class="memItemLeft" align="right" valign="top"><a id="ad1ea139b28a3c51157bddc7efbf22719"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ad1ea139b28a3c51157bddc7efbf22719">err_vm_irq</a></td></tr>
+<tr class="memdesc:ad1ea139b28a3c51157bddc7efbf22719"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error Virtual machine IRQ number. <br /></td></tr>
+<tr class="separator:ad1ea139b28a3c51157bddc7efbf22719"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__api" id="structst__can__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__api">&#9670;&nbsp;</a></span>st_can_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Shared Interface definition for CAN </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a0ec7932252c6c3d18cce3cc3d3739f0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a0ec7932252c6c3d18cce3cc3d3739f0c">open</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gaa1c6dfccb6194d9657c92e4a5725a589">can_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a0ec7932252c6c3d18cce3cc3d3739f0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5cec3df59fc591f0db4494afdf648a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ae5cec3df59fc591f0db4494afdf648a5">write</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a> buffer_number, <a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *const p_frame)</td></tr>
+<tr class="separator:ae5cec3df59fc591f0db4494afdf648a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52d5ee246fbb9911f177c688e9c0ac17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a52d5ee246fbb9911f177c688e9c0ac17">read</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a> buffer_number, <a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *const p_frame)</td></tr>
+<tr class="separator:a52d5ee246fbb9911f177c688e9c0ac17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cd5de8f7b7b622cae0ab1ee727f5ebd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a9cd5de8f7b7b622cae0ab1ee727f5ebd">close</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a9cd5de8f7b7b622cae0ab1ee727f5ebd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88b15d3f8872900324103d42bf04c206"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a88b15d3f8872900324103d42bf04c206">modeTransition</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a> operation_mode, <a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a> test_mode)</td></tr>
+<tr class="separator:a88b15d3f8872900324103d42bf04c206"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d5dcd775341a0f01813f5d9407fa8f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#a9d5dcd775341a0f01813f5d9407fa8f0">infoGet</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gaba764f3ca6f2fb94c219dd5d255aaa05">can_info_t</a> *const p_info)</td></tr>
+<tr class="separator:a9d5dcd775341a0f01813f5d9407fa8f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1b31d325b2374862e3b021e7045b883"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___a_p_i.html#ac1b31d325b2374862e3b021e7045b883">callbackSet</a> )(<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___c_a_n___a_p_i.html#ga95034135dee995fd6699f77dbd23b98e">can_callback_args_t</a> *), void *const p_context, <a class="el" href="group___c_a_n___a_p_i.html#ga95034135dee995fd6699f77dbd23b98e">can_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ac1b31d325b2374862e3b021e7045b883"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a0ec7932252c6c3d18cce3cc3d3739f0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ec7932252c6c3d18cce3cc3d3739f0c">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_api::open) (<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gaa1c6dfccb6194d9657c92e4a5725a589">can_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open function for CAN device</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. Must be declared by user. Value set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to CAN configuration structure. All elements of this structure must be set by user. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae5cec3df59fc591f0db4494afdf648a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5cec3df59fc591f0db4494afdf648a5">&#9670;&nbsp;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_api::write) (<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a> buffer_number, <a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *const p_frame)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write function for CAN device </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">buffer_number</td><td>Buffer number (mailbox or message buffer) to write to. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_frame</td><td>Pointer for frame of CAN ID, DLC, data and frame type to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a52d5ee246fbb9911f177c688e9c0ac17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52d5ee246fbb9911f177c688e9c0ac17">&#9670;&nbsp;</a></span>read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_api::read) (<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a> buffer_number, <a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *const p_frame)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read function for CAN device </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">buffer_number</td><td>Message buffer (number) to read from. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_frame</td><td>Pointer to store the CAN ID, DLC, data and frame type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9cd5de8f7b7b622cae0ab1ee727f5ebd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cd5de8f7b7b622cae0ab1ee727f5ebd">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_api::close) (<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close function for CAN device </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a88b15d3f8872900324103d42bf04c206"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88b15d3f8872900324103d42bf04c206">&#9670;&nbsp;</a></span>modeTransition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_api::modeTransition) (<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a> operation_mode, <a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a> test_mode)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mode Transition function for CAN device </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">operation_mode</td><td>Destination CAN operation state. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">test_mode</td><td>Destination CAN test state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9d5dcd775341a0f01813f5d9407fa8f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d5dcd775341a0f01813f5d9407fa8f0">&#9670;&nbsp;</a></span>infoGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_api::infoGet) (<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gaba764f3ca6f2fb94c219dd5d255aaa05">can_info_t</a> *const p_info)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get CAN channel info.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Handle for channel (pointer to channel control block) </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_info</td><td>Memory address to return channel specific data to. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac1b31d325b2374862e3b021e7045b883"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1b31d325b2374862e3b021e7045b883">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_api::callbackSet) (<a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___c_a_n___a_p_i.html#ga95034135dee995fd6699f77dbd23b98e">can_callback_args_t</a> *), void *const p_context, <a class="el" href="group___c_a_n___a_p_i.html#ga95034135dee995fd6699f77dbd23b98e">can_callback_args_t</a> *const p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___c_a_n___a_p_i.html#a0ec7932252c6c3d18cce3cc3d3739f0c">can_api_t::open</a> call. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function to register </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_working_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__can__instance" id="structst__can__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__instance">&#9670;&nbsp;</a></span>st_can_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a15bd42dd364ea01220fbefe04767f479"></a><a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="afac346fbccc87b3f6680b8704ae3f134"></a><a class="el" href="group___c_a_n___a_p_i.html#gaa1c6dfccb6194d9657c92e4a5725a589">can_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="acee744dc5b8a5c25d93685acf7ddd236"></a><a class="el" href="group___c_a_n___a_p_i.html#ga3f5769d95c1b6d7d0b6fa9ba607d4895">can_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga3d38c7de954e26c877ebc4c23294f86f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3d38c7de954e26c877ebc4c23294f86f">&#9670;&nbsp;</a></span>can_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga40183033ff83f87bc3e6a9f093ac8b35">e_can_event</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga3d38c7de954e26c877ebc4c23294f86f">can_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN event codes </p>
+
+</div>
+</div>
+<a id="gac9574eacfef77e04dd62d70ecfeaba33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac9574eacfef77e04dd62d70ecfeaba33">&#9670;&nbsp;</a></span>can_operation_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#gae59b702c6bc8a172bc853762b756b2c5">e_can_operation_mode</a>  <a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Operation modes </p>
+
+</div>
+</div>
+<a id="gacb8274bfccc08ed7f1fc19b1b08df6c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacb8274bfccc08ed7f1fc19b1b08df6c2">&#9670;&nbsp;</a></span>can_test_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga360bd7aa828b67db8146d157891c68f3">e_can_test_mode</a>  <a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Test modes </p>
+
+</div>
+</div>
+<a id="ga1e9e8bd713621eba0bf1fc78f116dd8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e9e8bd713621eba0bf1fc78f116dd8c">&#9670;&nbsp;</a></span>can_buffer_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga90dd9a03d3b2085e8efe41a33c516707">e_can_buffer_type</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga1e9e8bd713621eba0bf1fc78f116dd8c">can_buffer_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transmit Buffer Type </p>
+
+</div>
+</div>
+<a id="ga693896dc85ea92a4702dc5f2c078bd78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga693896dc85ea92a4702dc5f2c078bd78">&#9670;&nbsp;</a></span>can_buffer_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga7e216923f732347dc7c31415bbdd2cec">e_can_buffer</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Buffer (TX MB + TX QUEUE) </p>
+
+</div>
+</div>
+<a id="ga53c4e33251303d21001492ce38ca51ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga53c4e33251303d21001492ce38ca51ff">&#9670;&nbsp;</a></span>can_frame_format_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#gafa03233d444f138fe1971c41e8838287">e_can_frame_format</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga53c4e33251303d21001492ce38ca51ff">can_frame_format_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN frame format </p>
+
+</div>
+</div>
+<a id="ga7b952bcd72536b6ec50e3d30ca408436"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7b952bcd72536b6ec50e3d30ca408436">&#9670;&nbsp;</a></span>can_frames_options_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga1fbaaa3eebd435ab1f199d46d65313b0">e_can_frame_options</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga7b952bcd72536b6ec50e3d30ca408436">can_frames_options_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN frame options </p>
+
+</div>
+</div>
+<a id="gaba764f3ca6f2fb94c219dd5d255aaa05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba764f3ca6f2fb94c219dd5d255aaa05">&#9670;&nbsp;</a></span>can_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__info">st_can_info</a>  <a class="el" href="group___c_a_n___a_p_i.html#gaba764f3ca6f2fb94c219dd5d255aaa05">can_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN status info </p>
+
+</div>
+</div>
+<a id="ga3684a5e8b534faca2b60e2044c149a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3684a5e8b534faca2b60e2044c149a27">&#9670;&nbsp;</a></span>can_id_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga331d231ddc4b651bb88bca1a130b4c1a">e_can_id_mode</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga3684a5e8b534faca2b60e2044c149a27">can_id_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN ID modes </p>
+
+</div>
+</div>
+<a id="ga862e59de4e22576a8dcb236b8a78a91c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga862e59de4e22576a8dcb236b8a78a91c">&#9670;&nbsp;</a></span>can_frame_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___a_p_i.html#ga2541c7bb2aee1a7eb39c74c8aa70fff2">e_can_frame_type</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga862e59de4e22576a8dcb236b8a78a91c">can_frame_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN frame types </p>
+
+</div>
+</div>
+<a id="ga00bb706b50526912b21f136367dda167"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga00bb706b50526912b21f136367dda167">&#9670;&nbsp;</a></span>can_bit_timing_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__bit__timing__cfg">st_can_bit_timing_cfg</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga00bb706b50526912b21f136367dda167">can_bit_timing_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN bit rate configuration. </p>
+
+</div>
+</div>
+<a id="gaa9aad99ad0c67e0573a43f5266c7b89d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa9aad99ad0c67e0573a43f5266c7b89d">&#9670;&nbsp;</a></span>can_frame_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__frame">st_can_frame</a>  <a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN data Frame </p>
+
+</div>
+</div>
+<a id="ga95034135dee995fd6699f77dbd23b98e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga95034135dee995fd6699f77dbd23b98e">&#9670;&nbsp;</a></span>can_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__callback__args">st_can_callback_args</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga95034135dee995fd6699f77dbd23b98e">can_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN callback parameter definition </p>
+
+</div>
+</div>
+<a id="gaa1c6dfccb6194d9657c92e4a5725a589"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa1c6dfccb6194d9657c92e4a5725a589">&#9670;&nbsp;</a></span>can_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__cfg">st_can_cfg</a>  <a class="el" href="group___c_a_n___a_p_i.html#gaa1c6dfccb6194d9657c92e4a5725a589">can_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Configuration </p>
+
+</div>
+</div>
+<a id="ga6e2484e96eefbe59327b13e2589a0049"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6e2484e96eefbe59327b13e2589a0049">&#9670;&nbsp;</a></span>can_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049">can_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN control block. Allocate an instance specific control block to pass into the CAN API calls. </p>
+
+</div>
+</div>
+<a id="ga3f5769d95c1b6d7d0b6fa9ba607d4895"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3f5769d95c1b6d7d0b6fa9ba607d4895">&#9670;&nbsp;</a></span>can_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__api">st_can_api</a>  <a class="el" href="group___c_a_n___a_p_i.html#ga3f5769d95c1b6d7d0b6fa9ba607d4895">can_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Shared Interface definition for CAN </p>
+
+</div>
+</div>
+<a id="gae0ccd59928a45a119e6132114f4438aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0ccd59928a45a119e6132114f4438aa">&#9670;&nbsp;</a></span>can_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___a_p_i.html#structst__can__instance">st_can_instance</a>  <a class="el" href="group___c_a_n___a_p_i.html#gae0ccd59928a45a119e6132114f4438aa">can_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga40183033ff83f87bc3e6a9f093ac8b35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga40183033ff83f87bc3e6a9f093ac8b35">&#9670;&nbsp;</a></span>e_can_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#ga40183033ff83f87bc3e6a9f093ac8b35">e_can_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN event codes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35a4cf2031ec5e169907edd2bd5d0caee00"></a>CAN_EVENT_ERR_WARNING&#160;</td><td class="fielddoc"><p>Error Warning event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35afd0c186a8462372ff19061f8ff97160f"></a>CAN_EVENT_ERR_PASSIVE&#160;</td><td class="fielddoc"><p>Error Passive event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35ad11062356307dd2b72a96a00a4929037"></a>CAN_EVENT_ERR_BUS_OFF&#160;</td><td class="fielddoc"><p>Bus Off event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35a4a9b30162960edad175a755686a65a50"></a>CAN_EVENT_BUS_RECOVERY&#160;</td><td class="fielddoc"><p>Bus Off Recovery event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35aacf601c286d90d108d59de289cdfd80c"></a>CAN_EVENT_MAILBOX_MESSAGE_LOST&#160;</td><td class="fielddoc"><p>Mailbox has been overrun. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35abd3cace64bccbd9bdc6219453b7cfbbd"></a>CAN_EVENT_ERR_BUS_LOCK&#160;</td><td class="fielddoc"><p>Bus lock detected (32 consecutive dominant bits). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35ab16a5328b930c53524aecbc4d580bb24"></a>CAN_EVENT_ERR_CHANNEL&#160;</td><td class="fielddoc"><p>Channel error has occurred. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35a973c55ab2a29a1554f488fedf29fea8a"></a>CAN_EVENT_TX_ABORTED&#160;</td><td class="fielddoc"><p>Transmit abort event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35aa0bc5e15cee037a1d102b517ef63e161"></a>CAN_EVENT_RX_COMPLETE&#160;</td><td class="fielddoc"><p>Receive complete event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35ac169b4940b7cb76562efd7439fc76949"></a>CAN_EVENT_TX_COMPLETE&#160;</td><td class="fielddoc"><p>Transmit complete event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35a8adaa142ed94841f5f282232ce414333"></a>CAN_EVENT_ERR_GLOBAL&#160;</td><td class="fielddoc"><p>Global error has occurred. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35a838c3a494516ccd0326bc1dad93e35d8"></a>CAN_EVENT_TX_FIFO_EMPTY&#160;</td><td class="fielddoc"><p>Transmit FIFO is empty. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga40183033ff83f87bc3e6a9f093ac8b35a4b9bfbf96c82d53ce3dd47e9a3237359"></a>CAN_EVENT_FIFO_MESSAGE_LOST&#160;</td><td class="fielddoc"><p>Receive FIFO overrun. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae59b702c6bc8a172bc853762b756b2c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae59b702c6bc8a172bc853762b756b2c5">&#9670;&nbsp;</a></span>e_can_operation_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#gae59b702c6bc8a172bc853762b756b2c5">e_can_operation_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Operation modes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5abde5d9e8f5711b6fe8374671c96e6f72"></a>CAN_OPERATION_MODE_NORMAL&#160;</td><td class="fielddoc"><p>CAN Normal Operation Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5a91f40057ea820ca0cf30a52393d5d741"></a>CAN_OPERATION_MODE_RESET&#160;</td><td class="fielddoc"><p>CAN Reset Operation Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5a38a4c4896b9a14a3fa8411468b5017ee"></a>CAN_OPERATION_MODE_HALT&#160;</td><td class="fielddoc"><p>CAN Halt Operation Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5adaf544ef1adfe3c7db5634e04f765aa3"></a>CAN_OPERATION_MODE_SLEEP&#160;</td><td class="fielddoc"><p>CAN Sleep Operation Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5a4d8ee2e278ecc374839f0a038b3e0860"></a>CAN_OPERATION_MODE_GLOBAL_OPERATION&#160;</td><td class="fielddoc"><p>CANFD Global Operation Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5a8d027eef506256aeebdd3fdcfd500bbd"></a>CAN_OPERATION_MODE_GLOBAL_RESET&#160;</td><td class="fielddoc"><p>CANFD Global Reset Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5a44bed6b67a51857e9513ca12db7b23c6"></a>CAN_OPERATION_MODE_GLOBAL_HALT&#160;</td><td class="fielddoc"><p>CANFD Global Halt Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae59b702c6bc8a172bc853762b756b2c5a3431f4c56ac18c53ad4d6424c1c9de79"></a>CAN_OPERATION_MODE_GLOBAL_SLEEP&#160;</td><td class="fielddoc"><p>CANFD Global Sleep Mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga360bd7aa828b67db8146d157891c68f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga360bd7aa828b67db8146d157891c68f3">&#9670;&nbsp;</a></span>e_can_test_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#ga360bd7aa828b67db8146d157891c68f3">e_can_test_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Test modes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga360bd7aa828b67db8146d157891c68f3ae7dee8043ba34d7a3d09f5246bd870f0"></a>CAN_TEST_MODE_DISABLED&#160;</td><td class="fielddoc"><p>CAN Test Mode Disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga360bd7aa828b67db8146d157891c68f3a8e80b696c1567281ef11cc0d659b29bc"></a>CAN_TEST_MODE_LISTEN&#160;</td><td class="fielddoc"><p>CAN Test Listen Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga360bd7aa828b67db8146d157891c68f3a892393a146c929398882d92a7c9303eb"></a>CAN_TEST_MODE_LOOPBACK_EXTERNAL&#160;</td><td class="fielddoc"><p>CAN Test External Loopback Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga360bd7aa828b67db8146d157891c68f3a53216c2055f64910bb7a47d5aa239f90"></a>CAN_TEST_MODE_LOOPBACK_INTERNAL&#160;</td><td class="fielddoc"><p>CAN Test Internal Loopback Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga360bd7aa828b67db8146d157891c68f3a1a181f00a1eab8aaae36031a9e403e88"></a>CAN_TEST_MODE_INTERNAL_BUS&#160;</td><td class="fielddoc"><p>CANFD Internal CAN Bus Communication Test Mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga90dd9a03d3b2085e8efe41a33c516707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga90dd9a03d3b2085e8efe41a33c516707">&#9670;&nbsp;</a></span>e_can_buffer_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#ga90dd9a03d3b2085e8efe41a33c516707">e_can_buffer_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transmit Buffer Type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga90dd9a03d3b2085e8efe41a33c516707ab8557dcd636a49a742ba411c0394edeb"></a>CAN_BUFFER_TYPE_TX_SINGLE&#160;</td><td class="fielddoc"><p>Transmit message buffer. Buffer contain single frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90dd9a03d3b2085e8efe41a33c516707a7aae4d88b72155f162feb462e3fe7107"></a>CAN_BUFFER_TYPE_TX_FIFO&#160;</td><td class="fielddoc"><p>Transmit FIFO-base queue. Buffer contain multiple frames and transmit base on First-in First-out. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90dd9a03d3b2085e8efe41a33c516707a9132c463702762364eb6fde9aa27788d"></a>CAN_BUFFER_TYPE_TX_PRIORITY&#160;</td><td class="fielddoc"><p>Transmit Priority-base queue. Buffer contain multiple frames and transmit base on ID priority. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90dd9a03d3b2085e8efe41a33c516707a2af54812828408f8fe39de96adec353c"></a>CAN_BUFFER_TYPE_RX_SINGLE&#160;</td><td class="fielddoc"><p>Receive message buffer. Buffer contain single frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90dd9a03d3b2085e8efe41a33c516707a88ccf4364ea5f04074615cc476d8c455"></a>CAN_BUFFER_TYPE_RX_FIFO&#160;</td><td class="fielddoc"><p>Receive FIFO-base queue. Buffer contain multiple frames base on First-in First-out. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga7e216923f732347dc7c31415bbdd2cec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7e216923f732347dc7c31415bbdd2cec">&#9670;&nbsp;</a></span>e_can_buffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#ga7e216923f732347dc7c31415bbdd2cec">e_can_buffer</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Buffer (TX MB + TX QUEUE) </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca02eb7baa461b6f1dfc22ba8070ef8605"></a>CAN_BUFFER_TX_SINGLE_0&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab23d7e0ef0fbde874d8ddd180dff431a"></a>CAN_BUFFER_TX_SINGLE_1&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca94f29b3306ac7d56b6f200ddbf14628f"></a>CAN_BUFFER_TX_SINGLE_2&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca06c591a632edbefa4ff45579684ce7a0"></a>CAN_BUFFER_TX_SINGLE_3&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca5b05b7b6baa7c62d1e62a6c178fb20ba"></a>CAN_BUFFER_TX_SINGLE_4&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca6c9905c298fb76f976b96a3beec931a4"></a>CAN_BUFFER_TX_SINGLE_5&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca88d9e95256462da12c25f0291f1a38db"></a>CAN_BUFFER_TX_SINGLE_6&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca05e90d2c821d2aa084004d1713a9fcdb"></a>CAN_BUFFER_TX_SINGLE_7&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9a227aedd83a2ba7c453d32b8e32009d"></a>CAN_BUFFER_TX_SINGLE_8&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca6068eefaef15bc3eb94fb11103f1f044"></a>CAN_BUFFER_TX_SINGLE_9&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf7721df513b7fdce588742300b48b180"></a>CAN_BUFFER_TX_SINGLE_10&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab35319a5d21367a469743f8835e6ab26"></a>CAN_BUFFER_TX_SINGLE_11&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0117f2be6ce0cc1da9f87108f1ffe6f6"></a>CAN_BUFFER_TX_SINGLE_12&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca92daa9cb453cdbff905faaf35870cdea"></a>CAN_BUFFER_TX_SINGLE_13&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaccf738a04dab3b828ba60d0e6da2204a"></a>CAN_BUFFER_TX_SINGLE_14&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0e43bd477dd640703e4e3964c7fc8e49"></a>CAN_BUFFER_TX_SINGLE_15&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca1a2326a295856f07fd62c0481d99cf8a"></a>CAN_BUFFER_TX_SINGLE_16&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca104834e3388b00f360b64aba85122115"></a>CAN_BUFFER_TX_SINGLE_17&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 17. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0d6a9554902ca65df1da7fb5b135ddbc"></a>CAN_BUFFER_TX_SINGLE_18&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 18. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca19676afe181db22002383676e643ffd8"></a>CAN_BUFFER_TX_SINGLE_19&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 19. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca371baaf867b13996a72c84359cfd811f"></a>CAN_BUFFER_TX_SINGLE_20&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecafd393dd569a754a47bb361ed9754f708"></a>CAN_BUFFER_TX_SINGLE_21&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad0679cf94190bbf4b10b90f242a9fa03"></a>CAN_BUFFER_TX_SINGLE_22&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca46a8f48c400e7659fd10b0a0f2882abc"></a>CAN_BUFFER_TX_SINGLE_23&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca17b7d3c8d50a718251d5b9a9fc60192d"></a>CAN_BUFFER_TX_SINGLE_24&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab0822a7ad3a34186e4d4b98e25eac7f1"></a>CAN_BUFFER_TX_SINGLE_25&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecafe0595e1ac0582eb65344aebc2df2860"></a>CAN_BUFFER_TX_SINGLE_26&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 26. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca61bbf7095966bafb5db7b142ab32d5b9"></a>CAN_BUFFER_TX_SINGLE_27&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 27. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca04b43e9aa8065ef0b98435ec864976c3"></a>CAN_BUFFER_TX_SINGLE_28&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 28. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae1c9e1e03f76777916ed0b1de72cade3"></a>CAN_BUFFER_TX_SINGLE_29&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 29. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9ca8ec0017dd93dde2c8475e2fb6c574"></a>CAN_BUFFER_TX_SINGLE_30&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 30. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca19c5b1a29af649c19a919bec007dacc1"></a>CAN_BUFFER_TX_SINGLE_31&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 31. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecacbc4b9672ad79fbdf25e36af8d9acb72"></a>CAN_BUFFER_TX_SINGLE_32&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca8ae1896d83fac3d4fb3ab29cbcf5fcde"></a>CAN_BUFFER_TX_SINGLE_33&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 33. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca29f956a3b0c774446063d90551b22168"></a>CAN_BUFFER_TX_SINGLE_34&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 34. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca305c1e9832da81a76b31a403c0bcef67"></a>CAN_BUFFER_TX_SINGLE_35&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 35. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca529ed6c0b80dba9eb08cd627c6bfe4e4"></a>CAN_BUFFER_TX_SINGLE_36&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 36. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca6304f8067f31450b46f6450ccba05606"></a>CAN_BUFFER_TX_SINGLE_37&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 37. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae2bb935e6a4200acf20faa777d1fecef"></a>CAN_BUFFER_TX_SINGLE_38&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 38. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecafd0abf84e93b2eed63c2f152c7878c56"></a>CAN_BUFFER_TX_SINGLE_39&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 39. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca903e6fbaca9cd2ab434a3f0ae4d97933"></a>CAN_BUFFER_TX_SINGLE_40&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 40. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca652c5ee51acb113bac1b753dd51faa6f"></a>CAN_BUFFER_TX_SINGLE_41&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 41. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecacda4796bce4c14803ec57ad09b0d38e7"></a>CAN_BUFFER_TX_SINGLE_42&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 42. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf869c120ca323e41789d30e6645c8175"></a>CAN_BUFFER_TX_SINGLE_43&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 43. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca47cae21fe547623ae72fe742c3149960"></a>CAN_BUFFER_TX_SINGLE_44&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 44. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca685551b3db6d6c78800acef83fc141ca"></a>CAN_BUFFER_TX_SINGLE_45&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 45. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca052b68fb3419c05c99212952dca6fc06"></a>CAN_BUFFER_TX_SINGLE_46&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 46. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaab123c4dbe4564ce8d61da6d0ef7996b"></a>CAN_BUFFER_TX_SINGLE_47&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 47. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca55bb9c59c8463f37fd4fca29c785e963"></a>CAN_BUFFER_TX_SINGLE_48&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 48. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf226d26d53a27dcea4af1425a77d95a3"></a>CAN_BUFFER_TX_SINGLE_49&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 49. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9def0f570a48f6957dca611f47cb6fa6"></a>CAN_BUFFER_TX_SINGLE_50&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 50. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca26517cefbe1ec9b58128e81f5ec1baa0"></a>CAN_BUFFER_TX_SINGLE_51&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 51. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaabf9d95ec8b17d6f2e8a1a05f79868af"></a>CAN_BUFFER_TX_SINGLE_52&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 52. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac38cfae2d75cc147ebeddcf2e6b3343c"></a>CAN_BUFFER_TX_SINGLE_53&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 53. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab8ca6d61728dc16d2e71a59af013d740"></a>CAN_BUFFER_TX_SINGLE_54&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 54. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca6ba134d02f279e7f007e389ef4c9f843"></a>CAN_BUFFER_TX_SINGLE_55&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 55. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca8784ec826caa96f4bf6e6f814554b72a"></a>CAN_BUFFER_TX_SINGLE_56&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 56. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab8145feefa6b5f0415988462a34bce6d"></a>CAN_BUFFER_TX_SINGLE_57&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 57. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca318ab2d12282e39da5bcf7fd4703122e"></a>CAN_BUFFER_TX_SINGLE_58&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 58. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca915cdd9c49fb98f4b1862176fece2278"></a>CAN_BUFFER_TX_SINGLE_59&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 59. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaedc38edfe2a65733134acea9fa5f84f7"></a>CAN_BUFFER_TX_SINGLE_60&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 60. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaeb372c94a7f40687c1bd1445df1f8ffd"></a>CAN_BUFFER_TX_SINGLE_61&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 61. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0db8b3e2024232a6f3fe36b14de737c0"></a>CAN_BUFFER_TX_SINGLE_62&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 62. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4601f8d6dd577a2479173cb96fe7fd0f"></a>CAN_BUFFER_TX_SINGLE_63&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 63. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca1ad71941b30f1b3334bdcd7070e45817"></a>CAN_BUFFER_TX_SINGLE_64&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 64. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf8d1d5a56280928e7d0c0a56c5192526"></a>CAN_BUFFER_TX_SINGLE_65&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 65. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9e4213e2d52ab6e54499113de30b928f"></a>CAN_BUFFER_TX_SINGLE_66&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 66. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf2f4a95f6592c08a9fe9d6109e43f0e5"></a>CAN_BUFFER_TX_SINGLE_67&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 67. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad8c0476ab05131c35c4273a2c7846d90"></a>CAN_BUFFER_TX_SINGLE_68&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 68. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca55a3d932df76fa3a5a2ca663159eb859"></a>CAN_BUFFER_TX_SINGLE_69&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 69. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab300602f59e959f487c0902a8db0d4b3"></a>CAN_BUFFER_TX_SINGLE_70&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 70. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca5894ad7b9457ef24e2c302aeef71de47"></a>CAN_BUFFER_TX_SINGLE_71&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 71. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf3e560083b6080c22abc7654fe62a8a8"></a>CAN_BUFFER_TX_SINGLE_72&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 72. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9e9a878013f3404f5f6e0595b0f7de09"></a>CAN_BUFFER_TX_SINGLE_73&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 73. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca8e2aeb27828be8549574450607663ecf"></a>CAN_BUFFER_TX_SINGLE_74&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 74. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaa651120af8172305c09e68b100fd4025"></a>CAN_BUFFER_TX_SINGLE_75&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 75. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca6740a554bac85f3ed1fd128152785fd4"></a>CAN_BUFFER_TX_SINGLE_76&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 76. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf0f5d0e5320608991139f8eb6db4fdc5"></a>CAN_BUFFER_TX_SINGLE_77&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 77. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecafd7b45c68ea435bf8b12fa05132553cc"></a>CAN_BUFFER_TX_SINGLE_78&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 78. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf6b868cf5c4b8a0fc5403071dcd02fc9"></a>CAN_BUFFER_TX_SINGLE_79&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 79. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab43349fcc0f88a017401494d76c3544e"></a>CAN_BUFFER_TX_SINGLE_80&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 80. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf0412ba9e85d1bc8669bcc93af1ba228"></a>CAN_BUFFER_TX_SINGLE_81&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 81. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabbfdeb2bf5e4f2ffda60397dc206c6d3"></a>CAN_BUFFER_TX_SINGLE_82&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 82. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca57e6cd0157d381a51cec7ea6242b3815"></a>CAN_BUFFER_TX_SINGLE_83&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 83. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecada9387fbb0c3b547d2ac90d9277fe3d5"></a>CAN_BUFFER_TX_SINGLE_84&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 84. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca1d55c455bae5ff2d5c6d64473f7cb2ae"></a>CAN_BUFFER_TX_SINGLE_85&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 85. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad2cf28e368aa4db3be85bfd424ba29cd"></a>CAN_BUFFER_TX_SINGLE_86&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 86. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae4d584aa3566020e33a4296cdc82703d"></a>CAN_BUFFER_TX_SINGLE_87&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 87. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca5103926c7b4052de8e061b113fa97843"></a>CAN_BUFFER_TX_SINGLE_88&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 88. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0ba4e325174a649cda08ae2b24806dd6"></a>CAN_BUFFER_TX_SINGLE_89&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 89. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecafff719ec59a20746e711bf1b7ee661e8"></a>CAN_BUFFER_TX_SINGLE_90&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 90. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca952be12813a0636719e23f81013ec9c1"></a>CAN_BUFFER_TX_SINGLE_91&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 91. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9906c18a543b113c50c360fd22b36cfe"></a>CAN_BUFFER_TX_SINGLE_92&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 92. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca22f44379d4ccd9fb4f6a5f4c465f632b"></a>CAN_BUFFER_TX_SINGLE_93&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 93. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca3458a26025c8b71e6c513ee3733ebb35"></a>CAN_BUFFER_TX_SINGLE_94&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 94. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca56ebc22bbe362a07a11b106c95e3fa3d"></a>CAN_BUFFER_TX_SINGLE_95&#160;</td><td class="fielddoc"><p>CAN Transmit Single Buffer 95. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaef8ee0a1dc17d6252fa1394384e16120"></a>CAN_BUFFER_TX_FIFO_0&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca2e7502c5acc2151f8cd8714a53cf6104"></a>CAN_BUFFER_TX_FIFO_1&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca7879184e0168af18f8c058bab3015891"></a>CAN_BUFFER_TX_FIFO_2&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca3969fb94be18095c87397a41dae1727a"></a>CAN_BUFFER_TX_FIFO_3&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4e7db8e640ec6eb79e0233a6cb42e4a4"></a>CAN_BUFFER_TX_FIFO_4&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae303c42e6a7b52cba9a16f488a047c35"></a>CAN_BUFFER_TX_FIFO_5&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabc9d189c058738fb9eb21db4986d5845"></a>CAN_BUFFER_TX_FIFO_6&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaaedf410a0ad7e65b737eac01554a251a"></a>CAN_BUFFER_TX_FIFO_7&#160;</td><td class="fielddoc"><p>CAN Transmit FIFO buffer 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4e695f11cfd681a1a84602900190392d"></a>CAN_BUFFER_TX_PRIORITY_0&#160;</td><td class="fielddoc"><p>CAN Transmit Priority buffer 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca624d6465bf8b211a6138a04eaff2eea9"></a>CAN_BUFFER_TX_PRIORITY_1&#160;</td><td class="fielddoc"><p>CAN Transmit Priority buffer 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad475baabd472f87518407c8fbe9300ef"></a>CAN_BUFFER_TX_PRIORITY_2&#160;</td><td class="fielddoc"><p>CAN Transmit Priority buffer 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad98f64432071a3966ebc7ed57fdb67b2"></a>CAN_BUFFER_TX_PRIORITY_3&#160;</td><td class="fielddoc"><p>CAN Transmit Priority buffer 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca78ee120647e9b949d36aec4c9c6a3345"></a>CAN_BUFFER_TX_PRIORITY_4&#160;</td><td class="fielddoc"><p>CAN Transmit Priority buffer 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac61bf839468bbd270090b469703125b8"></a>CAN_BUFFER_TX_PRIORITY_5&#160;</td><td class="fielddoc"><p>CAN Transmit Priority buffer 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecacee342de008f096ee3d2ce6d84d6e295"></a>CAN_BUFFER_RX_SINGLE_0&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4aa7305795564d4a9f3ed924e42e3fea"></a>CAN_BUFFER_RX_SINGLE_1&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca589d776b54cea3fbe5579c8738ebf11a"></a>CAN_BUFFER_RX_SINGLE_2&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0370b826725ce2e1b2e64280a2512f2b"></a>CAN_BUFFER_RX_SINGLE_3&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaed036f9a2f4ce528cc836577f201dd91"></a>CAN_BUFFER_RX_SINGLE_4&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaded49f02da54863b99f75e5bd37e5750"></a>CAN_BUFFER_RX_SINGLE_5&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca6ba3c9efd55288f7da02972f97c59321"></a>CAN_BUFFER_RX_SINGLE_6&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaa1077c5e45acb69af3a9d82730571d3a"></a>CAN_BUFFER_RX_SINGLE_7&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf39d9eb4018aa75b7dbd793cde6c5b49"></a>CAN_BUFFER_RX_SINGLE_8&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4ad1de04bf60a3c0755d853f7c69dca3"></a>CAN_BUFFER_RX_SINGLE_9&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca00f9c8d3ac8bbeb6c0ab7170cd147119"></a>CAN_BUFFER_RX_SINGLE_10&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae2cc305e41cbf09a4d77db420dd5330d"></a>CAN_BUFFER_RX_SINGLE_11&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9b8687ff14df01ca14b84f1057989266"></a>CAN_BUFFER_RX_SINGLE_12&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaa24a3024c4db8567e0dee03e373f4f8b"></a>CAN_BUFFER_RX_SINGLE_13&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0361d54c5d582d2d8099f59a1cc2d300"></a>CAN_BUFFER_RX_SINGLE_14&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca493801beaf46df48494740194cba5e9f"></a>CAN_BUFFER_RX_SINGLE_15&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecadefee43e7d0abe05c31c381faab44b87"></a>CAN_BUFFER_RX_SINGLE_16&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca20cbc189ba0b61fc15edfc8d6045fdfe"></a>CAN_BUFFER_RX_SINGLE_17&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 17. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca7962c6597b625d55ff21abb8f8c4a32f"></a>CAN_BUFFER_RX_SINGLE_18&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 18. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4ed6b12b3e2a520463c49a13ece7ab6c"></a>CAN_BUFFER_RX_SINGLE_19&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 19. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac30cb5056d1df1d9fe73b51bcb04e5ac"></a>CAN_BUFFER_RX_SINGLE_20&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9ba471cf377cc7622bed95e3af0c2a3f"></a>CAN_BUFFER_RX_SINGLE_21&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabc339fb6cce28e7052419340d81c01e5"></a>CAN_BUFFER_RX_SINGLE_22&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaa50611bbe13ac47d8829359f44e3663d"></a>CAN_BUFFER_RX_SINGLE_23&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac9a5e69168cd323f092266eee18dfb21"></a>CAN_BUFFER_RX_SINGLE_24&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae8ebab790e2b72fcc2ce216bcd129128"></a>CAN_BUFFER_RX_SINGLE_25&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab98414c43f0efa28890a8f84add2fb4a"></a>CAN_BUFFER_RX_SINGLE_26&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 26. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae4da4d3985abdb9af8a2b82ce6470112"></a>CAN_BUFFER_RX_SINGLE_27&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 27. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca515aedbef92e3239ee66dc90d71909a3"></a>CAN_BUFFER_RX_SINGLE_28&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 28. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabf1b7461bf3d595bb6a38d6a67015dbb"></a>CAN_BUFFER_RX_SINGLE_29&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 29. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab286aa899f967b333157d1559bfa39e3"></a>CAN_BUFFER_RX_SINGLE_30&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 30. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca86421f0067c6b998e45d9d2ccf42f764"></a>CAN_BUFFER_RX_SINGLE_31&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 31. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecacbe6f0b9a985e01cc54cdd981ab9c9ce"></a>CAN_BUFFER_RX_SINGLE_32&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca2fa88a714c0908c5977cc9633a758856"></a>CAN_BUFFER_RX_SINGLE_33&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 33. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca725898e2d6a453b5e494bedcb2481420"></a>CAN_BUFFER_RX_SINGLE_34&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 34. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca3b02dc01e32e309a0159d24c7f1ff291"></a>CAN_BUFFER_RX_SINGLE_35&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 35. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca3581de093ed138e01f3befca0e3e5c4c"></a>CAN_BUFFER_RX_SINGLE_36&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 36. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad55e473e516d22c360fe923613a75e4e"></a>CAN_BUFFER_RX_SINGLE_37&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 37. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca7b9cbff6e2609333658e76dc6ebd52cb"></a>CAN_BUFFER_RX_SINGLE_38&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 38. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad41d1b39d01b694f3e2aff0e13bf13ef"></a>CAN_BUFFER_RX_SINGLE_39&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 39. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab3a76750f226a3b0d1f567ad08d0a113"></a>CAN_BUFFER_RX_SINGLE_40&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 40. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca132ba550e1d6aa567b754a65652d69da"></a>CAN_BUFFER_RX_SINGLE_41&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 41. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabf5f7d6f1aebe79c70f6497e48b62031"></a>CAN_BUFFER_RX_SINGLE_42&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 42. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca629a93fb897c1d1b94c75fc0b0091247"></a>CAN_BUFFER_RX_SINGLE_43&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 43. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca8532624edda732ac40e4fd691e045814"></a>CAN_BUFFER_RX_SINGLE_44&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 44. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0b14ffdbf4ce1e2d53a1113378680970"></a>CAN_BUFFER_RX_SINGLE_45&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 45. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9d0955e95d36d33e64741232a5179260"></a>CAN_BUFFER_RX_SINGLE_46&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 46. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca6e4299cf8336d5ef86f750aceeb9696c"></a>CAN_BUFFER_RX_SINGLE_47&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 47. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab0a9777bccf3e94763b886249c52f438"></a>CAN_BUFFER_RX_SINGLE_48&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 48. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca7f086cc4c69f5db49a5bfb308827e5a7"></a>CAN_BUFFER_RX_SINGLE_49&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 49. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecadac8e17e069a74cd445af387f85b32fa"></a>CAN_BUFFER_RX_SINGLE_50&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 50. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca24c06cecc69e6a1c73b2918d1ed46cb4"></a>CAN_BUFFER_RX_SINGLE_51&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 51. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac564333f48475b301af03a9a318cd0a9"></a>CAN_BUFFER_RX_SINGLE_52&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 52. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad6d617f6229858394a7a492b7918e04a"></a>CAN_BUFFER_RX_SINGLE_53&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 53. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae4f9a216cefdaace34603a96d930391b"></a>CAN_BUFFER_RX_SINGLE_54&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 54. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4c1101a18ef6de6fa7f85f79a00e53ef"></a>CAN_BUFFER_RX_SINGLE_55&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 55. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaadc381d05b7082719d72a77cf0cccc1d"></a>CAN_BUFFER_RX_SINGLE_56&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 56. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca2feda17348e3afa9e5d24c3d4a41f3d1"></a>CAN_BUFFER_RX_SINGLE_57&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 57. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca27a4c7ce7e35cd3a686e13d7c2207a6d"></a>CAN_BUFFER_RX_SINGLE_58&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 58. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabce4bb88dbb68d75925af27b19d9e61c"></a>CAN_BUFFER_RX_SINGLE_59&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 59. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca23ab869a434c40701575d7b53c7719a1"></a>CAN_BUFFER_RX_SINGLE_60&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 60. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0cd17c3ed299a60fff42d0e9b994728a"></a>CAN_BUFFER_RX_SINGLE_61&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 61. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca2c973167e2fdb693890a1d15ed9b5037"></a>CAN_BUFFER_RX_SINGLE_62&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 62. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab33c3024dd6d930d39b358b23909fa97"></a>CAN_BUFFER_RX_SINGLE_63&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 63. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca763888093762b8759e02228abb67dfa5"></a>CAN_BUFFER_RX_SINGLE_64&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 64. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca17b4523b07c714f700598d0d8236b324"></a>CAN_BUFFER_RX_SINGLE_65&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 65. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca452fd9085b693cfb63a876d873245e77"></a>CAN_BUFFER_RX_SINGLE_66&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 66. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4f446ea0a05929b83fe94d1be04f28c5"></a>CAN_BUFFER_RX_SINGLE_67&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 67. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca02d69fe3e3a7f8a6779cfc79364f22bc"></a>CAN_BUFFER_RX_SINGLE_68&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 68. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4970dcbcb94b19a657c85d6770d69294"></a>CAN_BUFFER_RX_SINGLE_69&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 69. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca838695f5df0aad2e4d363fe3df095883"></a>CAN_BUFFER_RX_SINGLE_70&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 70. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaab4ba59ed03ec4e7d98a689ed2494b3e"></a>CAN_BUFFER_RX_SINGLE_71&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 71. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaca2d1abee252e390970f0f5597de00be"></a>CAN_BUFFER_RX_SINGLE_72&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 72. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca1a199f5d8dd6f08d739eee39bf25e08d"></a>CAN_BUFFER_RX_SINGLE_73&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 73. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabc3e8bc51a593202137618442893384a"></a>CAN_BUFFER_RX_SINGLE_74&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 74. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca2c102ec2768852f7f475c04ad2d1334c"></a>CAN_BUFFER_RX_SINGLE_75&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 75. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca675769066a4e1a2a4f13b4103f128578"></a>CAN_BUFFER_RX_SINGLE_76&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 76. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad587275fbfae7c10951aaae3a312a51b"></a>CAN_BUFFER_RX_SINGLE_77&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 77. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca199ac648473f6538ad86ee55d4866008"></a>CAN_BUFFER_RX_SINGLE_78&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 78. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca2cb20c0f2c360d67b0608f75198d1e12"></a>CAN_BUFFER_RX_SINGLE_79&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 79. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad46d3757ca90a0e3a23d181d43c1d235"></a>CAN_BUFFER_RX_SINGLE_80&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 80. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecacabefca447d88f5ead56fc6cd2baa73d"></a>CAN_BUFFER_RX_SINGLE_81&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 81. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaefd5449edfcef3f2e6c8691df68deab3"></a>CAN_BUFFER_RX_SINGLE_82&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 82. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca863db38624e3ec78ac0570fdc5760901"></a>CAN_BUFFER_RX_SINGLE_83&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 83. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca12951ebcb1dbf5f7bdc0b985acb1ce5a"></a>CAN_BUFFER_RX_SINGLE_84&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 84. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf08bd068fdf53bede49c605081ab8a98"></a>CAN_BUFFER_RX_SINGLE_85&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 85. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca5cd967e0b99a5e01c3408a396216d0a5"></a>CAN_BUFFER_RX_SINGLE_86&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 86. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecacee54eb280967e46ee78cd11369ca703"></a>CAN_BUFFER_RX_SINGLE_87&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 87. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca84e809a9799466c4671b13b8d6461311"></a>CAN_BUFFER_RX_SINGLE_88&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 88. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabe28ffc978ba06dd9db9b749d7b2db2f"></a>CAN_BUFFER_RX_SINGLE_89&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 89. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0257f644cab646335f3f62f379461c19"></a>CAN_BUFFER_RX_SINGLE_90&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 90. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecacc3e0a461f1b777ee345f1cf786c8293"></a>CAN_BUFFER_RX_SINGLE_91&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 91. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecadbb32c8d0cc3ee0cfb73e12f4d5829ce"></a>CAN_BUFFER_RX_SINGLE_92&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 92. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca7ef1d7913e0a43525129f35ddda3b09a"></a>CAN_BUFFER_RX_SINGLE_93&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 93. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaeba768441ad6d2bed29fa7313d2382da"></a>CAN_BUFFER_RX_SINGLE_94&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 94. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae9a7738ac85003cf9b6abb6711dd0a61"></a>CAN_BUFFER_RX_SINGLE_95&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 95. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0e7e5f8cedece315ad107f3bec178afc"></a>CAN_BUFFER_RX_SINGLE_96&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 96. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca999438ee20546a98f69354cff24f2394"></a>CAN_BUFFER_RX_SINGLE_97&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 97. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca30bc61797174cad9a9ed899cc524344a"></a>CAN_BUFFER_RX_SINGLE_98&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 98. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca20e741f50d3e35ff359377900e864ae6"></a>CAN_BUFFER_RX_SINGLE_99&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 99. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaa32a235f1df02764a6a8b9be50a3e581"></a>CAN_BUFFER_RX_SINGLE_100&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 100. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf47049cffff4b7b10e0416f0dc853cd1"></a>CAN_BUFFER_RX_SINGLE_101&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 101. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca3d82449de2d4a2dfe5b4d275958c442c"></a>CAN_BUFFER_RX_SINGLE_102&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 102. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaba7b60898c361b9392b720036c3f8628"></a>CAN_BUFFER_RX_SINGLE_103&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 103. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca20ecae24509f74dfd2367f83783a2533"></a>CAN_BUFFER_RX_SINGLE_104&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 104. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca1b4274a7d2e91fa1231a0520da393051"></a>CAN_BUFFER_RX_SINGLE_105&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 105. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae4e75c9d636a5fad3806efecc3acfde2"></a>CAN_BUFFER_RX_SINGLE_106&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 106. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecab6e45f5c50e7d7a5b3a6941839fd8d86"></a>CAN_BUFFER_RX_SINGLE_107&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 107. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad5b3eff1f43b7e9f26aa00fcfb838075"></a>CAN_BUFFER_RX_SINGLE_108&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 108. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac4c9c72cafed4ad69b02806384c46572"></a>CAN_BUFFER_RX_SINGLE_109&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 109. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaabba077f0d49f9b366afa6259d5aaebc"></a>CAN_BUFFER_RX_SINGLE_110&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 110. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0036ad068bce042b13f1905921e05255"></a>CAN_BUFFER_RX_SINGLE_111&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 111. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca819a86223de04540e2d290abe06af2e3"></a>CAN_BUFFER_RX_SINGLE_112&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 112. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad441e3203cc6b7f09ebaf035b4ea3f07"></a>CAN_BUFFER_RX_SINGLE_113&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 113. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca2e55fa8df38b16f76087901b1fa4ca58"></a>CAN_BUFFER_RX_SINGLE_114&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 114. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf8cd878e68887bd66e8c488cea8bd7e9"></a>CAN_BUFFER_RX_SINGLE_115&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 115. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaf76e06ea7a5aee45d485f863838fbfc4"></a>CAN_BUFFER_RX_SINGLE_116&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 116. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecafdc65a8b58dffb25691eaf7c5d9ce06c"></a>CAN_BUFFER_RX_SINGLE_117&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 117. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaae16dc028bf92a6c57bd332e129707cd"></a>CAN_BUFFER_RX_SINGLE_118&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 118. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca28a0ebc3831f07a6ddbb3b8b1ac16a0f"></a>CAN_BUFFER_RX_SINGLE_119&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 119. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecae55395db24ecfdb15df27cd580c865ff"></a>CAN_BUFFER_RX_SINGLE_120&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 120. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca4f4f2ec41cd6cbaf51e8af5cbe42197b"></a>CAN_BUFFER_RX_SINGLE_121&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 121. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca51b9c6921f5ef4207063495f89b32f8e"></a>CAN_BUFFER_RX_SINGLE_122&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 122. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca1f6f42037b0d54ee4108d25c0fe7c273"></a>CAN_BUFFER_RX_SINGLE_123&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 123. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca3a08b810c8109a42235082a0b8282dc5"></a>CAN_BUFFER_RX_SINGLE_124&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 124. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca8419a4112ec739e35078a9a4f2c14174"></a>CAN_BUFFER_RX_SINGLE_125&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 125. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca851f66993e10487116a6e42b0c42ea82"></a>CAN_BUFFER_RX_SINGLE_126&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 126. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca9f4360be0e27c8c06d39e163b0233603"></a>CAN_BUFFER_RX_SINGLE_127&#160;</td><td class="fielddoc"><p>CAN Receive Single Buffer 127. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca64d621962e3c2bb2ba8ae413b937c501"></a>CAN_BUFFER_RX_FIFO_0&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca94524c5c1b9ef9504b9fda3ef4322f30"></a>CAN_BUFFER_RX_FIFO_1&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca0be757a442a5c3a39009b7a47c5612bd"></a>CAN_BUFFER_RX_FIFO_2&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecad8c021223641f7a5c9cbf8bdf0f425a7"></a>CAN_BUFFER_RX_FIFO_3&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecabbc877d6699fc5b5c81696a851e9284b"></a>CAN_BUFFER_RX_FIFO_4&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca65d1b55f3b2613af2f6ce13e5ff47ff5"></a>CAN_BUFFER_RX_FIFO_5&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac2ccb8f0d0c681a4e7c1f3c388e9eb87"></a>CAN_BUFFER_RX_FIFO_6&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecaae8e7bfcf7803b6615236ab841854ef6"></a>CAN_BUFFER_RX_FIFO_7&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2cecac9243885b2500b93533615734ddda069"></a>CAN_BUFFER_RX_FIFO_8&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca31aeb087efbf0279dadc0d8725693aa0"></a>CAN_BUFFER_RX_FIFO_9&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7e216923f732347dc7c31415bbdd2ceca937d9f41dd9ef347f48007c5bc1d90a1"></a>CAN_BUFFER_RX_FIFO_10&#160;</td><td class="fielddoc"><p>CAN Receive FIFO buffer 10. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gafa03233d444f138fe1971c41e8838287"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa03233d444f138fe1971c41e8838287">&#9670;&nbsp;</a></span>e_can_frame_format</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#gafa03233d444f138fe1971c41e8838287">e_can_frame_format</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN frame format </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggafa03233d444f138fe1971c41e8838287a2bbda4e0909a2e99e570c1929e41ef65"></a>CAN_FRAME_FORMAT_CC&#160;</td><td class="fielddoc"><p>Classical CAN Frame format. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa03233d444f138fe1971c41e8838287a54d68ac3a2c6685be0768211ccfe984e"></a>CAN_FRAME_FORMAT_FD&#160;</td><td class="fielddoc"><p>FD Frame Format. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa03233d444f138fe1971c41e8838287a2ab8cb85672c41f787c0ecb7c973d95a"></a>CAN_FRAME_FORMAT_XL&#160;</td><td class="fielddoc"><p>XL Frame format. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga1fbaaa3eebd435ab1f199d46d65313b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1fbaaa3eebd435ab1f199d46d65313b0">&#9670;&nbsp;</a></span>e_can_frame_options</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#ga1fbaaa3eebd435ab1f199d46d65313b0">e_can_frame_options</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN frame options </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1fbaaa3eebd435ab1f199d46d65313b0ad4aaabf765786e75681ccce646deb12a"></a>CAN_FRAME_OPTIONS_NONE&#160;</td><td class="fielddoc"><p>No options set. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1fbaaa3eebd435ab1f199d46d65313b0a03db89f12a73752b10151f154c2723cb"></a>CAN_FRAME_OPTIONS_BRS&#160;</td><td class="fielddoc"><p>Bit Rate Switch (BRS) option. Only used in FD Frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1fbaaa3eebd435ab1f199d46d65313b0a6048f48bf2562f4f3127a63fae35df99"></a>CAN_FRAME_OPTIONS_ESI&#160;</td><td class="fielddoc"><p>Error State Indicator (ESI) option. Only used in FD Frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1fbaaa3eebd435ab1f199d46d65313b0ab43c2208d8b2b56fb430df129980b149"></a>CAN_FRAME_OPTIONS_SEC&#160;</td><td class="fielddoc"><p>Simple extended content (SEC) option. Only used in XL Frame. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga331d231ddc4b651bb88bca1a130b4c1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga331d231ddc4b651bb88bca1a130b4c1a">&#9670;&nbsp;</a></span>e_can_id_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#ga331d231ddc4b651bb88bca1a130b4c1a">e_can_id_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN ID modes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga331d231ddc4b651bb88bca1a130b4c1aa5d29b837d94d14fb99868c2d0a5220b0"></a>CAN_ID_MODE_STANDARD&#160;</td><td class="fielddoc"><p>Standard IDs of 11 bits used. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga331d231ddc4b651bb88bca1a130b4c1aabc5a87ed8edf218a6b44e4cceb48c0cb"></a>CAN_ID_MODE_EXTENDED&#160;</td><td class="fielddoc"><p>Extended IDs of 29 bits used. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2541c7bb2aee1a7eb39c74c8aa70fff2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2541c7bb2aee1a7eb39c74c8aa70fff2">&#9670;&nbsp;</a></span>e_can_frame_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___a_p_i.html#ga2541c7bb2aee1a7eb39c74c8aa70fff2">e_can_frame_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN frame types </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2541c7bb2aee1a7eb39c74c8aa70fff2a1da44b52c2731b02cf02ca55eec08899"></a>CAN_FRAME_TYPE_DATA&#160;</td><td class="fielddoc"><p>Data frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2541c7bb2aee1a7eb39c74c8aa70fff2a10c7ad0f4e083496ad3a3032fc533920"></a>CAN_FRAME_TYPE_REMOTE&#160;</td><td class="fielddoc"><p>Remote frame. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

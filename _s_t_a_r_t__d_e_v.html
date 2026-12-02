@@ -1,0 +1,1231 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Starting Development</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('_s_t_a_r_t__d_e_v.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="headertitle">
+<div class="title">Starting Development </div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul><li class="level1"><a href="#starting-development-introduction">Starting Development Introduction</a></li>
+<li class="level1"><a href="#e2studio-user-guide">e2 studio User Guide</a><ul><li class="level2"><a href="#what-is-e2studio">What is e2 studio?</a></li>
+<li class="level2"><a href="#e2studio-prerequisites">e2 studio Prerequisites</a><ul><li class="level3"><a href="#obtaining-a-rh850-mcu-kit">Obtaining an RH850 MCU Kit</a></li>
+<li class="level3"><a href="#pc-requirements">PC Requirements</a></li>
+<li class="level3"><a href="#installing-e2studio-and-fsp">Installing e2 studio, platform installer and the FSP package</a></li>
+<li class="level3"><a href="#choosing-a-toolchain">Choosing a Toolchain</a><ul><li class="level4"><a href="#linker-script-documentation-for-ccrh">Linker Script (*.ld) Documentation for CC-RH</a></li>
+<li class="level4"><a href="#overview-of-linker-script-structure">Overview of Linker Script Structure</a></li>
+<li class="level4"><a href="#linker-script-memory-regions">1. Memory Regions</a></li>
+<li class="level4"><a href="#section-mapping">2. Section Mapping</a></li>
+<li class="level4"><a href="#rom">&#39;.rom&#39;</a></li>
+<li class="level4"><a href="#cluster-ramx-and-local-ramx">&#39;.cluster_ramX&#39; and &#39;.local_ramX&#39;</a></li>
+<li class="level4"><a href="#CRUN_CODE">&#39;CRUN_CODE&#39;</a></li>
+<li class="level4"><a href="#noinit-heap-stack-dummy-pex-bss">&#39;.noinit&#39;, &#39;.heap&#39;, &#39;.stack_dummy&#39;, &#39;.peX_bss&#39;</a></li>
+<li class="level4"><a href="#symbol-definitions">3. Symbol Definitions</a></li>
+<li class="level4"><a href="#memory-region-override">4. Overriding Memory Regions via Smart Configurator</a></li>
+</ul>
+</li>
+<li class="level3"><a href="#licensing">Licensing</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#what-is-a-project">What is a Project?</a></li>
+<li class="level2"><a href="#creating-a-project">Creating a Project</a><ul><li class="level3"><a href="#creating-a-new-project">Creating a New Project</a></li>
+<li class="level3"><a href="#selecting-a-board-and-toolchain">Selecting a Board and Toolchain</a></li>
+<li class="level3"><a href="#selecting-a-project-template">Selecting a Project Template</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#configuring-a-project">Configuring a Project</a><ul><li class="level3"><a href="#summary-tab">Summary Tab</a></li>
+<li class="level3"><a href="#configuring-the-bsp">Configuring the BSP</a></li>
+<li class="level3"><a href="#configuring-clocks">Configuring Clocks</a></li>
+<li class="level3"><a href="#configuring-pins">Configuring Pins</a></li>
+<li class="level3"><a href="#configuring-interrupts">Configuring Interrupts from the Stacks Tab</a><ul><li class="level4"><a href="#interrupts">Creating Interrupts from the Interrupts Tab</a></li>
+</ul>
+</li>
+<li class="level3"><a href="#viewing-event-links">Viewing Event Links</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#adding-threads-and-drivers">Adding Threads and Drivers</a><ul><li class="level3"><a href="#adding-and-configuring-hal-drivers">Adding and Configuring HAL Drivers</a></li>
+<li class="level3"><a href="#adding-drivers-to-a-thread-and-configuring-the-drivers">Adding Drivers to a Thread and Configuring the Drivers</a></li>
+<li class="level3"><a href="#configuring-threads">Configuring Threads</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#reviewing-and-adding-components">Reviewing and Adding Components</a></li>
+<li class="level2"><a href="#writing-the-application">Writing the Application</a><ul><li class="level3"><a href="#coding-features">Coding Features</a><ul><li class="level4"><a href="#welcome-window">Welcome Window</a></li>
+<li class="level4"><a href="#cheat-sheets">Cheat Sheets</a></li>
+<li class="level4"><a href="#developer-assistance">Developer Assistance</a></li>
+<li class="level4"><a href="#information-icon">Information Icon</a></li>
+<li class="level4"><a href="#ide-help">IDE Help</a></li>
+</ul>
+</li>
+<li class="level3"><a href="#hal-modules-in-fsp">HAL Modules in FSP: A Practical Description</a><ul><li class="level4"><a href="#introduction-to-hal-modules">Introduction to HAL Modules</a></li>
+<li class="level4"><a href="#hal-drvier-api-function-call-formats">HAL Driver API Function Call Formats</a></li>
+<li class="level4"><a href="#hal-driver-api-call-reference-information">HAL Driver API Call Reference Information</a></li>
+</ul>
+</li>
+<li class="level3"><a href="#rtos-independent-applications">RTOS-Independent Applications</a></li>
+<li class="level3"><a href="#rtos-applications">RTOS Applications</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#debugging-the-project">Debugging the Project</a></li>
+<li class="level2"><a href="#importing-an-existing-project-into-e2-studio">Importing an Existing Project into e2 studio</a></li>
+<li class="level2"><a href="#renesas-flash-programmer-rfp">Renesas Flash Programmer (RFP)</a></li>
+</ul>
+</li>
+<li class="level1"><a href="#tutorial-your-first-rh850-mcu-project-blinky">Tutorial: Your First RH850 MCU Project - Blinky</a><ul><li class="level2"><a href="#tutorial-blinky">Tutorial Blinky</a></li>
+<li class="level2"><a href="#what-does-blinky-do">What Does Blinky Do?</a></li>
+<li class="level2"><a href="#prerequisites">Prerequisites</a></li>
+<li class="level2"><a href="#create-a-new-project-for-blinky">Create a New Project for Blinky</a><ul><li class="level3"><a href="#details-about-the-blinky-configuration">Details about the Blinky Configuration</a></li>
+<li class="level3"><a href="#configuring-the-blinky-clocks">Configuring the Blinky Clocks</a></li>
+<li class="level3"><a href="#configuring-the-blinky-pins">Configuring the Blinky Pins</a></li>
+<li class="level3"><a href="#configuring-the-parameters-for-blinky-components">Configuring the Parameters for Blinky Components</a></li>
+<li class="level3"><a href="#where-is-main">Where is main()?</a></li>
+<li class="level3"><a href="#blinky-example-code">Blinky Example Code</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#build-the-blinky-project">Build the Blinky Project</a></li>
+<li class="level2"><a href="#debug-the-blinky-project">Debug the Blinky Project</a><ul><li class="level3"><a href="#debug-prerequisites">Debug prerequisites</a></li>
+<li class="level3"><a href="#debug-steps">Debug steps</a></li>
+<li class="level3"><a href="#details-about-the-debug-process">Details about the Debug Process</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#run-the-blinky-project">Run the Blinky Project</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="textblock"><h1><a class="anchor" id="starting-development-introduction"></a>
+Starting Development Introduction</h1>
+<p>The wealth of resources available to learn about and use e2 studio and FSP can be overwhelming on first inspection, so this section provides a Starting Development Guide with a list of the most important initial steps. Following these highly recommended first 9 steps will bring you up to speed on the development environment in record time. Even experienced developers can benefit from the use of this guide, to learn the terminology that might be unfamiliar or different from previous environments.</p>
+<ol type="1">
+<li>Read the section <a class="el" href="_s_t_a_r_t__d_e_v.html#what-is-e2studio">What is e2 studio?</a>, up to but not including <a class="el" href="_s_t_a_r_t__d_e_v.html#e2studio-prerequisites">e2 studio Prerequisites</a>. This will provide a description of the various windows and views to use e2 studio to create a project, add modules and threads, configure module properties, add code, and debug a project. It also describes a context aware Autocomplete (to easily find and select from suggested enumerations, functions, types, and many other coding elements), and many other similar productivity enhancers.</li>
+<li>Read the <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html">FSP Architecture</a>, <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-modules">FSP Modules</a> and <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-stacks">FSP Stacks</a> sections. These provide the basic background on how FSP modules and stacks are used to construct your application. Understanding their definitions and the theory behind how they combine will make it easier to develop with FSP.</li>
+<li>Read a few <a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> sections to see how to use API function calls, structures, enumerations, types and callbacks. These module guides provide the information you will use to implement your project code.</li>
+<li>After you have a Kit and you have downloaded and installed e2 studio and FSP, you can build and debug a simple project to test your installation, tool flow, and the kit. The simple <a class="el" href="_s_t_a_r_t__d_e_v.html#tutorial-your-first-rh850-mcu-project-blinky">Tutorial: Your First RH850 MCU Project - Blinky</a> will Blink an LED on and off. Follow the instructions for importing and running this project in section <a class="el" href="_s_t_a_r_t__d_e_v.html#create-a-new-project-for-blinky">Create a New Project for Blinky</a>. It will use some of the key steps for managing projects within e2 studio and is a good way to learn the basics.</li>
+<li>The balance of the <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html">FSP Architecture</a> sections (that is, those not called out in step 2 above) contain additional reference material that may be helpful in the future. Scan them so you know what they contain, in case you need them.</li>
+<li>The balance of the e2 studio User Guide, starting with the <a class="el" href="_s_t_a_r_t__d_e_v.html#what-is-a-project">What is a Project?</a> section up to, but not including, <a class="el" href="_s_t_a_r_t__d_e_v.html#writing-the-application">Writing the Application</a> section, provides a detailed description of each of the key steps, windows, and entries used to create, manage, configure, build and debug a project. Much of this may be familiar after running through the tutorials. However, it is important to have a good grasp of what each of the configuration tabs are used for as that is where the bulk of the project preparation work takes place prior to writing code. Skim over this section as it may help with any questions in the future.</li>
+<li>Read the <a class="el" href="_s_t_a_r_t__d_e_v.html#writing-the-application">Writing the Application</a> section to get a short introduction to the steps used when creating application code with FSP. It covers both RTOS-independent and RTOS-dependent applications. It also includes a short description for several of the code accelerators you should be familiar with by now.</li>
+<li>Scan the <a class="el" href="_s_t_a_r_t__d_e_v.html#debugging-the-project">Debugging the Project</a> section to see the steps required to download and start a debug session.</li>
+<li>Explore the additional material available on the following web pages and bookmark the resources that look most valuable to you:<ol type="a">
+<li>RH850 Landing Page:<ul>
+<li><a href="https://www.renesas.com/us/en/products/microcontrollers-microprocessors/rh850-automotive-mcus">https://www.renesas.com/us/en/products/microcontrollers-microprocessors/rh850-automotive-mcus</a> for U2Ax, U2Bx and U2Cx devices.</li>
+</ul>
+</li>
+<li>FSP Landing Page: <a href="https://www.renesas.com/en/design-resources/software-drivers">https://www.renesas.com/en/design-resources/software-drivers</a></li>
+<li>RH850 and FSP Knowledge Base (with articles of interest on RH850 and FSP): <a href="https://en-support.renesas.com/knowledgeBase/category/31407">https://en-support.renesas.com/knowledgeBase/category/31407</a></li>
+<li>Online Technical Support: <a href="https://www.renesas.com/us/en/support/contact.html">https://www.renesas.com/us/en/support/contact.html</a></li>
+</ol>
+</li>
+</ol>
+<h1><a class="anchor" id="e2studio-user-guide"></a>
+e2 studio User Guide</h1>
+<h2><a class="anchor" id="what-is-e2studio"></a>
+What is e2 studio?</h2>
+<p>Renesas e2 studio is a development tool encompassing code development, build, and debug. e2 studio is based on the open-source Eclipse IDE and the associated C/C++ Development Tooling (CDT).</p>
+<p>When developing for RH850 U2x MCUs, e2 studio hosts the Renesas Flexible Software Package (FSP). FSP provides a wide range of time saving tools to simplify the selection, configuration, and management of modules and threads, to easily implement complex applications. The time saving tools available in e2 studio and FSP include the following:</p>
+<ul>
+<li>A Graphical User Interface (GUI) (see <a class="el" href="_s_t_a_r_t__d_e_v.html#adding-threads-and-drivers">Adding Threads and Drivers</a>) with numerous wizards for configuring and auto-generating code</li>
+<li>A context sensitive Autocomplete feature that provides intelligent options for completing a programming element</li>
+<li>A <a class="el" href="_s_t_a_r_t__d_e_v.html#welcome-window">Welcome Window</a> with links to example projects, application notes and a variety of other self-help support resources</li>
+<li>An <a class="el" href="_s_t_a_r_t__d_e_v.html#information-icon">Information Icon</a> from each module is provided in the graphic configuration viewer that links to specific design resources, including code 'cheat sheets' that provide useful starting points for common application implementations.</li>
+</ul>
+ <div class="image">
+<img src="sd-splash.png" alt="sd-splash.png"/>
+<div class="caption">
+e2 studio Splash Screen</div></div>
+<p> e2 studio organizes project work based on Perspectives, Views, Windows, Panes, and Pages (sometimes called Tabs). A window is a section of the e2 studio GUI that presents information on a key topic. Windows often use tabs to select sub-topics. For example, an editor window might have a tab available for each open file, so it is easy to switch back and forth between them. A window Pane is a section of a window. Within a window, multiple Panes can be opened and viewed simultaneously, as opposed to a tabbed window, where only individual content is displayed. A memory-display Window, for example, might have multiple Panes that allow the data to be displayed in different formats, simultaneously. A Perspective is a collection of Views and Windows typical for a specific stage of development. The default perspectives are a C/C++ Perspective, an FSP Configuration Perspective and a Debug Perspective. These provide specific Views, Windows, Tabs, and Panes tailored for the common tasks needed during the specific development stage.</p>
+ <div class="image">
+<img src="sd-default-perspective.png" alt="sd-default-perspective.png"/>
+<div class="caption">
+Default Perspective</div></div>
+<p> In addition to managing project development, selecting modules, configuring them and simplifying code development, e2 studio also hosts the engine for automatically generating code based on module selections and configurations. The engine continually checks for dependencies and automatically adds any needed lower level modules to the module stack. It also identifies any lower level modules that require configuration (for example, an interrupt that needs to have a priority assigned). It also provides a guide for selecting between multiple choices or options to make it easy to complete a fully functional module stack.</p>
+<p>The Generate Project Content function takes the selected and configured modules and automatically generates the complete and correct configuration code. The code is added to the folders visible in the <b>Project Explorer</b> window in e2 studio. The <code>configuration.xml</code> file in the project folder holds all the generated configuration settings. This file can be opened in the GUI-based RH850 Configuration editor to make further edits and changes. Once a project has been generated, you can go back and reconfigure any of the modules and settings if required using this editor.</p>
+ <div class="image">
+<img src="sd-e2studio-proj-config.png" alt="sd-e2studio-proj-config.png"/>
+<div class="caption">
+Project Explorer Window showing generated folders and configuration.xml file</div></div>
+<h2><a class="anchor" id="e2studio-prerequisites"></a>
+e2 studio Prerequisites</h2>
+<h3><a class="anchor" id="obtaining-a-rh850-mcu-kit"></a>
+Obtaining an RH850 MCU Kit</h3>
+<p>To develop applications with FSP, start with one of the Renesas RH850 MCU Evaluation Kits. The Renesas RH850 MCU Evaluation Kits are designed to seamlessly integrate with the e2 studio.</p>
+<p>Ordering information, Quick Start Guides, User Manuals, and other related documents for all RH850 MCU Evaluation Kits are available at <a href="https://www.renesas.com/us/en/products/microcontrollers-microprocessors/rh850-automotive-mcus">https://www.renesas.com/us/en/products/microcontrollers-microprocessors/rh850-automotive-mcus</a>.</p>
+<h3><a class="anchor" id="pc-requirements"></a>
+PC Requirements</h3>
+<p>The following are the minimum PC requirements to use e2 studio:</p>
+<ul>
+<li>For Windows:<ul>
+<li>Windows 10, Windows 11 with x64 based processor, 2 GHz or faster (with multicore CPUs)</li>
+<li>Memory: 8-GB DRAM (16-GB DDR4/2400-MHz RAM is preferred)</li>
+<li>Capacity of hard disk: At least 2 GB of free space.</li>
+</ul>
+</li>
+<li>For Linux:<ul>
+<li>System: x64 based processor, 2 GHz or faster (with multicore CPUs)</li>
+<li>Ubuntu 24.04 LTS Desktop (64-bit version)</li>
+<li>Ubuntu 22.04 LTS Desktop (64-bit version)</li>
+<li>Memory capacity: We recommend 2 GB or more.</li>
+<li>Capacity of hard disk: At least 2 GB of free space.</li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="installing-e2studio-and-fsp"></a>
+Installing e2 studio, platform installer and the FSP package</h3>
+<p>Review the release notes to ensure that the selected e² studio version is compatible with the RH850 U2x FSP version. The initial installer version provides full support for all RH850 U2x MCU features. For detailed installation instructions for e² studio, refer to LWEB-20226850_alpha_e2_studio_for_RH850FSP_Readme_&lt;E/J&gt;.pdf, which is released alongside the e² studio deliverable package.</p>
+<h3><a class="anchor" id="choosing-a-toolchain"></a>
+Choosing a Toolchain</h3>
+<p>A version of the Renesas CC-RH is included in the e2 studio installer and has been verified to run with the FSP version.</p>
+<h4><a class="anchor" id="linker-script-documentation-for-ccrh"></a>
+Linker Script (*.ld) Documentation for CC-RH</h4>
+<dl class="section note"><dt>Note</dt><dd>Linker script (*.ld) support for CC-RH projects is available in versions newer than v2.07.00 of the FSP toolchain. In older versions (v2.07.00 or earlier), only subcommands were supported for RH850 FSP projects, and linker scripts were not available.</dd></dl>
+<h4><a class="anchor" id="overview-of-linker-script-structure"></a>
+Overview of Linker Script Structure</h4>
+<p>A linker script defines memory regions and maps program sections (code, data, stack, heap, etc.) into these regions. Below is an explanation of each major part:</p>
+<h4><a class="anchor" id="linker-script-memory-regions"></a>
+1. Memory Regions</h4>
+<div class="fragment"><div class="line">MEMORY {</div><div class="line">  ROM (rx) : ORIGIN = ROM_START, LENGTH = ROM_LENGTH</div><div class="line">  DATA_FLASH (rx) : ORIGIN = DATA_FLASH_DATA_AREA_START, LENGTH = DATA_FLASH_DATA_AREA_LENGTH</div><div class="line">  LOCAL_RAM_CPUx (rwx) : ORIGIN = LOCAL_RAM_CPUx_START, LENGTH = LOCAL_RAM_CPUx_LENGTH</div><div class="line">  CLUSTER_RAM_x (rwx) : ORIGIN = CLUSTER_RAM_x_START, LENGTH = CLUSTER_RAM_x_LENGTH</div><div class="line">  RETENTION_RAM (rwx) : ORIGIN = RETENTION_RAM_START, LENGTH = RETENTION_RAM_LENGTH</div><div class="line">}</div><div class="line">(x = 0..N, where N is the highest CPU/Cluster RAM index supported by the device).</div></div><!-- fragment --><ul>
+<li><b>ROM</b>: Stores program code and read-only data.</li>
+<li><b>DATA_FLASH</b>: Non-volatile data storage.</li>
+<li><b>LOCAL_RAM_CPUx</b> (x = 0..N, where N is the highest CPU index supported by the device): Local RAM for each core, used for stack, heap, and global variables.</li>
+<li><b>CLUSTER_RAM_x</b> (x = 0..N, where N is the maximum Cluster RAM index supported by the device): Shared RAM for multiple cores, suitable for shared buffers.</li>
+<li><b>RETENTION_RAM</b>: RAM that retains data during low-power modes.</li>
+</ul>
+<h4><a class="anchor" id="section-mapping"></a>
+2. Section Mapping</h4>
+<h4><a class="anchor" id="rom"></a>
+'.rom'</h4>
+<p>Contains code, vector tables, and read-only data: </p><div class="fragment"><div class="line">.rom : {</div><div class="line">  KEEP(*(.ex_entry_PEx*))</div><div class="line">  KEEP(*(.inttable_PEx.data*))</div><div class="line">  *(.text*)</div><div class="line">  *(.rodata*)</div><div class="line">  KEEP(*(.const*))</div><div class="line">} &gt; ROM</div></div><!-- fragment --><ul>
+<li><code>.text</code>: Program instructions.</li>
+<li><code>.rodata, .const</code>: Read-only data.</li>
+<li><code>.ex_entry_PEx, .inttable_PEx.data</code>: Reset, Interrupt vector tables (x = 0..N, where N is the highest CPU index supported by the device).</li>
+</ul>
+<h4><a class="anchor" id="cluster-ramx-and-local-ramx"></a>
+'.cluster_ramX' and '.local_ramX'</h4>
+<p>Contain initialized data, BSS, stack, and heap: </p><div class="fragment"><div class="line">.cluster_ram0_data : {</div><div class="line">  *(.data*)</div><div class="line">  *(.sdata*)</div><div class="line">  *(.tdata*)</div><div class="line">} &gt; CLUSTER_RAM_0 AT &gt; ROM</div><div class="line"></div><div class="line">.cluster_ram0_bss (NOLOAD) : {</div><div class="line">    *(.bss*)</div><div class="line">    *(.sbss*)</div><div class="line">    *(.tbss*)</div><div class="line">} &gt; CLUSTER_RAM_0</div></div><!-- fragment --><ul>
+<li><code>.data, .sdata, .tdata</code>: Initialized global/static variables.</li>
+<li><code>.bss, .sbss, .tbss</code>: Zero-initialized variables.</li>
+<li><code>.heap, .stack</code>: Dynamic memory and thread stacks.</li>
+</ul>
+<h4><a class="anchor" id="CRUN_CODE"></a>
+'CRUN_CODE'</h4>
+<p>Special runtime sections for cyclic RUN, including reset code and runtime data.</p>
+<h4><a class="anchor" id="noinit-heap-stack-dummy-pex-bss"></a>
+'.noinit', '.heap', '.stack_dummy', '.peX_bss'</h4>
+<ul>
+<li><code>.noinit</code>: Variables that should not be initialized.</li>
+<li><code>.heap</code>: Standard heap for dynamic allocation.</li>
+<li><code>.stack_dummy</code>, <code>.peX_bss</code>: Main stack, thread stacks, and local stack for each PEx (x = 0..N, where N is the highest CPU index supported).</li>
+</ul>
+<h4><a class="anchor" id="symbol-definitions"></a>
+3. Symbol Definitions</h4>
+<p>The linker script defines symbols for start and end addresses of sections, such as:</p><ul>
+<li><code>__rom_start</code>, <code>__rom_end</code></li>
+<li><code>__cluster_ram0_data_start</code>, <code>__cluster_ram0_data_end</code></li>
+<li><code>__heap_start</code>, <code>__heap_end</code></li>
+<li><code>__pe0_stack_limit</code>, <code>__pe0_stack_top</code></li>
+</ul>
+<p>These symbols are essential for initialization, memory management, and debugging.</p>
+<p>Additionally, memory size symbols are defined in the <code>memory_regions.ld</code> file and included in the FSP linker script (fsp.ld). RAM initialization uses these symbols (&lt;MEMORY_REGION&gt;_START/&lt;MEMORY_REGION&gt;_LENGTH) during the startup process to correctly initialize memory sections.</p>
+<dl class="section note"><dt>Note</dt><dd>The symbols generated by the linker script can be inspected by adding the option: <div class="fragment"><div class="line">-show=symbol</div></div><!-- fragment --> during the linking stage. This will display all relevant symbols used for initialization.</dd></dl>
+<h4><a class="anchor" id="memory-region-override"></a>
+4. Overriding Memory Regions via Smart Configurator</h4>
+<p>The memory region values shown in <a class="el" href="_s_t_a_r_t__d_e_v.html#linker-script-memory-regions">1. Memory Regions</a> come from <code>memory_regions.ld</code> (and its <code>.inc</code>/<code>.h</code> counterparts), which are generated files. Editing them by hand works, but any manual change is at risk of being overwritten the next time the project is regenerated (see <a class="el" href="_m_u_l_t_i__d_e_v.html#multicore_cpux_standalone">Creating the Project on CPUn Standalone (Without CPU0)</a> for the multicore/AMP case where this is most common).</p>
+<p>As an alternative, each device's BSP configuration also exposes a <b>Memory Region Override</b> property group in the Property view (e&sup2; studio: the BSP tab in Smart Configurator). It provides a <b>Region Start (bytes)</b> / <b>Region Size (bytes)</b> pair for every region the selected device supports (the list depends on the device), for example:</p>
+<ul>
+<li><code>CODE FLASH</code>, <code>CODE FLASH SINGLE MODE BANK x</code>, <code>CODE FLASH DOUBLE MODE VALID BANK xx</code></li>
+<li><code>RETENTION RAM</code></li>
+<li><code>LOCAL RAM CPUx</code>, <code>LOCAL RAM SELF</code></li>
+<li><code>CLUSTER RAM x</code></li>
+<li><code>DATA FLASH DATA AREA</code></li>
+</ul>
+<p><b>Usage notes</b>:</p><ul>
+<li><code>CODE FLASH*</code> regions must be a multiple of <code>0x200</code>; all other regions must be a multiple of <code>0x4</code>. A value that is not aligned, is negative, or is larger than <code>0xFFFFFFFF</code> is flagged by the property view. The tool does not check that a region lies inside the device memory or that it does not overlap a region used by another core; this is the responsibility of the user.</li>
+<li>Set <b>Region Start</b> and <b>Region Size</b> of a region together. A field left empty falls back to the device's default (as defined in <code>memory_regions.h</code>), so a start without a size keeps the default size, which usually runs past the end of the region.</li>
+<li>Because the values live in the project configuration rather than in the generated <code>memory_regions.*</code> files, they are kept across "Generate Code" and project regeneration.</li>
+</ul>
+<h3><a class="anchor" id="licensing"></a>
+Licensing</h3>
+<p>FSP licensing includes full source code, limited to Renesas hardware only.</p>
+<h2><a class="anchor" id="what-is-a-project"></a>
+What is a Project?</h2>
+<p>In e2 studio, all FSP applications are organized in RH850 MCU projects. Setting up an RH850 MCU project involves:</p>
+<ol type="1">
+<li><a class="el" href="_s_t_a_r_t__d_e_v.html#creating-a-project">Creating a Project</a></li>
+<li><a class="el" href="_s_t_a_r_t__d_e_v.html#configuring-a-project">Configuring a Project</a></li>
+</ol>
+<p>These steps are described in detail in the next two sections. When you have existing projects already, after you launch e2 studio and select a workspace, all projects previously saved in the selected workspace are loaded and displayed in the <b>Project Explorer</b> window. Each project has an associated configuration file named <code>configuration.xml</code>, which is located in the project's root directory.</p>
+ <div class="image">
+<img src="sd-e2studio-proj-config.png" alt="sd-e2studio-proj-config.png"/>
+<div class="caption">
+e2 studio Project Configuration file</div></div>
+<p>Double-click on the <code>configuration.xml</code> file to open the RH850 MCU Project Editor. To edit the project configuration, make sure that the <b>FSP Configuration</b> perspective is selected in the upper right hand corner of the e2 studio window. Once selected, you can use the editor to view or modify the configuration settings associated with this project.</p>
+ <div class="image">
+<img src="sd-e2studio-rh850-config.png" alt="sd-e2studio-rh850-config.png"/>
+<div class="caption">
+e2 studio FSP Configuration Perspective</div></div>
+ <dl class="section note"><dt>Note</dt><dd>Whenever the RH850 project configuration (that is, the <code>configuration.xml</code> file) is saved, a verbose RH850 Project Report file (<code>rh850_cfg.txt</code>) with all the project settings is generated. The format allows differences to be easily viewed using a text comparison tool. The generated file is located in the project root directory.</dd></dl>
+ <div class="image">
+<img src="sd-rh850-mcu-proj-rpt.png" alt="sd-rh850-mcu-proj-rpt.png"/>
+<div class="caption">
+RH850 Project Report</div></div>
+<p> The RH850 Project Editor has a number of tabs. The configuration steps and options for individual tabs are discussed in the following sections.</p>
+<dl class="section note"><dt>Note</dt><dd>The tabs available in the RH850 Project Editor depend on the e2 studio version and the layout may vary slightly, however the functionality should be easy to follow..</dd></dl>
+ <div class="image">
+<img src="sd-proj-ed-tabs.png" alt="sd-proj-ed-tabs.png"/>
+<div class="caption">
+RH850 Project Editor tabs</div></div>
+<ul>
+<li>Click on the YouTube icon to visit the Renesas FSP playlist on YouTube</li>
+<li>Click on the Support icon to visit RH850 support pages at Renesas.com</li>
+<li>Click on the user manual (owl icon) to open the RH850 software package User's Manual</li>
+</ul>
+<h2><a class="anchor" id="creating-a-project"></a>
+Creating a Project</h2>
+<p>During project creation, you specify the type of project, give it a project name and location, and configure the project settings for version, target board, whether an RTOS is included, the toolchain version, and the beginning template. This section includes easy-to-follow step-by-step instructions for all of the project creation tasks. Once you have created the project, you can move to configuring the project hardware (clocks, pins, interrupts) and the parameters of all the modules that are part of your application.</p>
+<h3><a class="anchor" id="creating-a-new-project"></a>
+Creating a New Project</h3>
+<p>For RH850 MCU applications, generate a new project using the following steps:</p>
+<ol type="1">
+<li><p class="startli">Click on <b>File &gt; New &gt; Renesas C/C++ Project &gt; Renesas RH850</b>.</p>
+ <div class="image">
+<img src="sd-new-rh850-proj.png" alt="sd-new-rh850-proj.png"/>
+<div class="caption">
+New RH850 MCU Project</div></div>
+<p> Then click on the type of template for the type of project you are creating.</p>
+ <div class="image">
+<img src="sd-new-proj-template.png" alt="sd-new-proj-template.png"/>
+<div class="caption">
+New Project Templates</div></div>
+</li>
+<li><p class="startli">Select a project name and location.</p>
+ <div class="image">
+<img src="sd-rh850-proj-1.png" alt="sd-rh850-proj-1.png"/>
+<div class="caption">
+RH850 MCU Project Generator (Screen 1)</div></div>
+</li>
+<li>Click <b>Next</b>.</li>
+</ol>
+<h3><a class="anchor" id="selecting-a-board-and-toolchain"></a>
+Selecting a Board and Toolchain</h3>
+<p>In the <b>Project Configuration</b> window select the hardware and software environment:</p>
+<ol type="1">
+<li>Select the <b>FSP version</b>.</li>
+<li>Select the <b>Board</b> for your application. You can select an existing RH850 MCU Evaluation Kit or select <b>Custom User Board</b> for any of the RH850 MCU devices with your own BSP definition.</li>
+<li>Select the <b>Device</b>. The <b>Device</b> is automatically populated based on the <b>Board</b> selection. Only change the <b>Device</b> when using the <b>Custom User Board (Any Device)</b> board selection.</li>
+<li>To add threads, select <b>RTOS</b>, or <b>No RTOS</b> if an RTOS is not being used.</li>
+<li>The <b>Toolchain</b> selection defaults to <b>Renesas CC-RH</b>.</li>
+<li>Select the <b>Toolchain version</b>. This should default to the installed toolchain version.</li>
+<li><p class="startli">Click <b>Next</b>.</p>
+ <div class="image">
+<img src="sd-rh850-proj-2.png" alt="sd-rh850-proj-2.png"/>
+<div class="caption">
+RH850 MCU Project Generator (Screen 2)</div></div>
+ <dl class="section note"><dt>Note</dt><dd>Click on the <b>Help</b> icon (?) for user guides, RH850 contents, and other documents.</dd></dl>
+</li>
+</ol>
+<h3><a class="anchor" id="selecting-a-project-template"></a>
+Selecting a Project Template</h3>
+<p>In the next window, select the build artifact and RTOS.</p>
+ <div class="image">
+<img src="sd-rh850-proj-2a.png" alt="sd-rh850-proj-2a.png"/>
+<div class="caption">
+RH850 MCU Project Generator (Screen 3)</div></div>
+<p> In the next window, select a project template from the list of available templates. By default, this screen shows the templates that are included in your current RH850 MCU pack. Once you have selected the appropriate template, click <b>Finish</b>.</p>
+<dl class="section note"><dt>Note</dt><dd>If you want to develop your own application, select the basic template for your board, <b>Bare Metal - Minimal</b>.</dd></dl>
+ <div class="image">
+<img src="sd-rh850-proj-3.png" alt="sd-rh850-proj-3.png"/>
+<div class="caption">
+RH850 MCU Project Generator (Screen 4)</div></div>
+<p> When the project is created, e2 studio displays a summary of the current project configuration in the RH850 MCU Project Editor.</p>
+ <div class="image">
+<img src="sd-proj-ed-tabs.png" alt="sd-proj-ed-tabs.png"/>
+<div class="caption">
+RH850 MCU Project Editor and available editor tabs</div></div>
+<p> On the bottom of the RH850 MCU Project Editor view, you can find the tabs for configuring multiple aspects of your project:</p>
+<ul>
+<li>With the <b>Summary</b> tab, you can see all the key characteristics of the project: board, device, toolchain, and more.</li>
+<li>With the <b>BSP</b> tab, you can change board specific parameters from the initial project selection.</li>
+<li>With the <b>Clocks</b> tab, you can configure the MCU clock settings for your project.</li>
+<li>With the <b>Pins</b> tab, you can configure the electrical characteristics and functions of each port pin.</li>
+<li>With the <b>Interrupts</b> tab, you can add new user events/interrupts.</li>
+<li>With the <b>Stacks</b> tab, you can add and configure FSP modules. For each module selected in this tab, the <b>Properties</b> window provides access to the configuration parameters, interrupt priorities, and pin selections.</li>
+<li>The <b>Components</b> tab provides an overview of the selected modules. Although you can also add drivers for specific FSP releases and application sample code here, this tab is normally only used for reference.</li>
+</ul>
+<p>The functions and use of each of these tabs is explained in detail in the next section.</p>
+<h2><a class="anchor" id="configuring-a-project"></a>
+Configuring a Project</h2>
+<p>Each of the configurable elements in an FSP project can be edited using the appropriate tab in the RH850 Configuration editor window. Importantly, the initial configuration of the MCU after reset and before any user code is executed is set by the configuration settings in the <b>BSP</b>, <b>Clocks</b> and <b>Pins</b> tabs. When you select a project template during project creation, e2 studio configures default values that are appropriate for the associated board. You can change those default values as needed. The following sections detail the process of configuring each of the project elements for each of the associated tabs.</p>
+<h3><a class="anchor" id="summary-tab"></a>
+Summary Tab</h3>
+ <div class="image">
+<img src="sd-e2-summary-tab.png" alt="sd-e2-summary-tab.png"/>
+<div class="caption">
+Configuration Summary tab</div></div>
+<p> The <b>Summary</b> tab, seen in the above figure, identifies all the key elements and components of a project. It shows the target board, the device, toolchain and FSP version. Additionally, it provides a list of all the selected software components and modules used by the project. This is a more convenient summary view when compared to the <b>Components</b> tab.</p>
+<p>The summary tab also includes handy icons with links to the Renesas YouTube channel, the Renesas support page and to the RH850 FSP User Manual that was downloaded during the installation process.</p>
+<h3><a class="anchor" id="configuring-the-bsp"></a>
+Configuring the BSP</h3>
+<p>The <b>BSP</b> tab shows the currently selected board (if any) and device. The Properties view is located in the lower left of the Project Configurations view as shown below.</p>
+<dl class="section note"><dt>Note</dt><dd>If the Properties view is not visible, click <b>Window &gt; Show View &gt; Properties</b> in the top menu bar.</dd></dl>
+ <div class="image">
+<img src="sd-e2-bsp-tab.png" alt="sd-e2-bsp-tab.png"/>
+<div class="caption">
+Configuration BSP tab</div></div>
+<p> The <b>Properties</b> view shows the configurable options available for the BSP. These can be changed as required. The BSP is the FSP layer above the MCU hardware. e2 studio checks the entry fields to flag invalid entries. For example, only valid numeric values can be entered for the stack size.</p>
+<p>When you click the <b>Generate Project Content</b> button, the BSP configuration contents are written to <code>rh850_cfg/fsp_cfg/bsp/bsp_cfg.h</code></p>
+<p>This file is created if it does not already exist.</p>
+<dl class="section warning"><dt>Warning</dt><dd>Do not edit this file as it is overwritten whenever the <b>Generate Project Content</b> button is clicked.</dd></dl>
+<h3><a class="anchor" id="configuring-clocks"></a>
+Configuring Clocks</h3>
+<p>The <b>Clocks</b> tab presents a graphical view of the MCU's clock tree, allowing the various clock dividers and sources to be modified. If a clock setting is invalid, the offending clock value is highlighted in red. It is still possible to generate code with this setting, but correct operation cannot be guaranteed. In the figure below, When SSCG1 is disabled, select a different clock source for DFP. This parameter is colored red.</p>
+ <div class="image">
+<img src="sd-clocks-tab.png" alt="sd-clocks-tab.png"/>
+<div class="caption">
+Configuration Clocks tab</div></div>
+<p> When you click the <b>Generate Project Content</b> button, the clock configuration contents are written to: <code>rh850_gen/bsp_clock_cfg.h</code></p>
+<p>This file will be created if it does not already exist.</p>
+<dl class="section warning"><dt>Warning</dt><dd>Do not edit this file as it is overwritten whenever the <b>Generate Project Content</b> button is clicked.</dd></dl>
+<h3><a class="anchor" id="configuring-pins"></a>
+Configuring Pins</h3>
+<p>The <b>Pins</b> tab provides flexible configuration of the MCU's pins. As many pins are able to provide multiple functions, they can be configured on a peripheral basis. For example, selecting a channel via the RLIN3 peripheral offers multiple options for the location of the receive and transmit pins for that module and channel. Once a pin is configured, it is shown as green in the <b>Package</b> view.</p>
+<dl class="section note"><dt>Note</dt><dd>If the <b>Package</b> view window is not open in e2 studio, select <b>Window &gt; Show View &gt; Pin Configurator &gt; Package</b> from the top menu bar to open it.</dd></dl>
+<p>The <b>Pins</b> tab simplifies the configuration of large packages with highly multiplexed pins by highlighting errors and presenting the options for each pin or for each peripheral. If you selected a project template for a specific board, some peripherals connected on the board are preselected.</p>
+ <div class="image">
+<img src="sd-pins-tab.png" alt="sd-pins-tab.png"/>
+<div class="caption">
+Pins Configuration</div></div>
+<p> The pin configurator includes a built-in conflict checker, so if the same pin is allocated to another peripheral or I/O function the pin will be shown as red in the package view and also with white cross in a red square in the <b>Pin Selection</b> pane and <b>Pin Configuration</b> pane in the main <b>Pins</b> tab. The <b>Pin Conflicts</b> view provides a list of conflicts, so conflicts can be quickly identified and fixed.</p>
+<p>In the example shown below, port P02_5, P02_6 are already used by the RLIN30, and the attempt to connect this port to CAN6 results in a dangling connection error. To fix this error, select another port from the <b>Pin Group Selection</b> or disable the CAN6 in the <b>Operation Mode</b>.</p>
+<p>The pin configurator also shows a <b>FSP Visualization</b> view and the selected electrical or functional characteristics of each pin.</p>
+ <div class="image">
+<img src="sd-pin-config-pkg-view.png" alt="sd-pin-config-pkg-view.png"/>
+<div class="caption">
+e2 studio Pin configurator package view</div></div>
+<p> When you click the <b>Generate Project Content</b> button, the pin configuration contents are written to: <code>rh850_gen\bsp_pin_cfg.h</code></p>
+<p>This file will be created if it does not already exist.</p>
+<dl class="section warning"><dt>Warning</dt><dd>Do not edit this file as it is overwritten whenever the <b>Generate Project Content</b> button is clicked.</dd></dl>
+<p>To make it easy to share pinning information for your project, e2 studio exports your pin configuration settings to a csv format <code>&lt;MCU package&gt;.csv</code>.</p>
+<h3><a class="anchor" id="configuring-interrupts"></a>
+Configuring Interrupts from the Stacks Tab</h3>
+<p>You can use the <b>Properties</b> view in the <b>Stacks</b> tab to enable interrupts by setting the interrupt priority. Select the driver in the <b>Stacks</b> pane to view and edit its properties.</p>
+ <div class="image">
+<img src="sd-config-interrupts-on-stack.png" alt="sd-config-interrupts-on-stack.png"/>
+<div class="caption">
+Configuring Interrupts in the Stacks tab</div></div>
+ <h4><a class="anchor" id="interrupts"></a>
+Creating Interrupts from the Interrupts Tab</h4>
+<p>On the <b>Interrupts</b> tab, the user can bypass a peripheral interrupt set by the FSP by setting a user-defined ISR. This can be done by adding a new event via the <b>New User Event</b> button.</p>
+ <div class="image">
+<img src="sd-config-int-in-interrupt-tab.png" alt="sd-config-int-in-interrupt-tab.png"/>
+<div class="caption">
+Configuring interrupt in Interrupt Tab</div></div>
+  <div class="image">
+<img src="sd-adding-user-defined-event.png" alt="sd-adding-user-defined-event.png"/>
+<div class="caption">
+Adding user-defined event</div></div>
+<p> Enter the name of ISR for the new user event.</p>
+ <div class="image">
+<img src="sd-new-user-event-isr.png" alt="sd-new-user-event-isr.png"/>
+<div class="caption">
+User-defined event ISR</div></div>
+  <div class="image">
+<img src="sd-new-user-event.png" alt="sd-new-user-event.png"/>
+<div class="caption">
+Using a user-defined event</div></div>
+ <h3><a class="anchor" id="viewing-event-links"></a>
+Viewing Event Links</h3>
+<p>RH850 U2x FSP does not support Event Links, so the Event Links tab is not shown.</p>
+<h2><a class="anchor" id="adding-threads-and-drivers"></a>
+Adding Threads and Drivers</h2>
+<p>Every RTOS-based RH850 Project includes at least one RTOS Thread and a stack of FSP modules running in that thread. The <b>Stacks</b> tab is a graphical user interface which helps you to add the right modules to a thread and configure the properties of both the threads and the modules associated with each thread. Once you have configured the thread, e2 studio automatically generates the code reflecting your configuration choices.</p>
+<p>For any driver, or, more generally, any module that you add to a thread, e2 studio automatically resolves all dependencies with other modules and creates the appropriate stack. This stack is displayed in the Stacks pane, which e2 studio populates with the selected modules and module options for the selected thread.</p>
+<p>The default view of the <b>Stacks</b> tab includes a Common Thread called <b>HAL/Common</b>. This thread includes the driver for I/O control (IOPORT). The default stack is shown in the <b>HAL/Common Stacks</b> pane. The default modules added to the HAL/Common driver are special in that the FSP only requires a single instance of each, which e2 studio then includes in every user-defined thread by default.</p>
+<p>In applications that do not use an RTOS or run outside of the RTOS, the HAL/Common thread becomes the default location where you can add additional drivers to your application.</p>
+<p>For a detailed description on how to add and configure modules and stacks, see the following sections:</p>
+<ul>
+<li><a class="el" href="_s_t_a_r_t__d_e_v.html#adding-and-configuring-hal-drivers">Adding and Configuring HAL Drivers</a></li>
+<li><a class="el" href="_s_t_a_r_t__d_e_v.html#adding-drivers-to-a-thread-and-configuring-the-drivers">Adding Drivers to a Thread and Configuring the Drivers</a></li>
+</ul>
+<p>Once you have added a module either to HAL/Common or to a new thread, you can access the driver's configuration options in the <b>Properties</b> view. If you added thread objects, you can access the objects configuration options in the <b>Properties</b> view in the same way.</p>
+<p>You can find details about how to configure threads here: <a class="el" href="_s_t_a_r_t__d_e_v.html#configuring-threads">Configuring Threads</a></p>
+<dl class="section note"><dt>Note</dt><dd>Driver and module selections and configuration options are defined in the FSP pack and therefore can change when the FSP version changes.</dd></dl>
+<h3><a class="anchor" id="adding-and-configuring-hal-drivers"></a>
+Adding and Configuring HAL Drivers</h3>
+<p>For applications that run outside or without the RTOS, you can add additional HAL drivers to your application using the HAL/Common thread. To add drivers, follow these steps:</p>
+<ol type="1">
+<li><p class="startli">Click on the HAL/Common icon in the <b>Stacks</b> pane. The Modules pane changes to <b>HAL/Common Stacks</b>.</p>
+ <div class="image">
+<img src="sd-proj-config-add-drivers.png" alt="sd-proj-config-add-drivers.png"/>
+<div class="caption">
+e2 studio Project configurator - Adding drivers</div></div>
+</li>
+<li>Click <b>New Stack</b> to see a drop-down list of HAL level drivers available in the FSP.</li>
+<li><p class="startli">Select a driver from the menu <b>New Stack &gt; Driver</b>.</p>
+ <div class="image">
+<img src="sd-select-driver.png" alt="sd-select-driver.png"/>
+<div class="caption">
+Select a driver</div></div>
+</li>
+<li>Select the driver module in the <b>HAL/Common Modules</b> pane and configure the driver properties in the <b>Properties</b> view.</li>
+</ol>
+<p>e2 studio adds the following files when you click the <b>Generate Project Content</b> button:</p>
+<ul>
+<li>The selected driver module and its files to the <code>rh850/fsp</code> directory</li>
+<li>The <code>main()</code> function and configuration structures and header files for your application as shown in the table below.</li>
+</ul>
+<table class="doxtable">
+<tr>
+<th>File </th><th>Contents </th><th>Overwritten by Generate Project Content?  </th></tr>
+<tr>
+<td>rh850_gen/main.c </td><td>Contains main() calling generated and user code. When called, the BSP already has Initialized the MCU. </td><td>Yes </td></tr>
+<tr>
+<td>rh850_gen/hal_data.c </td><td>Configuration structures for HAL Driver only modules. </td><td>Yes </td></tr>
+<tr>
+<td>rh850_gen/hal_data.h </td><td>Header file for HAL driver only modules. </td><td>Yes </td></tr>
+<tr>
+<td>src/hal_entry.c </td><td>User entry point for HAL Driver only code. Add your code here. </td><td>No </td></tr>
+</table>
+<p>The configuration header files for all included modules are created or overwritten in this folder: <code>rh850_cfg/fsp_cfg</code></p>
+<h3><a class="anchor" id="adding-drivers-to-a-thread-and-configuring-the-drivers"></a>
+Adding Drivers to a Thread and Configuring the Drivers</h3>
+<p>For an application that uses the RTOS, you can add one or more threads, and for each thread at least one module that runs in the thread. You can select modules from the Driver dropdown menu. To add modules to a thread, follow these steps:</p>
+<ol type="1">
+<li><p class="startli">In the <b>Threads</b> pane, click <b>New Thread</b> to add a Thread.</p>
+ <div class="image">
+<img src="sd-add-new-rtos-thread.png" alt="sd-add-new-rtos-thread.png"/>
+<div class="caption">
+Adding a new RTOS Thread on the Stacks tab</div></div>
+</li>
+<li><p class="startli">In the <b>Properties</b> view, click on the <b>Name</b> and <b>Symbol</b> entries and enter a distinctive name and symbol for the new thread.</p>
+<dl class="section note"><dt>Note</dt><dd>e2 studio updates the name of the thread stacks pane to <b>My Thread Stacks</b>.</dd></dl>
+</li>
+<li><p class="startli">In the <b>My Thread Stacks</b> pane, click on <b>New</b> <b>Stack</b> to see a list of modules and drivers. HAL-level drivers can be added here.</p>
+ <div class="image">
+<img src="sd-adding-modules-drivers-to-thread.png" alt="sd-adding-modules-drivers-to-thread.png"/>
+<div class="caption">
+Adding Modules and Drivers to a thread</div></div>
+</li>
+<li>Select a module or driver from the list.</li>
+<li><p class="startli">Click on the added driver and configure the driver as required by the application by updating the configuration parameters in the <b>Properties</b> view. To see the selected module or driver and be able to edit its properties, make sure the Thread containing the driver is highlighted in the <b>Threads</b> pane.</p>
+ <div class="image">
+<img src="sd-config-module-or-driver-props.png" alt="sd-config-module-or-driver-props.png"/>
+<div class="caption">
+Configuring Module or Driver properties</div></div>
+</li>
+<li>If needed, add another thread by clicking <b>New Thread</b> in the <b>Threads</b> pane.</li>
+</ol>
+<p>When you press the <b>Generate Project Content</b> button for the example above, e2 studio creates the files as shown in the following table:</p>
+<table class="doxtable">
+<tr>
+<th>File </th><th>Contents </th><th>Overwritten by Generate Project Content?  </th></tr>
+<tr>
+<td>rh850_gen/main.c </td><td>Contains main() calling generated and user code. When called the BSP will have initialized the MCU. </td><td>Yes </td></tr>
+<tr>
+<td>rh850_gen/my_thread.c </td><td>Generated thread "my_thread" and configuration structures for modules added to this thread. </td><td>Yes </td></tr>
+<tr>
+<td>rh850_gen/my_thread.h </td><td>Header file for thread "my_thread" </td><td>Yes </td></tr>
+<tr>
+<td>rh850_gen/hal_data.c </td><td>Configuration structures for HAL Driver only modules. </td><td>Yes </td></tr>
+<tr>
+<td>rh850_gen/hal_data.h </td><td>Header file for HAL Driver only modules. </td><td>Yes </td></tr>
+<tr>
+<td>src/hal_entry.c </td><td>User entry point for HAL Driver only code. Add your code here. </td><td>No </td></tr>
+<tr>
+<td>src/my_thread_entry.c </td><td>User entry point for thread "my_thread". Add your code here. </td><td>No </td></tr>
+</table>
+<p>The configuration header files for all included modules and drivers are created or overwritten in the following folders: <code>rh850_cfg/fsp_cfg/&lt;header files&gt;</code></p>
+<h3><a class="anchor" id="configuring-threads"></a>
+Configuring Threads</h3>
+<p>If the application uses an RTOS, the <b>Stacks</b> tab can be used to simplify the creation of RTOS threads, semaphores, mutexes, and event flags.</p>
+<p>The components of each thread can be configured from the <b>Properties</b> view as shown below.</p>
+ <div class="image">
+<img src="sd-new-thread-properties.png" alt="sd-new-thread-properties.png"/>
+<div class="caption">
+New Thread Properties</div></div>
+<p> The <b>Properties</b> view contains settings common for all Threads (<b>Common</b>) and settings for this particular thread (<b>Thread</b>).</p>
+<p>For this thread instance, the thread's name and properties (such as priority level or stack size) can be easily configured. e2 studio checks that the entries in the property field are valid. For example, it will verify that the field <b>Priority</b>, which requires an integer value, only contains numeric values between 0 and (MAX PRIORITY - 1).</p>
+<p>To add RTOS resources to a Thread, select a thread and click on <b>New Object</b> in the Objects pane. The pane takes on the name of the selected thread.</p>
+ <div class="image">
+<img src="sd-configuring-thread-object-properties.png" alt="sd-configuring-thread-object-properties.png"/>
+<div class="caption">
+Configuring Thread Object Properties</div></div>
+<p> Make sure to give each thread object a unique name and symbol by updating the <b>Name</b> and <b>Symbol</b> entries in the <b>Properties</b> view.</p>
+<h2><a class="anchor" id="reviewing-and-adding-components"></a>
+Reviewing and Adding Components</h2>
+<p>The <b>Components</b> tab enables the individual modules required by the application to be included or excluded. Modules common to all RH850 MCU projects are preselected. All modules that are necessary for the modules selected in the <b>Stacks</b> tab are included automatically. You can include or exclude additional modules by ticking the box next to the required component.</p>
+ <div class="image">
+<img src="sd-components-tab.png" alt="sd-components-tab.png"/>
+<div class="caption">
+Components Tab</div></div>
+<p> Clicking the <b>Generate Project Content</b> button copies the .c and .h files for each selected component into the following folders:</p>
+<ul>
+<li><code>rh850/fsp/inc/api</code></li>
+<li><code>rh850/fsp/inc/instances</code></li>
+<li><code>rh850/fsp/src/bsp</code></li>
+<li><code>rh850/fsp/src/&lt;Driver_Name&gt;</code></li>
+</ul>
+<p>e2 studio also creates configuration files in the <code>rh850_cfg/fsp_cfg</code> folder with configuration options set in the <b>Stacks</b> tab.</p>
+<h2><a class="anchor" id="writing-the-application"></a>
+Writing the Application</h2>
+<p>Once you have added Modules and drivers and set their configuration parameters in the <b>Stacks</b> tab, you can add the application code that calls the Modules and drivers.</p>
+<h3><a class="anchor" id="coding-features"></a>
+Coding Features</h3>
+<p>e2 studio provides several efficiency improving features that help write code. Review these features prior to digging into the code development step-by-step sections that follow.</p>
+<h4>Autocomplete</h4>
+<p>Autocomplete is a context aware coding accelerator that suggests possible completions for partially typed-in code elements. If you can 'guess' the first part of a macro, for example, the Autocomplete function can suggest options for completing the rest of the macro.</p>
+<p>In the following example, a macro related to a BSP_IO setting needs to be found. After typing <code>BSP_IO_</code> in a source code file, pressing <code>Ctrl + Space</code> opens the Autocomplete list. This list shows a selection of context aware options for completing the macro. Scroll through the window to find the desired macro (in this case <code>BSP_IO_LEVEL_HIGH</code>) and click on it to add it to your code.</p>
+ <div class="image">
+<img src="sd-autocomplete-example.png" alt="sd-autocomplete-example.png"/>
+<div class="caption">
+Autocomplete example</div></div>
+<p> Other code elements can use autocomplete too. Some of the more common uses for Autocomplete include Enumerations, Types, and API functions - but try it in any situation you think the tool may have enough context to determine what you might be looking for.</p>
+<h4><a class="anchor" id="welcome-window"></a>
+Welcome Window</h4>
+<p>The e2 studio Welcome window displays useful information and common links to assist in development. Check out these resources to see what is available. They are updated with each release, so check back to see what has been added after a new release.</p>
+ <div class="image">
+<img src="sd-welcome-window.png" alt="sd-welcome-window.png"/>
+<div class="caption">
+Welcome window</div></div>
+ <h4><a class="anchor" id="cheat-sheets"></a>
+Cheat Sheets</h4>
+<p>Cheat sheets are macro driven illustrations of some common tasks. They show, step-by-step, what commands and menus are used. These will be populated with more examples on each release. Cheat Sheets are available from the <b>Help</b> menu.</p>
+ <div class="image">
+<img src="sd-cheat-sheets.png" alt="sd-cheat-sheets.png"/>
+<div class="caption">
+Cheat Sheets</div></div>
+ <h4><a class="anchor" id="developer-assistance"></a>
+Developer Assistance</h4>
+<p>FSP Developer Assistance provides developers with module and Application Programming Interface (API) reference documentation in e2 studio. After configuring the software stacks (and threads, when an RTOS is used) for an FSP project with the RH850 Configuration editor, Developer Assistance quickly helps you get started writing C/C++ application code for the project using the configured stack modules.</p>
+<ol type="1">
+<li><p class="startli">In the <b>Project Explorer</b>, expand your project to see the <b>Developer Assistance</b> node.</p>
+ <div class="image">
+<img src="sd-developer-assistance.png" alt="sd-developer-assistance.png"/>
+<div class="caption">
+Developer Assistance</div></div>
+</li>
+<li><p class="startli">Expand a stack module to show its APIs</p>
+ <div class="image">
+<img src="sd-developer-assistance-apis.png" alt="sd-developer-assistance-apis.png"/>
+<div class="caption">
+Developer Assistance APIs</div></div>
+</li>
+<li><p class="startli">Drag a <b>Call ...()</b> entry from Developer Assistance into a source file to insert the API call.</p>
+ <div class="image">
+<img src="sd-dragging-and-dropping-apis.png" alt="sd-dragging-and-dropping-apis.png"/>
+<div class="caption">
+Dragging and Dropping an API in Developer Assistance</div></div>
+ </li>
+</ol>
+<h4><a class="anchor" id="information-icon"></a>
+Information Icon</h4>
+<p>Information icons are available on each module in the thread stack. Clicking on these icons opens a module folder on GitHub that contains additional information on the module. An example information Icon is shown below:</p>
+ <div class="image">
+<img src="sd-info-icon.png" alt="sd-info-icon.png"/>
+<div class="caption">
+Information icon</div></div>
+ <h4><a class="anchor" id="ide-help"></a>
+IDE Help</h4>
+<p>A good source of additional information for many FSP topics is the Help system. To get to the Help system, click on <b>Help</b> and then select <b>Help Contents</b> as seen below.</p>
+ <div class="image">
+<img src="sd-help-system.png" alt="sd-help-system.png"/>
+<div class="caption">
+Opening the Help System</div></div>
+<p> Once the Help system is open, select the <b>FSP Contents</b> entry in the <b>Contents</b> pane on the left. Expand it to see the main FSP topics.</p>
+ <div class="image">
+<img src="sd-fsp-contents-help.png" alt="sd-fsp-contents-help.png"/>
+<div class="caption">
+FSP Content Help</div></div>
+<p> You can also search for help topics by using the Search bar. Below is an example searching for Visual Expressions, a helpful feature in the e2 studio debugger.</p>
+ <div class="image">
+<img src="sd-search-bar-in-help-system.png" alt="sd-search-bar-in-help-system.png"/>
+<div class="caption">
+Search Bar in Help System</div></div>
+ <h3><a class="anchor" id="hal-modules-in-fsp"></a>
+HAL Modules in FSP: A Practical Description</h3>
+<p>The <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html">FSP Architecture</a> section describes FSP stacks, modules and interfaces in significant detail, providing an understanding of the theory behind them. The following sections provides a quick and practical introduction on how to use API functions when writing code and where in the API reference sections you can find useful API related information.</p>
+<h4><a class="anchor" id="introduction-to-hal-modules"></a>
+Introduction to HAL Modules</h4>
+<p>In FSP, HAL module drivers provide convenient API functions that access RH850 processor peripheral features. Module properties are defined in the RH850 GUI configurator, eliminating the tedious and error prone process of setting peripheral control registers. When configuration is complete, the generator automatically creates the code needed to implement the associated API functions. API functions are the main way a developer interacts with the target processor and peripherals.</p>
+<h4><a class="anchor" id="hal-drvier-api-function-call-formats"></a>
+HAL Driver API Function Call Formats</h4>
+<p>HAL driver API functions all have a similar format. They all start with "R_" to indicate they are HAL related functions. Next comes the module name followed by the function and any parameters. This format is illustrated below:</p>
+<div class="fragment"><div class="line">R_&lt;module&gt;_&lt;function&gt;(&lt;parameters&gt;);</div></div><!-- fragment --><p>Here are some examples: </p><div class="fragment"><div class="line">status = R_GPT_Open(&amp;g_timer0_ctrl, &amp;g_timer0_cfg);</div><div class="line">status = R_GPT_Start(&amp;g_timer0_ctrl);</div><div class="line">status = R_GPT_PeriodSet(&amp;g_timer0_ctrl, period);</div><div class="line">status = R_ADC_Open(&amp;g_adc0_ctrl, &amp;g_adc0_cfg);</div><div class="line">status = R_ADC_InfoGet(&amp;g_adc0_ctrl, &amp;adc_info);</div></div><!-- fragment --><h4><a class="anchor" id="hal-driver-api-call-reference-information"></a>
+HAL Driver API Call Reference Information</h4>
+<p>Each HAL module has a useful API Reference section that includes key details on each function. The function prototype is presented first, showing the return type (usually <code>fsp_err_t</code> for HAL functions) and the function parameters. A short description and any warnings or notes follow the function definition. In some cases, a code snippet is included to illustrate use of the function. Finally, all possible return values are provided to assist in debugging and error management.</p>
+ <div class="image">
+<img src="sd-module-api-ref-example.png" alt="sd-module-api-ref-example.png"/>
+<div class="caption">
+Module Api Reference Section Example</div></div>
+ <h3><a class="anchor" id="rtos-independent-applications"></a>
+RTOS-Independent Applications</h3>
+<p>To write application code:</p>
+<ol type="1">
+<li>Add all drivers and modules in the <b>Stacks</b> tab and resolve all dependencies flagged by e2 studio such as missing interrupts or drivers.</li>
+<li>Configure the drivers in the <b>Properties</b> view.</li>
+<li>In the Project Configuration view, click the <b>Generate Project Content</b> button.</li>
+<li><p class="startli">In the <b>Project Explorer</b> view, double-click on the <code>src/hal_entry.c</code> file to edit the source file.</p>
+ <div class="image">
+<img src="sd-hal-entry-c.png" alt="sd-hal-entry-c.png"/>
+<div class="caption">
+hal_entry.c file</div></div>
+ <dl class="section note"><dt>Note</dt><dd>All configuration structures necessary for the driver to be called in the application are initialized in <code>rh850_gen/hal_data.c</code>.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Do not modify the files in the directory rh850_gen. These files are overwritten every time you push the <b>Generate Project Content</b> button.</dd></dl>
+</li>
+<li><p class="startli">Add your application code here:</p>
+ <div class="image">
+<img src="sd-add-user-code.png" alt="sd-add-user-code.png"/>
+<div class="caption">
+Adding user code to hal_entry.c</div></div>
+</li>
+<li>Build the project without errors by clicking on <b>Project &gt; Build Project</b>.</li>
+</ol>
+<p>The user guides for each module also include basic application code that you can add to <code>hal_entry.c</code>.</p>
+<h3><a class="anchor" id="rtos-applications"></a>
+RTOS Applications</h3>
+<p>To write RTOS-aware application code using RTOS, follow these steps:</p>
+<ol type="1">
+<li>Add a thread using the <b>Stacks</b> tab.</li>
+<li>Provide a unique name for the thread in the <b>Properties</b> view for this thread.</li>
+<li>Configure all drivers and resources for this thread and resolve all dependencies flagged by e2 studio such as missing interrupts or drivers.</li>
+<li>Configure the thread objects.</li>
+<li>Provide unique names for each thread object in the <b>Properties</b> view for each object.</li>
+<li>Add more threads if needed and repeat steps 1 to 5.</li>
+<li>In the <b>RH850 Project Editor</b>, click the <b>Generate Project Content</b> button.</li>
+<li><p class="startli">In the <b>Project Explorer</b> view, double-click on the <code>src/my_thread_entry.c</code> file to edit the source file.</p>
+ <div class="image">
+<img src="sd-gen-files-for-rtos.png" alt="sd-gen-files-for-rtos.png"/>
+<div class="caption">
+Generated files for an RTOS application</div></div>
+ <dl class="section note"><dt>Note</dt><dd>All configuration structures necessary for the driver to be called in the application are initialized in <code>rh850_gen/my_thread.c</code>.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Do not modify the files in the directory <code>rh850_gen</code>. These files are overwritten every time you push the <b>Generate Project Content</b> button.</dd></dl>
+</li>
+<li><p class="startli">Add your application code here:</p>
+ <div class="image">
+<img src="sd-add-user-code-my-thread.png" alt="sd-add-user-code-my-thread.png"/>
+<div class="caption">
+Adding user code to my_thread.entry</div></div>
+</li>
+<li>Repeat steps 1 to 9 for the next thread.</li>
+<li>Build your project without errors by clicking on <b>Project &gt; Build Project</b>.</li>
+</ol>
+<h2><a class="anchor" id="debugging-the-project"></a>
+Debugging the Project</h2>
+<p>Once your project builds without errors, you can use the Debugger to download your application to the board and execute it.</p>
+<p>To debug an application follow these steps:</p>
+<ol type="1">
+<li><p class="startli">On the drop-down list next to the debug icon, select <b>Debug Configurations</b>.</p>
+ <div class="image">
+<img src="sd-debug-config.png" alt="sd-debug-config.png"/>
+<div class="caption">
+Debug configuration 1</div></div>
+</li>
+<li><p class="startli">In the <b>Debug Configurations</b> view, click on your project listed as <b>Myproject Debug</b>.</p>
+ <div class="image">
+<img src="sd-my-proj-debug.png" alt="sd-my-proj-debug.png"/>
+<div class="caption">
+Debug configuration 2</div></div>
+</li>
+<li>Connect the board to your PC via an E2 Emulator and click <b>Debug</b>.</li>
+</ol>
+<h2><a class="anchor" id="importing-an-existing-project-into-e2-studio"></a>
+Importing an Existing Project into e2 studio</h2>
+<ol type="1">
+<li>Start by opening e2 studio.</li>
+<li>Open an existing Workspace to import the project and skip to step d. If the workspace doesn't exist, proceed with the following steps:<ol type="a">
+<li><p class="startli">At the end of e2 studio startup, you will see the Workspace Launcher Dialog box as shown in the following figure.</p>
+ <div class="image">
+<img src="sd-workspace-launcher-dialog.png" alt="sd-workspace-launcher-dialog.png"/>
+<div class="caption">
+Workspace Launcher dialog</div></div>
+</li>
+<li><p class="startli">Enter a new workspace name in the Workspace Launcher Dialog as shown in the following figure. e2 studio creates a new workspace with this name.</p>
+ <div class="image">
+<img src="sd-workspace-launcher-select-workspace.png" alt="sd-workspace-launcher-select-workspace.png"/>
+<div class="caption">
+Workspace Launcher dialog - Select Workspace</div></div>
+</li>
+<li>Click <b>Launch</b>.</li>
+<li><p class="startli">When the workspace is opened, you may see the Welcome Window. Click on the <b>Workbench</b> arrow button to proceed past the Welcome Screen as seen in the following figure.</p>
+ <div class="image">
+<img src="sd-workbench-arrow-button.png" alt="sd-workbench-arrow-button.png"/>
+<div class="caption">
+Workbench arrow button</div></div>
+</li>
+</ol>
+</li>
+<li><p class="startli">You are now in the workspace that you want to import the project into. Click the <b>File</b> menu in the menu bar, as shown in the following figure.</p>
+ <div class="image">
+<img src="sd-menu-and-tool-bar.png" alt="sd-menu-and-tool-bar.png"/>
+<div class="caption">
+Menu and tool bar</div></div>
+</li>
+<li><p class="startli">Click <b>Import</b> on the <b>File</b> menu or in the menu bar, as shown in the following figure.</p>
+ <div class="image">
+<img src="sd-file-menu.png" alt="sd-file-menu.png"/>
+<div class="caption">
+File drop-down menu</div></div>
+</li>
+<li><p class="startli">In the <b>Import</b> dialog box, as shown in the following figure, choose the <b>General</b> option, then <b>Existing Projects into Workspace</b>, to import the project into the current workspace.</p>
+ <div class="image">
+<img src="sd-project-import-with-existing-project.png" alt="sd-project-import-with-existing-project.png"/>
+<div class="caption">
+Project Import dialog with "Existing Projects into Workspace" option selected</div></div>
+</li>
+<li>Click <b>Next</b>.</li>
+<li>To import the project, use either <b>Select archive file</b> or <b>Select root directory</b>.<ol type="a">
+<li><p class="startli">Click <b>Select archive file</b> as shown in the following figure.</p>
+ <div class="image">
+<img src="sd-import-existing-project-dialog-1.png" alt="sd-import-existing-project-dialog-1.png"/>
+<div class="caption">
+Import Existing Project dialog 1 - Select archive file</div></div>
+</li>
+<li><p class="startli">Click <b>Select root directory</b> as shown in the following figure.</p>
+ <div class="image">
+<img src="sd-import-existing-project-dialog-1b.png" alt="sd-import-existing-project-dialog-1b.png"/>
+<div class="caption">
+Import Existing Project dialog 1 - Select root directory</div></div>
+</li>
+</ol>
+</li>
+<li>Click <b>Browse</b>.</li>
+<li>For <b>Select archive file</b>, browse to the folder where the zip file for the project you want to import is located. For <b>Select root directory</b>, browse to the project folder that you want to import.</li>
+<li>Select the file for import.</li>
+<li>Click <b>Open</b>.</li>
+<li><p class="startli">Select the project to import from the list of <b>Projects</b>, as shown in the following figure.</p>
+ <div class="image">
+<img src="sd-import-existing-project-dialog-2.png" alt="sd-import-existing-project-dialog-2.png"/>
+<div class="caption">
+Import Existing Project dialog 2</div></div>
+</li>
+<li>Click <b>Finish</b> to import the project.</li>
+</ol>
+<h2><a class="anchor" id="renesas-flash-programmer-rfp"></a>
+Renesas Flash Programmer (RFP)</h2>
+<p>Updated versions of Renesas Flash Programmer (RFP) are available to support setting of Option Bytes.</p>
+<p>RFP can be downloaded free of charge on the Renesas web site.</p>
+<p>A new mode has been added to Program Flash Options as shown in the following graphics.</p>
+ <div class="image">
+<img src="tz-rfp-program-flash-options.png" alt="tz-rfp-program-flash-options.png"/>
+<div class="caption">
+RFP Program Flash Options</div></div>
+<p> Options to set option bytes are shown in the following figure.</p>
+ <div class="image">
+<img src="tz-rfp-option-bytes.png" alt="tz-rfp-option-bytes.png"/>
+<div class="caption">
+RFP Option Bytes</div></div>
+<p> Great care is needed here when set configuration for OTP. Once the setting is set to a device, the setting cannot be removed (OTP).</p>
+ <div class="image">
+<img src="tz-rfp-otp-set.png" alt="tz-rfp-otp-set.png"/>
+<div class="caption">
+RFP OTP set</div></div>
+ <h1><a class="anchor" id="tutorial-your-first-rh850-mcu-project-blinky"></a>
+Tutorial: Your First RH850 MCU Project - Blinky</h1>
+<h2><a class="anchor" id="tutorial-blinky"></a>
+Tutorial Blinky</h2>
+<p>The goal of this tutorial is to quickly get acquainted with the Flexible Software Packge (FSP) by moving through the steps of creating a simple application using e2 studio and running that application on an RH850 MCU board.</p>
+<h2><a class="anchor" id="what-does-blinky-do"></a>
+What Does Blinky Do?</h2>
+<p>The application used in this tutorial is Blinky, traditionally the first program run in a new embedded development environment.</p>
+<p>Blinky is the "Hello World" of microcontrollers. If the LED blinks you know that:</p>
+<ul>
+<li>The toolchain is setup correctly and builds a working executable image for your chip.</li>
+<li>The debugger has installed with working drivers and is properly connected to the board.</li>
+<li>The board is powered up and its jumper and switch settings are probably correct.</li>
+<li>The microcontroller is alive, the clocks are running, and the memory is initialized.</li>
+</ul>
+<h2><a class="anchor" id="prerequisites"></a>
+Prerequisites</h2>
+<p>To follow this tutorial, you need:</p>
+<ul>
+<li>Windows based PC</li>
+<li>e2 studio</li>
+<li>Flexible Software Package</li>
+<li>An RH850 MCU board kit</li>
+</ul>
+<h2><a class="anchor" id="create-a-new-project-for-blinky"></a>
+Create a New Project for Blinky</h2>
+<p>The creation and configuration of an RH850 MCU project is the first step in the creation of an application. The base RH850 MCU pack includes a pre-written Blinky example application that is simple and works on all Renesas RH850 MCU boards.</p>
+<p>Follow these steps to create an RH850 MCU project:</p>
+<ol type="1">
+<li>In e2 studio, click <b>File &gt; New &gt; C/C++ Project</b> and select <b>Renesas RH850</b> and <b>Renesas RH850 C/C++ Project</b>.</li>
+<li>Assign a name to this new project. Blinky is a good name to use for this tutorial.</li>
+<li><p class="startli">Click <b>Next</b>. The <b>Project Configuration</b> window shows your selection.</p>
+ <div class="image">
+<img src="sd-proj-config-1-blinky.png" alt="sd-proj-config-1-blinky.png"/>
+<div class="caption">
+e2 studio Project Configuration window (part 1)</div></div>
+</li>
+<li><p class="startli">Select the board support package by selecting the name of your board from the <b>Device Selection</b> drop-down list and click <b>Next</b>.</p>
+ <div class="image">
+<img src="sd-proj-config-2.png" alt="sd-proj-config-2.png"/>
+<div class="caption">
+e2 studio Project Configuration window (part 2)</div></div>
+</li>
+<li><p class="startli">Select the build artifact and RTOS.</p>
+ <div class="image">
+<img src="sd-proj-config-2a.png" alt="sd-proj-config-2a.png"/>
+<div class="caption">
+e2 studio Project Configuration window (part 3)</div></div>
+</li>
+<li><p class="startli">Select the Blinky template for your board and click <b>Finish</b>.</p>
+ <div class="image">
+<img src="sd-proj-config-3.png" alt="sd-proj-config-3.png"/>
+<div class="caption">
+e2 studio Project Configuration window (part 4)</div></div>
+<p> Once the project has been created, the name of the project will show up in the <b>Project Explorer</b> window of e2 studio. Now click the <b>Generate Project Content</b> button in the top right corner of the <b>Project Configuration</b> window to generate your board specific files.</p>
+ <div class="image">
+<img src="sd-proj-config-tab.png" alt="sd-proj-config-tab.png"/>
+<div class="caption">
+e2 studio Project Configuration tab</div></div>
+<p> Your new project is now created, configured, and ready to build.</p>
+</li>
+</ol>
+<h3><a class="anchor" id="details-about-the-blinky-configuration"></a>
+Details about the Blinky Configuration</h3>
+<p>The <b>Generate Project Content</b> button creates configuration header files, copies source files from templates, and generally configures the project based on the state of the <b>Project Configuration</b> screen.</p>
+<p>For example, if you check a box next to a module in the <b>Components</b> tab and click the <b>Generate Project Content</b> button, all the files necessary for the inclusion of that module into the project will be copied or created. If that same check box is then unchecked those files will be deleted.</p>
+<h3><a class="anchor" id="configuring-the-blinky-clocks"></a>
+Configuring the Blinky Clocks</h3>
+<p>By selecting the Blinky template, the clocks are configured by e2 studio for the Blinky application. The clock configuration tab (see <a class="el" href="_s_t_a_r_t__d_e_v.html#configuring-clocks">Configuring Clocks</a>) shows the Blinky clock configuration. The Blinky clock configuration is stored in the BSP clock configuration file (see BSP Clock Configuration).</p>
+<h3><a class="anchor" id="configuring-the-blinky-pins"></a>
+Configuring the Blinky Pins</h3>
+<p>By selecting the Blinky template, the GPIO pins used to toggle the LED are configured by e2 studio for the Blinky application. The pin configuration tab shows the pin configuration for the Blinky application (see <a class="el" href="_s_t_a_r_t__d_e_v.html#configuring-pins">Configuring Pins</a>). The Blinky pin configuration is stored in the BSP configuration file (see BSP Pin Configuration).</p>
+<h3><a class="anchor" id="configuring-the-parameters-for-blinky-components"></a>
+Configuring the Parameters for Blinky Components</h3>
+<p>The Blinky project automatically selects the following HAL components in the Components tab:</p>
+<ul>
+<li>r_ioport</li>
+</ul>
+<p>To see the configuration parameters for any of the components, check the <b>Properties</b> tab in the HAL window for the respective driver (see <a class="el" href="_s_t_a_r_t__d_e_v.html#adding-and-configuring-hal-drivers">Adding and Configuring HAL Drivers</a>).</p>
+<h3><a class="anchor" id="where-is-main"></a>
+Where is main()?</h3>
+<p>The main function is located in <code>&lt; project &gt;/rh850_gen/main.c</code>. It is one of the files that are generated during the project creation stage and only contains a call to <code>hal_entry()</code>. For more information on generated files, see <a class="el" href="_s_t_a_r_t__d_e_v.html#adding-and-configuring-hal-drivers">Adding and Configuring HAL Drivers</a>.</p>
+<h3><a class="anchor" id="blinky-example-code"></a>
+Blinky Example Code</h3>
+<p>The blinky application is stored in the <code>hal_entry.c</code> file. This file is generated by e2 studio when you select the Blinky Project template and is located in the project's <code>src/</code> folder.</p>
+<p>The application performs the following steps:</p>
+<ol type="1">
+<li>Get the LED information for the selected board by bsp_leds_t structure.</li>
+<li>Define the output level HIGH for the GPIO pins controlling the LEDs for the selected board.</li>
+<li>Get the selected system clock speed and scale down the clock, so the LED toggling can be observed.</li>
+<li>Toggle the LED by writing to the GPIO pin with <code>R_BSP_PinToggle((bsp_io_port_pin_t) pin);</code></li>
+</ol>
+<h2><a class="anchor" id="build-the-blinky-project"></a>
+Build the Blinky Project</h2>
+<p>Highlight the new project in the <b>Project Explorer</b> window by clicking on it and build it.</p>
+<p>There are three ways to build a project:</p>
+<ol type="1">
+<li>Click on <b>Project</b> in the menu bar and select <b>Build Project</b>.</li>
+<li>Click on the hammer icon.</li>
+<li>Right-click on the project and select <b>Build Project</b>.</li>
+</ol>
+ <div class="image">
+<img src="sd-proj-explorer.png" alt="sd-proj-explorer.png"/>
+<div class="caption">
+e2 studio Project Explorer window</div></div>
+<p> Once the build is complete a message is displayed in the build <b>Console</b> window that displays the final image file name and section sizes in that image.</p>
+ <div class="image">
+<img src="sd-proj-build-console.png" alt="sd-proj-build-console.png"/>
+<div class="caption">
+e2 studio Project Build console</div></div>
+ <h2><a class="anchor" id="debug-the-blinky-project"></a>
+Debug the Blinky Project</h2>
+<h3><a class="anchor" id="debug-prerequisites"></a>
+Debug prerequisites</h3>
+<p>To debug the project on a board, you need</p>
+<ul>
+<li>The board to be connected to e2 studio</li>
+<li>The debugger to be configured to talk to the board</li>
+<li>The application to be programmed to the microcontroller</li>
+</ul>
+<p>Applications run from the internal flash of your microcontroller. To run or debug the application, the application must first be programmed to the microcontroller's flash. This is done by using E2 Emulator.</p>
+<p>Refer to your board's user manual to learn how to connect the E2 Emulator to e2 studio.</p>
+<h3><a class="anchor" id="debug-steps"></a>
+Debug steps</h3>
+<p>To debug the Blinky application, follow these steps:</p>
+<ol type="1">
+<li><p class="startli">Configure the debugger for your project by clicking <b>Run &gt; Debugger Configurations ...</b></p>
+ <div class="image">
+<img src="sd-debug-icon.png" alt="sd-debug-icon.png"/>
+<div class="caption">
+e2 studio Debug icon</div></div>
+<p> or by selecting the drop-down menu next to the bug icon and selecting <b>Debugger Configurations ...</b></p>
+ <div class="image">
+<img src="sd-debug-config-window.png" alt="sd-debug-config-window.png"/>
+<div class="caption">
+e2 studio Debugger Configurations selection option</div></div>
+</li>
+<li><p class="startli">Select your debugger configuration in the window. If it is not visible then it must be created by clicking the <b>New</b> icon in the top left corner of the window. Once selected, the <b>Debug Configuration</b> window displays the Debug configuration for your Blinky project.</p>
+ <div class="image">
+<img src="sd-debug-config-with-blinky.png" alt="sd-debug-config-with-blinky.png"/>
+<div class="caption">
+e2 studio Debugger Configurations window with Blinky project</div></div>
+</li>
+<li>Click <b>Debug</b> to begin debugging the application.</li>
+<li>Extracting RH850 Debug.</li>
+</ol>
+<h3><a class="anchor" id="details-about-the-debug-process"></a>
+Details about the Debug Process</h3>
+<p>In debug mode, e2 studio executes the following tasks:</p>
+<ol type="1">
+<li>Downloading the application image to the microcontroller and programming the image to the internal flash memory.</li>
+<li>Setting a breakpoint at main().</li>
+<li>Setting the stack pointer register to the stack.</li>
+<li>Loading the program counter register with the address of the reset vector.</li>
+<li>Displaying the startup code where the program counter points to.</li>
+</ol>
+ <div class="image">
+<img src="sd-debug-mem-window.png" alt="sd-debug-mem-window.png"/>
+<div class="caption">
+e2 studio Debugger memory window</div></div>
+ <h2><a class="anchor" id="run-the-blinky-project"></a>
+Run the Blinky Project</h2>
+<p>While in Debug mode, click <b>Run &gt; Resume</b> or click on the <b>Play</b> icon twice.</p>
+ <div class="image">
+<img src="sd-debug-play-icon.png" alt="sd-debug-play-icon.png"/>
+<div class="caption">
+e2 studio Debugger Play icon</div></div>
+<p> The LEDs on the board should now blinking. </p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

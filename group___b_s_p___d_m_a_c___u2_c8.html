@@ -1,0 +1,943 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP DMAC</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___d_m_a_c___u2_c8.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP DMAC<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850.html">BSP MCU</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850_u2_c_x.html">BSP U2CX MCU</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850_u2_c8.html">BSP MCU U2C8</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This module provides the macros, data types, and definition constants required for DMAC. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga63758ecf74ad26104ec4288d5cc69c80"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___b_s_p___d_m_a_c___u2_c8.html#gad9d5d18a310539870ea17f70329c47c5">e_dmac_trigger_event_u2c8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___d_m_a_c___u2_c8.html#ga63758ecf74ad26104ec4288d5cc69c80">dmac_trigger_event_t</a></td></tr>
+<tr class="separator:ga63758ecf74ad26104ec4288d5cc69c80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gad9d5d18a310539870ea17f70329c47c5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___d_m_a_c___u2_c8.html#gad9d5d18a310539870ea17f70329c47c5">e_dmac_trigger_event_u2c8</a> </td></tr>
+<tr class="separator:gad9d5d18a310539870ea17f70329c47c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga63758ecf74ad26104ec4288d5cc69c80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga63758ecf74ad26104ec4288d5cc69c80">&#9670;&nbsp;</a></span>dmac_trigger_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___b_s_p___d_m_a_c___u2_c8.html#gad9d5d18a310539870ea17f70329c47c5">e_dmac_trigger_event_u2c8</a>  <a class="el" href="group___b_s_p___d_m_a_c___u2_c4.html#gad1f392dfe6d7252bf6762af6e9a97ec1">dmac_trigger_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DMA Trigger Factor </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gad9d5d18a310539870ea17f70329c47c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad9d5d18a310539870ea17f70329c47c5">&#9670;&nbsp;</a></span>e_dmac_trigger_event_u2c8</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___b_s_p___d_m_a_c___u2_c8.html#gad9d5d18a310539870ea17f70329c47c5">e_dmac_trigger_event_u2c8</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DMA Trigger Factor </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac5e4b4cebbc3f440d16a5525696c182a"></a>DMAC_TRIGGER_EVENT_PORT_IRQ0&#160;</td><td class="fielddoc"><p>IRQ0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af9d644ce57cf66b67aeb29392b6eba82"></a>DMAC_TRIGGER_EVENT_PORT_IRQ1&#160;</td><td class="fielddoc"><p>IRQ1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a395171d556990bcc5260abaf34fc55ce"></a>DMAC_TRIGGER_EVENT_PORT_IRQ2&#160;</td><td class="fielddoc"><p>IRQ2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5afa5d48572c85e007ff6006163c0b8ab5"></a>DMAC_TRIGGER_EVENT_PORT_IRQ3&#160;</td><td class="fielddoc"><p>IRQ3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a96dded151e5e31b04b39cb26d3f99e62"></a>DMAC_TRIGGER_EVENT_PORT_IRQ4&#160;</td><td class="fielddoc"><p>IRQ4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a45df6f5c96b0fde0a51215fcf573e002"></a>DMAC_TRIGGER_EVENT_PORT_IRQ5&#160;</td><td class="fielddoc"><p>IRQ5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2f9b77d7f422515de0b258cc376e3637"></a>DMAC_TRIGGER_EVENT_PORT_IRQ6&#160;</td><td class="fielddoc"><p>IRQ6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac7e1f075740b8de2ff16d94516522c25"></a>DMAC_TRIGGER_EVENT_PORT_IRQ7&#160;</td><td class="fielddoc"><p>IRQ7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2fa55b42469c241c8145b04be28f96f5"></a>DMAC_TRIGGER_EVENT_PORT_IRQ8&#160;</td><td class="fielddoc"><p>IRQ8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9cb9545e206880dbaeef9a6f7998b415"></a>DMAC_TRIGGER_EVENT_PORT_IRQ9&#160;</td><td class="fielddoc"><p>IRQ9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a98443a28d963ddf972ec8a00aece20ef"></a>DMAC_TRIGGER_EVENT_PORT_IRQ10&#160;</td><td class="fielddoc"><p>IRQ10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2f3bb34d7f42d9e107854ec3d7c1bccb"></a>DMAC_TRIGGER_EVENT_PORT_IRQ11&#160;</td><td class="fielddoc"><p>IRQ11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a5d6660ac3c3edca8f23d6a1657b4c59a"></a>DMAC_TRIGGER_EVENT_PORT_IRQ12&#160;</td><td class="fielddoc"><p>IRQ12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a53040b2d6fe0c46ec3b0ea694e28b2b7"></a>DMAC_TRIGGER_EVENT_PORT_IRQ13&#160;</td><td class="fielddoc"><p>IRQ13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6afb7b1405fe6661a3505e93a3188b91"></a>DMAC_TRIGGER_EVENT_PORT_IRQ16&#160;</td><td class="fielddoc"><p>IRQ16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a309abf1967d66e6e1abfcba2b4c5a78e"></a>DMAC_TRIGGER_EVENT_PORT_IRQ17&#160;</td><td class="fielddoc"><p>IRQ17. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af7bf7d5f67f644d00084fd87aee50b5f"></a>DMAC_TRIGGER_EVENT_PORT_IRQ20&#160;</td><td class="fielddoc"><p>IRQ20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a901f85a0a0ef0cecdceb7c3caf5f9343"></a>DMAC_TRIGGER_EVENT_PORT_IRQ21&#160;</td><td class="fielddoc"><p>IRQ21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9095444c08523441aae628cec405139a"></a>DMAC_TRIGGER_EVENT_PORT_IRQ22&#160;</td><td class="fielddoc"><p>IRQ22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1005cabbc4d2c05d86cfad5647e57d2d"></a>DMAC_TRIGGER_EVENT_PORT_IRQ23&#160;</td><td class="fielddoc"><p>IRQ23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9541a5d178e016a15406340e4273ea1c"></a>DMAC_TRIGGER_EVENT_PORT_IRQ24&#160;</td><td class="fielddoc"><p>IRQ24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0b670fb357ed2f2f77f77158d88e6256"></a>DMAC_TRIGGER_EVENT_PORT_IRQ25&#160;</td><td class="fielddoc"><p>IRQ25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0f7bbfef350d37db8f64bd6dad3dd6fb"></a>DMAC_TRIGGER_EVENT_PORT_IRQ26&#160;</td><td class="fielddoc"><p>IRQ26. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab665004e2ec5e377b64cba1170fcfb4d"></a>DMAC_TRIGGER_EVENT_PORT_IRQ27&#160;</td><td class="fielddoc"><p>IRQ27. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aca79c6456ea69e2f1f54bf45585aa4ab"></a>DMAC_TRIGGER_EVENT_PORT_IRQ28&#160;</td><td class="fielddoc"><p>IRQ28. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6d24f2c8a91050b8ed36c0ba3e04c301"></a>DMAC_TRIGGER_EVENT_PORT_IRQ29&#160;</td><td class="fielddoc"><p>IRQ29. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0350d7767785f470acb247aca93948e7"></a>DMAC_TRIGGER_EVENT_PORT_IRQ30&#160;</td><td class="fielddoc"><p>IRQ30. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7dc0a734567f2183b7ed8ba303d707fa"></a>DMAC_TRIGGER_EVENT_PORT_IRQ31&#160;</td><td class="fielddoc"><p>IRQ31. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2c0d0a2891b9b4045e1f29246816ee3b"></a>DMAC_TRIGGER_EVENT_PORT_INTTAPA0ESO&#160;</td><td class="fielddoc"><p>INTTAPA0ESO. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a689d0f65a98fbc407d5de1e66e2fce44"></a>DMAC_TRIGGER_EVENT_PORT_INTTAPA1ESO&#160;</td><td class="fielddoc"><p>INTTAPA1ESO. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a912516d46077caf5b19cbc2f59f0c4db"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK1I0&#160;</td><td class="fielddoc"><p>INTADCK1I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a34f770f305c2f75c323e15ce4bfd4ed4"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK1I1&#160;</td><td class="fielddoc"><p>INTADCK1I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2d307a73dc4b66f852dbdd635faca468"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK1I2&#160;</td><td class="fielddoc"><p>INTADCK1I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5abcd66e2e1c9d73544da8d2db43565d5e"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK1I3&#160;</td><td class="fielddoc"><p>INTADCK1I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aabd7a78af995515c9f05bf041eced723"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK1I4&#160;</td><td class="fielddoc"><p>INTADCK1I4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8bae048b4b5abbcf88ed1ba8c8af6c79"></a>DMAC_TRIGGER_EVENT_ADCK_ADMPXI1&#160;</td><td class="fielddoc"><p>ADMPXI1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6e286c8d3df4d7c6ed055c496a6f38c7"></a>DMAC_TRIGGER_EVENT_ADCK_ADC_CONV_END1&#160;</td><td class="fielddoc"><p>ADC_CONV_END1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a633f9cafd850614a222d6ab3b7197b2b"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK_SD1&#160;</td><td class="fielddoc"><p>INTADCK_SD1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a49e43cafcbb479cf426d1d1850482e63"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCKAI0&#160;</td><td class="fielddoc"><p>INTADCKAI0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a951b29e953b8e2c204540e292db4548c"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCKAI1&#160;</td><td class="fielddoc"><p>INTADCKAI1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7fed9f27b50df8d1251f5b5f5b82636f"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCKAI2&#160;</td><td class="fielddoc"><p>INTADCKAI2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3cfa67039b8d9e141bda78387f5f9695"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCKAI3&#160;</td><td class="fielddoc"><p>INTADCKAI3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6fa6320989d760b75920b9dec2b89988"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCKAI4&#160;</td><td class="fielddoc"><p>INTADCKAI4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7e1a137b3df17f92345d3bacc0d6989b"></a>DMAC_TRIGGER_EVENT_ADCK_ADMPXIA&#160;</td><td class="fielddoc"><p>ADMPXIA. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6edbef1c6638d2bf25c0ce7557cfebcb"></a>DMAC_TRIGGER_EVENT_ADCK_ADC_CONV_ENDA&#160;</td><td class="fielddoc"><p>ADC_CONV_ENDA. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a311758837ff07fd69dae9560b0acc939"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK_SDA&#160;</td><td class="fielddoc"><p>INTADCK_SDA. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a20be09d131c887481dc39d901ddb1fa4"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT0RI&#160;</td><td class="fielddoc"><p>INTRSENT0RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a77fb5e05b7bb08c828b190a21ca1c882"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT1RI&#160;</td><td class="fielddoc"><p>INTRSENT1RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af14d9ab0ad8b292d8f13dba58ece7db8"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT2RI&#160;</td><td class="fielddoc"><p>INTRSENT2RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af6d0d1b5c0500de57acfcd049b829c5f"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT3RI&#160;</td><td class="fielddoc"><p>INTRSENT3RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac93fb65f7490d43bce78ca8adae42ef9"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT4RI&#160;</td><td class="fielddoc"><p>INTRSENT4RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a110bc53626e909018d61860573a62624"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT5RI&#160;</td><td class="fielddoc"><p>INTRSENT5RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a4cd55c89f91ae234f7e55f4133a73f6c"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT6RI&#160;</td><td class="fielddoc"><p>INTRSENT6RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a21c787b7c3e7a56120d9d0f490bad276"></a>DMAC_TRIGGER_EVENT_RSENT_INTRSENT7RI&#160;</td><td class="fielddoc"><p>INTRSENT7RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a82056f794e767a81de571a623e08bbc0"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ0&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a16f63c6fe1cb5cbb01fb9bc4ab74b87a"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ1&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9cef4df617ba7eeefbc7af843db79c4d"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ2&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a21c1404f7b64680fbc4cbd3f162c1d72"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ3&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8188a4cfd3fef36f3bb8675a3e31970c"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ4&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad1b9715c77cee338fdcdee8d0004682f"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ5&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a194c29ae6ddad9dc640a57aefeacad79"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ0&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5afba8bb7c8a3a7ada9a2e25c5492db909"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ1&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6bb78b42c840df79c87c84c8a0b1733a"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ2&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a031248b671a90b68bad06b9ad9c754a3"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ3&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a616998b560bd9436a39219028754fab7"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ4&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0f479eee1bd658bf2082a762045ac011"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ5&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a970bdf32e00895bbfb9cd3a9c97d89d9"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ6&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a91580f0d87d1ae282add7e1157203dcb"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ7&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a08bd8dcc9f4d7db39a29ca1ad3d1fedc"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN30UR0&#160;</td><td class="fielddoc"><p>INTRLIN30UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af36006d3526552c126e86d2bab45f1a2"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN30UR1&#160;</td><td class="fielddoc"><p>INTRLIN30UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad35c287e1eb7c5afeebfeb55b3998c86"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN31UR0&#160;</td><td class="fielddoc"><p>INTRLIN31UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac41358c391ebad86010e3ba7248d6d5a"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN31UR1&#160;</td><td class="fielddoc"><p>INTRLIN31UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aab15b434e61b51370a0f8f33aa925376"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN32UR0&#160;</td><td class="fielddoc"><p>INTRLIN32UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad69138727134905d6103970468d862a7"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN32UR1&#160;</td><td class="fielddoc"><p>INTRLIN32UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a58eec2d2d324d31a425ad3e76c0df6c8"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN33UR0&#160;</td><td class="fielddoc"><p>INTRLIN33UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5abb442738b3272649dd8885c8f02078b3"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN33UR1&#160;</td><td class="fielddoc"><p>INTRLIN33UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a89a12cee935b97b98c0147865afdc7b9"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN34UR0&#160;</td><td class="fielddoc"><p>INTRLIN34UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aae35d54cc361b8926c2c48b4c695ef8e"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN34UR1&#160;</td><td class="fielddoc"><p>INTRLIN34UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a47a5d756b16cab49f8af6030238f7feb"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN35UR0&#160;</td><td class="fielddoc"><p>INTRLIN35UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a833972308912b29882a357b95f15d74a"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN35UR1&#160;</td><td class="fielddoc"><p>INTRLIN35UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a99b17c21a28a5bd882f645bd3098aae5"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN36UR0&#160;</td><td class="fielddoc"><p>INTRLIN36UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac595addb2a9a14043f0ed4ab5c846bd8"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN36UR1&#160;</td><td class="fielddoc"><p>INTRLIN36UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a58e70aa68527a6f3cbb5d5a3b4b0decf"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN37UR0&#160;</td><td class="fielddoc"><p>INTRLIN37UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a70d1e7e4011289f210aa21eba09bd04b"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN37UR1&#160;</td><td class="fielddoc"><p>INTRLIN37UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a591b32c6c003f35fdf6e6d3a44359c99"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN38UR0&#160;</td><td class="fielddoc"><p>INTRLIN38UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1b9568b8407b87d2ef499ac8cff0079c"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN38UR1&#160;</td><td class="fielddoc"><p>INTRLIN38UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5adfd32a64356c3d64affd2a0f343e7f3e"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN39UR0&#160;</td><td class="fielddoc"><p>INTRLIN39UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a88fafffa0f15e1ba41aab5cd3f27ca91"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN39UR1&#160;</td><td class="fielddoc"><p>INTRLIN39UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a678e04c251add8e3a10c2707201ac61a"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN310UR0&#160;</td><td class="fielddoc"><p>INTRLIN310UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acaae87e83696cdab7e37e3eaf1d8f51f"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN310UR1&#160;</td><td class="fielddoc"><p>INTRLIN310UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5afcd237b7c026d5948521618163393f2b"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN311UR0&#160;</td><td class="fielddoc"><p>INTRLIN311UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a297dd7fa18638565f4096fc9c8e885fc"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN311UR1&#160;</td><td class="fielddoc"><p>INTRLIN311UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af2d6c6919d11f30f0190afab8f75d695"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN312UR0&#160;</td><td class="fielddoc"><p>INTRLIN312UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af71c92f5275ce208384d0cd40d77c50b"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN312UR1&#160;</td><td class="fielddoc"><p>INTRLIN312UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad268d48b9a5a86829ea9e3ed4e5fa49f"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN313UR0&#160;</td><td class="fielddoc"><p>INTRLIN313UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acab61af0eddec6cfb47b256a37c8454d"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN313UR1&#160;</td><td class="fielddoc"><p>INTRLIN313UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a53f60393102b1e5e9e53c9cfde1459e0"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN314UR0&#160;</td><td class="fielddoc"><p>INTRLIN314UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ae688ce5f5569a1096bf1465eff74810d"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN314UR1&#160;</td><td class="fielddoc"><p>INTRLIN314UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a77c24b7c7d2e7a88f665245e98f4c98c"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN323UR0&#160;</td><td class="fielddoc"><p>INTRLIN323UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a084ad36bbd208fd4f872819683f9e333"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN323UR1&#160;</td><td class="fielddoc"><p>INTRLIN323UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af9d3fdc17dd426263199806573dd7796"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI0&#160;</td><td class="fielddoc"><p>DMAMSPI0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a13b4cba57bc54438c057be4a3031c096"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI1&#160;</td><td class="fielddoc"><p>DMAMSPI1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a21761ad9d374b35dd43babbb7b135a2a"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI2&#160;</td><td class="fielddoc"><p>DMAMSPI2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1fa7553f46402ee49a1f4ebd4e468b00"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI3&#160;</td><td class="fielddoc"><p>DMAMSPI3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6ebc0cad12c8a8535bf38709aaf3ddad"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI4&#160;</td><td class="fielddoc"><p>DMAMSPI4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a910033367df384504a1ac511e8a3d03a"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI5&#160;</td><td class="fielddoc"><p>DMAMSPI5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad597c255f9fa62f9e6ee9930521a7bd2"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI6&#160;</td><td class="fielddoc"><p>DMAMSPI6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a92f143d60ecd41186527b2baa0e1cf70"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI7&#160;</td><td class="fielddoc"><p>DMAMSPI7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af7329540fb4a244cfebfafce7d314ba3"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI8&#160;</td><td class="fielddoc"><p>DMAMSPI8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac7311556bf52c5a7c26cd606a92ccfaf"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI9&#160;</td><td class="fielddoc"><p>DMAMSPI9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af57a73f7ae613195e431d491f7fae890"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI10&#160;</td><td class="fielddoc"><p>DMAMSPI10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1f1009c89fe66a9fa274d247941eee9f"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI11&#160;</td><td class="fielddoc"><p>DMAMSPI11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a91efb0105877b351c69be9464f9aed11"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI12&#160;</td><td class="fielddoc"><p>DMAMSPI12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a319b76631281e00ad03b19d265fbd995"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI13&#160;</td><td class="fielddoc"><p>DMAMSPI13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a62fe1a4b7f3fb3fe2aa02ab960834b50"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI14&#160;</td><td class="fielddoc"><p>DMAMSPI14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9c74282d86c03dbbacc796e42ffe9571"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI15&#160;</td><td class="fielddoc"><p>DMAMSPI15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9885477bdf5e8e616d7168298a0f0449"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI16&#160;</td><td class="fielddoc"><p>DMAMSPI16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af0ac7f260d95548371dbdfe9886e9cb9"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI17&#160;</td><td class="fielddoc"><p>DMAMSPI17. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6136d3a5b0604ec93acc237b1519345f"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI18&#160;</td><td class="fielddoc"><p>DMAMSPI18. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aed747fabff38181500340926d4350782"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI19&#160;</td><td class="fielddoc"><p>DMAMSPI19. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a65d4f24f1b3c57fe13f4b1b540107f31"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI20&#160;</td><td class="fielddoc"><p>DMAMSPI20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3336aac3c3837f34690af763457e6b31"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI21&#160;</td><td class="fielddoc"><p>DMAMSPI21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a817a13bcc3e2cbed82275ae9fa41d657"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI22&#160;</td><td class="fielddoc"><p>DMAMSPI22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a18b128f0cab428e7930f022e9f6bf196"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI23&#160;</td><td class="fielddoc"><p>DMAMSPI23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acc66a528710d096441ffe4f0b0dba873"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI24&#160;</td><td class="fielddoc"><p>DMAMSPI24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a38ef8770f836d83f836a5f56b4496339"></a>DMAC_TRIGGER_EVENT_MSPI_DMAMSPI25&#160;</td><td class="fielddoc"><p>DMAMSPI25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab4db413860cbeb71cc6f423aaa797aef"></a>DMAC_TRIGGER_EVENT_PSI5_INTPSI50RI&#160;</td><td class="fielddoc"><p>INTPSI50RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a5f448536198860bf0e485f7ebe1a0ee7"></a>DMAC_TRIGGER_EVENT_PSI5_INTPSI51RI&#160;</td><td class="fielddoc"><p>INTPSI51RI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6bd1a4eacdb94e1f9a4b8db982afd6ed"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS00&#160;</td><td class="fielddoc"><p>INTGTM0DOS00. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9970c7b5b58f9ee466239bf2abad4f30"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS01&#160;</td><td class="fielddoc"><p>INTGTM0DOS01. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a51161bab1706520a8a97db303e21fc15"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS02&#160;</td><td class="fielddoc"><p>INTGTM0DOS02. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2f3670e031b8c5f6c8f0665ce2821cf9"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS03&#160;</td><td class="fielddoc"><p>INTGTM0DOS03. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a768cf78abd023e84fbd3cd75056df3f2"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS04&#160;</td><td class="fielddoc"><p>INTGTM0DOS04. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7cb2a38e02157731bade8f7404f62ec7"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS05&#160;</td><td class="fielddoc"><p>INTGTM0DOS05. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aee2ea6fae38ba32191c71e0c9ad99b05"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS06&#160;</td><td class="fielddoc"><p>INTGTM0DOS06. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acdfd4fbb12b4244f2d384d0c7478fef4"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS07&#160;</td><td class="fielddoc"><p>INTGTM0DOS07. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a58c969c97df97d29f2bee164a54d5b73"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS10&#160;</td><td class="fielddoc"><p>INTGTM0DOS10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ae628dbfd1b08d6332b75972cd902417c"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS11&#160;</td><td class="fielddoc"><p>INTGTM0DOS11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aefc368265c532c5ed8da991083b10582"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS12&#160;</td><td class="fielddoc"><p>INTGTM0DOS12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af5481e6cfbf513ca2c03cf3df0df4a40"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS13&#160;</td><td class="fielddoc"><p>INTGTM0DOS13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8dff29d26adbbc82c7370e5add541492"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS14&#160;</td><td class="fielddoc"><p>INTGTM0DOS14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3c137b6e80e4333704f8b3ea9fee9936"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS15&#160;</td><td class="fielddoc"><p>INTGTM0DOS15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5accd0e5db7b613059076b8496b78e0634"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS16&#160;</td><td class="fielddoc"><p>INTGTM0DOS16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aea6e671edf93302253f2eebad35be675"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS17&#160;</td><td class="fielddoc"><p>INTGTM0DOS17. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad230bea9416b353ae1c6ba536cbd9e6e"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOSO0&#160;</td><td class="fielddoc"><p>INTGTM0DOSO0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab7daf3d45ceb2d4db0cff5f237f31c84"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOSO1&#160;</td><td class="fielddoc"><p>INTGTM0DOSO1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a050aa025384f86aefb8754cab5d48286"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOSO2&#160;</td><td class="fielddoc"><p>INTGTM0DOSO2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a17ba5a325f2fcbe483e815d042f48b4b"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOSO3&#160;</td><td class="fielddoc"><p>INTGTM0DOSO3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1f93eb9a9e51ae46fdec124852d32833"></a>DMAC_TRIGGER_EVENT_SSIF_INTSSIF0TX&#160;</td><td class="fielddoc"><p>INTSSIF0TX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7ca853e79f5fec70ef19331dfa618aa2"></a>DMAC_TRIGGER_EVENT_SSIF_INTSSIF0RX&#160;</td><td class="fielddoc"><p>INTSSIF0RX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aab4ab12f7f5c4a52348c4b1e5ce9d0cf"></a>DMAC_TRIGGER_EVENT_SSIF_INTSSIF1TX&#160;</td><td class="fielddoc"><p>INTSSIF1TX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2efa465c487a24d71598f7d1bc03515a"></a>DMAC_TRIGGER_EVENT_SSIF_INTSSIF1RX&#160;</td><td class="fielddoc"><p>INTSSIF1RX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a98e3a3176731c53325036a9132564d5a"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C0IBI&#160;</td><td class="fielddoc"><p>INTRI3C0IBI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9c482f23712f82bc9ec465ce6cd89bc5"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C0RX0&#160;</td><td class="fielddoc"><p>INTRI3C0RX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6d7c77eb3a40140f427fa076762361cd"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C0TX0&#160;</td><td class="fielddoc"><p>INTRI3C0TX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa1dfcb33d98818aeb7937bf8b1c37bae"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C0HRX&#160;</td><td class="fielddoc"><p>INTRI3C0HRX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3b5411ac28c5ef1c7fad39fe220744b6"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C0HTX&#160;</td><td class="fielddoc"><p>INTRI3C0HTX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a71dc82b7f73fafb6372fe4ae9827bbfb"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C1IBI&#160;</td><td class="fielddoc"><p>INTRI3C1IBI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a94a54a7e427b126b2233fb488af09889"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C1RX0&#160;</td><td class="fielddoc"><p>INTRI3C1RX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1ee71af9521e5ab7baea420f06f858d0"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C1TX0&#160;</td><td class="fielddoc"><p>INTRI3C1TX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0c250579054f07c96260662925e5b294"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C1HRX&#160;</td><td class="fielddoc"><p>INTRI3C1HRX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ae6b3ee7fb8486f54d355be1896fd7a9d"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C1HTX&#160;</td><td class="fielddoc"><p>INTRI3C1HTX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a44e6af030a7580d95bbd442479cd9c27"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C2IBI&#160;</td><td class="fielddoc"><p>INTRI3C2IBI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a60ffe78a1e4ffdb7f5220033e946ffac"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C2RX0&#160;</td><td class="fielddoc"><p>INTRI3C2RX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9ac0f9b56aafe7839e0a9870e1126b6d"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C2TX0&#160;</td><td class="fielddoc"><p>INTRI3C2TX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5abe6812fe365dc1cea56eeeb01aea958a"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C2HRX&#160;</td><td class="fielddoc"><p>INTRI3C2HRX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0c1b3779d3cb3fe37cb1d4090abb6f68"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C2HTX&#160;</td><td class="fielddoc"><p>INTRI3C2HTX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a23082d38821ab4e6dfba737595a90274"></a>DMAC_TRIGGER_EVENT_FLASH_INTDMAFL0&#160;</td><td class="fielddoc"><p>INTDMAFL0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a54e177c44c869e40415f115296b84a2a"></a>DMAC_TRIGGER_EVENT_FLASH_INTDMAFL2&#160;</td><td class="fielddoc"><p>INTDMAFL2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ae157889c40f0af28aa4fb9f13db07fa9"></a>DMAC_TRIGGER_EVENT_OSTM_INTOSTM0TINT&#160;</td><td class="fielddoc"><p>INTOSTM0TINT. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a4485e63c926bad13d914c1b3465483dd"></a>DMAC_TRIGGER_EVENT_OSTM_INTOSTM1TINT&#160;</td><td class="fielddoc"><p>INTOSTM1TINT. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a80eadb7ac643a1e111daea7c3ebf5e3c"></a>DMAC_TRIGGER_EVENT_TAPA_INTTAPA0IPEK0&#160;</td><td class="fielddoc"><p>INTTAPA0IPEK0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a30f45eb253342db14dbec5e540279ba9"></a>DMAC_TRIGGER_EVENT_TAPA_INTTAPA0IVLY0&#160;</td><td class="fielddoc"><p>INTTAPA0IVLY0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5afe46323a4642b47cba950ff873dfb925"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG30I11&#160;</td><td class="fielddoc"><p>INTTSG30I11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aad1772ed9e4319518e4907b5f7084b77"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG30I12&#160;</td><td class="fielddoc"><p>INTTSG30I12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0a02defc6c7bd559f6388c9691b9e8f0"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG30IPEK&#160;</td><td class="fielddoc"><p>INTTSG30IPEK. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8f4b5905c525dff033e6887e904ce473"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG30IVLY&#160;</td><td class="fielddoc"><p>INTTSG30IVLY. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5adc3066e9cbf2b13306dbdac29c695661"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG31I11&#160;</td><td class="fielddoc"><p>INTTSG31I11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aee43bf9d272404d805b731c81ddd98bd"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG31I12&#160;</td><td class="fielddoc"><p>INTTSG31I12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac268c1e81ca4d053692bf7234ff30189"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG31IPEK&#160;</td><td class="fielddoc"><p>INTTSG31IPEK. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aba4551cf1dad47065223362fbee1db87"></a>DMAC_TRIGGER_EVENT_TSG3_INTTSG31IVLY&#160;</td><td class="fielddoc"><p>INTTSG31IVLY. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0a4a456df9aa5b9ff5e7c2593fbcfd96"></a>DMAC_TRIGGER_EVENT_ENCA_INTENCA0IOV&#160;</td><td class="fielddoc"><p>INTENCA0IOV. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a73aea71d01be1e5eba71255631ef585c"></a>DMAC_TRIGGER_EVENT_ENCA_INTENCA0I0&#160;</td><td class="fielddoc"><p>INTENCA0I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa099f6386113449278678bc815223638"></a>DMAC_TRIGGER_EVENT_ENCA_INTENCA0I1&#160;</td><td class="fielddoc"><p>INTENCA0I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a18665c569b71133a4b39c8bc864612df"></a>DMAC_TRIGGER_EVENT_ENCA_INTENCA0IUD&#160;</td><td class="fielddoc"><p>INTENCA0IUD. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af80a2630f0411f7879f0e39316866e1a"></a>DMAC_TRIGGER_EVENT_ENCA_INTENCA0IEC&#160;</td><td class="fielddoc"><p>INTENCA0IEC. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a29324b24274256d9d291d4d90a8746a1"></a>DMAC_TRIGGER_EVENT_MMCA_DMAMMCA0&#160;</td><td class="fielddoc"><p>DMAMMCA0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a72ab17abe2a225bb2c1b6e55fbc5cba8"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I0&#160;</td><td class="fielddoc"><p>INTTAUD0I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3b1efe6b351a858174d071ae557d4b98"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I1&#160;</td><td class="fielddoc"><p>INTTAUD0I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a92977106dc356ec99279c8b064839add"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I2&#160;</td><td class="fielddoc"><p>INTTAUD0I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2b2a662cfeac993f37a5326e666c5854"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I3&#160;</td><td class="fielddoc"><p>INTTAUD0I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a844b8de19d9bc153f8ad174f34ef0026"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I4&#160;</td><td class="fielddoc"><p>INTTAUD0I4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a00f19fcc780cf8e206e383f3e48c7838"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I5&#160;</td><td class="fielddoc"><p>INTTAUD0I5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6236e7ab99888d65b3030f50fa563afd"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I6&#160;</td><td class="fielddoc"><p>INTTAUD0I6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab2c87be37610e7a338cdc780162bad43"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I7&#160;</td><td class="fielddoc"><p>INTTAUD0I7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a339c2e7759797dfa0f43490798dd6a79"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I8&#160;</td><td class="fielddoc"><p>INTTAUD0I8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9ab86502a5983d70321207fe7bd76168"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I9&#160;</td><td class="fielddoc"><p>INTTAUD0I9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aee983da415ffa6ea74f4e60f6759031f"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I10&#160;</td><td class="fielddoc"><p>INTTAUD0I10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2048f4837eb89330948f00e623f25f4c"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I11&#160;</td><td class="fielddoc"><p>INTTAUD0I11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acac3d03677e83ebf1a49b3dd79af8a22"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I12&#160;</td><td class="fielddoc"><p>INTTAUD0I12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2010382ee9ee7ebc5ea32df434bd5f88"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I13&#160;</td><td class="fielddoc"><p>INTTAUD0I13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab104c8ae9db043badb6ae449ca9a1e9c"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I14&#160;</td><td class="fielddoc"><p>INTTAUD0I14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8eeb9b838b782dfcb0893e7915e779ef"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD0I15&#160;</td><td class="fielddoc"><p>INTTAUD0I15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0750846c46753166f5991d4154c650f6"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I0&#160;</td><td class="fielddoc"><p>INTTAUD1I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0aa9ca99409f7ad921fc645db2d4ce43"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I1&#160;</td><td class="fielddoc"><p>INTTAUD1I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a85d3073ac9845417ef2a6956afe7811b"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I2&#160;</td><td class="fielddoc"><p>INTTAUD1I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a64f0b1e24ca6a0189cd62ebc22c3f9de"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I3&#160;</td><td class="fielddoc"><p>INTTAUD1I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8077443c26731dd5062140e35d3216a1"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I4&#160;</td><td class="fielddoc"><p>INTTAUD1I4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a64c4d6c8a850b78d9a1db7c16c80ad8f"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I5&#160;</td><td class="fielddoc"><p>INTTAUD1I5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a056a430c81debeb42d1d0a0168586141"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I6&#160;</td><td class="fielddoc"><p>INTTAUD1I6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a16840ce9a96d0681a8d5f5050258d3b8"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I7&#160;</td><td class="fielddoc"><p>INTTAUD1I7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5affffcabd55079f1be12db0e67a64a451"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I8&#160;</td><td class="fielddoc"><p>INTTAUD1I8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a92d18c438866e8422f8c25310faf7bc2"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I9&#160;</td><td class="fielddoc"><p>INTTAUD1I9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8b632001792b3e6431371dc21ca87e00"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I10&#160;</td><td class="fielddoc"><p>INTTAUD1I10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a76b7900996bec28671e808dca84ba268"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I11&#160;</td><td class="fielddoc"><p>INTTAUD1I11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9cac4d56c8ce33b9e382ca792cc0da62"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I12&#160;</td><td class="fielddoc"><p>INTTAUD1I12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac03d188e8a2db124167dd6b79728af3e"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I13&#160;</td><td class="fielddoc"><p>INTTAUD1I13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acbcde13aabefc3be1a297cc224aec6e3"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I14&#160;</td><td class="fielddoc"><p>INTTAUD1I14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad1d8400f9e76a869292c65b6c4551e9f"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD1I15&#160;</td><td class="fielddoc"><p>INTTAUD1I15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a99f85ab2f95f575262d7408ca2830a9d"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I0&#160;</td><td class="fielddoc"><p>INTTAUD2I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8990103a24e3d529b560faf662bbc155"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I1&#160;</td><td class="fielddoc"><p>INTTAUD2I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a51182b3525a9b146f9db64b13545ea77"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I2&#160;</td><td class="fielddoc"><p>INTTAUD2I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6116407f827ea1a12282bd2444bdd5d3"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I3&#160;</td><td class="fielddoc"><p>INTTAUD2I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aba9a4164432f3a3895ab92a0afff8ab6"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I4&#160;</td><td class="fielddoc"><p>INTTAUD2I4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac7496e9d436fea297360ea08c7019bf9"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I5&#160;</td><td class="fielddoc"><p>INTTAUD2I5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a204a30ab2fe75ea995939c5da27e1335"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I6&#160;</td><td class="fielddoc"><p>INTTAUD2I6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0b11a3bc533da6de876e15ebdb2d446a"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I7&#160;</td><td class="fielddoc"><p>INTTAUD2I7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a884a25d40ba0eef1bfefac6200fd4c56"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I8&#160;</td><td class="fielddoc"><p>INTTAUD2I8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a38075a43ab79ec8457ad79dbe88a4bca"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I9&#160;</td><td class="fielddoc"><p>INTTAUD2I9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a312fbd33b09ca2ee2000c75ec751f64f"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I10&#160;</td><td class="fielddoc"><p>INTTAUD2I10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7ecec5d4cff7b4d6477e30319c17a7c7"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I11&#160;</td><td class="fielddoc"><p>INTTAUD2I11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a16bbc9821d292492b582a4043882d062"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I12&#160;</td><td class="fielddoc"><p>INTTAUD2I12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3cea8ec176b6e789867a6bcefe0dbb29"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I13&#160;</td><td class="fielddoc"><p>INTTAUD2I13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7ad79c3e231f7b4a9a0d63491ba55090"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I14&#160;</td><td class="fielddoc"><p>INTTAUD2I14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8d3e1a1ce35e16587ccfa494069b957b"></a>DMAC_TRIGGER_EVENT_TAUD_INTTAUD2I15&#160;</td><td class="fielddoc"><p>INTTAUD2I15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af59bfb5b2148d82b5b61c418c143ee74"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ0I0&#160;</td><td class="fielddoc"><p>INTTAUJ0I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a14d91a8b97f8961313f939282d2202e9"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ0I1&#160;</td><td class="fielddoc"><p>INTTAUJ0I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3035e25a7ee04e6fe3d4543654628661"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ0I2&#160;</td><td class="fielddoc"><p>INTTAUJ0I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a104fe3f96d55b61945a9ce4bec28a11b"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ0I3&#160;</td><td class="fielddoc"><p>INTTAUJ0I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a374415c226ee32c5f666d66abc326502"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ1I0&#160;</td><td class="fielddoc"><p>INTTAUJ1I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a36f84f95c199138008893c836f48a81b"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ1I1&#160;</td><td class="fielddoc"><p>INTTAUJ1I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a5e1eff3d2f4bf2877c5ba78edbd6cbbc"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ1I2&#160;</td><td class="fielddoc"><p>INTTAUJ1I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac46f03025113676673cb0426982e2ec4"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ1I3&#160;</td><td class="fielddoc"><p>INTTAUJ1I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa391715982c5b851c5780252b4e5d2d4"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ2I0&#160;</td><td class="fielddoc"><p>INTTAUJ2I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a463aa49fdc73bb46e5032dd6e343c1cc"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ2I1&#160;</td><td class="fielddoc"><p>INTTAUJ2I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0b68b0040d856e3bd44914a0817c0dc0"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ2I2&#160;</td><td class="fielddoc"><p>INTTAUJ2I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a4c5728956b59c387c49bd23289ff640c"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ2I3&#160;</td><td class="fielddoc"><p>INTTAUJ2I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aeab50c39c87a35e50540e39c62b72fbe"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ3I0&#160;</td><td class="fielddoc"><p>INTTAUJ3I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a467bb4d6c9d8ffee74108a7687a57856"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ3I1&#160;</td><td class="fielddoc"><p>INTTAUJ3I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9115bf6b37c143b3c52931063020dc82"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ3I2&#160;</td><td class="fielddoc"><p>INTTAUJ3I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acc640475012bb210d65e05b0c5529e10"></a>DMAC_TRIGGER_EVENT_TAUJ_INTTAUJ3I3&#160;</td><td class="fielddoc"><p>INTTAUJ3I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a78e08a137dfd03f76d17ab2f626e34c5"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK2I0&#160;</td><td class="fielddoc"><p>INTADCK2I0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a71a15740a22aa563b9ffb52cab3b1b00"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK2I1&#160;</td><td class="fielddoc"><p>INTADCK2I1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a29a841d1b0ff62e1ddeb4d56b4bb2aa2"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK2I2&#160;</td><td class="fielddoc"><p>INTADCK2I2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab3a59ab7177a4ff6bcf2cef5378d06ae"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK2I3&#160;</td><td class="fielddoc"><p>INTADCK2I3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ae81cbb3882ed3f6b9b85f38711f4a29c"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK2I4&#160;</td><td class="fielddoc"><p>INTADCK2I4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a479c1894f9b7ad3a55158e08484ecd24"></a>DMAC_TRIGGER_EVENT_ADCK_ADMPXI2&#160;</td><td class="fielddoc"><p>ADMPXI2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2c3b1029b95a7c39810dd4a56703255e"></a>DMAC_TRIGGER_EVENT_ADCK_ADC_CONV_END2&#160;</td><td class="fielddoc"><p>ADC_CONV_END2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6761fac43da1ab2bb2d28dea35990a8b"></a>DMAC_TRIGGER_EVENT_ADCK_INTADCK_SD2&#160;</td><td class="fielddoc"><p>INTADCK_SD2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acbf8ae4532dcd0b50252b70e0e0b54c4"></a>DMAC_TRIGGER_EVENT_PORT_IRQ32&#160;</td><td class="fielddoc"><p>IRQ32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a4da69fa7145e210d0ad5021f18bf44df"></a>DMAC_TRIGGER_EVENT_PORT_IRQ33&#160;</td><td class="fielddoc"><p>IRQ33. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac63b7a72cf470f9bd5e4f019e25fda93"></a>DMAC_TRIGGER_EVENT_PORT_IRQ34&#160;</td><td class="fielddoc"><p>IRQ34. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a188e04b7aa0d8691b8a98a21186ea485"></a>DMAC_TRIGGER_EVENT_PORT_IRQ35&#160;</td><td class="fielddoc"><p>IRQ35. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab2b93bfda5b9bbc72fae56f45c78d3af"></a>DMAC_TRIGGER_EVENT_PORT_IRQ36&#160;</td><td class="fielddoc"><p>IRQ36. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa3aa02698fd8fd6d0d6b94c547c4bd59"></a>DMAC_TRIGGER_EVENT_PORT_IRQ37&#160;</td><td class="fielddoc"><p>IRQ37. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a855dcb9bdd60c390e4b369970401f515"></a>DMAC_TRIGGER_EVENT_PORT_IRQ38&#160;</td><td class="fielddoc"><p>IRQ38. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9cdfd40ccaa1358ac34b7f46c6887877"></a>DMAC_TRIGGER_EVENT_PORT_IRQ39&#160;</td><td class="fielddoc"><p>IRQ39. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a3453bd7d7ec063c89c22244bf04d7a78"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ6&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5acd3941366d6bcf192ff8fd8e2018f147"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ7&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa0daabf218a50c0ffe367ed4ae38608b"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ8&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5abadc0db7181a1405c0c0d88759b7180b"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ9&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a23a23d1687d104272ca6a40facc4b2c5"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ10&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a766bf65d765ff557f990d5fd9f3ebf3f"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ11&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5adcad514c6e486a2a2247b9667d04d825"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ12&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a0c57a992268b4f6df310c680a9f4f2a5"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANCFDREQ13&#160;</td><td class="fielddoc"><p>INTRCANCFDREQ13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ae7155be14ef4c5057f4d1e131756c445"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ8&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac04e6730859e9689c07d46964ddd7d5f"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ9&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5add42e2569f3618a8f8eb8bcf0c560915"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ10&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a76f131ad87716684df59c1f83938bd62"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ11&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a69887e9242788c9b3c705ef672034d3d"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ12&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa7492a712413a9da7e5ba0033bbeebe3"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ13&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a189c55e4a9c106ea44ec0eaefda67e72"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ14&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac7a4bc8f2dd2e2a22627451942ab7d7c"></a>DMAC_TRIGGER_EVENT_RSCANFD_INTRCANRFDREQ15&#160;</td><td class="fielddoc"><p>INTRCANRFDREQ15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a5fe2b3a2f0d9251b6ce6340de46e2139"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH0&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a68661220d1f243897ee8b4488c050aa4"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH1&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a5b9cf85d0043d4b322b569d7b73129f6"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH2&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a221632ede9ef0bc2c5ccc51edadc749f"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH3&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8147fc1526734b14a23bc9c5fc3a3a90"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH4&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad0b078189ed4589baca7db20800ba5df"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH5&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2deb23f908432fd6c745641dae1a97df"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH6&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a49a22f232c90956e3bf6262e6f8a2473"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0RXDMACH7&#160;</td><td class="fielddoc"><p>INTPSI5S0RXDMACH7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aed17b230496bc5f43c273c660ed64aea"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0TXDMACH1&#160;</td><td class="fielddoc"><p>INTPSI5S0TXDMACH1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ad32b4e31abbfbd2469a8d11caba36804"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0TXDMACH2&#160;</td><td class="fielddoc"><p>INTPSI5S0TXDMACH2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa7f41be30cac43e9653b459da8c7115c"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0TXDMACH3&#160;</td><td class="fielddoc"><p>INTPSI5S0TXDMACH3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7efc25c13eac9db4b9d0247f54f5bb3c"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0TXDMACH4&#160;</td><td class="fielddoc"><p>INTPSI5S0TXDMACH4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a297e256de967957f053fe63a0b9620e6"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0TXDMACH5&#160;</td><td class="fielddoc"><p>INTPSI5S0TXDMACH5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a27644f3e061523249872f249dff3eff2"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0TXDMACH6&#160;</td><td class="fielddoc"><p>INTPSI5S0TXDMACH6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a52491bac478e05c7bee364deced78c63"></a>DMAC_TRIGGER_EVENT_PSI5S_INTPSI5S0TXDMACH7&#160;</td><td class="fielddoc"><p>INTPSI5S0TXDMACH7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1dbc4e528752f86f5c74415b5fb514b2"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN315UR0&#160;</td><td class="fielddoc"><p>INTRLIN315UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a204a564ccefe825902b10f8f2eb43c9c"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN315UR1&#160;</td><td class="fielddoc"><p>INTRLIN315UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5aa0b6b64a29be2a9708b86ad9bbfb8cd1"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN316UR0&#160;</td><td class="fielddoc"><p>INTRLIN316UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a9c3ae74d08a07309406b7e08ff418946"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN316UR1&#160;</td><td class="fielddoc"><p>INTRLIN316UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a235225b31ebd00c0a63a698f087cf3fb"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN317UR0&#160;</td><td class="fielddoc"><p>INTRLIN317UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a5c1c402d28be2b1b51da8a254fccc3cc"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN317UR1&#160;</td><td class="fielddoc"><p>INTRLIN317UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a7b2e326ac53f13d454f2e582d5c0d44f"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN318UR0&#160;</td><td class="fielddoc"><p>INTRLIN318UR0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a4d29f95acc899f80587e152eb13641b1"></a>DMAC_TRIGGER_EVENT_RLIN3_INTRLIN318UR1&#160;</td><td class="fielddoc"><p>INTRLIN318UR1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac6a0df9f67593526354931537f17062e"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS20&#160;</td><td class="fielddoc"><p>INTGTM0DOS20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a4ff99d86803942bf8bedc06a7a7786be"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS21&#160;</td><td class="fielddoc"><p>INTGTM0DOS21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a2f3fb5519ddf85cdd11d69e3621e5fa4"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS22&#160;</td><td class="fielddoc"><p>INTGTM0DOS22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5af8420190e725bc69b21afd145432a30b"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS23&#160;</td><td class="fielddoc"><p>INTGTM0DOS23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a8abd477a3a9a6faf684c56c0dccc40e8"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS24&#160;</td><td class="fielddoc"><p>INTGTM0DOS24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab7e3a2303ddd3a0fb28edb08ad991d32"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS25&#160;</td><td class="fielddoc"><p>INTGTM0DOS25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a653ea0917eccc8594d94a82a8c852794"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS26&#160;</td><td class="fielddoc"><p>INTGTM0DOS26. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a6ab73f222d93da0abfe9db554891cd9e"></a>DMAC_TRIGGER_EVENT_GTM_INTGTM0DOS27&#160;</td><td class="fielddoc"><p>INTGTM0DOS27. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac7600d944bbf9b37b191d05532e0bf16"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C3IBI&#160;</td><td class="fielddoc"><p>INTRI3C3IBI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ac0908f5ae39627227179856519d7cb51"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C3RX0&#160;</td><td class="fielddoc"><p>INTRI3C3RX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ae71ba485063e93082562924459564ea9"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C3TX0&#160;</td><td class="fielddoc"><p>INTRI3C3TX0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5afccc75ced24cefc7a6db562ea705086c"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C3HRX&#160;</td><td class="fielddoc"><p>INTRI3C3HRX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5ab25ad43b5c7a54d77a0aceed68a766e6"></a>DMAC_TRIGGER_EVENT_RI3C_INTRI3C3HTX&#160;</td><td class="fielddoc"><p>INTRI3C3HTX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad9d5d18a310539870ea17f70329c47c5a1d1fb14158f357de9ac6756633940a2d"></a>DMAC_TRIGGER_EVENT_SOFTWARE&#160;</td><td class="fielddoc"><p>SOFTWARE TRIGGER. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

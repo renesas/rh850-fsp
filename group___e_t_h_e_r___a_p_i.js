@@ -1,0 +1,138 @@
+var group___e_t_h_e_r___a_p_i =
+[
+    [ "st_ether_nic_info", "group___e_t_h_e_r___a_p_i.html#structst__ether__nic__info", [
+      [ "p_mac_address", "group___e_t_h_e_r___a_p_i.html#a4603cbbb82a74ec3d2e1d803b4a5fde7", null ]
+    ] ],
+    [ "st_ether_callback_args", "group___e_t_h_e_r___a_p_i.html#structst__ether__callback__args", [
+      [ "channel", "group___e_t_h_e_r___a_p_i.html#abbe7501c471879777e2b3ab3c91b735b", null ],
+      [ "event", "group___e_t_h_e_r___a_p_i.html#a2a02fc4ecbce4c8a369768412b90f522", null ],
+      [ "status_ecsr", "group___e_t_h_e_r___a_p_i.html#a8bcb12c91a9fd015ff54884002ea6423", null ],
+      [ "status_eesr", "group___e_t_h_e_r___a_p_i.html#a4393c53769bb6c11f9d9a2b4efbdb12a", null ],
+      [ "p_nic_info", "group___e_t_h_e_r___a_p_i.html#a43f4befb86f888697a783e895ac2f0cb", null ],
+      [ "p_context", "group___e_t_h_e_r___a_p_i.html#a408296acc003bce1b21f85e658bbf0f7", null ]
+    ] ],
+    [ "st_ether_cfg", "group___e_t_h_e_r___a_p_i.html#structst__ether__cfg", [
+      [ "channel", "group___e_t_h_e_r___a_p_i.html#aa8c962276317b0711e9637decf06ea90", null ],
+      [ "zerocopy", "group___e_t_h_e_r___a_p_i.html#ae08933ca83dfb681a4310c8b69708e9f", null ],
+      [ "multicast", "group___e_t_h_e_r___a_p_i.html#a2b19f7199d3f187545db621149b4f0ba", null ],
+      [ "promiscuous", "group___e_t_h_e_r___a_p_i.html#ab133ccd08565c204edb0db02a35d899f", null ],
+      [ "flow_control", "group___e_t_h_e_r___a_p_i.html#aa5a5d5f607bb401c27efce042b94fd51", null ],
+      [ "padding", "group___e_t_h_e_r___a_p_i.html#a6583a97842b913fee8388299a8a830b7", null ],
+      [ "padding_offset", "group___e_t_h_e_r___a_p_i.html#ae7c46983b8aac6ec711c2c2d2589228c", null ],
+      [ "broadcast_filter", "group___e_t_h_e_r___a_p_i.html#ae5661fa080bec6146ab7ce0a034fc385", null ],
+      [ "p_mac_address", "group___e_t_h_e_r___a_p_i.html#a85cffe126f5df542ca133247800b57f8", null ],
+      [ "num_tx_descriptors", "group___e_t_h_e_r___a_p_i.html#ac0caae369dae054f87124b2f72354f24", null ],
+      [ "num_rx_descriptors", "group___e_t_h_e_r___a_p_i.html#a8ada839fcd4213238f1337ff8e881df6", null ],
+      [ "pp_ether_buffers", "group___e_t_h_e_r___a_p_i.html#a5434e8a6ab7c13555975f4f1c4f954c3", null ],
+      [ "ether_buffer_size", "group___e_t_h_e_r___a_p_i.html#a337e3dee7af2b01db9fc79be20f9d849", null ],
+      [ "irq", "group___e_t_h_e_r___a_p_i.html#a476d20c8d63cb426a2696e088a35eb8a", null ],
+      [ "interrupt_priority", "group___e_t_h_e_r___a_p_i.html#acd5ad945135a6244be3e595c06087077", null ],
+      [ "p_callback", "group___e_t_h_e_r___a_p_i.html#a9cdfc8cc65aa3c5241867dc97a180c97", null ],
+      [ "p_ether_phy_instance", "group___e_t_h_e_r___a_p_i.html#a8afa575b1d43846b027d59f4106c833a", null ],
+      [ "p_context", "group___e_t_h_e_r___a_p_i.html#ae37ad4920c1baa617c8124be90a9e8d8", null ],
+      [ "p_extend", "group___e_t_h_e_r___a_p_i.html#a2e0bfa62d7b35cf6f836604196e95182", null ]
+    ] ],
+    [ "st_ether_api", "group___e_t_h_e_r___a_p_i.html#structst__ether__api", [
+      [ "open", "group___e_t_h_e_r___a_p_i.html#a830ecebd42e23341ac7656a53e429eea", null ],
+      [ "close", "group___e_t_h_e_r___a_p_i.html#accd8289f7e2ffa97c555095fece74b8b", null ],
+      [ "read", "group___e_t_h_e_r___a_p_i.html#a308e6d3374c74b47235f197712c8e506", null ],
+      [ "bufferRelease", "group___e_t_h_e_r___a_p_i.html#a433090fd0507217f9517f2a281c8d0d6", null ],
+      [ "rxBufferUpdate", "group___e_t_h_e_r___a_p_i.html#a8237437d596a879d1e9652abcb1ecbd9", null ],
+      [ "write", "group___e_t_h_e_r___a_p_i.html#a7ff00c34025eed80a256ec549cd2df1f", null ],
+      [ "linkProcess", "group___e_t_h_e_r___a_p_i.html#ace715c40cd256c9b917d54e973ed1a3f", null ],
+      [ "wakeOnLANEnable", "group___e_t_h_e_r___a_p_i.html#ad6d8a2ddbc09bd90e7e76f5cc6ad1fd4", null ],
+      [ "txStatusGet", "group___e_t_h_e_r___a_p_i.html#a98749a5b7ee43d3a8c2215ba9277867a", null ],
+      [ "callbackSet", "group___e_t_h_e_r___a_p_i.html#ab72636f0159d97c1b117eaa521f26110", null ]
+    ] ],
+    [ "st_ether_instance", "group___e_t_h_e_r___a_p_i.html#structst__ether__instance", [
+      [ "p_ctrl", "group___e_t_h_e_r___a_p_i.html#a2315c4847c8a5d06a230a061d21dd827", null ],
+      [ "p_cfg", "group___e_t_h_e_r___a_p_i.html#a8901616844cc5f2ff3ff55ffbaf16e19", null ],
+      [ "p_api", "group___e_t_h_e_r___a_p_i.html#a32d5571cc388c58584f83fd0f8342630", null ]
+    ] ],
+    [ "ether_wake_on_lan_t", "group___e_t_h_e_r___a_p_i.html#ga80a882241e1ccced74bff6c320b552ae", null ],
+    [ "ether_flow_control_t", "group___e_t_h_e_r___a_p_i.html#ga370ccb27aa9df6a9b3e93ee76b4725a0", null ],
+    [ "ether_multicast_t", "group___e_t_h_e_r___a_p_i.html#gae667a9527d0717debc09ed09ac9be0af", null ],
+    [ "ether_promiscuous_t", "group___e_t_h_e_r___a_p_i.html#gaaa242ae265360ed351a5220c5aa7a9e5", null ],
+    [ "ether_zerocopy_t", "group___e_t_h_e_r___a_p_i.html#ga71247b3fd0ec56d638fe1a449a83bcc6", null ],
+    [ "ether_event_t", "group___e_t_h_e_r___a_p_i.html#ga62352d2efa21b4b63085d919da9f6cfb", null ],
+    [ "ether_nic_info_t", "group___e_t_h_e_r___a_p_i.html#ga17ed458071a0b8837fe90031320ca6d4", null ],
+    [ "ether_callback_args_t", "group___e_t_h_e_r___a_p_i.html#ga57744c126f22b296847141b99f1ec283", null ],
+    [ "ether_ctrl_t", "group___e_t_h_e_r___a_p_i.html#gad9e606976602503ffeb95f3e2c717e6f", null ],
+    [ "ether_cfg_t", "group___e_t_h_e_r___a_p_i.html#ga55726d4579964ea35e3e1b8fff1f8708", null ],
+    [ "ether_api_t", "group___e_t_h_e_r___a_p_i.html#gae6783d04313f2a3d6a14a9118ce04af0", null ],
+    [ "ether_instance_t", "group___e_t_h_e_r___a_p_i.html#ga0586e66732686c1603ff6c2ef3e5b743", null ],
+    [ "e_ether_wake_on_lan", "group___e_t_h_e_r___a_p_i.html#ga5fb31a5ba9dd01796b2304daf7d7ede1", [
+      [ "ETHER_WAKE_ON_LAN_DISABLE", "group___e_t_h_e_r___a_p_i.html#gga5fb31a5ba9dd01796b2304daf7d7ede1abd10fd1d451781553f66ff90195509d6", null ],
+      [ "ETHER_WAKE_ON_LAN_ENABLE", "group___e_t_h_e_r___a_p_i.html#gga5fb31a5ba9dd01796b2304daf7d7ede1ad47e9527c645139d93c916e83d14e129", null ]
+    ] ],
+    [ "e_ether_flow_control", "group___e_t_h_e_r___a_p_i.html#gaab4ba3ae49ef6dc13aa9a8fc59e28ed0", [
+      [ "ETHER_FLOW_CONTROL_DISABLE", "group___e_t_h_e_r___a_p_i.html#ggaab4ba3ae49ef6dc13aa9a8fc59e28ed0a04286bec07833e734be9efc76b3d64c3", null ],
+      [ "ETHER_FLOW_CONTROL_ENABLE", "group___e_t_h_e_r___a_p_i.html#ggaab4ba3ae49ef6dc13aa9a8fc59e28ed0a767652e19b674e659fd8a62d39963e1a", null ]
+    ] ],
+    [ "e_ether_multicast", "group___e_t_h_e_r___a_p_i.html#ga78af8e3e9ee441026070bd9b3ca1af72", [
+      [ "ETHER_MULTICAST_DISABLE", "group___e_t_h_e_r___a_p_i.html#gga78af8e3e9ee441026070bd9b3ca1af72a8a5b70a7524e8553859ad2fc9a56d326", null ],
+      [ "ETHER_MULTICAST_ENABLE", "group___e_t_h_e_r___a_p_i.html#gga78af8e3e9ee441026070bd9b3ca1af72abeb2aad110a5ee2c2160d1fdd9945806", null ]
+    ] ],
+    [ "e_ether_promiscuous", "group___e_t_h_e_r___a_p_i.html#gafda025467a1c08e78257f174a040764b", [
+      [ "ETHER_PROMISCUOUS_DISABLE", "group___e_t_h_e_r___a_p_i.html#ggafda025467a1c08e78257f174a040764ba73f6ca3b837c0f02a107e13ec0a6359a", null ],
+      [ "ETHER_PROMISCUOUS_ENABLE", "group___e_t_h_e_r___a_p_i.html#ggafda025467a1c08e78257f174a040764ba1df0681658e0560fe4d719ff8e2123e6", null ]
+    ] ],
+    [ "e_ether_zerocopy", "group___e_t_h_e_r___a_p_i.html#ga9bb3742c7779580cb911ce909c2c96f0", [
+      [ "ETHER_ZEROCOPY_DISABLE", "group___e_t_h_e_r___a_p_i.html#gga9bb3742c7779580cb911ce909c2c96f0ae3254b33ef0db1c641546d4c70909cf1", null ],
+      [ "ETHER_ZEROCOPY_ENABLE", "group___e_t_h_e_r___a_p_i.html#gga9bb3742c7779580cb911ce909c2c96f0ae6b9b9b112795b5334d6198f088692ac", null ]
+    ] ],
+    [ "e_ether_event", "group___e_t_h_e_r___a_p_i.html#ga33e430d2fb03fd3fb2e6cfd31cd8186c", [
+      [ "ETHER_EVENT_WAKEON_LAN", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca11318f9e3ab9d48c75dacd4b1ec0b9de", null ],
+      [ "ETHER_EVENT_LINK_ON", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186cae80e4569638a5a44618fa437270b0e7d", null ],
+      [ "ETHER_EVENT_LINK_OFF", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca910e3b1bc2c7ad6d12ed9851f995dd20", null ],
+      [ "ETHER_EVENT_RX_COMPLETE", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca118f12d6a25a71bb430e76c2b1842d4a", null ],
+      [ "ETHER_EVENT_RX_MESSAGE_LOST", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186cac704f1554ad4ee63876e46bde19504a3", null ],
+      [ "ETHER_EVENT_TX_COMPLETE", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca4d43dd3828844f2e4218dc1357af86a1", null ],
+      [ "ETHER_EVENT_TX_BUFFER_EMPTY", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca052805436818f77bba1db2b599973b55", null ],
+      [ "ETHER_EVENT_TX_ABORTED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca3285ee91ebe4d886519059dcfd509a94", null ],
+      [ "ETHER_EVENT_ERR_GLOBAL", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca5407dfdc90714dc920d15e2255e7f352", null ],
+      [ "ETHER_EVENT_GET_NIC_INFO", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca4739ade7d0fbba45c17018dd3b4969d1", null ],
+      [ "ETHER_LINK_VERIFICATION_SUCCEED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca81420bce454cd105a702fc7a0c38c82e", null ],
+      [ "ETHER_LINK_VERIFICATION_FAIL", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca97e86dfb715912076d5661a83d6ed58f", null ],
+      [ "ETHER_EVENT_RX_INTERRUPT", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca0c75c063af4e3e94538437eeb5847d9d", null ],
+      [ "ETHER_EVENT_TX_INTERRUPT", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca403809a728092e49c42d911e2d911e89", null ],
+      [ "ETHER_CLOSE_SUCCEED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca3a5f20edd625fe5dfc2a89708b50176f", null ],
+      [ "ETHER_EVENT_ERROR_LACK_OF_RESOURCES", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca03a613646a0d5ef50256397d9eea619c", null ],
+      [ "ETHER_EVENT_CONFIG_PHY_SUCCESSFUL", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca722cd3ef4aad93f9f5a383ba4369ccad", null ],
+      [ "ETHER_EVENT_TIME_COMPARE_MATCH", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca719f034fc94edf2c6d4fc29925879966", null ],
+      [ "ETHER_EVENT_SGMII_INIT_COMPLETED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186caa01da912518ed8c7c87a6970a30636fd", null ],
+      [ "ETHER_EVENT_TX_TIMESTAMP", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca19fe3447cd7eb494f6b237953e851486", null ],
+      [ "ETHER_EVENT_RX_TIMESTAMP", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186caeb5888cb7aa7b424ca53badc320f63d8", null ],
+      [ "ETHER_EVENT_WAKEON_LAN", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca11318f9e3ab9d48c75dacd4b1ec0b9de", null ],
+      [ "ETHER_EVENT_LINK_ON", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186cae80e4569638a5a44618fa437270b0e7d", null ],
+      [ "ETHER_EVENT_LINK_OFF", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca910e3b1bc2c7ad6d12ed9851f995dd20", null ],
+      [ "ETHER_EVENT_RX_COMPLETE", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca118f12d6a25a71bb430e76c2b1842d4a", null ],
+      [ "ETHER_EVENT_RX_MESSAGE_LOST", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186cac704f1554ad4ee63876e46bde19504a3", null ],
+      [ "ETHER_EVENT_TX_COMPLETE", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca4d43dd3828844f2e4218dc1357af86a1", null ],
+      [ "ETHER_EVENT_TX_BUFFER_EMPTY", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca052805436818f77bba1db2b599973b55", null ],
+      [ "ETHER_EVENT_TX_ABORTED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca3285ee91ebe4d886519059dcfd509a94", null ],
+      [ "ETHER_EVENT_ERR_GLOBAL", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca5407dfdc90714dc920d15e2255e7f352", null ],
+      [ "ETHER_EVENT_GET_NIC_INFO", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca4739ade7d0fbba45c17018dd3b4969d1", null ],
+      [ "ETHER_LINK_VERIFICATION_SUCCEED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca81420bce454cd105a702fc7a0c38c82e", null ],
+      [ "ETHER_LINK_VERIFICATION_FAIL", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca97e86dfb715912076d5661a83d6ed58f", null ],
+      [ "ETHER_EVENT_RX_INTERRUPT", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca0c75c063af4e3e94538437eeb5847d9d", null ],
+      [ "ETHER_EVENT_TX_INTERRUPT", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca403809a728092e49c42d911e2d911e89", null ],
+      [ "ETHER_CLOSE_SUCCEED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca3a5f20edd625fe5dfc2a89708b50176f", null ],
+      [ "ETHER_EVENT_ERROR_LACK_OF_RESOURCES", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca03a613646a0d5ef50256397d9eea619c", null ],
+      [ "ETHER_EVENT_CONFIG_PHY_SUCCESSFUL", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca722cd3ef4aad93f9f5a383ba4369ccad", null ],
+      [ "ETHER_EVENT_TIME_COMPARE_MATCH", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca719f034fc94edf2c6d4fc29925879966", null ],
+      [ "ETHER_EVENT_SGMII_INIT_COMPLETED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186caa01da912518ed8c7c87a6970a30636fd", null ],
+      [ "ETHER_EVENT_TX_TIMESTAMP", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca19fe3447cd7eb494f6b237953e851486", null ],
+      [ "ETHER_EVENT_RX_TIMESTAMP", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186caeb5888cb7aa7b424ca53badc320f63d8", null ],
+      [ "ETHER_EVENT_WAKEON_LAN", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca11318f9e3ab9d48c75dacd4b1ec0b9de", null ],
+      [ "ETHER_EVENT_LINK_ON", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186cae80e4569638a5a44618fa437270b0e7d", null ],
+      [ "ETHER_EVENT_LINK_OFF", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca910e3b1bc2c7ad6d12ed9851f995dd20", null ],
+      [ "ETHER_EVENT_RX_COMPLETE", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca118f12d6a25a71bb430e76c2b1842d4a", null ],
+      [ "ETHER_EVENT_RX_MESSAGE_LOST", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186cac704f1554ad4ee63876e46bde19504a3", null ],
+      [ "ETHER_EVENT_TX_COMPLETE", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca4d43dd3828844f2e4218dc1357af86a1", null ],
+      [ "ETHER_EVENT_TX_BUFFER_EMPTY", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca052805436818f77bba1db2b599973b55", null ],
+      [ "ETHER_EVENT_TX_ABORTED", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca3285ee91ebe4d886519059dcfd509a94", null ],
+      [ "ETHER_EVENT_ERR_GLOBAL", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca5407dfdc90714dc920d15e2255e7f352", null ],
+      [ "ETHER_EVENT_GET_NIC_INFO", "group___e_t_h_e_r___a_p_i.html#gga33e430d2fb03fd3fb2e6cfd31cd8186ca4739ade7d0fbba45c17018dd3b4969d1", null ]
+    ] ]
+];

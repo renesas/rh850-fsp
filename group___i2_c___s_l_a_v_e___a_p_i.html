@@ -1,0 +1,872 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: I2C Slave Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___i2_c___s_l_a_v_e___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">I2C Slave Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___i_n_t_e_r_f_a_c_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for I2C slave communication. </p>
+<h1><a class="anchor" id="I2C_SLAVE_API_SUMMARY"></a>
+Summary</h1>
+<p>The I2C slave interface provides a common API for I2C HAL drivers. The I2C slave interface supports:</p><ul>
+<li>Interrupt driven transmit/receive processing</li>
+<li>Callback function support which returns a event codes </li>
+</ul>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__i2c__slave__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__callback__args">st_i2c_slave_callback_args</a></td></tr>
+<tr class="separator:structst__i2c__slave__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__i2c__slave__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__cfg">st_i2c_slave_cfg</a></td></tr>
+<tr class="separator:structst__i2c__slave__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__i2c__slave__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__api">st_i2c_slave_api</a></td></tr>
+<tr class="separator:structst__i2c__slave__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__i2c__slave__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__instance">st_i2c_slave_instance</a></td></tr>
+<tr class="separator:structst__i2c__slave__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gabddb05a41e8ae9900298babff88979fb"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga57681bb36b554b2a0e2048cda0272177">e_i2c_slave_rate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gabddb05a41e8ae9900298babff88979fb">i2c_slave_rate_t</a></td></tr>
+<tr class="separator:gabddb05a41e8ae9900298babff88979fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga444801f191e5773c23a0cf11ca0cc8c6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gac99802185a2c1b49af81bc413a34bfc5">e_i2c_slave_addr_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga444801f191e5773c23a0cf11ca0cc8c6">i2c_slave_addr_mode_t</a></td></tr>
+<tr class="separator:ga444801f191e5773c23a0cf11ca0cc8c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaab5bc8c3bdc33b34c3d7cf800f2d1d14"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga5bf0d089cf1f1e828bcd60e326972dc1">e_i2c_slave_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaab5bc8c3bdc33b34c3d7cf800f2d1d14">i2c_slave_event_t</a></td></tr>
+<tr class="separator:gaab5bc8c3bdc33b34c3d7cf800f2d1d14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1542b34038ab84a4ae2ef5a4cca8e8e3"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__callback__args">st_i2c_slave_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a></td></tr>
+<tr class="separator:ga1542b34038ab84a4ae2ef5a4cca8e8e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab5ee454e539a78acf91b6abd49429843"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__cfg">st_i2c_slave_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gab5ee454e539a78acf91b6abd49429843">i2c_slave_cfg_t</a></td></tr>
+<tr class="separator:gab5ee454e539a78acf91b6abd49429843"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf676f2e6f026d5f3c96fcb18fdc71972"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a></td></tr>
+<tr class="separator:gaf676f2e6f026d5f3c96fcb18fdc71972"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2e4b486b30f21ca7f72b6152382cf32c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__api">st_i2c_slave_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga2e4b486b30f21ca7f72b6152382cf32c">i2c_slave_api_t</a></td></tr>
+<tr class="separator:ga2e4b486b30f21ca7f72b6152382cf32c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab9026324dae05e276fc5f652b96405b2"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__instance">st_i2c_slave_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gab9026324dae05e276fc5f652b96405b2">i2c_slave_instance_t</a></td></tr>
+<tr class="separator:gab9026324dae05e276fc5f652b96405b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga57681bb36b554b2a0e2048cda0272177"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga57681bb36b554b2a0e2048cda0272177">e_i2c_slave_rate</a> </td></tr>
+<tr class="separator:ga57681bb36b554b2a0e2048cda0272177"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac99802185a2c1b49af81bc413a34bfc5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gac99802185a2c1b49af81bc413a34bfc5">e_i2c_slave_addr_mode</a> </td></tr>
+<tr class="separator:gac99802185a2c1b49af81bc413a34bfc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5bf0d089cf1f1e828bcd60e326972dc1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga5bf0d089cf1f1e828bcd60e326972dc1">e_i2c_slave_event</a> </td></tr>
+<tr class="separator:ga5bf0d089cf1f1e828bcd60e326972dc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__i2c__slave__callback__args" id="structst__i2c__slave__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__i2c__slave__callback__args">&#9670;&nbsp;</a></span>st_i2c_slave_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_i2c_slave_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>I2C callback parameter definition </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ac76e924fbeb579f7c47f50066abe246c"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Pointer to user-provided context. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7cc1f71c42b8533f32faaacd3ef31312"></a>uint32_t</td>
+<td class="fieldname">
+bytes</td>
+<td class="fielddoc">
+Number of received/transmitted bytes in buffer. </td></tr>
+<tr><td class="fieldtype">
+<a id="acdbc0fce3ec2554156b487f58dd5a56f"></a><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaab5bc8c3bdc33b34c3d7cf800f2d1d14">i2c_slave_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+Event code. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__i2c__slave__cfg" id="structst__i2c__slave__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__i2c__slave__cfg">&#9670;&nbsp;</a></span>st_i2c_slave_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_i2c_slave_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>I2C configuration block </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:aa47b39edafcbf9c45abf6cf1eb97ead0"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#aa47b39edafcbf9c45abf6cf1eb97ead0">channel</a></td></tr>
+<tr class="memdesc:aa47b39edafcbf9c45abf6cf1eb97ead0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifier recognizable by implementation.  <a href="#aa47b39edafcbf9c45abf6cf1eb97ead0">More...</a><br /></td></tr>
+<tr class="separator:aa47b39edafcbf9c45abf6cf1eb97ead0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d707a07dfea20965ebbfd4d29d16ebf"><td class="memItemLeft" align="right" valign="top"><a id="a5d707a07dfea20965ebbfd4d29d16ebf"></a>
+<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gabddb05a41e8ae9900298babff88979fb">i2c_slave_rate_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a5d707a07dfea20965ebbfd4d29d16ebf">rate</a></td></tr>
+<tr class="memdesc:a5d707a07dfea20965ebbfd4d29d16ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device's maximum clock rate from enum i2c_rate_t. <br /></td></tr>
+<tr class="separator:a5d707a07dfea20965ebbfd4d29d16ebf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c9d577d0e26bb24c603dbdcba2bde60"><td class="memItemLeft" align="right" valign="top"><a id="a4c9d577d0e26bb24c603dbdcba2bde60"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a4c9d577d0e26bb24c603dbdcba2bde60">slave</a></td></tr>
+<tr class="memdesc:a4c9d577d0e26bb24c603dbdcba2bde60"><td class="mdescLeft">&#160;</td><td class="mdescRight">The address of the slave device. <br /></td></tr>
+<tr class="separator:a4c9d577d0e26bb24c603dbdcba2bde60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1448d40f8389adca7e8bf341649200a"><td class="memItemLeft" align="right" valign="top"><a id="ac1448d40f8389adca7e8bf341649200a"></a>
+<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga444801f191e5773c23a0cf11ca0cc8c6">i2c_slave_addr_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ac1448d40f8389adca7e8bf341649200a">addr_mode</a></td></tr>
+<tr class="memdesc:ac1448d40f8389adca7e8bf341649200a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates how slave fields should be interpreted. <br /></td></tr>
+<tr class="separator:ac1448d40f8389adca7e8bf341649200a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d1c2039f4c33161f5f84c2279328e3e"><td class="memItemLeft" align="right" valign="top"><a id="a2d1c2039f4c33161f5f84c2279328e3e"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a2d1c2039f4c33161f5f84c2279328e3e">general_call_enable</a></td></tr>
+<tr class="memdesc:a2d1c2039f4c33161f5f84c2279328e3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allow a General call from master. <br /></td></tr>
+<tr class="separator:a2d1c2039f4c33161f5f84c2279328e3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a57e4feaead8521142c286a94f21eff"><td class="memItemLeft" align="right" valign="top"><a id="a4a57e4feaead8521142c286a94f21eff"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a4a57e4feaead8521142c286a94f21eff">rxi_irq</a></td></tr>
+<tr class="memdesc:a4a57e4feaead8521142c286a94f21eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receive IRQ number. <br /></td></tr>
+<tr class="separator:a4a57e4feaead8521142c286a94f21eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a920830ad2986cbe32a32fbe912cb070a"><td class="memItemLeft" align="right" valign="top"><a id="a920830ad2986cbe32a32fbe912cb070a"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a920830ad2986cbe32a32fbe912cb070a">txi_irq</a></td></tr>
+<tr class="memdesc:a920830ad2986cbe32a32fbe912cb070a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit IRQ number. <br /></td></tr>
+<tr class="separator:a920830ad2986cbe32a32fbe912cb070a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37db06bf7ec7e93e605aacfc63f93ba5"><td class="memItemLeft" align="right" valign="top"><a id="a37db06bf7ec7e93e605aacfc63f93ba5"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a37db06bf7ec7e93e605aacfc63f93ba5">tei_irq</a></td></tr>
+<tr class="memdesc:a37db06bf7ec7e93e605aacfc63f93ba5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit end IRQ number. <br /></td></tr>
+<tr class="separator:a37db06bf7ec7e93e605aacfc63f93ba5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16e2a3ee21c617154ae96793a8872f23"><td class="memItemLeft" align="right" valign="top"><a id="a16e2a3ee21c617154ae96793a8872f23"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a16e2a3ee21c617154ae96793a8872f23">eri_irq</a></td></tr>
+<tr class="memdesc:a16e2a3ee21c617154ae96793a8872f23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error IRQ number. <br /></td></tr>
+<tr class="separator:a16e2a3ee21c617154ae96793a8872f23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bced8b721ac0a330d894d7f63481777"><td class="memItemLeft" align="right" valign="top"><a id="a4bced8b721ac0a330d894d7f63481777"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a4bced8b721ac0a330d894d7f63481777">ipl</a></td></tr>
+<tr class="memdesc:a4bced8b721ac0a330d894d7f63481777"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrupt priority level for receive, transmit, and transmit end interrupts. <br /></td></tr>
+<tr class="separator:a4bced8b721ac0a330d894d7f63481777"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8e03484459859cef05b3a99cb782638"><td class="memItemLeft" align="right" valign="top"><a id="ae8e03484459859cef05b3a99cb782638"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ae8e03484459859cef05b3a99cb782638">eri_ipl</a></td></tr>
+<tr class="memdesc:ae8e03484459859cef05b3a99cb782638"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrupt priority level for error interrupt. <br /></td></tr>
+<tr class="separator:ae8e03484459859cef05b3a99cb782638"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d2ae93a83be2e39034186a1c60b4e32"><td class="memItemLeft" align="right" valign="top"><a id="a9d2ae93a83be2e39034186a1c60b4e32"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a9d2ae93a83be2e39034186a1c60b4e32">clock_stretching_enable</a></td></tr>
+<tr class="memdesc:a9d2ae93a83be2e39034186a1c60b4e32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Low Hold SCL during reception for the period between the 9th and the 1st clock cycle. <br /></td></tr>
+<tr class="separator:a9d2ae93a83be2e39034186a1c60b4e32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a931526aa79a452008ad88c75b84e7d6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a931526aa79a452008ad88c75b84e7d6a">p_transfer_tx</a></td></tr>
+<tr class="memdesc:a931526aa79a452008ad88c75b84e7d6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer instance for I2C transmit. Set to NULL if unused.  <a href="#a931526aa79a452008ad88c75b84e7d6a">More...</a><br /></td></tr>
+<tr class="separator:a931526aa79a452008ad88c75b84e7d6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b0a0744b8dfc6d53f667208d6c7091a"><td class="memItemLeft" align="right" valign="top"><a id="a0b0a0744b8dfc6d53f667208d6c7091a"></a>
+<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a0b0a0744b8dfc6d53f667208d6c7091a">p_transfer_rx</a></td></tr>
+<tr class="memdesc:a0b0a0744b8dfc6d53f667208d6c7091a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer instance for I2C receive. Set to NULL if unused. <br /></td></tr>
+<tr class="separator:a0b0a0744b8dfc6d53f667208d6c7091a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74a7886d2c7ca35284cc55144718ad34"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a74a7886d2c7ca35284cc55144718ad34">p_callback</a> )(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a74a7886d2c7ca35284cc55144718ad34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback function.  <a href="#a74a7886d2c7ca35284cc55144718ad34">More...</a><br /></td></tr>
+<tr class="separator:a74a7886d2c7ca35284cc55144718ad34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a494ffafd92986f5f9bc64ff8d0964417"><td class="memItemLeft" align="right" valign="top"><a id="a494ffafd92986f5f9bc64ff8d0964417"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a494ffafd92986f5f9bc64ff8d0964417">p_context</a></td></tr>
+<tr class="memdesc:a494ffafd92986f5f9bc64ff8d0964417"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the user-provided context. <br /></td></tr>
+<tr class="separator:a494ffafd92986f5f9bc64ff8d0964417"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1afe6dc15be7bd253d941cce5652702b"><td class="memItemLeft" align="right" valign="top">void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a1afe6dc15be7bd253d941cce5652702b">p_extend</a></td></tr>
+<tr class="memdesc:a1afe6dc15be7bd253d941cce5652702b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any configuration data needed by the hardware.  <a href="#a1afe6dc15be7bd253d941cce5652702b">More...</a><br /></td></tr>
+<tr class="separator:a1afe6dc15be7bd253d941cce5652702b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="aa47b39edafcbf9c45abf6cf1eb97ead0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa47b39edafcbf9c45abf6cf1eb97ead0">&#9670;&nbsp;</a></span>channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t st_i2c_slave_cfg::channel</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Identifier recognizable by implementation. </p>
+<p>Generic configuration </p>
+
+</div>
+</div>
+<a id="a931526aa79a452008ad88c75b84e7d6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a931526aa79a452008ad88c75b84e7d6a">&#9670;&nbsp;</a></span>p_transfer_tx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const* st_i2c_slave_cfg::p_transfer_tx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transfer instance for I2C transmit. Set to NULL if unused. </p>
+<p>Transfer API support </p>
+
+</div>
+</div>
+<a id="a74a7886d2c7ca35284cc55144718ad34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74a7886d2c7ca35284cc55144718ad34">&#9670;&nbsp;</a></span>p_callback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(*  st_i2c_slave_cfg::p_callback) (<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a> *p_args)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pointer to callback function. </p>
+<p>Parameters to control software behavior </p>
+
+</div>
+</div>
+<a id="a1afe6dc15be7bd253d941cce5652702b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1afe6dc15be7bd253d941cce5652702b">&#9670;&nbsp;</a></span>p_extend</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void const* st_i2c_slave_cfg::p_extend</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Any configuration data needed by the hardware. </p>
+<p>Implementation-specific configuration </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__i2c__slave__api" id="structst__i2c__slave__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__i2c__slave__api">&#9670;&nbsp;</a></span>st_i2c_slave_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_i2c_slave_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Interface definition for I2C access as slave </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a175bfa7cf4d2521f779bb4ce1c179405"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a175bfa7cf4d2521f779bb4ce1c179405">open</a> )(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gab5ee454e539a78acf91b6abd49429843">i2c_slave_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a175bfa7cf4d2521f779bb4ce1c179405"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7bd20e8f21ccdf33b321036197d875f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a7bd20e8f21ccdf33b321036197d875f9">read</a> )(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td></tr>
+<tr class="separator:a7bd20e8f21ccdf33b321036197d875f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a062ba27243c770f723208eeddb91f9ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a062ba27243c770f723208eeddb91f9ee">write</a> )(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, uint8_t *const p_src, uint32_t const bytes)</td></tr>
+<tr class="separator:a062ba27243c770f723208eeddb91f9ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1a810a0b0bd4b4bf1858a51fd37794c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ae1a810a0b0bd4b4bf1858a51fd37794c">callbackSet</a> )(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a> *), void *const p_context, <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ae1a810a0b0bd4b4bf1858a51fd37794c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace4217da1568cf4a31d3683fdf3d5026"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ace4217da1568cf4a31d3683fdf3d5026">close</a> )(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ace4217da1568cf4a31d3683fdf3d5026"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a175bfa7cf4d2521f779bb4ce1c179405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a175bfa7cf4d2521f779bb4ce1c179405">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_i2c_slave_api::open) (<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gab5ee454e539a78acf91b6abd49429843">i2c_slave_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Opens the I2C Slave driver and initializes the hardware.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. Must be declared by user. Elements are set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7bd20e8f21ccdf33b321036197d875f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bd20e8f21ccdf33b321036197d875f9">&#9670;&nbsp;</a></span>read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_i2c_slave_api::read) (<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Performs a read operation on an I2C Slave device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block set in <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a175bfa7cf4d2521f779bb4ce1c179405">i2c_slave_api_t::open</a> call. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_dest</td><td>Pointer to the location to store read data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Number of bytes to read. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a062ba27243c770f723208eeddb91f9ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a062ba27243c770f723208eeddb91f9ee">&#9670;&nbsp;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_i2c_slave_api::write) (<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, uint8_t *const p_src, uint32_t const bytes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Performs a write operation on an I2C Slave device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block set in <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a175bfa7cf4d2521f779bb4ce1c179405">i2c_slave_api_t::open</a> call. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_src</td><td>Pointer to the location to get write data from. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Number of bytes to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae1a810a0b0bd4b4bf1858a51fd37794c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1a810a0b0bd4b4bf1858a51fd37794c">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_i2c_slave_api::callbackSet) (<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a> *), void *const p_context, <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a> *const p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the IIC Slave control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_working_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ace4217da1568cf4a31d3683fdf3d5026"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace4217da1568cf4a31d3683fdf3d5026">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_i2c_slave_api::close) (<a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the driver and releases the I2C Slave device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block set in <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#a175bfa7cf4d2521f779bb4ce1c179405">i2c_slave_api_t::open</a> call. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__i2c__slave__instance" id="structst__i2c__slave__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__i2c__slave__instance">&#9670;&nbsp;</a></span>st_i2c_slave_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_i2c_slave_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a116959a6fa2a38a8ec53d79f0ce39584"></a><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a943687e037eaf8fabeff289ff4e7d333"></a><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gab5ee454e539a78acf91b6abd49429843">i2c_slave_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="af0da43bc51a4cd2532551c3b8bf61c52"></a><a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga2e4b486b30f21ca7f72b6152382cf32c">i2c_slave_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gabddb05a41e8ae9900298babff88979fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabddb05a41e8ae9900298babff88979fb">&#9670;&nbsp;</a></span>i2c_slave_rate_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga57681bb36b554b2a0e2048cda0272177">e_i2c_slave_rate</a>  <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gabddb05a41e8ae9900298babff88979fb">i2c_slave_rate_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Communication speed options </p>
+
+</div>
+</div>
+<a id="ga444801f191e5773c23a0cf11ca0cc8c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga444801f191e5773c23a0cf11ca0cc8c6">&#9670;&nbsp;</a></span>i2c_slave_addr_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gac99802185a2c1b49af81bc413a34bfc5">e_i2c_slave_addr_mode</a>  <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga444801f191e5773c23a0cf11ca0cc8c6">i2c_slave_addr_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Addressing mode options </p>
+
+</div>
+</div>
+<a id="gaab5bc8c3bdc33b34c3d7cf800f2d1d14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaab5bc8c3bdc33b34c3d7cf800f2d1d14">&#9670;&nbsp;</a></span>i2c_slave_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga5bf0d089cf1f1e828bcd60e326972dc1">e_i2c_slave_event</a>  <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaab5bc8c3bdc33b34c3d7cf800f2d1d14">i2c_slave_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback events </p>
+
+</div>
+</div>
+<a id="ga1542b34038ab84a4ae2ef5a4cca8e8e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1542b34038ab84a4ae2ef5a4cca8e8e3">&#9670;&nbsp;</a></span>i2c_slave_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__callback__args">st_i2c_slave_callback_args</a>  <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga1542b34038ab84a4ae2ef5a4cca8e8e3">i2c_slave_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>I2C callback parameter definition </p>
+
+</div>
+</div>
+<a id="gab5ee454e539a78acf91b6abd49429843"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab5ee454e539a78acf91b6abd49429843">&#9670;&nbsp;</a></span>i2c_slave_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__cfg">st_i2c_slave_cfg</a>  <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gab5ee454e539a78acf91b6abd49429843">i2c_slave_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>I2C configuration block </p>
+
+</div>
+</div>
+<a id="gaf676f2e6f026d5f3c96fcb18fdc71972"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf676f2e6f026d5f3c96fcb18fdc71972">&#9670;&nbsp;</a></span>i2c_slave_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972">i2c_slave_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>I2C control block. Allocate an instance specific control block to pass into the I2C API calls. </p>
+
+</div>
+</div>
+<a id="ga2e4b486b30f21ca7f72b6152382cf32c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2e4b486b30f21ca7f72b6152382cf32c">&#9670;&nbsp;</a></span>i2c_slave_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__api">st_i2c_slave_api</a>  <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga2e4b486b30f21ca7f72b6152382cf32c">i2c_slave_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Interface definition for I2C access as slave </p>
+
+</div>
+</div>
+<a id="gab9026324dae05e276fc5f652b96405b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab9026324dae05e276fc5f652b96405b2">&#9670;&nbsp;</a></span>i2c_slave_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#structst__i2c__slave__instance">st_i2c_slave_instance</a>  <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gab9026324dae05e276fc5f652b96405b2">i2c_slave_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga57681bb36b554b2a0e2048cda0272177"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga57681bb36b554b2a0e2048cda0272177">&#9670;&nbsp;</a></span>e_i2c_slave_rate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga57681bb36b554b2a0e2048cda0272177">e_i2c_slave_rate</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Communication speed options </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga57681bb36b554b2a0e2048cda0272177afbf6971c770f59039c152748515d3da6"></a>I2C_SLAVE_RATE_STANDARD&#160;</td><td class="fielddoc"><p>100 kHz </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga57681bb36b554b2a0e2048cda0272177a0a93f42422a9c37f9eee450c8e497ab9"></a>I2C_SLAVE_RATE_FAST&#160;</td><td class="fielddoc"><p>400 kHz </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga57681bb36b554b2a0e2048cda0272177ad673e065daa619986628967645f3e5d8"></a>I2C_SLAVE_RATE_FASTPLUS&#160;</td><td class="fielddoc"><p>1 MHz </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga57681bb36b554b2a0e2048cda0272177a4b7bd298e52182a4240461db3ea39e2f"></a>I2C_SLAVE_RATE_HIGHSPEED&#160;</td><td class="fielddoc"><p>3.4 MHz </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac99802185a2c1b49af81bc413a34bfc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac99802185a2c1b49af81bc413a34bfc5">&#9670;&nbsp;</a></span>e_i2c_slave_addr_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#gac99802185a2c1b49af81bc413a34bfc5">e_i2c_slave_addr_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Addressing mode options </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac99802185a2c1b49af81bc413a34bfc5a545d1daef7aa30b4ca41077f570f8c42"></a>I2C_SLAVE_ADDR_MODE_7BIT&#160;</td><td class="fielddoc"><p>Use 7-bit addressing mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac99802185a2c1b49af81bc413a34bfc5afbc283c8ddb82d4704460fc1f9509552"></a>I2C_SLAVE_ADDR_MODE_10BIT&#160;</td><td class="fielddoc"><p>Use 10-bit addressing mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga5bf0d089cf1f1e828bcd60e326972dc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5bf0d089cf1f1e828bcd60e326972dc1">&#9670;&nbsp;</a></span>e_i2c_slave_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___i2_c___s_l_a_v_e___a_p_i.html#ga5bf0d089cf1f1e828bcd60e326972dc1">e_i2c_slave_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback events </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1a0831b0e3a2fa5ee83aa651e6659d7cdf"></a>I2C_SLAVE_EVENT_ABORTED&#160;</td><td class="fielddoc"><p>A transfer was aborted. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1ac04326f0bdc42f852e082d2fc0e7ad65"></a>I2C_SLAVE_EVENT_RX_COMPLETE&#160;</td><td class="fielddoc"><p>A receive operation was completed successfully. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1a1017e760b355f9eef573d163c87893d9"></a>I2C_SLAVE_EVENT_TX_COMPLETE&#160;</td><td class="fielddoc"><p>A transmit operation was completed successfully. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1a35bbc925e0a13c90e6398f8df78a440a"></a>I2C_SLAVE_EVENT_RX_REQUEST&#160;</td><td class="fielddoc"><p>A read operation expected from slave. Detected a write from master. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1a9b0eb2a5a4dfdc44adf3838a6c2901c7"></a>I2C_SLAVE_EVENT_TX_REQUEST&#160;</td><td class="fielddoc"><p>A write operation expected from slave. Detected a read from master. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1a833bea612872cc350d74f6edb66e9fad"></a>I2C_SLAVE_EVENT_RX_MORE_REQUEST&#160;</td><td class="fielddoc"><p>A read operation expected from slave. Master sends out more data than configured to be read in slave. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1a6b2e105a581ceb4a55850b03d1d6fe2c"></a>I2C_SLAVE_EVENT_TX_MORE_REQUEST&#160;</td><td class="fielddoc"><p>A write operation expected from slave. Master requests more data than configured to be written by slave. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5bf0d089cf1f1e828bcd60e326972dc1a25d53326260faa954236b7af69b94852"></a>I2C_SLAVE_EVENT_GENERAL_CALL&#160;</td><td class="fielddoc"><p>General Call address received from Master. Detected a write from master. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

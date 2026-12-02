@@ -1,0 +1,75 @@
+var group___r_h_s_b___a_p_i =
+[
+    [ "st_rhsb_callback_args", "group___r_h_s_b___a_p_i.html#structst__rhsb__callback__args", [
+      [ "channel", "group___r_h_s_b___a_p_i.html#a7d59fcaa2457b86efd96aa4dcc708b1f", null ],
+      [ "event", "group___r_h_s_b___a_p_i.html#a27ad88b9fdcb68c7daad2b61c73e476c", null ],
+      [ "p_context", "group___r_h_s_b___a_p_i.html#a44ef4701434ce3b285428469b6e27c6f", null ]
+    ] ],
+    [ "st_rhsb_cfg", "group___r_h_s_b___a_p_i.html#structst__rhsb__cfg", [
+      [ "channel", "group___r_h_s_b___a_p_i.html#aabf19c8a6faa3aeba2fe77ed85cfe489", null ],
+      [ "p_callback", "group___r_h_s_b___a_p_i.html#a58c1a2d2a72afeae0a716e2ebb12ee7c", null ],
+      [ "p_context", "group___r_h_s_b___a_p_i.html#add3a60d04690fe086e846277e83bfc2f", null ],
+      [ "int_line0_irq", "group___r_h_s_b___a_p_i.html#a142cd38b5b153f5201e263b15f31d52d", null ],
+      [ "int_line0_ipl", "group___r_h_s_b___a_p_i.html#afaab964744db3fe4e990bfd053a7ce54", null ],
+      [ "int_line1_irq", "group___r_h_s_b___a_p_i.html#a3192bc899085a998de405385fbba58b9", null ],
+      [ "int_line1_ipl", "group___r_h_s_b___a_p_i.html#acdfb409acf3115362f0318e8a640793e", null ],
+      [ "int_line2_irq", "group___r_h_s_b___a_p_i.html#afd1335a6f8e4ea98b417c444c43a5816", null ],
+      [ "int_line2_ipl", "group___r_h_s_b___a_p_i.html#ae169adf9e51f7e414a00dfd76c09803b", null ],
+      [ "int_line3_irq", "group___r_h_s_b___a_p_i.html#a42f5eb9553931e527012ff572f1d0c3b", null ],
+      [ "int_line3_ipl", "group___r_h_s_b___a_p_i.html#acbc9741dc28172b7946134a6934660d5", null ],
+      [ "int_line4_irq", "group___r_h_s_b___a_p_i.html#a1cb232222e78a5b89255ccf7e0e7f24f", null ],
+      [ "int_line4_ipl", "group___r_h_s_b___a_p_i.html#a08d8bb9959a9a8f122b4c13007404062", null ],
+      [ "int_line5_irq", "group___r_h_s_b___a_p_i.html#a8eee28ea0f0b89455b99925534b4f4da", null ],
+      [ "int_line5_ipl", "group___r_h_s_b___a_p_i.html#ae27257cdbb53bc3bf921feb19fab15af", null ],
+      [ "int_line6_irq", "group___r_h_s_b___a_p_i.html#a2a097daea469a01e68ea491c342f8513", null ],
+      [ "int_line6_ipl", "group___r_h_s_b___a_p_i.html#aeb0478e16e8c9cd2da310a5fa6eb93db", null ],
+      [ "int_line7_irq", "group___r_h_s_b___a_p_i.html#a5bffa4b03d6b2273e5e7fd008871908f", null ],
+      [ "int_line7_ipl", "group___r_h_s_b___a_p_i.html#ae17c7146d5bff1c612df5200f7c257b8", null ],
+      [ "p_extend", "group___r_h_s_b___a_p_i.html#a3efe42644ab062ccc15cac5db392d76f", null ]
+    ] ],
+    [ "st_rhsb_api", "group___r_h_s_b___a_p_i.html#structst__rhsb__api", [
+      [ "open", "group___r_h_s_b___a_p_i.html#a604bb28dddbfd8343d55e1b1c41b6137", null ],
+      [ "start", "group___r_h_s_b___a_p_i.html#a3817b9f713f04f629dddb3d25a2b6f90", null ],
+      [ "stop", "group___r_h_s_b___a_p_i.html#a89bace25a6bdb29bc77ad7ffb7685119", null ],
+      [ "reconfiguration", "group___r_h_s_b___a_p_i.html#a413de358e5f2b04d5aabbae54207e2bc", null ],
+      [ "downstreamWrite", "group___r_h_s_b___a_p_i.html#abb459db97ea94f0dceeb216c4b565af7", null ],
+      [ "downstreamCommandWrite", "group___r_h_s_b___a_p_i.html#ade0dcd15a01c7a9c528ad7acbbb75ece", null ],
+      [ "upstreamCommandRead", "group___r_h_s_b___a_p_i.html#af26fba1b8e5bc795778e02a3a84c245b", null ],
+      [ "upstreamRead", "group___r_h_s_b___a_p_i.html#a3d8509ae317487ccd347b744eaf1420d", null ],
+      [ "callbackSet", "group___r_h_s_b___a_p_i.html#a03469ea4d9324a6833b63bee77006739", null ],
+      [ "close", "group___r_h_s_b___a_p_i.html#a0dec14bb91b520167f563380dc7a043d", null ]
+    ] ],
+    [ "st_rhsb_instance", "group___r_h_s_b___a_p_i.html#structst__rhsb__instance", [
+      [ "p_ctrl", "group___r_h_s_b___a_p_i.html#aaac365b60b9ea62967afe46dd8e11ea7", null ],
+      [ "p_cfg", "group___r_h_s_b___a_p_i.html#a4c83c21149ec44f826d71d03d81d4ae0", null ],
+      [ "p_api", "group___r_h_s_b___a_p_i.html#aae680b88d9d68c249d7cf5bcf5df4039", null ]
+    ] ],
+    [ "rhsb_event_t", "group___r_h_s_b___a_p_i.html#gaa360d2510a4d933d835004233146fc8f", null ],
+    [ "rhsb_callback_args_t", "group___r_h_s_b___a_p_i.html#gaa3372edb2002dd472168bd0304c03ca0", null ],
+    [ "rhsb_cfg_t", "group___r_h_s_b___a_p_i.html#ga32f5f4a78d5ecbbccffd0108102c0377", null ],
+    [ "rhsb_ctrl_t", "group___r_h_s_b___a_p_i.html#ga1e59017347140e0043cd9f250292bc7e", null ],
+    [ "rhsb_api_t", "group___r_h_s_b___a_p_i.html#ga0db1a8799ad74b2abb92f5932b5ba6bd", null ],
+    [ "rhsb_instance_t", "group___r_h_s_b___a_p_i.html#ga8fe5f7aecb732d2906202e5126580f23", null ],
+    [ "e_rhsb_event", "group___r_h_s_b___a_p_i.html#ga36179100a604377097c95c6ff473dbec", [
+      [ "RHSB_EVENT_DOWNSTREAM_DATA_TX_START", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca9081bee262c38f598719c096406f7f98", null ],
+      [ "RHSB_EVENT_DOWNSTREAM_DATA_TX_COMPLETE", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca8af1c830c695fd45df253bca7ca10a3b", null ],
+      [ "RHSB_EVENT_DOWNSTREAM_COMMAND_TX_START", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca5a24a3c756d309323498b1bd5447ebb9", null ],
+      [ "RHSB_EVENT_DOWNSTREAM_COMMAND_TX_COMPLETE", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca94dd5d2e37509ac516320776b58a1f28", null ],
+      [ "RHSB_EVENT_DOWNSTREAM_EMERGENCY_TX_COMPLETE", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbecab99dcf415145bdc95e921c53a82e2c6c", null ],
+      [ "RHSB_EVENT_DOWNSTREAM_EMERGENCY_DETECTED", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca9e35f4b853c871a9a37f931c5273e831", null ],
+      [ "RHSB_EVENT_UPSTREAM_COMMAND_RX_COMPLETE", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca0939a69dcfb80ce73318b173cca43ec7", null ],
+      [ "RHSB_EVENT_UPSTREAM_DATA_RX_COMPLETE", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbecaed6625e02e26713d29db262f416034b6", null ],
+      [ "RHSB_EVENT_UPSTREAM_EXT_INT_0", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca77e16c13d1258f23c5a268ddb0d0244b", null ],
+      [ "RHSB_EVENT_UPSTREAM_EXT_INT_1", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca878431c46cbc4e60ee07f58e4bf64dc7", null ],
+      [ "RHSB_EVENT_UPSTREAM_COMMAND_RX_CANCELLED", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca9708715b5b39b4cc6e2132a819ed16df", null ],
+      [ "RHSB_EVENT_UPSTREAM_COMMAND_LOST_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca88e2153365475c0214711e10a266954b", null ],
+      [ "RHSB_EVENT_UPSTREAM_COMMAND_PARITY_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca5fd347e762477322fe030a90a7c724a3", null ],
+      [ "RHSB_EVENT_UPSTREAM_COMMAND_FRAMING_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca24e013b04835ebc93f12a849a79f2210", null ],
+      [ "RHSB_EVENT_UPSTREAM_FRAME_LOST_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca35d2c03211f421c660a49e29d9cc8d05", null ],
+      [ "RHSB_EVENT_UPSTREAM_MANCHESTER_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca26a3c382cde275b9bd9d8205d4cc35e9", null ],
+      [ "RHSB_EVENT_UPSTREAM_FRAME_LENGTH_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca6a71a5dcb5195b87a97feb8b16e87388", null ],
+      [ "RHSB_EVENT_UPSTREAM_TIMEOUT", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbeca964a80be7dab11ad382a38ec302a7076", null ],
+      [ "RHSB_EVENT_UPSTREAM_PARITY_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbecab9740c39aaa53ddd231b5a0a58eda3ae", null ],
+      [ "RHSB_EVENT_UPSTREAM_FRAMING_ERROR", "group___r_h_s_b___a_p_i.html#gga36179100a604377097c95c6ff473dbecac70db11665763b86f7aae3cc4129ddba", null ]
+    ] ]
+];

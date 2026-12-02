@@ -1,0 +1,701 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Inter-Processor Interrupt (r_ipi)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___i_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Inter-Processor Interrupt (r_ipi)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___s_y_s_t_e_m___m_o_d_u_l_e_s.html">System</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaac68b8e26ddbfc913d4a00ad8edcfe07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#gaac68b8e26ddbfc913d4a00ad8edcfe07">R_IPI_Open</a> (<a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___i_p_i___a_p_i.html#ga28fc948d8ad7d1108c178786209cb1f3">ipi_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gaac68b8e26ddbfc913d4a00ad8edcfe07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga963c7016f6e6b97160b25c2f8bc76fdf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#ga963c7016f6e6b97160b25c2f8bc76fdf">R_IPI_EventGenerate</a> (<a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___i_p_i___a_p_i.html#ga119133328aae34b0243799bdac7d34fc">ipi_generate_event_t</a> event)</td></tr>
+<tr class="separator:ga963c7016f6e6b97160b25c2f8bc76fdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4786aa0f7aec96ed51dfc96efb23e93c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#ga4786aa0f7aec96ed51dfc96efb23e93c">R_IPI_EventCancel</a> (<a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___i_p_i___a_p_i.html#ga119133328aae34b0243799bdac7d34fc">ipi_generate_event_t</a> event)</td></tr>
+<tr class="separator:ga4786aa0f7aec96ed51dfc96efb23e93c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf894bae1d4c50e9a270a5d8cc15b2d2e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#gaf894bae1d4c50e9a270a5d8cc15b2d2e">R_IPI_CallbackSet</a> (<a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___i_p_i___a_p_i.html#gaab7589684b78d5212e3d804d25a88c68">ipi_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___i_p_i___a_p_i.html#gaab7589684b78d5212e3d804d25a88c68">ipi_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:gaf894bae1d4c50e9a270a5d8cc15b2d2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4f48af0f34346d94a128c8e9254d1425"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#ga4f48af0f34346d94a128c8e9254d1425">R_IPI_Close</a> (<a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga4f48af0f34346d94a128c8e9254d1425"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the IPI inter-processor interrupt peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___i_p_i___a_p_i.html">IPI Interface</a>. </p>
+<h1><a class="anchor" id="r-ipi-overview"></a>
+Overview</h1>
+<p>The IPI HAL module supports inter-PE interrupt requests using the IPI peripheral. One PE can generate an interrupt request to another PE on a configured IPI channel. The receiving PE can identify which source PE generated the request.</p>
+<h2><a class="anchor" id="r-ipi-features"></a>
+Features</h2>
+<ul>
+<li>Allows one PE to send an interrupt request to another PE.</li>
+<li>Supports cancelling pending interrupt requests from the transmitting PE.</li>
+</ul>
+<h2><a class="anchor" id="r-ipi-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2C</td><td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-ipi-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_ipi</h2>
+The following build time configurations are defined in fsp_cfg/r_ipi_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for System &gt; Inter-processor Interrupt (r_ipi)</h2>
+This module can be added to the Stacks tab via New Stack &gt; System &gt; Inter-processor Interrupt (r_ipi).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_ipi0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel</td><td>MCU Specific Options</td><td></td><td>Select the IPI channel. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupt  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function must be provided when the IPI interrupt is enabled. It will be called from the interrupt service routine (ISR). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the IPI interrupt priority. An interrupt is only required for receiving messages and events from the opposing core. </td></tr>
+<tr class="tree_none">
+<td>Source PE</td><td>MCU Specific Options</td><td></td><td>Allow inter-PE interrupt requests from Source PE to the configured receiving PE </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-ipi-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The IPI HAL module does not require a specific clock configuration.</p>
+<h2><a class="anchor" id="r-ipi-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins.</p>
+<h2><a class="anchor" id="r-ipi-limitations"></a>
+Limitations</h2>
+<ul>
+<li>One PE cannot configure the IPI settings of another PE. Each PE must open its own instance.</li>
+</ul>
+<h2><a class="anchor" id="r-ipi-interrupt-configuration"></a>
+Interrupt Configuration</h2>
+<ul>
+<li>If an instance is used only to generate interrupt requests, the interrupt does not have to be enabled.</li>
+</ul>
+<h1><a class="anchor" id="r-ipi-usage_notes"></a>
+Usage Notes</h1>
+<h2>Source PE Enable Settings</h2>
+<p>The Source PE enable settings control which source PEs can send interrupt requests to the configured receiving PE. For example, enabling Source PE0 allows PE0 to send interrupt requests to the receiving PE. These settings do not select the destination PE.</p>
+<p>The destination PE for a generated interrupt request is selected by the event passed to <a class="el" href="group___i_p_i___a_p_i.html#a5f15aacc9013ab8111675d076caa59ad">ipi_api_t::eventGenerate</a>.</p>
+<h2>Channel Matching</h2>
+<p>The channels across PEs must match for IPI instances that communicate with each other. For example, to communicate from PE0 to PE1 over channel 0:</p><ul>
+<li>PE0 should have an IPI instance opened on channel 0 to generate the request.</li>
+<li>PE1 should have an IPI instance opened on channel 0 to receive the request.</li>
+</ul>
+<h2>Request to an Uninitialized PE</h2>
+<p>If an event is generated before the destination PE enables requests from the transmitting PE, the request remains pending and no interrupt or source flag is generated. While the request is pending, additional <a class="el" href="group___i_p_i___a_p_i.html#a5f15aacc9013ab8111675d076caa59ad">ipi_api_t::eventGenerate</a> calls for the same destination may fail. Clear the pending request with <a class="el" href="group___i_p_i___a_p_i.html#ae2cad5d05746379715f52515b2a8238e">ipi_api_t::eventCancel</a> before generating another event.</p>
+<h2>Self-Targeting</h2>
+<p>The IPI module is primarily intended for communication between different PEs. Self-targeting is allowed, but it is not a recommended use case. If an interrupt is needed within the same PE, use a software interrupt or another local interrupt instead.</p>
+<h2>Cancellation Timing</h2>
+<p>Even if sending a cancellation request successfully clears the interrupt flag on the transmitting side, there is still a small window of time where the receiving PE might accept and process the original interrupt before the cancellation takes effect.</p>
+<h2>IPI Maskable Interrupt And Cancel Events</h2>
+<ul>
+<li>Each IPI channel can set multiple event bits in a single maskable interrupt. This should be done through <a class="el" href="group___i_p_i___a_p_i.html#a5f15aacc9013ab8111675d076caa59ad">ipi_api_t::eventGenerate</a>.</li>
+<li>Each IPI channel can clear multiple pending event requests in a single operation. This should be done through <a class="el" href="group___i_p_i___a_p_i.html#ae2cad5d05746379715f52515b2a8238e">ipi_api_t::eventCancel</a>.</li>
+</ul>
+<h2>IPI Receive Events</h2>
+<p>More than one event may be set in a single callback if multiple source PEs have requested on the same channel.</p>
+<h1><a class="anchor" id="r-ipi-examples"></a>
+Examples</h1>
+<h2>Basic IPI Interrupt Event Example</h2>
+<p>The following example demonstrates triggering an event via maskable interrupt from PE0 to PE1.</p>
+<h3>PE0 Application</h3>
+<div class="fragment"><div class="line"></div><div class="line"><span class="keywordtype">void</span> r_ipi_basic_interrupt_event_core0_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Open an IPI instance on the core 0 application configured to send to core 1.</span></div><div class="line"><span class="comment">     * @ref ipi_cfg_t::channel should match for IPI instances on both cores.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___i_p_i.html#gaac68b8e26ddbfc913d4a00ad8edcfe07">R_IPI_Open</a>(&amp;g_ipi_core0_ctrl, &amp;g_ipi_core0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Trigger interrupt on core 1 with event 1 bit set. */</span></div><div class="line">    err = <a class="code" href="group___i_p_i.html#ga963c7016f6e6b97160b25c2f8bc76fdf">R_IPI_EventGenerate</a>(&amp;g_ipi_core0_ctrl, <a class="code" href="group___i_p_i___a_p_i.html#ggabcfe13cded5ba08e7b1a69f9f7659ce7ac212f19a02f5c40a32fd555cad36d071">IPI_GENERATE_EVENT_PE1</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h3>PE1 Application</h3>
+<div class="fragment"><div class="line"></div><div class="line"><span class="keywordtype">void</span> r_ipi_basic_interrupt_event_core1_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Open an IPI instance on the core 1 application configured to receive.</span></div><div class="line"><span class="comment">     * @ref ipi_cfg_t::channel should match for IPI instances on both cores.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___i_p_i.html#gaac68b8e26ddbfc913d4a00ad8edcfe07">R_IPI_Open</a>(&amp;g_ipi_core1_ctrl, &amp;g_ipi_core1_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for event */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_event0_triggered)</div><div class="line">    {</div><div class="line">        ;</div><div class="line">    }</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keywordtype">void</span> ipi_event_example_callback (<a class="code" href="group___i_p_i___a_p_i.html#structst__ipi__callback__args">ipi_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    <span class="comment">/* Check which PE sent the request */</span></div><div class="line">    <span class="keywordflow">if</span> (<a class="code" href="group___i_p_i___a_p_i.html#gga5627c4d3d051fcd12bddc3c4654756bba63d0c6c9cdbb8cc4550648a741b99485">IPI_EVENT_REQUEST_PE0</a> &amp; p_args-&gt;<a class="code" href="group___i_p_i___a_p_i.html#a016ea39455046af6bd2691e0cab8d126">event</a>)</div><div class="line">    {</div><div class="line">        g_event0_triggered = <span class="keyword">true</span>;</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__ipi__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#structst__ipi__extended__cfg">st_ipi_extended_cfg</a></td></tr>
+<tr class="separator:structst__ipi__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga41204e1e33b41a755aa969eb6e2304b6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___i_p_i.html#ga0741c2408f74c9b5fc1138f2874c3765">e_ipi_enable_pe</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#ga41204e1e33b41a755aa969eb6e2304b6">ipi_enable_pe_t</a></td></tr>
+<tr class="separator:ga41204e1e33b41a755aa969eb6e2304b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae0438e3af04501e75c97f48bb7340116"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___i_p_i.html#structst__ipi__extended__cfg">st_ipi_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#gae0438e3af04501e75c97f48bb7340116">ipi_extended_cfg_t</a></td></tr>
+<tr class="separator:gae0438e3af04501e75c97f48bb7340116"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga0741c2408f74c9b5fc1138f2874c3765"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_p_i.html#ga0741c2408f74c9b5fc1138f2874c3765">e_ipi_enable_pe</a> </td></tr>
+<tr class="separator:ga0741c2408f74c9b5fc1138f2874c3765"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__ipi__extended__cfg" id="structst__ipi__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__ipi__extended__cfg">&#9670;&nbsp;</a></span>st_ipi_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_ipi_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>IPI configuration extension. This extension is required. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ac5cfbe45bef422183157ff4c04d18f55"></a><a class="el" href="group___i_p_i.html#ga41204e1e33b41a755aa969eb6e2304b6">ipi_enable_pe_t</a></td>
+<td class="fieldname">
+enable_pe</td>
+<td class="fielddoc">
+PEs allowed to send requests to this PE. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga41204e1e33b41a755aa969eb6e2304b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga41204e1e33b41a755aa969eb6e2304b6">&#9670;&nbsp;</a></span>ipi_enable_pe_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___i_p_i.html#ga0741c2408f74c9b5fc1138f2874c3765">e_ipi_enable_pe</a>  <a class="el" href="group___i_p_i.html#ga41204e1e33b41a755aa969eb6e2304b6">ipi_enable_pe_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Options to select the transmitting PE to issue inter-PE interrupt requests. </p>
+
+</div>
+</div>
+<a id="gae0438e3af04501e75c97f48bb7340116"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0438e3af04501e75c97f48bb7340116">&#9670;&nbsp;</a></span>ipi_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___i_p_i.html#structst__ipi__extended__cfg">st_ipi_extended_cfg</a>  <a class="el" href="group___i_p_i.html#gae0438e3af04501e75c97f48bb7340116">ipi_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>IPI configuration extension. This extension is required. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga0741c2408f74c9b5fc1138f2874c3765"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0741c2408f74c9b5fc1138f2874c3765">&#9670;&nbsp;</a></span>e_ipi_enable_pe</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___i_p_i.html#ga0741c2408f74c9b5fc1138f2874c3765">e_ipi_enable_pe</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Options to select the transmitting PE to issue inter-PE interrupt requests. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0741c2408f74c9b5fc1138f2874c3765a3a6bfd21393b852b1364991157a4563f"></a>IPI_ENABLE_PE_0&#160;</td><td class="fielddoc"><p>Allow PE0 to issue inter-PE interrupt requests. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0741c2408f74c9b5fc1138f2874c3765aa9b7d82c712429e1c2bcddd5c3b0dc53"></a>IPI_ENABLE_PE_1&#160;</td><td class="fielddoc"><p>Allow PE1 to issue inter-PE interrupt requests. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0741c2408f74c9b5fc1138f2874c3765a0969151af7fad006fb1fb24b4e4c5936"></a>IPI_ENABLE_PE_2&#160;</td><td class="fielddoc"><p>Allow PE2 to issue inter-PE interrupt requests. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0741c2408f74c9b5fc1138f2874c3765a3eb9d688f0c78232cf013b6fc30dbaaa"></a>IPI_ENABLE_PE_3&#160;</td><td class="fielddoc"><p>Allow PE3 to issue inter-PE interrupt requests. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0741c2408f74c9b5fc1138f2874c3765ac85917e9f7443c8235ce6be656dcc6a6"></a>IPI_ENABLE_PE_4&#160;</td><td class="fielddoc"><p>Allow PE4 to issue inter-PE interrupt requests. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0741c2408f74c9b5fc1138f2874c3765a26f80378b1ae4bceee0ee08b7ec3a3db"></a>IPI_ENABLE_PE_5&#160;</td><td class="fielddoc"><p>Allow PE5 to issue inter-PE interrupt requests. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0741c2408f74c9b5fc1138f2874c3765a8e0e3e4ada61a00387aaacedb0da6ef4"></a>IPI_ENABLE_PE_6&#160;</td><td class="fielddoc"><p>Allow PE6 to issue inter-PE interrupt requests. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gaac68b8e26ddbfc913d4a00ad8edcfe07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaac68b8e26ddbfc913d4a00ad8edcfe07">&#9670;&nbsp;</a></span>R_IPI_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_IPI_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga28fc948d8ad7d1108c178786209cb1f3">ipi_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configures the IPI driver channel based on the input configuration.</p>
+<dl class="section note"><dt>Note</dt><dd>Call from the PE that owns this instance.</dd></dl>
+<p>Implements <a class="el" href="group___i_p_i___a_p_i.html#a579b4cafb0877bb7f826169c19bc35db">ipi_api_t::open</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel opened successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to IPI control block or configuration structure is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_CHANNEL</td><td>The requested channel does not exist on this MCU. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Control block has already been opened. Call close() then open() to reconfigure. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga963c7016f6e6b97160b25c2f8bc76fdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga963c7016f6e6b97160b25c2f8bc76fdf">&#9670;&nbsp;</a></span>R_IPI_EventGenerate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_IPI_EventGenerate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga119133328aae34b0243799bdac7d34fc">ipi_generate_event_t</a>&#160;</td>
+          <td class="paramname"><em>event</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Triggers an interrupt with the specified event bit set over the configured IPI channel.</p>
+<dl class="section note"><dt>Note</dt><dd>Call from the PE that owns this instance.</dd></dl>
+<p>Implements <a class="el" href="group___i_p_i___a_p_i.html#a5f15aacc9013ab8111675d076caa59ad">ipi_api_t::eventGenerate</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Event request set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Event request is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A previous request to one of the destination PEs is still pending. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga4786aa0f7aec96ed51dfc96efb23e93c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4786aa0f7aec96ed51dfc96efb23e93c">&#9670;&nbsp;</a></span>R_IPI_EventCancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_IPI_EventCancel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga119133328aae34b0243799bdac7d34fc">ipi_generate_event_t</a>&#160;</td>
+          <td class="paramname"><em>event</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Cancels pending IPI interrupt requests for the specified destination core on the configured IPI channel.</p>
+<dl class="section note"><dt>Note</dt><dd>Call from the PE that owns this instance.</dd></dl>
+<p>Implements <a class="el" href="group___i_p_i___a_p_i.html#ae2cad5d05746379715f52515b2a8238e">ipi_api_t::eventCancel</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Event cancel set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Event cancel is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="gaf894bae1d4c50e9a270a5d8cc15b2d2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf894bae1d4c50e9a270a5d8cc15b2d2e">&#9670;&nbsp;</a></span>R_IPI_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_IPI_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___i_p_i___a_p_i.html#gaab7589684b78d5212e3d804d25a88c68">ipi_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#gaab7589684b78d5212e3d804d25a88c68">ipi_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure.</p>
+<dl class="section note"><dt>Note</dt><dd>Call from the PE that owns this instance.</dd></dl>
+<p>Implements <a class="el" href="group___i_p_i___a_p_i.html#a04b8b2e8aadd88bd9a7536a440fca7de">ipi_api_t::callbackSet</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to IPI control block or callback is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga4f48af0f34346d94a128c8e9254d1425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4f48af0f34346d94a128c8e9254d1425">&#9670;&nbsp;</a></span>R_IPI_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_IPI_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i_p_i___a_p_i.html#ga8d9af9ab4d9c97568179c1a228fdf4f6">ipi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the IPI driver.</p>
+<dl class="section note"><dt>Note</dt><dd>Call from the PE that owns this instance.</dd></dl>
+<p>Implements <a class="el" href="group___i_p_i___a_p_i.html#a48f8a4e3b70e1bd7bf461288ef0df43e">ipi_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to IPI control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

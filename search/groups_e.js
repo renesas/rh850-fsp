@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['pic_20_28r_5fpic_29',['PIC (r_pic)',['../group___p_i_c.html',1,'']]],
+  ['pic_20interface',['PIC Interface',['../group___p_i_c___a_p_i.html',1,'']]],
+  ['power_20management_20ic_20_28rm_5fpmic_29',['Power Management IC (rm_pmic)',['../group___p_m_i_c.html',1,'']]],
+  ['position_20sensor_20_28rm_5fposition_5fsensor_29',['Position Sensor (rm_position_sensor)',['../group___p_o_s_i_t_i_o_n___s_e_n_s_o_r.html',1,'']]],
+  ['position_20sensor_20interface',['Position Sensor Interface',['../group___p_o_s_i_t_i_o_n___s_e_n_s_o_r___a_p_i.html',1,'']]],
+  ['peripheral_20sensor_20interface_20_28r_5fpsi5_29',['Peripheral Sensor Interface (r_psi5)',['../group___p_s_i5.html',1,'']]],
+  ['psi5_20interfaces',['PSI5 Interfaces',['../group___p_s_i5___a_p_i.html',1,'']]],
+  ['peripheral_20sensor_20interface_20with_20serial_20_28r_5fpsi5s_29',['Peripheral Sensor Interface with Serial (r_psi5s)',['../group___p_s_i5_s.html',1,'']]],
+  ['psi5s_20interfaces',['PSI5S Interfaces',['../group___p_s_i5_s___a_p_i.html',1,'']]],
+  ['pwm_2ddiag_20_28r_5fpwm_5fdiag_29',['PWM-Diag (r_pwm_diag)',['../group___p_w_m___d_i_a_g.html',1,'']]],
+  ['power',['Power',['../group___r_e_n_e_s_a_s___p_m_i_c___i_n_t_e_r_f_a_c_e_s.html',1,'']]],
+  ['power',['Power',['../group___r_e_n_e_s_a_s___p_m_i_c___m_o_d_u_l_e_s.html',1,'']]],
+  ['pmic_20api_20_2f_20pmic_20interface',['PMIC API / PMIC Interface',['../group___r_m___p_m_i_c___a_p_i.html',1,'']]],
+  ['pmic_20service_20layer',['PMIC Service Layer',['../group___r_m___p_m_i_c___c_o_m_m_o_n___m_i_d_d_l_e_w_a_r_e.html',1,'']]],
+  ['pmic_20device_20interface',['PMIC Device Interface',['../group___r_m___p_m_i_c___d_e_v_i_c_e.html',1,'']]],
+  ['pmic_20device_20layer',['PMIC Device Layer',['../group___r_m___p_m_i_c___d_e_v_i_c_e___l_a_y_e_r.html',1,'']]],
+  ['pmic_20i2c_20transport',['PMIC I2C Transport',['../group___r_m___p_m_i_c___i2_c.html',1,'']]],
+  ['pmic_20i2c_20transport',['PMIC I2C Transport',['../group___r_m___p_m_i_c___i2_c___t_r_a_n_s_p_o_r_t.html',1,'']]],
+  ['pmic_20spi_20transport',['PMIC SPI Transport',['../group___r_m___p_m_i_c___s_p_i.html',1,'']]],
+  ['pmic_20spi_20transport',['PMIC SPI Transport',['../group___r_m___p_m_i_c___s_p_i___t_r_a_n_s_p_o_r_t.html',1,'']]],
+  ['pmic_20transport_20interface',['PMIC Transport Interface',['../group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html',1,'']]],
+  ['pmic_20transport_20layer',['PMIC Transport Layer',['../group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t___l_a_y_e_r.html',1,'']]]
+];

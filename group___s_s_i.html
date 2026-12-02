@@ -1,0 +1,1264 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Serial Sound Interface (r_ssi)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___s_s_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Serial Sound Interface (r_ssi)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___m_o_d_u_l_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga11eda7ae877dbff4d650b4bc5847bb72"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga11eda7ae877dbff4d650b4bc5847bb72">R_SSI_Open</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl, <a class="el" href="group___i2_s___a_p_i.html#gaa933aa8e68694d35c11ba5502c366368">i2s_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga11eda7ae877dbff4d650b4bc5847bb72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaece1c2abe43d44acb9078a073b62c186"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#gaece1c2abe43d44acb9078a073b62c186">R_SSI_Stop</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gaece1c2abe43d44acb9078a073b62c186"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga50467e833da72f35c1dcf5f74059da18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga50467e833da72f35c1dcf5f74059da18">R_SSI_Write</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl, void const *const p_src, uint32_t const bytes)</td></tr>
+<tr class="separator:ga50467e833da72f35c1dcf5f74059da18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4920c995f4b40edcf21a9287b63d669a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga4920c995f4b40edcf21a9287b63d669a">R_SSI_Read</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl, void *const p_dest, uint32_t const bytes)</td></tr>
+<tr class="separator:ga4920c995f4b40edcf21a9287b63d669a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaec5fe3772ecc9fca9b85126f6d2f3f49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#gaec5fe3772ecc9fca9b85126f6d2f3f49">R_SSI_WriteRead</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl, void const *const p_src, void *const p_dest, uint32_t const bytes)</td></tr>
+<tr class="separator:gaec5fe3772ecc9fca9b85126f6d2f3f49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacd323f1e3ef5f11745645b8297889b9b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#gacd323f1e3ef5f11745645b8297889b9b">R_SSI_Mute</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl, <a class="el" href="group___i2_s___a_p_i.html#ga16ad8875d3fd850da1971088526a00cf">i2s_mute_t</a> const mute_enable)</td></tr>
+<tr class="separator:gacd323f1e3ef5f11745645b8297889b9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaff322c2f867c9c0518da4a3d47d10242"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#gaff322c2f867c9c0518da4a3d47d10242">R_SSI_StatusGet</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl, <a class="el" href="group___i2_s___a_p_i.html#gae694eb105ded247f76df0909e7f0100a">i2s_status_t</a> *const p_status)</td></tr>
+<tr class="separator:gaff322c2f867c9c0518da4a3d47d10242"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga377334858b5b5c7757c0bdce3bcacbf0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga377334858b5b5c7757c0bdce3bcacbf0">R_SSI_Close</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga377334858b5b5c7757c0bdce3bcacbf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6247fb4f9ad2e077f5a2b5a137321e2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga6247fb4f9ad2e077f5a2b5a137321e2c">R_SSI_CallbackSet</a> (<a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___i2_s___a_p_i.html#gaf7f816259617621eeb1e5eb5c97e57c7">i2s_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___i2_s___a_p_i.html#gaf7f816259617621eeb1e5eb5c97e57c7">i2s_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga6247fb4f9ad2e077f5a2b5a137321e2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the SSIF peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___i2_s___a_p_i.html">I2S Interface</a>. </p>
+<h1><a class="anchor" id="r-ssi-overview"></a>
+Overview</h1>
+<h2><a class="anchor" id="r-ssi-features"></a>
+Features</h2>
+<p>The SSI module supports the following features:</p>
+<ul>
+<li><a class="anchor" id="um_ssi_receive_audio_data"></a> Transmission and reception of uncompressed audio data using the standard I2S protocol in master mode and slave mode</li>
+<li><a class="anchor" id="um_ssi_full_duplex"></a> Full-duplex and Half-duplex I2S communication (for unit 0 and unit 1)</li>
+<li><a class="anchor" id="um_ssi_user_event_notification"></a> Callback function notification when all data is loaded into the SSI FIFO</li>
+<li>Direct Memory Access (DMA): Support in Direct Access Mode</li>
+<li>Data Transfer Service (DTS): Support in Direct Access Mode</li>
+<li>Communication Formats: Support I2S Format, Monaural Format and TDM Format</li>
+</ul>
+<h2><a class="anchor" id="r-ssi-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1>Configuration</h1>
+<p><a class="anchor" id="um_ssi_driver_configurations"></a> <h2>Build Time Configurations for r_ssi</h2>
+The following build time configurations are defined in fsp_cfg/r_ssi_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+<tr class="tree_none">
+<td>Transfer on Transmission and Reception</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>If enabled, Transfer instances will be included in the build for both transmission and reception. </td></tr>
+</table>
+ <h2>Configurations for Connectivity &gt; I2S (r_ssi)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; I2S (r_ssi).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_i2s0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel</td><td>Value must be a non-negative integer</td><td>0 </td><td>Specify the I2S channel. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Transfer Control  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Operating Mode (Master/Slave)</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Master Mode</li>
+<li>
+Slave Mode</li>
+</ul>
+</td><td>Master Mode </td><td>Select if the MCU is I2S master or slave. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Bit Depth</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+8 Bits</li>
+<li>
+16 Bits</li>
+<li>
+18 Bits</li>
+<li>
+20 Bits</li>
+<li>
+22 Bits</li>
+<li>
+24 Bits</li>
+<li>
+32 Bits</li>
+</ul>
+</td><td>16 Bits </td><td>Select the bit depth of one sample of audio data. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Word Length</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+8 Bits</li>
+<li>
+16 Bits</li>
+<li>
+24 Bits</li>
+<li>
+32 Bits</li>
+<li>
+48 Bits</li>
+<li>
+64 Bits</li>
+<li>
+128 Bits</li>
+<li>
+256 Bits</li>
+</ul>
+</td><td>16 Bits </td><td>Select the word length of audio data. Must be at least as large as Data bits. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">WS Continue Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable WS continue mode to output the word select (WS) pin even when transmission is idle. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Bit Clock Divider(available only in Master mode)</td><td>Refer to the RH850 Configuration tool for available options.</td><td>Audio Clock / 1 </td><td>Select divider used to generate bit clock from audio clock. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Communication Format</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+I2S Format</li>
+<li>
+TDM Format</li>
+<li>
+Monaural Format</li>
+</ul>
+</td><td>I2S Format </td><td>Select the communication format. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame Word Number</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+4</li>
+<li>
+6</li>
+<li>
+8</li>
+</ul>
+</td><td>4 </td><td>Select the frame word number in one frame. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame Type For Monaural Format</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Short Frame</li>
+<li>
+Long Frame</li>
+</ul>
+</td><td>Short Frame </td><td>Select the frame type in Monaural Format. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmit Data Empty Threshold</td><td>Must be a valid integer between 0 and 31.</td><td>15 </td><td>Defines the FIFO free-space threshold at which the Transmit Data Empty (TDE) flag is asserted. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Receive Data Full Threshold</td><td>Must be a valid integer between 0 and 31.</td><td>1 </td><td>Defines the FIFO data-level threshold at which the Receive Data Full (RDF) flag is asserted. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupt  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function can be provided. If this callback function is provided, it will be called from all three interrupt service routines (ISR). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmit Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the transmit interrupt priority. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Receive Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the receive interrupt priority. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Multi-purpose</td><td>MCU Specific Options</td><td></td><td>Select the Multi-purpose interrupt priority. </td></tr>
+</table>
+</p>
+<h2>Clock Configuration</h2>
+<p>The SSI audio clock must be supplied from an external source through the SSIFACK pin in master mode.</p>
+<h2>Pin Configuration</h2>
+<p>The SSI uses the following pins:</p>
+<ul>
+<li>SSIFACK (master mode only): The SSIFACK pin is used to supply the audio clock from an external source.</li>
+<li>SSIFnBCK: Bit clock pin for unit n</li>
+<li>SSIFnLRCKn/FS: Left and right clock/frame synchronization input/output for unit n</li>
+<li>SSIFnRXD: Reception pin for unit n</li>
+<li>SSIFnTXD: Transmission pin for unit n</li>
+</ul>
+<h1>Usage Notes</h1>
+<h2>SSI Frames</h2>
+<p>At I2S format, an SSI frame is 2 samples worth of data. The frame boundary (end of previous frame, start of next frame) is on the falling edge of the SSILRCKn signal. At Monaural format Short frame, the SSILRCKn signal only stays at high level for frame start and the frame ends together with the completion of a system word. At Monaural format Long frame, the SSILRCKn signal only stays at high level for 2 cycles and the frame ends together with the completion of a system word. At TDM format, the SSILRCKn signal is at high level for the 1st system word.</p>
+<dl class="section note"><dt>Note</dt><dd>If the word length is longer than the sample bit depth, padding bits (0) will be added after the sample.</dd></dl>
+<h2>Audio Data</h2>
+<p>Only uncompressed PCM data is supported.</p>
+<p>Data arrays have the following size, alignment, and length based on the "Bit Depth" setting:</p>
+<table class="doxtable">
+<tr>
+<th>Bit Depth </th><th>Array Data Type </th><th>Required Alignment </th><th>Required Length (bytes)  </th></tr>
+<tr>
+<td>8 Bits </td><td>8-bit integer </td><td>1 byte alignment </td><td>Multiple of 2 </td></tr>
+<tr>
+<td>16 Bits </td><td>16-bit integer </td><td>2 byte alignment </td><td>Multiple of 4 </td></tr>
+<tr>
+<td>18 Bits </td><td>32-bit integer, right justified </td><td>4 byte alignment </td><td>Multiple of 8 </td></tr>
+<tr>
+<td>20 Bits </td><td>32-bit integer, right justified </td><td>4 byte alignment </td><td>Multiple of 8 </td></tr>
+<tr>
+<td>22 Bits </td><td>32-bit integer, right justified </td><td>4 byte alignment </td><td>Multiple of 8 </td></tr>
+<tr>
+<td>24 Bits </td><td>32-bit integer, right justified </td><td>4 byte alignment </td><td>Multiple of 8 </td></tr>
+<tr>
+<td>32 Bits </td><td>32-bit integer </td><td>4 byte alignment </td><td>Multiple of 8 </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd>The length of the array must be a multiple of 2 when the data type is the recommended data type. The 2 represents the frame size (left and right channel) of I2S communication. The SSIF peripheral does not support odd read/write lengths in I2S mode.</dd></dl>
+<h2>Audio Clock</h2>
+<p>The audio clock is only required for master mode. User must provide the audio clock via SSIFACK pins</p>
+<h3>Audio Clock Frequency</h3>
+<p>The bit clock frequency is the product of the sampling frequency and units and bits per system word:</p>
+<p>bit_clock (Hz) = sampling_frequency (Hz) * units * system_word_bits</p>
+<p>I2S data always has 2 units.</p>
+<p>For example, the bit clock for transmitting 2 units of 16-bit data (using a 16-bit system word) at 44100 Hz would be:</p>
+<p>44100 * 2 * 16 = 1,411,200 Hz</p>
+<p>The audio clock frequency is used to generate the bit clock frequency. It must be a multiple of the bit clock frequency. Refer to the Bit Clock Divider configuration for divider options. The input audio clock frequency must be:</p>
+<p>audio_clock (Hz) = desired_bit_clock (Hz) * bit_clock_divider</p>
+<p>To get a bit clock of 1.4 MHz from an audio clock of 2.8 MHz, select the divider Audio Clock / 2.</p>
+<h3>Audio Clock Source</h3>
+<p>The audio clock source can come from:</p>
+<ul>
+<li><a class="anchor" id="um_ssi_external_input_clock"></a> An external source input to the SSIFACK pin</li>
+</ul>
+<dl class="section note"><dt>Note</dt><dd>User must provide clock to pin SSIFACK to run SSI in master mode</dd></dl>
+<h2>Transfer Data Size</h2>
+<p>In the SSI, the transfer data size is automatically synchronized with the configured bit depth. This ensures that the transfers always use the correct word boundary for the SSI peripheral.</p>
+<h3>Automatic Adjustment</h3>
+<p>The driver adjusts the transfer size based on the configured Bit Depth:</p>
+<table class="doxtable">
+<tr>
+<th>Bit Depth </th><th>Transfer Size  </th></tr>
+<tr>
+<td>8 Bits </td><td>1 byte </td></tr>
+<tr>
+<td>16 Bits </td><td>2 bytes </td></tr>
+<tr>
+<td>18 Bits </td><td>4 bytes </td></tr>
+<tr>
+<td>20 Bits </td><td>4 bytes </td></tr>
+<tr>
+<td>22 Bits </td><td>4 bytes </td></tr>
+<tr>
+<td>24 Bits </td><td>4 bytes </td></tr>
+<tr>
+<td>32 Bits </td><td>4 bytes </td></tr>
+</table>
+<h3>Locked Configuration Field</h3>
+<p>The <b>Transfer Data Size</b> field in the transfer configuration is intentionally locked in the configuration panel. Even though the value cannot be modified manually, the correct transfer size is always applied by the driver.</p>
+<h3>Transfer Thresholds</h3>
+<p>When a transfer instance is configured, the Receive Data Full Threshold and Transmit Data Empty Threshold determine the transfer block size.</p>
+<p>The transfer block size is calculated as:</p>
+<p>Transfer block size = Threshold + 1 samples</p>
+<p>Examples:</p>
+<ul>
+<li>Threshold = 1 gives 2 samples per transfer block</li>
+<li>Threshold = 3 gives 4 samples per transfer block</li>
+<li>Threshold = 5 gives 6 samples per transfer block</li>
+</ul>
+<p>For best efficiency, select threshold values such that the transfer block size aligns with the application's typical transfer length.</p>
+<p>If the transfer length is not an exact multiple of the transfer block size, the remaining samples are completed through the SSI interrupt handling path rather than an additional transfer. In this case, the transfer is not re-armed for the final partial block and the remaining samples are processed by the SSI interrupt handler.</p>
+<p>These thresholds affect how frequently transfer requests occur and may impact transfer latency and system overhead.</p>
+<h2>Limitations</h2>
+<p>Developers should be aware of the following limitations when using the SSI:</p>
+<ul>
+<li>SSI must go idle by waiting for transmission completion or using <code>R_SSI_Stop</code> before changing the communication mode (between read only, write only, and full duplex)</li>
+</ul>
+<h1>Examples</h1>
+<dl class="section note"><dt>Note</dt><dd>In order to use these example, user must provide clock to pin SSIFACK to run SSI in master mode.</dd></dl>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the SSI in an application. And can be operated with the default configuration of ssi.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define SSI_EXAMPLE_SAMPLES_TO_TRANSFER    (1024)</span></div><div class="line"><span class="preprocessor">#define SSI_EXAMPLE_TONE_FREQUENCY_HZ      (800)</span></div><div class="line">int16_t g_src[SSI_EXAMPLE_SAMPLES_TO_TRANSFER];</div><div class="line">int16_t g_dest[SSI_EXAMPLE_SAMPLES_TO_TRANSFER];</div><div class="line"><span class="keywordtype">void</span> ssi_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Create a stereo sine wave. Using formula sample = sin(2 * pi * tone_frequency * sampleIndex / sampling_frequency) */</span></div><div class="line">    uint32_t freq = SSI_EXAMPLE_TONE_FREQUENCY_HZ;</div><div class="line">    <span class="keywordflow">for</span> (uint32_t sampleIndex = 0; sampleIndex &lt; SSI_EXAMPLE_SAMPLES_TO_TRANSFER / 2; sampleIndex += 1)</div><div class="line">    {</div><div class="line">        <span class="keywordtype">float</span> input = (((float) (freq * sampleIndex)) * (M_TWOPI)) / SSI_EXAMPLE_AUDIO_SAMPLING_FREQUENCY_HZ;</div><div class="line">        g_src[2 * sampleIndex]     = (int16_t) ((INT16_MAX * sinf(input)));</div><div class="line">        g_src[2 * sampleIndex + 1] = (int16_t) ((INT16_MAX * sinf(input)));</div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the module. */</span></div><div class="line">    err = <a class="code" href="group___s_s_i.html#ga11eda7ae877dbff4d650b4bc5847bb72">R_SSI_Open</a>(&amp;g_i2s_ctrl, &amp;g_i2s_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Transfer data. */</span></div><div class="line">    (void) <a class="code" href="group___s_s_i.html#gaec5fe3772ecc9fca9b85126f6d2f3f49">R_SSI_WriteRead</a>(&amp;g_i2s_ctrl,</div><div class="line">                           (uint8_t *) &amp;g_src[0],</div><div class="line">                           (uint8_t *) &amp;g_dest[0],</div><div class="line">                           SSI_EXAMPLE_SAMPLES_TO_TRANSFER * <span class="keyword">sizeof</span>(int16_t));</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Streaming Example</h2>
+<p>This is an example of using SSI to stream audio data. This application uses a double buffer to store PCM sine wave data. It starts transmitting in the main loop, then loads the next buffer if it is ready in the callback. If the next buffer is not ready, a flag is set in the callback so the application knows to restart transmission in the main loop.</p>
+<p>This example also checks the return code of <a class="el" href="group___s_s_i.html#ga50467e833da72f35c1dcf5f74059da18">R_SSI_Write()</a> because <a class="el" href="group___s_s_i.html#ga50467e833da72f35c1dcf5f74059da18">R_SSI_Write()</a> can return an error if a transmit overflow occurs before the FIFO is reloaded. If a transmit overflow occurs before the FIFO is reloaded, the SSI will be stopped in the error interrupt, and it cannot be restarted until the I2S_EVENT_IDLE callback is received.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define SSI_STREAMING_EXAMPLE_AUDIO_SAMPLING_FREQUENCY_HZ    (22050)</span></div><div class="line"><span class="preprocessor">#define SSI_STREAMING_EXAMPLE_SAMPLES_PER_CHUNK              (1024)</span></div><div class="line"><span class="preprocessor">#define SSI_STREAMING_EXAMPLE_TONE_FREQUENCY_HZ              (800)</span></div><div class="line"></div><div class="line">int16_t       g_stream_src[2][SSI_EXAMPLE_SAMPLES_TO_TRANSFER];</div><div class="line">uint32_t      g_buffer_index           = 0;</div><div class="line"><span class="keyword">volatile</span> <span class="keywordtype">bool</span> g_send_data_in_main_loop = <span class="keyword">true</span>;</div><div class="line"><span class="keyword">volatile</span> <span class="keywordtype">bool</span> g_data_ready             = <span class="keyword">false</span>;</div><div class="line"></div><div class="line"><span class="comment">/* Example callback called when SSI is ready for more data. */</span></div><div class="line"><span class="keywordtype">void</span> ssi_example_callback (<a class="code" href="group___i2_s___a_p_i.html#structst__i2s__callback__args">i2s_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    <span class="comment">/* Reload the FIFO if we hit the transmit watermark or restart transmission if the SSI is idle because it was</span></div><div class="line"><span class="comment">     * stopped after a transmit FIFO overflow. */</span></div><div class="line">    <span class="keywordflow">if</span> ((<a class="code" href="group___i2_s___a_p_i.html#gga709b18d549479e18653190ef5f63cf77a23ea8cfcfe77f00283cec425394d9dc8">I2S_EVENT_TX_EMPTY</a> == p_args-&gt;<a class="code" href="group___i2_s___a_p_i.html#a2fec270a628d59b41ba1f6a53bcc04d2">event</a>) || (<a class="code" href="group___i2_s___a_p_i.html#gga709b18d549479e18653190ef5f63cf77abf494b429dd658534ea8dabc1db4c117">I2S_EVENT_IDLE</a> == p_args-&gt;<a class="code" href="group___i2_s___a_p_i.html#a2fec270a628d59b41ba1f6a53bcc04d2">event</a>))</div><div class="line">    {</div><div class="line">        <span class="keywordflow">if</span> (g_data_ready)</div><div class="line">        {</div><div class="line">            <span class="comment">/* Reload FIFO and handle errors. */</span></div><div class="line">            ssi_example_write();</div><div class="line">        }</div><div class="line">        <span class="keywordflow">else</span></div><div class="line">        {</div><div class="line">            <span class="comment">/* Data was not ready yet, send it in the main loop. */</span></div><div class="line">            g_send_data_in_main_loop = <span class="keyword">true</span>;</div><div class="line">        }</div><div class="line">    }</div><div class="line">}</div><div class="line"></div><div class="line"><span class="comment">/* Load the transmit FIFO and check for error conditions. */</span></div><div class="line"><span class="keywordtype">void</span> ssi_example_write (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Transfer data. This call is non-blocking. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___s_s_i.html#ga50467e833da72f35c1dcf5f74059da18">R_SSI_Write</a>(&amp;g_i2s_ctrl,</div><div class="line">                                (uint8_t *) &amp;g_stream_src[g_buffer_index][0],</div><div class="line">                                SSI_STREAMING_EXAMPLE_SAMPLES_PER_CHUNK * <span class="keyword">sizeof</span>(int16_t));</div><div class="line"></div><div class="line">    <span class="keywordflow">if</span> (FSP_SUCCESS == err)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Switch the buffer after data is sent. */</span></div><div class="line">        g_buffer_index = !g_buffer_index;</div><div class="line"></div><div class="line">        <span class="comment">/* Allow loop to calculate next buffer only if transmission was successful. */</span></div><div class="line">        g_data_ready = <span class="keyword">false</span>;</div><div class="line">    }</div><div class="line">    <span class="keywordflow">else</span></div><div class="line">    {</div><div class="line">        <span class="comment">/* Getting here most likely means a transmit overflow occurred before the FIFO could be reloaded. The</span></div><div class="line"><span class="comment">         * application must wait until the SSI is idle, then restart transmission. In this example, the idle</span></div><div class="line"><span class="comment">         * callback transmits data or resets the flag g_send_data_in_main_loop. */</span></div><div class="line">    }</div><div class="line">}</div><div class="line"></div><div class="line"><span class="comment">/* Calculate samples. This example is just a sine wave. For this type of data, it would be better to calculate</span></div><div class="line"><span class="comment"> * one period and loop it. This example should be updated for the audio data used by the application. */</span></div><div class="line"><span class="keywordtype">void</span> ssi_example_calculate_samples (uint32_t buffer_index)</div><div class="line">{</div><div class="line">    <span class="keyword">static</span> uint32_t sampleIndex = 0U;</div><div class="line"></div><div class="line">    <span class="comment">/* Create a stereo sine wave. Using formula sample = sin(2 * pi * tone_frequency * sampleIndex/ sampling_frequency) */</span></div><div class="line">    uint32_t freq = SSI_STREAMING_EXAMPLE_TONE_FREQUENCY_HZ;</div><div class="line">    <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; SSI_STREAMING_EXAMPLE_SAMPLES_PER_CHUNK / 2; i += 1)</div><div class="line">    {</div><div class="line">        <span class="keywordtype">float</span> input = (((float) (freq * sampleIndex)) * M_TWOPI) / SSI_STREAMING_EXAMPLE_AUDIO_SAMPLING_FREQUENCY_HZ;</div><div class="line">        sampleIndex++;</div><div class="line"></div><div class="line">        <span class="comment">/* Store sample twice, once for left channel and once for right channel. */</span></div><div class="line">        int16_t sample = (int16_t) ((INT16_MAX * sinf(input)));</div><div class="line">        g_stream_src[buffer_index][2 * i]     = sample;</div><div class="line">        g_stream_src[buffer_index][2 * i + 1] = sample;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Data is ready to be sent in the interrupt. */</span></div><div class="line">    g_data_ready = <span class="keyword">true</span>;</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keywordtype">void</span> ssi_streaming_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the module. */</span></div><div class="line">    err = <a class="code" href="group___s_s_i.html#ga11eda7ae877dbff4d650b4bc5847bb72">R_SSI_Open</a>(&amp;g_i2s_ctrl, &amp;g_i2s_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (<span class="keyword">true</span>)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Prepare data in a buffer that is not currently used for transmission. */</span></div><div class="line">        ssi_example_calculate_samples(g_buffer_index);</div><div class="line"></div><div class="line">        <span class="comment">/* Send data in main loop the first time, and if it was not ready in the interrupt. */</span></div><div class="line">        <span class="keywordflow">if</span> (g_send_data_in_main_loop)</div><div class="line">        {</div><div class="line">            <span class="comment">/* Clear flag. */</span></div><div class="line">            g_send_data_in_main_loop = <span class="keyword">false</span>;</div><div class="line"></div><div class="line">            <span class="comment">/* Reload FIFO and handle errors. */</span></div><div class="line">            ssi_example_write();</div><div class="line">        }</div><div class="line"></div><div class="line">        <span class="comment">/* If the next buffer is ready, wait for the data to be sent in the interrupt. */</span></div><div class="line">        <span class="keywordflow">while</span> (g_data_ready)</div><div class="line">        {</div><div class="line">            <span class="comment">/* Do nothing. */</span></div><div class="line">        }</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__ssi__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#structst__ssi__instance__ctrl">st_ssi_instance_ctrl</a></td></tr>
+<tr class="separator:structst__ssi__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__ssi__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#structst__ssi__extended__cfg">st_ssi_extended_cfg</a></td></tr>
+<tr class="separator:structst__ssi__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga72e5d3d0ea55bd12f07861fee18d36b3"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_s_i.html#gafd8c9d7e3e39a3004e9f0b4995344516">e_ssi_clock_div</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga72e5d3d0ea55bd12f07861fee18d36b3">ssi_clock_div_t</a></td></tr>
+<tr class="separator:ga72e5d3d0ea55bd12f07861fee18d36b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga05aaa81e777fd7dc3a8d4beedc71a190"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_s_i.html#ga9df7d89550653a83e91528e56a0d8786">e_ssi_communication_format</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga05aaa81e777fd7dc3a8d4beedc71a190">ssi_communication_format_t</a></td></tr>
+<tr class="separator:ga05aaa81e777fd7dc3a8d4beedc71a190"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7c354e7d53dccf39a16b6ef4adcfccb9"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_s_i.html#ga37d5a82ccc5801478a3f7f433391f51c">e_ssi_frametype_monaural_format</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga7c354e7d53dccf39a16b6ef4adcfccb9">ssi_frametype_monaural_format_t</a></td></tr>
+<tr class="separator:ga7c354e7d53dccf39a16b6ef4adcfccb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad7fc21700264fe677d1d2297b65e02d6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_s_i.html#ga03921a098d0505048ff8b6fbc3b8fec2">e_ssi_frame_word_number</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#gad7fc21700264fe677d1d2297b65e02d6">ssi_frame_word_number_t</a></td></tr>
+<tr class="separator:gad7fc21700264fe677d1d2297b65e02d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga420c37be6bcca2fd5245ca31a0635e50"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_s_i.html#structst__ssi__instance__ctrl">st_ssi_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga420c37be6bcca2fd5245ca31a0635e50">ssi_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga420c37be6bcca2fd5245ca31a0635e50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab3bf6fc7e7d0885539af5440b3b079b2"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_s_i.html#structst__ssi__extended__cfg">st_ssi_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#gab3bf6fc7e7d0885539af5440b3b079b2">ssi_extended_cfg_t</a></td></tr>
+<tr class="separator:gab3bf6fc7e7d0885539af5440b3b079b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gafd8c9d7e3e39a3004e9f0b4995344516"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#gafd8c9d7e3e39a3004e9f0b4995344516">e_ssi_clock_div</a> </td></tr>
+<tr class="separator:gafd8c9d7e3e39a3004e9f0b4995344516"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9df7d89550653a83e91528e56a0d8786"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga9df7d89550653a83e91528e56a0d8786">e_ssi_communication_format</a> </td></tr>
+<tr class="separator:ga9df7d89550653a83e91528e56a0d8786"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga37d5a82ccc5801478a3f7f433391f51c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga37d5a82ccc5801478a3f7f433391f51c">e_ssi_frametype_monaural_format</a> </td></tr>
+<tr class="separator:ga37d5a82ccc5801478a3f7f433391f51c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga03921a098d0505048ff8b6fbc3b8fec2"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga03921a098d0505048ff8b6fbc3b8fec2">e_ssi_frame_word_number</a> </td></tr>
+<tr class="separator:ga03921a098d0505048ff8b6fbc3b8fec2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5a3a240932785e6e5c3eb3dea7e86911"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_s_i.html#ga5a3a240932785e6e5c3eb3dea7e86911">e_ssi_dir</a> </td></tr>
+<tr class="separator:ga5a3a240932785e6e5c3eb3dea7e86911"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__ssi__instance__ctrl" id="structst__ssi__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__ssi__instance__ctrl">&#9670;&nbsp;</a></span>st_ssi_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_ssi_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel instance control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___i2_s___a_p_i.html#aec53c862b6b115c4fedfac79d112699c">i2s_api_t::open</a> is called. </p>
+</div>
+</div>
+</div>
+<a name="structst__ssi__extended__cfg" id="structst__ssi__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__ssi__extended__cfg">&#9670;&nbsp;</a></span>st_ssi_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_ssi_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SSI configuration extension. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a79091ef2c8f6d7b9d02ab5d2459a13cb"></a><a class="el" href="group___s_s_i.html#ga72e5d3d0ea55bd12f07861fee18d36b3">ssi_clock_div_t</a></td>
+<td class="fieldname">
+bit_clock_div</td>
+<td class="fielddoc">
+Select bit clock division ratio. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8741aa16da510c9206e4f7b0c06d2041"></a><a class="el" href="group___s_s_i.html#ga05aaa81e777fd7dc3a8d4beedc71a190">ssi_communication_format_t</a></td>
+<td class="fieldname">
+communication_format</td>
+<td class="fielddoc">
+Communication format. </td></tr>
+<tr><td class="fieldtype">
+<a id="a16380a4254e5eec3e20c3bb274b77473"></a><a class="el" href="group___s_s_i.html#gad7fc21700264fe677d1d2297b65e02d6">ssi_frame_word_number_t</a></td>
+<td class="fieldname">
+frame_word_number</td>
+<td class="fielddoc">
+Frame word number. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae58f30997809beffc53b911b3b75ed2f"></a><a class="el" href="group___s_s_i.html#ga7c354e7d53dccf39a16b6ef4adcfccb9">ssi_frametype_monaural_format_t</a></td>
+<td class="fieldname">
+frametype_monauralformat</td>
+<td class="fielddoc">
+Frame type for monaural format. </td></tr>
+<tr><td class="fieldtype">
+<a id="a170e0deed3bff9a6cc9cce1516a50d26"></a>uint8_t</td>
+<td class="fieldname">
+transmit_data_empty</td>
+<td class="fielddoc">
+Transmit data empty setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad8560aa4901c9325c88aebd523853beb"></a>uint8_t</td>
+<td class="fieldname">
+receive_data_full</td>
+<td class="fielddoc">
+Receive data full setting. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga72e5d3d0ea55bd12f07861fee18d36b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga72e5d3d0ea55bd12f07861fee18d36b3">&#9670;&nbsp;</a></span>ssi_clock_div_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_s_i.html#gafd8c9d7e3e39a3004e9f0b4995344516">e_ssi_clock_div</a>  <a class="el" href="group___s_s_i.html#ga72e5d3d0ea55bd12f07861fee18d36b3">ssi_clock_div_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Bit clock division ratio. Bit clock frequency = audio clock frequency / bit clock division ratio. </p>
+
+</div>
+</div>
+<a id="ga05aaa81e777fd7dc3a8d4beedc71a190"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga05aaa81e777fd7dc3a8d4beedc71a190">&#9670;&nbsp;</a></span>ssi_communication_format_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_s_i.html#ga9df7d89550653a83e91528e56a0d8786">e_ssi_communication_format</a>  <a class="el" href="group___s_s_i.html#ga05aaa81e777fd7dc3a8d4beedc71a190">ssi_communication_format_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Communication format </p>
+
+</div>
+</div>
+<a id="ga7c354e7d53dccf39a16b6ef4adcfccb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7c354e7d53dccf39a16b6ef4adcfccb9">&#9670;&nbsp;</a></span>ssi_frametype_monaural_format_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_s_i.html#ga37d5a82ccc5801478a3f7f433391f51c">e_ssi_frametype_monaural_format</a>  <a class="el" href="group___s_s_i.html#ga7c354e7d53dccf39a16b6ef4adcfccb9">ssi_frametype_monaural_format_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Frame Type For Monaural Format </p>
+
+</div>
+</div>
+<a id="gad7fc21700264fe677d1d2297b65e02d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7fc21700264fe677d1d2297b65e02d6">&#9670;&nbsp;</a></span>ssi_frame_word_number_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_s_i.html#ga03921a098d0505048ff8b6fbc3b8fec2">e_ssi_frame_word_number</a>  <a class="el" href="group___s_s_i.html#gad7fc21700264fe677d1d2297b65e02d6">ssi_frame_word_number_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Frame Word Number </p>
+
+</div>
+</div>
+<a id="ga420c37be6bcca2fd5245ca31a0635e50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga420c37be6bcca2fd5245ca31a0635e50">&#9670;&nbsp;</a></span>ssi_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_s_i.html#structst__ssi__instance__ctrl">st_ssi_instance_ctrl</a>  <a class="el" href="group___s_s_i.html#ga420c37be6bcca2fd5245ca31a0635e50">ssi_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel instance control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___i2_s___a_p_i.html#aec53c862b6b115c4fedfac79d112699c">i2s_api_t::open</a> is called. </p>
+
+</div>
+</div>
+<a id="gab3bf6fc7e7d0885539af5440b3b079b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3bf6fc7e7d0885539af5440b3b079b2">&#9670;&nbsp;</a></span>ssi_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_s_i.html#structst__ssi__extended__cfg">st_ssi_extended_cfg</a>  <a class="el" href="group___s_s_i.html#gab3bf6fc7e7d0885539af5440b3b079b2">ssi_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SSI configuration extension. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gafd8c9d7e3e39a3004e9f0b4995344516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafd8c9d7e3e39a3004e9f0b4995344516">&#9670;&nbsp;</a></span>e_ssi_clock_div</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_s_i.html#gafd8c9d7e3e39a3004e9f0b4995344516">e_ssi_clock_div</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Bit clock division ratio. Bit clock frequency = audio clock frequency / bit clock division ratio. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516a700c7eaaa55e0b68bc7b082d1cba5bf4"></a>SSI_CLOCK_DIV_1&#160;</td><td class="fielddoc"><p>Clock divisor 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516a3ceda17546469bf6c786efde8828330e"></a>SSI_CLOCK_DIV_2&#160;</td><td class="fielddoc"><p>Clock divisor 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516a84f40ee433ad40a4a2303647fb551364"></a>SSI_CLOCK_DIV_4&#160;</td><td class="fielddoc"><p>Clock divisor 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516add024930cecf9f65496d91aa6d83c0b1"></a>SSI_CLOCK_DIV_8&#160;</td><td class="fielddoc"><p>Clock divisor 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516a76fac1402c41cb3bfa327eba33030ff9"></a>SSI_CLOCK_DIV_16&#160;</td><td class="fielddoc"><p>Clock divisor 16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516a79d7abb9bc7bdfdb7676f0fe1a1ba793"></a>SSI_CLOCK_DIV_32&#160;</td><td class="fielddoc"><p>Clock divisor 32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516aba8011505d83509719d7ea5341810582"></a>SSI_CLOCK_DIV_64&#160;</td><td class="fielddoc"><p>Clock divisor 64. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516a864e2106d49bfaa32d9e966dc6093351"></a>SSI_CLOCK_DIV_128&#160;</td><td class="fielddoc"><p>Clock divisor 128. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516af27bc1e14d1efa7445c86a428245aea1"></a>SSI_CLOCK_DIV_6&#160;</td><td class="fielddoc"><p>Clock divisor 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516ad1287e8879b6f20ba464f54a05059bda"></a>SSI_CLOCK_DIV_12&#160;</td><td class="fielddoc"><p>Clock divisor 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516aa362b026a15144220ca483ace290a07a"></a>SSI_CLOCK_DIV_24&#160;</td><td class="fielddoc"><p>Clock divisor 24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516abbc43787e347945e45540dc7172a6145"></a>SSI_CLOCK_DIV_48&#160;</td><td class="fielddoc"><p>Clock divisor 48. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafd8c9d7e3e39a3004e9f0b4995344516aa10369f78b86cd6edf9fa06577d66099"></a>SSI_CLOCK_DIV_96&#160;</td><td class="fielddoc"><p>Clock divisor 96. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga9df7d89550653a83e91528e56a0d8786"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9df7d89550653a83e91528e56a0d8786">&#9670;&nbsp;</a></span>e_ssi_communication_format</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_s_i.html#ga9df7d89550653a83e91528e56a0d8786">e_ssi_communication_format</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Communication format </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga9df7d89550653a83e91528e56a0d8786a448f19106c4e97179f9ac0348e120f5b"></a>SSI_COMMUNICATION_FORMAT_I2S&#160;</td><td class="fielddoc"><p>Using I2S Format. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9df7d89550653a83e91528e56a0d8786acddcf365f379c512506286012c227acf"></a>SSI_COMMUNICATION_FORMAT_TDM&#160;</td><td class="fielddoc"><p>Using TDM Format. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9df7d89550653a83e91528e56a0d8786a846736cbae0e15bd5ff733934b837361"></a>SSI_COMMUNICATION_FORMAT_MONAURAL&#160;</td><td class="fielddoc"><p>Using Monaural Format. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga37d5a82ccc5801478a3f7f433391f51c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37d5a82ccc5801478a3f7f433391f51c">&#9670;&nbsp;</a></span>e_ssi_frametype_monaural_format</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_s_i.html#ga37d5a82ccc5801478a3f7f433391f51c">e_ssi_frametype_monaural_format</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Frame Type For Monaural Format </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga37d5a82ccc5801478a3f7f433391f51caf18cbcb6ecf9426f07eb1ac619e0257f"></a>SSI_FRAMETYPE_MONAURAL_FORMAT_SHORT_FRAME&#160;</td><td class="fielddoc"><p>Using short frame for Monaural Format. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga37d5a82ccc5801478a3f7f433391f51cab2e64532836467de5fefa2068e7afbf9"></a>SSI_FRAMETYPE_MONAURAL_FORMAT_LONG_FRAME&#160;</td><td class="fielddoc"><p>Using long frame for Monaural Format. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga03921a098d0505048ff8b6fbc3b8fec2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga03921a098d0505048ff8b6fbc3b8fec2">&#9670;&nbsp;</a></span>e_ssi_frame_word_number</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_s_i.html#ga03921a098d0505048ff8b6fbc3b8fec2">e_ssi_frame_word_number</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Frame Word Number </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga03921a098d0505048ff8b6fbc3b8fec2aa43156ff7af5a927d46d931679b94ede"></a>SSI_FRAME_WORD_NUMBER_4&#160;</td><td class="fielddoc"><p>Using FRM is 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga03921a098d0505048ff8b6fbc3b8fec2a05eaa8e8dd6be042f6af770f3d32c502"></a>SSI_FRAME_WORD_NUMBER_6&#160;</td><td class="fielddoc"><p>Using FRM is 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga03921a098d0505048ff8b6fbc3b8fec2a889f885f542c5729cd3b4e33478fd885"></a>SSI_FRAME_WORD_NUMBER_8&#160;</td><td class="fielddoc"><p>Using FRM is 8. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga5a3a240932785e6e5c3eb3dea7e86911"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5a3a240932785e6e5c3eb3dea7e86911">&#9670;&nbsp;</a></span>e_ssi_dir</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_s_i.html#ga5a3a240932785e6e5c3eb3dea7e86911">e_ssi_dir</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga5a3a240932785e6e5c3eb3dea7e86911a3e93666a6b7cf3d0e635d61949dce0b0"></a>SSI_DIR_RX&#160;</td><td class="fielddoc"><p>Receive direction only. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5a3a240932785e6e5c3eb3dea7e86911ab5d35c5d5352835612bd04234a8f665f"></a>SSI_DIR_TX&#160;</td><td class="fielddoc"><p>Transmit direction only. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5a3a240932785e6e5c3eb3dea7e86911a10ba6cec7732e9c76eb39f1d027b0486"></a>SSI_DIR_TX_RX&#160;</td><td class="fielddoc"><p>Transmit and receive direction. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga11eda7ae877dbff4d650b4bc5847bb72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga11eda7ae877dbff4d650b4bc5847bb72">&#9670;&nbsp;</a></span>R_SSI_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#gaa933aa8e68694d35c11ba5502c366368">i2s_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Opens the SSI. Implements <a class="el" href="group___i2_s___a_p_i.html#aec53c862b6b115c4fedfac79d112699c">i2s_api_t::open</a>.</p>
+<p>This function sets this clock divisor and the configurations specified in i2s_cfg_t. It also opens the timer and transfer instances if they are provided.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Ready for I2S communication. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The pointer to p_ctrl or p_cfg is null. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>The control block has already been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. This function calls:<ul>
+<li><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#a02d082a35d44158e9f3ccdbc650c4639">transfer_api_t::open</a> </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
+<a id="gaece1c2abe43d44acb9078a073b62c186"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaece1c2abe43d44acb9078a073b62c186">&#9670;&nbsp;</a></span>R_SSI_Stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_Stop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stops SSI. Implements <a class="el" href="group___i2_s___a_p_i.html#a641d238f21bd152c153907f2fc4142be">i2s_api_t::stop</a>.</p>
+<p>This function disables both transmission and reception, and disables any transfer instances used.</p>
+<p>The SSI will stop on the next frame boundary. Do not restart SSI until it is idle.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>I2S communication stop request issued. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The pointer to p_ctrl was null. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or lower level drivers for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga50467e833da72f35c1dcf5f74059da18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga50467e833da72f35c1dcf5f74059da18">&#9670;&nbsp;</a></span>R_SSI_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const&#160;</td>
+          <td class="paramname"><em>p_src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Writes data buffer to SSI. Implements <a class="el" href="group___i2_s___a_p_i.html#a01242fad35383b735497e0374389a072">i2s_api_t::write</a>.</p>
+<p>This function resets the transfer if the transfer interface is used, or writes the length of data that fits in the FIFO then stores the remaining write buffer in the control block to be written in the ISR.</p>
+<p>Write() cannot be called if another read() or writeRead() operation is in progress. Write can be called when the SSI is idle, or after the I2S_EVENT_TX_EMPTY event.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Write initiated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The pointer to p_ctrl or p_src was null, or bytes requested was 0. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Another transfer is in progress, data was not written. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNDERFLOW</td><td>A transmit underflow error is pending. Wait for the SSI to go idle before resuming communication. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. This function calls:<ul>
+<li><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#acc41519a50834196ba6ec3082948462f">transfer_api_t::reset</a> </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
+<a id="ga4920c995f4b40edcf21a9287b63d669a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4920c995f4b40edcf21a9287b63d669a">&#9670;&nbsp;</a></span>R_SSI_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_dest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reads data into provided buffer. Implements <a class="el" href="group___i2_s___a_p_i.html#ad8ba3c79bab1d0f00c9aea6c9eaa1e2c">i2s_api_t::read</a>.</p>
+<p>This function resets the transfer if the transfer interface is used, or reads the length of data available in the FIFO then stores the remaining read buffer in the control block to be filled in the ISR.</p>
+<p>Read() cannot be called if another write() or writeRead() operation is in progress. Read can be called when the SSI is idle, or after the I2S_EVENT_RX_FULL event.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Read initiated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Peripheral is in the wrong mode or not idle. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The pointer to p_ctrl or p_dest was null, or bytes requested was 0. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_OVERFLOW</td><td>A receive overflow error is pending. Wait for the SSI to go idle before resuming communication. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. This function calls:<ul>
+<li><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#acc41519a50834196ba6ec3082948462f">transfer_api_t::reset</a> </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
+<a id="gaec5fe3772ecc9fca9b85126f6d2f3f49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec5fe3772ecc9fca9b85126f6d2f3f49">&#9670;&nbsp;</a></span>R_SSI_WriteRead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_WriteRead </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const&#160;</td>
+          <td class="paramname"><em>p_src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_dest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Writes from source buffer and reads data into destination buffer. Implements <a class="el" href="group___i2_s___a_p_i.html#a0c6e3463200b7d1f276f8c73e4f95b6a">i2s_api_t::writeRead</a>.</p>
+<p>This function calls R_SSI_Write and R_SSI_Read.</p>
+<p>writeRead() cannot be called if another write() or read() operation is in progress. writeRead() can be called when the SSI is idle, or after the I2S_EVENT_RX_FULL event.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Write and read initiated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Peripheral is in the wrong mode or not idle. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter was invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNDERFLOW</td><td>A transmit underflow error is pending. Wait for the SSI to go idle before resuming communication. </td></tr>
+    <tr><td class="paramname">FSP_ERR_OVERFLOW</td><td>A receive overflow error is pending. Wait for the SSI to go idle before resuming communication. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. This function calls:<ul>
+<li><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#acc41519a50834196ba6ec3082948462f">transfer_api_t::reset</a> </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
+<a id="gacd323f1e3ef5f11745645b8297889b9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd323f1e3ef5f11745645b8297889b9b">&#9670;&nbsp;</a></span>R_SSI_Mute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_Mute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga16ad8875d3fd850da1971088526a00cf">i2s_mute_t</a> const&#160;</td>
+          <td class="paramname"><em>mute_enable</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mutes SSI on the next frame boundary. Implements <a class="el" href="group___i2_s___a_p_i.html#acb35275056abd79a4468b721810902eb">i2s_api_t::mute</a>.</p>
+<p>Data is still written while mute is enabled, but the transmit line outputs zeros.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transmission is muted. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The pointer to p_ctrl was null. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaff322c2f867c9c0518da4a3d47d10242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaff322c2f867c9c0518da4a3d47d10242">&#9670;&nbsp;</a></span>R_SSI_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#gae694eb105ded247f76df0909e7f0100a">i2s_status_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gets SSI status and stores it in provided pointer p_status. Implements <a class="el" href="group___i2_s___a_p_i.html#a641da3daa502ad3150d631a40c5ff821">i2s_api_t::statusGet</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Information stored successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The p_instance_ctrl or p_status parameter was null. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga377334858b5b5c7757c0bdce3bcacbf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga377334858b5b5c7757c0bdce3bcacbf0">&#9670;&nbsp;</a></span>R_SSI_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes SSI. Implements <a class="el" href="group___i2_s___a_p_i.html#a7a1fb77df9aa36a1b093564b277e1e3c">i2s_api_t::close</a>.</p>
+<p>This function powers down the SSI and closes the lower level timer and transfer drivers if they are used.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Device closed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The pointer to p_ctrl was null. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6247fb4f9ad2e077f5a2b5a137321e2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6247fb4f9ad2e077f5a2b5a137321e2c">&#9670;&nbsp;</a></span>R_SSI_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SSI_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6">i2s_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___i2_s___a_p_i.html#gaf7f816259617621eeb1e5eb5c97e57c7">i2s_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i2_s___a_p_i.html#gaf7f816259617621eeb1e5eb5c97e57c7">i2s_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure. Implements <a class="el" href="group___i2_s___a_p_i.html#a67e3444676563da83de04de086a3321f">i2s_api_t::callbackSet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

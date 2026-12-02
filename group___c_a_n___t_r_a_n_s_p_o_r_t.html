@@ -1,0 +1,2320 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: CAN Transport Protocol (rm_can_transport)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_a_n___t_r_a_n_s_p_o_r_t.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">CAN Transport Protocol (rm_can_transport)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___m_o_d_u_l_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga8300f2c138353b2859729f2f35231904"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8300f2c138353b2859729f2f35231904">RM_CAN_TRANSPORT_Open</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga8300f2c138353b2859729f2f35231904"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the CAN Transport module. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6673ccdfab725976744a88518aded0eb">can_transport_api_t::open</a>.  <a href="#ga8300f2c138353b2859729f2f35231904">More...</a><br /></td></tr>
+<tr class="separator:ga8300f2c138353b2859729f2f35231904"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7ca922b80ebfe8bdb1493d91c4fecf92"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga7ca922b80ebfe8bdb1493d91c4fecf92">RM_CAN_TRANSPORT_Close</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="memdesc:ga7ca922b80ebfe8bdb1493d91c4fecf92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables CAN Transport. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a7cbc8d7e348da284b2fbe4fd45be723d">can_transport_api_t::close</a>.  <a href="#ga7ca922b80ebfe8bdb1493d91c4fecf92">More...</a><br /></td></tr>
+<tr class="separator:ga7ca922b80ebfe8bdb1493d91c4fecf92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga832d6927e47a50e3431dc2d8be8bb402"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga832d6927e47a50e3431dc2d8be8bb402">RM_CAN_TRANSPORT_Write</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl, uint8_t connection_id, uint8_t *p_data, uint32_t length)</td></tr>
+<tr class="memdesc:ga832d6927e47a50e3431dc2d8be8bb402"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write data to the selected CAN connection Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a302c265b862b777559c7a5d1b0fe84a3">can_transport_api_t::write</a>.  <a href="#ga832d6927e47a50e3431dc2d8be8bb402">More...</a><br /></td></tr>
+<tr class="separator:ga832d6927e47a50e3431dc2d8be8bb402"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaec9ef2228fea4992be64041dbe13b627"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaec9ef2228fea4992be64041dbe13b627">RM_CAN_TRANSPORT_Read</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl, uint8_t connection_id, uint8_t *p_buf, uint32_t *p_length)</td></tr>
+<tr class="memdesc:gaec9ef2228fea4992be64041dbe13b627"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read data from selected CAN connection Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6b64f4a3033f8b2a9d5678f0ef3e1605">can_transport_api_t::read</a>.  <a href="#gaec9ef2228fea4992be64041dbe13b627">More...</a><br /></td></tr>
+<tr class="separator:gaec9ef2228fea4992be64041dbe13b627"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5f9e3704f5776ae0009546fc4f066ce4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga5f9e3704f5776ae0009546fc4f066ce4">RM_CAN_TRANSPORT_RegisterConnection</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl, uint8_t connection_id, <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga51f037dfe40212b7417d4ad12f2d4c74">can_transport_connection_cfg_t</a> *p_connection_cfg)</td></tr>
+<tr class="memdesc:ga5f9e3704f5776ae0009546fc4f066ce4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register CAN connection. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a1e308aabadc03d376d7fb86262a1592d">can_transport_api_t::registerConnection</a>.  <a href="#ga5f9e3704f5776ae0009546fc4f066ce4">More...</a><br /></td></tr>
+<tr class="separator:ga5f9e3704f5776ae0009546fc4f066ce4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga26ad59586b371067f2977a6fe5233d5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga26ad59586b371067f2977a6fe5233d5d">RM_CAN_TRANSPORT_ModeTransition</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a> operation_mode, <a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a> test_mode)</td></tr>
+<tr class="memdesc:ga26ad59586b371067f2977a6fe5233d5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mode transition to the selected CAN drivers Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a8cd3b5a208f1e21c99c2f53f1add09e9">can_transport_api_t::modeTransition</a>.  <a href="#ga26ad59586b371067f2977a6fe5233d5d">More...</a><br /></td></tr>
+<tr class="separator:ga26ad59586b371067f2977a6fe5233d5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gada68beabd5bc5282ace6dc65839339e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gada68beabd5bc5282ace6dc65839339e6">RM_CAN_TRANSPORT_CallbackSet</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(can_transport_callback_args_t *), void const *p_context, can_transport_callback_args_t *p_callback_memory)</td></tr>
+<tr class="memdesc:gada68beabd5bc5282ace6dc65839339e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set callback function and optional context pointer and working memory pointer. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a0a116b734f1ca78a20a29e83c7f0338c">can_transport_api_t::callbackSet</a>.  <a href="#gada68beabd5bc5282ace6dc65839339e6">More...</a><br /></td></tr>
+<tr class="separator:gada68beabd5bc5282ace6dc65839339e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga36349fdd470e040112b7527dee58fc62"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga36349fdd470e040112b7527dee58fc62">RM_CAN_TRANSPORT_MainFunction</a> (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="memdesc:ga36349fdd470e040112b7527dee58fc62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main periodic task for CAN Transport. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6a3ecc9e390f1c3c149787a792272101">can_transport_api_t::mainFunction</a>.  <a href="#ga36349fdd470e040112b7527dee58fc62">More...</a><br /></td></tr>
+<tr class="separator:ga36349fdd470e040112b7527dee58fc62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Middleware implementing the ISO 15765-2 (ISO-TP) CAN Transport Protocol on top of the CAN/CAN-FD driver. This module implements the <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html">CAN Transport Interface</a>. </p>
+<h1><a class="anchor" id="rm-can-transport-overview"></a>
+Overview</h1>
+<p>The CAN Transport module (CANTP) is a software middleware layer that implements the ISO 15765-2 (ISO-TP) network/transport protocol on top of a lower-level CAN or CAN-FD driver. It allows an application to send and receive service data units (USData) that are larger than a single CAN frame by transparently segmenting the data on transmission and reassembling it on reception.</p>
+<p>The module manages one or more logical <b>connections</b>. Each connection describes an independent transport relationship with its own CAN identifiers, addressing information, flow-control parameters and timing. This makes the module suitable for diagnostic transport stacks (for example UDS on CAN) and for any application that must exchange multi-frame messages over a CAN bus.</p>
+<p>The module operates cooperatively: transmission and reception are advanced from a periodic <code>mainFunction</code> call and completion is reported to the application through a user callback. The application supplies data buffers and drives the protocol; the module handles the protocol data unit (PDU) formatting, sequence tracking, flow control and timeout supervision.</p>
+ <div class="image">
+<img src="can_transport_architecture.png" alt="can_transport_architecture.png"/>
+<div class="caption">
+CAN Transport stack overview</div></div>
+<p> The module segments and reassembles data using the four ISO-TP protocol data units (PDUs):</p>
+ <div class="image">
+<img src="can_transport_frame_formats.png" alt="can_transport_frame_formats.png"/>
+<div class="caption">
+ISO-TP protocol data unit (PDU) formats</div></div>
+ <h2><a class="anchor" id="rm-can-transport-features"></a>
+Features</h2>
+<ul>
+<li><b>ISO 15765-2 (ISO-TP) segmentation and reassembly</b><ul>
+<li>Single Frame (SF), First Frame (FF), Consecutive Frame (CF) and Flow Control (FC) handling</li>
+<li>Automatic sequence number generation and verification</li>
+<li>Escape sequence support for payloads larger than 4095 bytes</li>
+</ul>
+</li>
+<li><b>Multiple independent logical connections</b><ul>
+<li>Per-connection CAN IDs, addressing, buffers and timing</li>
+<li>Transmit, receive or bidirectional direction per connection</li>
+</ul>
+</li>
+<li><b>Addressing modes</b><ul>
+<li>Normal, Normal Fixed, Extended and Mixed addressing</li>
+<li>Physical and Functional communication types</li>
+<li>Standard (11-bit) and Extended (29-bit) CAN identifiers</li>
+</ul>
+</li>
+<li><b>Flow control</b><ul>
+<li>Configurable Block Size (BS) and Separation Time minimum (STmin)</li>
+<li>ISO and Raw STmin formats</li>
+<li>Configurable maximum number of consecutive FC.WAIT frames (N_WFTmax)</li>
+</ul>
+</li>
+<li><b>Timeout supervision</b><ul>
+<li>N_As, N_Ar, N_Bs, N_Cr and N_Br network-layer timeouts</li>
+<li>Selectable timeout unit (milliseconds or system ticks)</li>
+</ul>
+</li>
+<li><b>Classic CAN and CAN-FD frame formats</b><ul>
+<li>Configurable maximum DLC up to 64 bytes on CAN-FD</li>
+</ul>
+</li>
+<li><b>Flexible receive buffering</b><ul>
+<li>Streaming and Non-Streaming receive buffer modes</li>
+<li>Optional buffer overwrite and consumer-ready query</li>
+</ul>
+</li>
+<li><b>Event-driven operation</b><ul>
+<li>Transmit-complete, receive-complete, error, timeout and sequence-error events</li>
+</ul>
+</li>
+</ul>
+<h2><a class="anchor" id="rm-can-transport-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-can-transport-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for rm_can_transport</h2>
+The following build time configurations are defined in fsp_cfg/rm_can_transport_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Connectivity &gt; CAN Transport Protocol (rm_can_transport)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; CAN Transport Protocol (rm_can_transport).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_can_transport0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Global  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Tick Period</td><td>Must be in range 0-255</td><td>5 </td><td>Time period, in milliseconds, at which the CANTP state machine is executed to handle timers, timeouts, and internal protocol processing. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Half Duplex Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>If enabled, a CANTP connection can either transmit or receive at a given time, but not both simultaneously. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> CANTP Driver  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">CAN Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Classical CAN</li>
+<li>
+CAN-FD</li>
+</ul>
+</td><td>CAN-FD </td><td>CAN frame format used by this driver: Classic CAN or CAN-FD. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Max DLC</td><td>Input values must in range 8-64</td><td>8 </td><td>Maximum CAN frame data length in bytes used by this driver. Must be 8 for Classic CAN; CAN-FD supports 8, 12, 16, 20, 24, 32, 48 or 64 (smaller values cannot hold the PCI/address header and payload). </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 0  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 0 &gt; Addressing Mode  </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 0 &gt; Addressing Mode &gt; Transmission side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 0 &gt; Addressing Mode &gt; Reception side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Rx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used to receive CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Tx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x708 </td><td>CAN identifier used to transmit CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control TX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control TX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control RX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control RX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 0 &gt; Flow Control  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Block Size (BS)</td><td>Input values must in range 0-255</td><td>8 </td><td>Number of Consecutive Frames before next Flow Control. 0 means unlimited. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">STmin</td><td>Valid ISO 15765-2 STmin values: 0x00-0x7F or 0xF1-0xF9</td><td>0x0A </td><td>Minimum separation time between Consecutive Frames encoded according to ISO 15765-2. Valid values: 0x00-0x7F (0-127 ms) and 0xF1-0xF9 (100-900 us). </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_WFTmax</td><td>Input values must in range 0-255</td><td>0 </td><td>Maximum number of consecutive FC.WAIT frames the receiver may send before aborting. 0 disables FC.WAIT (receiver never requests the sender to wait). </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 0 &gt; Timeout  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_As</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for Single Frame / First Frame / Consecutive Frame transmission. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Ar</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for frame reception. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Bs</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Flow Control after First Frame. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Cr</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Consecutive Frame after Flow Control. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Br</td><td>Input values must in range 0-65535</td><td>0 </td><td>FC.WAIT poll interval: after sending FC.WAIT, time to wait before re-checking consumer readiness and issuing the next FC. Only used when a consumer-ready hook is configured. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Timeout Unit</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Milliseconds</li>
+<li>
+Tick</li>
+</ul>
+</td><td>Milliseconds </td><td>Timeout unit. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 0 &gt; Buffer  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Transmit Buffer</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+FIFO-base Queue 0</li>
+<li>
+FIFO-base Queue 1</li>
+<li>
+FIFO-base Queue 2</li>
+</ul>
+</td><td>FIFO-base Queue 0 </td><td>Selected buffer to transmit the CAN frame </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Receive Buffer Size</td><td>Input values must be in range 0-4095</td><td>4095 </td><td>RX buffer size in bytes. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">RX Buffer Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Streaming</li>
+<li>
+Non-Streaming</li>
+</ul>
+</td><td>Non-Streaming </td><td>Selection for handle frame by streaming in callback </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Allow Buffer Overwrite</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow RX buffer overwrite when full. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Enabled </td><td>Enable Connection node. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Connection ID</td><td>Value must be in range 0-3</td><td>0 </td><td>Logical identifier of the CANTP connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Communication Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Physical</li>
+<li>
+Functional</li>
+</ul>
+</td><td>Physical </td><td>Physical (1:1) or Functional (broadcast) communication. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Direction</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Transmit</li>
+<li>
+Receive</li>
+<li>
+Both</li>
+</ul>
+</td><td>Both </td><td>Direction supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Normal</li>
+<li>
+Normal Fixed</li>
+<li>
+Extended</li>
+<li>
+Mixed</li>
+</ul>
+</td><td>Normal </td><td>CANTP addressing mode. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Use Extended CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Use 29-bit CAN ID when enabled; otherwise 11-bit CAN ID. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Max Payload Length</td><td>Input values must in range 1-4,294,967,295</td><td>4095 </td><td>Maximum CANTP payload length supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Accept Functional Request</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow this connection to accept functional requests. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Reject Unexpected CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Enabled </td><td>Reject frames with CAN IDs that do not match this connection configuration. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Consumer Ready Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Optional consumer-ready query function: bool fn(uint8_t connection_id). Return false to make the receiver send FC.WAIT. NULL means always ready. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 1  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 1 &gt; Addressing Mode  </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 1 &gt; Addressing Mode &gt; Transmission side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 1 &gt; Addressing Mode &gt; Reception side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Rx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x701 </td><td>CAN identifier used to receive CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Tx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x708 </td><td>CAN identifier used to transmit CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control TX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control TX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control RX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control RX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 1 &gt; Flow Control  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Block Size (BS)</td><td>Input values must in range 0-255</td><td>8 </td><td>Number of Consecutive Frames before next Flow Control. 0 means unlimited. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">STmin</td><td>Valid ISO 15765-2 STmin values: 0x00-0x7F or 0xF1-0xF9</td><td>0x0A </td><td>Minimum separation time between Consecutive Frames encoded according to ISO 15765-2. Valid values: 0x00-0x7F (0-127 ms) and 0xF1-0xF9 (100-900 us). </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_WFTmax</td><td>Input values must in range 0-255</td><td>0 </td><td>Maximum number of consecutive FC.WAIT frames the receiver may send before aborting. 0 disables FC.WAIT (receiver never requests the sender to wait). </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 1 &gt; Timeout  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_As</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for Single Frame / First Frame / Consecutive Frame transmission. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Ar</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for frame reception. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Bs</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Flow Control after First Frame. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Cr</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Consecutive Frame after Flow Control. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Br</td><td>Input values must in range 0-65535</td><td>0 </td><td>FC.WAIT poll interval: after sending FC.WAIT, time to wait before re-checking consumer readiness and issuing the next FC. Only used when a consumer-ready hook is configured. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Timeout Unit</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Milliseconds</li>
+<li>
+Tick</li>
+</ul>
+</td><td>Milliseconds </td><td>Timeout unit. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 1 &gt; Buffer  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Transmit Buffer</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+FIFO-base Queue 0</li>
+<li>
+FIFO-base Queue 1</li>
+<li>
+FIFO-base Queue 2</li>
+</ul>
+</td><td>FIFO-base Queue 0 </td><td>Selected buffer to transmit the CAN frame </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Receive Buffer Size</td><td>Input values must be in range 0-4095</td><td>4095 </td><td>RX buffer size in bytes. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">RX Buffer Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Streaming</li>
+<li>
+Non-Streaming</li>
+</ul>
+</td><td>Non-Streaming </td><td>Selection for handle frame by streaming in callback </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Allow Buffer Overwrite</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow RX buffer overwrite when full. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable Connection node. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Connection ID</td><td>Value must be in range 0-3</td><td>1 </td><td>Logical identifier of the CANTP connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Communication Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Physical</li>
+<li>
+Functional</li>
+</ul>
+</td><td>Physical </td><td>Physical (1:1) or Functional (broadcast) communication. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Direction</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Transmit</li>
+<li>
+Receive</li>
+<li>
+Both</li>
+</ul>
+</td><td>Both </td><td>Direction supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Normal</li>
+<li>
+Normal Fixed</li>
+<li>
+Extended</li>
+<li>
+Mixed</li>
+</ul>
+</td><td>Normal </td><td>CANTP addressing mode. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Use Extended CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Use 29-bit CAN ID when enabled; otherwise 11-bit CAN ID. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable Segmentation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable CANTP segmentation (FF/CF/FC). If disabled, only Single Frame is allowed. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Max Payload Length</td><td>Input values must in range 1-4,294,967,295</td><td>4095 </td><td>Maximum CANTP payload length supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Accept Functional Request</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow this connection to accept functional requests. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Reject Unexpected CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Enabled </td><td>Reject frames with CAN IDs that do not match this connection configuration. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Consumer Ready Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Optional consumer-ready query function: bool fn(uint8_t connection_id). Return false to make the receiver send FC.WAIT. NULL means always ready. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 2  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 2 &gt; Addressing Mode  </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 2 &gt; Addressing Mode &gt; Transmission side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 2 &gt; Addressing Mode &gt; Reception side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Rx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x702 </td><td>CAN identifier used to receive CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Tx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x708 </td><td>CAN identifier used to transmit CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control TX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control TX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control RX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control RX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 2 &gt; Flow Control  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Block Size (BS)</td><td>Input values must in range 0-255</td><td>8 </td><td>Number of Consecutive Frames before next Flow Control. 0 means unlimited. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">STmin</td><td>Valid ISO 15765-2 STmin values: 0x00-0x7F or 0xF1-0xF9</td><td>0x0A </td><td>Minimum separation time between Consecutive Frames encoded according to ISO 15765-2. Valid values: 0x00-0x7F (0-127 ms) and 0xF1-0xF9 (100-900 us). </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_WFTmax</td><td>Input values must in range 0-255</td><td>0 </td><td>Maximum number of consecutive FC.WAIT frames the receiver may send before aborting. 0 disables FC.WAIT (receiver never requests the sender to wait). </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 2 &gt; Timeout  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_As</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for Single Frame / First Frame / Consecutive Frame transmission. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Ar</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for frame reception. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Bs</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Flow Control after First Frame. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Cr</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Consecutive Frame after Flow Control. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Br</td><td>Input values must in range 0-65535</td><td>0 </td><td>FC.WAIT poll interval: after sending FC.WAIT, time to wait before re-checking consumer readiness and issuing the next FC. Only used when a consumer-ready hook is configured. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Timeout Unit</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Milliseconds</li>
+<li>
+Tick</li>
+</ul>
+</td><td>Milliseconds </td><td>Timeout unit. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 2 &gt; Buffer  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Transmit Buffer</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+FIFO-base Queue 0</li>
+<li>
+FIFO-base Queue 1</li>
+<li>
+FIFO-base Queue 2</li>
+</ul>
+</td><td>FIFO-base Queue 0 </td><td>Selected buffer to transmit the CAN frame </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Receive Buffer Size</td><td>Input values must be in range 0-4095</td><td>4095 </td><td>RX buffer size in bytes. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">RX Buffer Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Streaming</li>
+<li>
+Non-Streaming</li>
+</ul>
+</td><td>Non-Streaming </td><td>Selection for handle frame by streaming in callback </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Allow Buffer Overwrite</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow RX buffer overwrite when full. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable Connection node. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Connection ID</td><td>Value must be in range 0-3</td><td>2 </td><td>Logical identifier of the CANTP connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Communication Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Physical</li>
+<li>
+Functional</li>
+</ul>
+</td><td>Physical </td><td>Physical (1:1) or Functional (broadcast) communication. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Direction</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Transmit</li>
+<li>
+Receive</li>
+<li>
+Both</li>
+</ul>
+</td><td>Both </td><td>Direction supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Normal</li>
+<li>
+Normal Fixed</li>
+<li>
+Extended</li>
+<li>
+Mixed</li>
+</ul>
+</td><td>Normal </td><td>CANTP addressing mode. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Use Extended CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Use 29-bit CAN ID when enabled; otherwise 11-bit CAN ID. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable Segmentation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable CANTP segmentation (FF/CF/FC). If disabled, only Single Frame is allowed. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Max Payload Length</td><td>Input values must in range 1-4,294,967,295</td><td>4095 </td><td>Maximum CANTP payload length supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Accept Functional Request</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow this connection to accept functional requests. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Reject Unexpected CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Enabled </td><td>Reject frames with CAN IDs that do not match this connection configuration. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Consumer Ready Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Optional consumer-ready query function: bool fn(uint8_t connection_id). Return false to make the receiver send FC.WAIT. NULL means always ready. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 3  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 3 &gt; Addressing Mode  </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 3 &gt; Addressing Mode &gt; Transmission side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 3 &gt; Addressing Mode &gt; Reception side  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Source Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Source address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Target Address</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side &gt; Address extension</td><td>Input values must in range 0-0xFF</td><td>0 </td><td>Target address used in Extended or Mixed addressing. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Rx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x703 </td><td>CAN identifier used to receive CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Tx CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x708 </td><td>CAN identifier used to transmit CANTP frames. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control TX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control TX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Flow Control RX CAN ID</td><td>Input values must in range 0-0x1FFFFFFF (11-bit/29-bit)</td><td>0x700 </td><td>CAN identifier used for Flow Control RX frames (FC). </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Transmission side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode &gt; Reception side</td><td></td><td></td><td></td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 3 &gt; Flow Control  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Block Size (BS)</td><td>Input values must in range 0-255</td><td>8 </td><td>Number of Consecutive Frames before next Flow Control. 0 means unlimited. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">STmin</td><td>Valid ISO 15765-2 STmin values: 0x00-0x7F or 0xF1-0xF9</td><td>0x0A </td><td>Minimum separation time between Consecutive Frames encoded according to ISO 15765-2. Valid values: 0x00-0x7F (0-127 ms) and 0xF1-0xF9 (100-900 us). </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_WFTmax</td><td>Input values must in range 0-255</td><td>0 </td><td>Maximum number of consecutive FC.WAIT frames the receiver may send before aborting. 0 disables FC.WAIT (receiver never requests the sender to wait). </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 3 &gt; Timeout  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_As</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for Single Frame / First Frame / Consecutive Frame transmission. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Ar</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout for frame reception. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Bs</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Flow Control after First Frame. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Cr</td><td>Input values must in range 0-65535</td><td>1000 </td><td>Timeout waiting for Consecutive Frame after Flow Control. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">N_Br</td><td>Input values must in range 0-65535</td><td>0 </td><td>FC.WAIT poll interval: after sending FC.WAIT, time to wait before re-checking consumer readiness and issuing the next FC. Only used when a consumer-ready hook is configured. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Timeout Unit</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Milliseconds</li>
+<li>
+Tick</li>
+</ul>
+</td><td>Milliseconds </td><td>Timeout unit. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> CANTP Connection &gt; Connection 3 &gt; Buffer  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Transmit Buffer</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+FIFO-base Queue 0</li>
+<li>
+FIFO-base Queue 1</li>
+<li>
+FIFO-base Queue 2</li>
+</ul>
+</td><td>FIFO-base Queue 0 </td><td>Selected buffer to transmit the CAN frame </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Receive Buffer Size</td><td>Input values must be in range 0-4095</td><td>4095 </td><td>RX buffer size in bytes. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">RX Buffer Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Streaming</li>
+<li>
+Non-Streaming</li>
+</ul>
+</td><td>Non-Streaming </td><td>Selection for handle frame by streaming in callback </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Allow Buffer Overwrite</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow RX buffer overwrite when full. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable Connection node. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Connection ID</td><td>Value must be in range 0-3</td><td>3 </td><td>Logical identifier of the CANTP connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Communication Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Physical</li>
+<li>
+Functional</li>
+</ul>
+</td><td>Physical </td><td>Physical (1:1) or Functional (broadcast) communication. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Direction</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Transmit</li>
+<li>
+Receive</li>
+<li>
+Both</li>
+</ul>
+</td><td>Both </td><td>Direction supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Addressing Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Normal</li>
+<li>
+Normal Fixed</li>
+<li>
+Extended</li>
+<li>
+Mixed</li>
+</ul>
+</td><td>Normal </td><td>CANTP addressing mode. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Use Extended CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Use 29-bit CAN ID when enabled; otherwise 11-bit CAN ID. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable Segmentation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable CANTP segmentation (FF/CF/FC). If disabled, only Single Frame is allowed. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Max Payload Length</td><td>Input values must in range 1-4,294,967,295</td><td>4095 </td><td>Maximum CANTP payload length supported by this connection. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Accept Functional Request</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Allow this connection to accept functional requests. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Reject Unexpected CAN ID</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Enabled </td><td>Reject frames with CAN IDs that do not match this connection configuration. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Consumer Ready Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Optional consumer-ready query function: bool fn(uint8_t connection_id). Return false to make the receiver send FC.WAIT. NULL means always ready. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Number of connection</td><td>Value must be in an integer and in range 1-255</td><td>4 </td><td>Number of connection </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Name of the connection configuration table </td></tr>
+<tr class="tree_none">
+<td>CANTP Connection</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Auto Generation</li>
+<li>
+User defined connection configuration</li>
+</ul>
+</td><td>Auto Generation </td><td>Select connection configuration mode. </td></tr>
+<tr class="tree_none">
+<td>Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Enable CAN-TP callbacks. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="rm-can-transport-clock-configuration"></a>
+Clock Configuration</h2>
+<p>This driver uses clock configuration of included CAN instances.</p>
+<p>The CAN Transport module does not use a clock directly. The CAN bit timing (nominal and data phase bit rate) is configured in the underlying CAN-FD driver. The transport-layer timers (N_As, N_Ar, N_Bs, N_Cr, N_Br and STmin) are advanced by the periodic <code>mainFunction</code> call and are therefore derived from the application's time base, not from a peripheral clock.</p>
+<p><b>Note:</b> The <code>tick_period_ms</code> field defines the period, in milliseconds, at which the application is expected to call <code>mainFunction</code>. When a connection timeout is configured in ticks (<code>CAN_TRANSPORT_TIMEOUT_UNIT_TICK</code>) the effective timeout is the configured count multiplied by this period. The accuracy of all transport-layer timing is limited by the accuracy and period of this call.</p>
+<h2><a class="anchor" id="rm-can-transport-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This driver uses pin configuration of included CAN instances</p>
+<h1><a class="anchor" id="rm-can-transport-usage-notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="rm-can-transport-conditions-use"></a>
+Conditions of Use</h2>
+<p>Before using this module the following conditions must be satisfied:</p>
+<ul>
+<li>A CAN-FD driver instance must be configured and attached as a required dependency of the module.</li>
+<li>The CAN-FD driver must have a transmit FIFO (Common FIFO) configured for the transmit buffer selected in each connection.</li>
+<li><b>CAN-FD FIFO payload size:</b> The payload size configured for every CAN-FD FIFO used by CAN Transport must be at least as large as the CAN Transport <b>Maximum DLC</b>. This applies to both the <b>Common FIFO used for transmission</b> and the <b>RX FIFO used for reception</b>. For example, if Maximum DLC is configured as 64 bytes, the payload size of the selected Common FIFO and RX FIFO must also be configured to 64 bytes. A FIFO payload size smaller than Maximum DLC cannot hold the complete CAN/CAN-FD frame used by CAN Transport.</li>
+<li>The CAN-FD driver acceptance filter list (AFL) must be configured to route the receive and flow-control CAN identifiers of every enabled connection to the driver's receive FIFO.</li>
+<li>Transmit history must be enabled in the CAN-FD driver so that transmit completion can be reported to the transport layer.</li>
+<li>The application must call <code>mainFunction</code> periodically to advance multi-frame transfers and to supervise the network-layer timeouts.</li>
+<li>A user callback should be registered to receive transmit-complete, receive-complete and error events when interrupt-driven operation is used.</li>
+</ul>
+<h2><a class="anchor" id="rm-can-transport-buffer-use"></a>
+Buffer / Resources</h2>
+<p>Each connection owns the resources described below. Buffers are supplied by the application (or generated by the configuration tool) and referenced from the connection configuration.</p>
+<table class="doxtable">
+<tr>
+<th>Resource </th><th>Purpose </th><th>Configuration </th><th>Limitation  </th></tr>
+<tr>
+<td>Receive buffer </td><td>Holds the reassembled USData for a receive connection </td><td><code>p_rx_alloc</code>, <code>rx_buf_size</code> </td><td>In Non-Streaming mode the buffer must be large enough for the largest expected message; in Streaming mode it only needs to hold one frame payload </td></tr>
+<tr>
+<td>Transmit FIFO </td><td>Carries outgoing SF/FF/CF/FC frames to the bus </td><td><code>tx_buf</code> (CAN-FD Common FIFO 0/1/2) </td><td>The selected FIFO must be enabled and configured for transmit in the CAN-FD driver </td></tr>
+<tr>
+<td>TX session context </td><td>Tracks the state of an in-progress transmission </td><td><code>p_tx_session</code> </td><td>One session entry is required per connection </td></tr>
+<tr>
+<td>RX session context </td><td>Tracks the state of an in-progress reception </td><td><code>p_rx_session</code> </td><td>One session entry is required per connection </td></tr>
+<tr>
+<td>TX/RX frame scratch </td><td>Temporary CAN frame used to build/parse PDUs </td><td><code>p_can_tx_frame</code>, <code>p_can_rx_frame</code> </td><td>Shared by all connections of the instance </td></tr>
+</table>
+<h2>Message Flow</h2>
+<p><b>Transmit flow</b></p>
+<ul>
+<li>The application calls <code>write</code> with a connection ID, a data pointer and a length.</li>
+<li>If the data fits in a single frame it is transmitted immediately as a Single Frame.</li>
+<li>If the data requires segmentation, a First Frame is transmitted and the transfer waits for a Flow Control frame from the receiver.</li>
+<li>On each <code>mainFunction</code> call the module transmits Consecutive Frames according to the negotiated Block Size and STmin until the message is complete.</li>
+<li>When the last frame is confirmed, a <code>CAN_TRANSPORT_EVENT_TX_COMPLETE</code> event is reported to the callback.</li>
+</ul>
+ <div class="image">
+<img src="can_transport_tx_flow.png" alt="can_transport_tx_flow.png"/>
+<div class="caption">
+Segmented transmit flow</div></div>
+<p> <b>Receive flow</b></p>
+<ul>
+<li>Incoming frames matching a connection's receive CAN ID are delivered to the module by the CAN-FD driver.</li>
+<li>A Single Frame is reassembled immediately; a First Frame starts a new reception and a Flow Control frame is returned to the sender.</li>
+<li>Consecutive Frames are collected into the connection receive buffer, with sequence numbers verified.</li>
+<li>When the complete message has been received, a <code>CAN_TRANSPORT_EVENT_RX_COMPLETE</code> event is reported and the application retrieves the data with <code>read</code>.</li>
+</ul>
+ <div class="image">
+<img src="can_transport_rx_flow.png" alt="can_transport_rx_flow.png"/>
+<div class="caption">
+Segmented receive flow</div></div>
+<p> <b>Callback flow</b></p>
+<ul>
+<li>All completion and error notifications are delivered through the callback registered at open time or via <code>callbackSet</code>. The callback receives a <code>can_transport_callback_args_t</code> structure identifying the connection, the event and any error code.</li>
+</ul>
+<p><b>Error event flow</b></p>
+<ul>
+<li>Protocol violations, sequence errors, overflow conditions and network-layer timeouts abort the affected session and are reported through <code>CAN_TRANSPORT_EVENT_ERROR</code>, <code>CAN_TRANSPORT_EVENT_TIMEOUT</code> or <code>CAN_TRANSPORT_EVENT_SEQ_ERROR</code> with a corresponding <code>can_transport_err_t</code> code.</li>
+</ul>
+<h2>Configuration Rules</h2>
+<p>The following rules must be observed when configuring the module:</p>
+<ul>
+<li>A CANFD driver must be attached; the module cannot be generated without it.</li>
+<li>When the CAN type is Classic CAN, the maximum DLC must be less than or equal to 8.</li>
+<li>The maximum DLC must be a valid CAN/CAN-FD data length: 8, 12, 16, 20, 24, 32, 48 or 64.</li>
+<li>The payload size of each CAN-FD <b>Common FIFO used by CAN Transport for transmission</b> must be greater than or equal to the configured CAN Transport <b>Maximum DLC</b>.</li>
+<li>The payload size of each CAN-FD <b>RX FIFO used by CAN Transport for reception</b> must be greater than or equal to the configured CAN Transport <b>Maximum DLC</b>.</li>
+<li>Extended CAN ID must be enabled on a connection if any of its CAN identifiers exceeds 11 bits (0x7FF).</li>
+<li>In Non-Streaming mode the maximum payload length must not exceed the receive buffer size; Streaming mode must be used for payloads larger than 4095 bytes.</li>
+<li>Every connection ID must be unique across all connections of an instance.</li>
+<li>Each connection's consumer-ready callback name (if used) must be unique and must differ from the module callback name.</li>
+<li>Instances must have unique names.</li>
+</ul>
+<h2>Operating Modes</h2>
+<p><b>Receive buffer mode</b></p>
+<ul>
+<li><b>Purpose:</b> selects how received data is buffered.</li>
+<li><b>Configuration:</b> <code>rx_buf_mode</code>.</li>
+<li><b>Runtime behavior:</b> In <code>CAN_TRANSPORT_RX_MODE_NON_STREAMING</code> mode the full message is reassembled into the connection buffer before the receive-complete event is reported. In <code>CAN_TRANSPORT_RX_MODE_STREAMING</code> mode data is delivered incrementally as it arrives, allowing messages larger than the buffer.</li>
+<li><b>Limitations:</b> Supported module behavior requires the Non-Streaming buffer to be at least as large as the largest expected message. Streaming mode must be used for payloads larger than 4095 bytes.</li>
+</ul>
+ <div class="image">
+<img src="can_transport_rx_buffer_modes.png" alt="can_transport_rx_buffer_modes.png"/>
+<div class="caption">
+Receive buffer modes</div></div>
+<p> <b>Half-duplex mode</b></p>
+<ul>
+<li><b>Purpose:</b> restricts a connection to a single direction of transfer at a time.</li>
+<li><b>Configuration:</b> <code>half_duplex</code>.</li>
+<li><b>Runtime behavior:</b> Supported module behavior allows either a transmission or a reception to be active at any time when half-duplex mode is enabled. When disabled, transmission and reception may proceed concurrently.</li>
+</ul>
+<p><b>Addressing mode</b></p>
+<ul>
+<li><b>Purpose:</b> selects the ISO-TP addressing scheme used to identify the transport endpoints.</li>
+<li><b>Configuration:</b> <code>addr_mode</code>.</li>
+<li><b>Runtime behavior:</b> Normal, Normal Fixed, Extended and Mixed addressing are supported. Extended and Mixed modes use the source, target and address-extension fields of the connection.</li>
+</ul>
+<h2>Error Handling</h2>
+<p>Errors detected during a transfer abort the affected session and are reported to the registered callback. Each transfer phase is supervised by an ISO-TP network-layer timer (N_As, N_Ar, N_Bs, N_Cr, N_Br); expiry aborts the session and reports a timeout event:</p>
+ <div class="image">
+<img src="can_transport_timeout.png" alt="can_transport_timeout.png"/>
+<div class="caption">
+Network-layer timeout supervision</div></div>
+<ul>
+<li><b>Events:</b> <code>CAN_TRANSPORT_EVENT_ERROR</code>, <code>CAN_TRANSPORT_EVENT_TIMEOUT</code> and <code>CAN_TRANSPORT_EVENT_SEQ_ERROR</code> are delivered through the <code>event</code> field of <code>can_transport_callback_args_t</code>.</li>
+<li><b>Error codes:</b> the <code>error</code> field carries a <code>can_transport_err_t</code> value.</li>
+</ul>
+<table class="doxtable">
+<tr>
+<th>Error code </th><th>Meaning  </th></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_NONE</code> </td><td>No error </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_PARAM</code> </td><td>Parameter error </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_OVERFLOW</code> </td><td>Receive buffer overflow </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_SEQ</code> </td><td>Consecutive Frame sequence error </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_FC_OVFL</code> </td><td>Flow Control overflow status received </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_BUSY</code> </td><td>Connection busy with another transfer </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_WFT_OVERRUN</code> </td><td>Exceeded maximum Flow Control WAIT frames </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_INVALID_FS</code> </td><td>Invalid or unknown Flow Status </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_UNEXPECTED_PDU</code> </td><td>Unexpected PDU received </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_N_AR_TIMEOUT</code> </td><td>Receiver-side transmission timeout </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_N_AS_TIMEOUT</code> </td><td>Sender-side transmission timeout </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_N_BS_TIMEOUT</code> </td><td>Waiting for Flow Control frame timeout </td></tr>
+<tr>
+<td><code>CAN_TRANSPORT_ERR_N_CR_TIMEOUT</code> </td><td>Waiting for Consecutive Frame timeout </td></tr>
+</table>
+<ul>
+<li><b>Recovery behavior:</b> on an error the associated TX or RX session returns to the idle state so a new transfer can be started on the connection.</li>
+<li><b>User action:</b> the application should inspect the reported error, and may retry the transfer on the affected connection once the session has returned to idle.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Developers should be aware of the following limitations when using this module:</p>
+<ul>
+<li>Multi-frame transfers only progress while <code>mainFunction</code> is called; timing accuracy is bounded by the call period.</li>
+<li>Only one transfer can be in progress per direction on a connection at a time; a new request on a busy connection returns <code>CAN_TRANSPORT_ERR_BUSY</code>.</li>
+<li>In Non-Streaming mode a message larger than the configured receive buffer cannot be received.</li>
+<li>When the CAN type is Classic CAN the maximum DLC is limited to 8 bytes.</li>
+<li>Transmit buffering relies on a CAN-FD Common FIFO configured for transmit in the driver.</li>
+</ul>
+<h2>Features not yet supported</h2>
+<ul>
+<li>Multiple CAN driver instances per transport instance (a single CAN driver instance is supported).</li>
+<li>Simultaneous multiple in-flight transfers on the same connection and direction.</li>
+</ul>
+<h1>Examples</h1>
+<h2>Single Example</h2>
+<p>This example shows a minimal single-frame transfer: open the module, place it in loopback mode, write a payload that fits in a single frame, wait for the completion events and read the received data back.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> can_transport_single_frame_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err;</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8300f2c138353b2859729f2f35231904">RM_CAN_TRANSPORT_Open</a>(&amp;g_can_transport0_ctrl, &amp;g_can_transport0_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Switch selected channels to internal loopback mode */</span></div><div class="line">    err =</div><div class="line">        <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga26ad59586b371067f2977a6fe5233d5d">RM_CAN_TRANSPORT_ModeTransition</a>(&amp;g_can_transport0_ctrl,</div><div class="line">                                        <a class="code" href="group___c_a_n___a_p_i.html#ggae59b702c6bc8a172bc853762b756b2c5abde5d9e8f5711b6fe8374671c96e6f72">CAN_OPERATION_MODE_NORMAL</a>,</div><div class="line">                                        <a class="code" href="group___c_a_n___a_p_i.html#gga360bd7aa828b67db8146d157891c68f3a53216c2055f64910bb7a47d5aa239f90">CAN_TEST_MODE_LOOPBACK_INTERNAL</a>);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Add data CAN Frame */</span></div><div class="line">    <span class="keywordflow">for</span> (uint32_t data = 0; data &lt; CAN_TRANSPORT_PAYLOAD_SINGLE; data++)</div><div class="line">    {</div><div class="line">        g_can_tx_data[data] = (uint8_t) data;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Send data on the bus */</span></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga832d6927e47a50e3431dc2d8be8bb402">RM_CAN_TRANSPORT_Write</a>(&amp;g_can_transport0_ctrl,</div><div class="line">                                 CAN_TRANSPORT_CONNECTION_ID_0,</div><div class="line">                                 g_can_tx_data,</div><div class="line">                                 CAN_TRANSPORT_PAYLOAD_SINGLE);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for a transmit and/or receive callback event */</span></div><div class="line">    uint32_t timeout = CAN_TRANSPORT_TEST_TIMEOUT_X100US;</div><div class="line">    <span class="keywordflow">while</span> (--timeout &amp;&amp; !(g_can_transport0_rx_complete_cnt[1] &amp;&amp; g_can_transport0_rx_complete_cnt[0]))</div><div class="line">    {</div><div class="line">        <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(100, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536aa0312618f2508347a9a815b5887c12ae">BSP_DELAY_UNITS_MICROSECONDS</a>);</div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Verify the frame</span></div><div class="line"><span class="comment">     *  1 Tx message from Connection 0</span></div><div class="line"><span class="comment">     *  1 Rx message from Connection 1  */</span></div><div class="line">    assert(g_can_transport0_rx_complete_cnt[1] &amp;&amp; g_can_transport0_tx_complete_cnt[0]);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaec9ef2228fea4992be64041dbe13b627">RM_CAN_TRANSPORT_Read</a>(&amp;g_can_transport0_ctrl,</div><div class="line">                                CAN_TRANSPORT_CONNECTION_ID_1,</div><div class="line">                                g_can_transport_data,</div><div class="line">                                &amp;g_can_transport_rx_length);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line">    assert(can_transport_compare_data(g_can_transport_data, g_can_tx_data, g_can_transport_rx_length));</div><div class="line"></div><div class="line">    <span class="comment">/* Deinitialize the CAN module */</span></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga7ca922b80ebfe8bdb1493d91c4fecf92">RM_CAN_TRANSPORT_Close</a>(&amp;g_can_transport0_ctrl);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Multi Example</h2>
+<p>This example shows a segmented (multi-frame) transfer. A periodic timer drives <code>mainFunction</code> so that Consecutive Frames and Flow Control are exchanged until the full payload has been transferred and reassembled.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> can_transport_multi_frame_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err;</div><div class="line"></div><div class="line">    memset(g_can_transport0_rx_complete_cnt, 0, <span class="keyword">sizeof</span>(g_can_transport0_rx_complete_cnt));</div><div class="line">    memset(g_can_transport0_tx_complete_cnt, 0, <span class="keyword">sizeof</span>(g_can_transport0_tx_complete_cnt));</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8300f2c138353b2859729f2f35231904">RM_CAN_TRANSPORT_Open</a>(&amp;g_can_transport0_ctrl, &amp;g_can_transport0_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Switch selected channels to internal loopback mode */</span></div><div class="line">    err =</div><div class="line">        <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga26ad59586b371067f2977a6fe5233d5d">RM_CAN_TRANSPORT_ModeTransition</a>(&amp;g_can_transport0_ctrl,</div><div class="line">                                        <a class="code" href="group___c_a_n___a_p_i.html#ggae59b702c6bc8a172bc853762b756b2c5abde5d9e8f5711b6fe8374671c96e6f72">CAN_OPERATION_MODE_NORMAL</a>,</div><div class="line">                                        <a class="code" href="group___c_a_n___a_p_i.html#gga360bd7aa828b67db8146d157891c68f3a53216c2055f64910bb7a47d5aa239f90">CAN_TEST_MODE_LOOPBACK_INTERNAL</a>);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open timer stack */</span></div><div class="line">    err = gp_timer_test_api-&gt;open(&amp;g_schedule_timer_ctrl, &amp;g_schedule_timer_cfg);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line">    <span class="comment">/* Set callback for timer stack */</span></div><div class="line">    err = gp_timer_test_api-&gt;callbackSet(&amp;g_schedule_timer_ctrl, can_transport_tick_schedule_callback, NULL, NULL);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Add data CAN Frame */</span></div><div class="line">    <span class="keywordflow">for</span> (uint32_t data = 0; data &lt; CAN_TRANSPORT_PAYLOAD_MULTI; data++)</div><div class="line">    {</div><div class="line">        g_can_tx_data[data] = (uint8_t) data;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Send data on the bus */</span></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga832d6927e47a50e3431dc2d8be8bb402">RM_CAN_TRANSPORT_Write</a>(&amp;g_can_transport0_ctrl,</div><div class="line">                                 CAN_TRANSPORT_CONNECTION_ID_0,</div><div class="line">                                 g_can_tx_data,</div><div class="line">                                 CAN_TRANSPORT_PAYLOAD_MULTI);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start time count */</span></div><div class="line">    err = gp_timer_test_api-&gt;start(&amp;g_schedule_timer_ctrl);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line">    <span class="comment">/* Reset time count */</span></div><div class="line">    err = gp_timer_test_api-&gt;reset(&amp;g_schedule_timer_ctrl);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Wait for a transmit and/or receive callback event */</span></div><div class="line">    uint32_t timeout = CAN_TRANSPORT_TEST_TIMEOUT_X5000US;</div><div class="line">    <span class="keywordflow">while</span> (--timeout &amp;&amp; !(g_can_transport0_rx_complete_cnt[1] &amp;&amp; g_can_transport0_rx_complete_cnt[0]))</div><div class="line">    {</div><div class="line">        <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(100, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536aa0312618f2508347a9a815b5887c12ae">BSP_DELAY_UNITS_MICROSECONDS</a>);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Verify the frame</span></div><div class="line"><span class="comment">     *  1 Tx message from Connection 0</span></div><div class="line"><span class="comment">     *  1 Rx message from Connection 1  */</span></div><div class="line">    assert(g_can_transport0_rx_complete_cnt[1] &amp;&amp; g_can_transport0_tx_complete_cnt[0]);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop time count */</span></div><div class="line">    err = gp_timer_test_api-&gt;stop(&amp;g_schedule_timer_ctrl);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaec9ef2228fea4992be64041dbe13b627">RM_CAN_TRANSPORT_Read</a>(&amp;g_can_transport0_ctrl,</div><div class="line">                                CAN_TRANSPORT_CONNECTION_ID_1,</div><div class="line">                                g_can_transport_data,</div><div class="line">                                &amp;g_can_transport_rx_length);</div><div class="line">    handle_error(err);</div><div class="line"></div><div class="line">    assert(can_transport_compare_data(g_can_transport_data, g_can_tx_data, g_can_transport_rx_length));</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Deinitialize the CAN module */</span></div><div class="line">    err = <a class="code" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga7ca922b80ebfe8bdb1493d91c4fecf92">RM_CAN_TRANSPORT_Close</a>(&amp;g_can_transport0_ctrl);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><p> The full connection and driver configuration used by the examples above is available in <a href="!example/rm_can_transport_example.c">rm_can_transport_example.c</a> (snippet tags <code>CAN_TRANSPORT-Connection_Configuration</code> and <code>CAN_TRANSPORT-Driver_Configuration</code>).</p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__can__transport__tx__session"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__tx__session">st_can_transport_tx_session</a></td></tr>
+<tr class="separator:structst__can__transport__tx__session"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__transport__rx__session"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__rx__session">st_can_transport_rx_session</a></td></tr>
+<tr class="separator:structst__can__transport__rx__session"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__transport__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__extended__cfg">st_can_transport_extended_cfg</a></td></tr>
+<tr class="separator:structst__can__transport__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__transport__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__instance__ctrl">st_can_transport_instance_ctrl</a></td></tr>
+<tr class="separator:structst__can__transport__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga52909a3cbef57b777651f3f0da472eff"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaf3f14c4e74bafd59debe7a73849a84ef">e_can_transport_half_duplex_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga52909a3cbef57b777651f3f0da472eff">can_transport_half_duplex_mode_t</a></td></tr>
+<tr class="separator:ga52909a3cbef57b777651f3f0da472eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga62653ecc228bcd593c16479d011e12bf"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga37354b3a53624531b6b153ce717e3493">e_can_transport_frame_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga62653ecc228bcd593c16479d011e12bf">can_transport_frame_type_t</a></td></tr>
+<tr class="separator:ga62653ecc228bcd593c16479d011e12bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab1aed0ccf262ff538195c1dd4956a140"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8529877eb262d6495f1b9fafc7844f4c">e_can_transport_tx_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gab1aed0ccf262ff538195c1dd4956a140">can_transport_tx_state_t</a></td></tr>
+<tr class="separator:gab1aed0ccf262ff538195c1dd4956a140"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga147199fd1c86ca5c49b18508d7dfa59d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaeee4c2716e00c5cb9c5985d793f5ed02">e_can_transport_rx_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga147199fd1c86ca5c49b18508d7dfa59d">can_transport_rx_state_t</a></td></tr>
+<tr class="separator:ga147199fd1c86ca5c49b18508d7dfa59d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4946016de5d4e782ccab130ccd6493ba"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__tx__session">st_can_transport_tx_session</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga4946016de5d4e782ccab130ccd6493ba">can_transport_tx_session_t</a></td></tr>
+<tr class="separator:ga4946016de5d4e782ccab130ccd6493ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5d39badfd1dc2d1a4e25c284c1367a47"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__rx__session">st_can_transport_rx_session</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga5d39badfd1dc2d1a4e25c284c1367a47">can_transport_rx_session_t</a></td></tr>
+<tr class="separator:ga5d39badfd1dc2d1a4e25c284c1367a47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga202f75d3134f7cec9a58969f895f775f"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__extended__cfg">st_can_transport_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga202f75d3134f7cec9a58969f895f775f">can_transport_extended_cfg_t</a></td></tr>
+<tr class="separator:ga202f75d3134f7cec9a58969f895f775f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab8433fb977b87c80b191faf193181a04"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__instance__ctrl">st_can_transport_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gab8433fb977b87c80b191faf193181a04">can_transport_instance_ctrl_t</a></td></tr>
+<tr class="separator:gab8433fb977b87c80b191faf193181a04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaf3f14c4e74bafd59debe7a73849a84ef"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaf3f14c4e74bafd59debe7a73849a84ef">e_can_transport_half_duplex_mode</a> </td></tr>
+<tr class="separator:gaf3f14c4e74bafd59debe7a73849a84ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga37354b3a53624531b6b153ce717e3493"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga37354b3a53624531b6b153ce717e3493">e_can_transport_frame_type</a> </td></tr>
+<tr class="separator:ga37354b3a53624531b6b153ce717e3493"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8529877eb262d6495f1b9fafc7844f4c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8529877eb262d6495f1b9fafc7844f4c">e_can_transport_tx_state</a> </td></tr>
+<tr class="separator:ga8529877eb262d6495f1b9fafc7844f4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaeee4c2716e00c5cb9c5985d793f5ed02"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaeee4c2716e00c5cb9c5985d793f5ed02">e_can_transport_rx_state</a> </td></tr>
+<tr class="separator:gaeee4c2716e00c5cb9c5985d793f5ed02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__can__transport__tx__session" id="structst__can__transport__tx__session"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__tx__session">&#9670;&nbsp;</a></span>st_can_transport_tx_session</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_tx_session</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN Transport TX session structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ab422ee5ceed7394baec1265533f8c742"></a>uint8_t const  *</td>
+<td class="fieldname">
+p_buf</td>
+<td class="fielddoc">
+Pointer to TX data buffer (USData) </td></tr>
+<tr><td class="fieldtype">
+<a id="a71105ac89324f68ad2f77bf8fed5d72e"></a>uint32_t</td>
+<td class="fieldname">
+tx_id</td>
+<td class="fielddoc">
+CAN ID used for transmission. </td></tr>
+<tr><td class="fieldtype">
+<a id="a23958b640fe356dc2cddabd2404ddb6d"></a>uint32_t</td>
+<td class="fieldname">
+fc_rx_id</td>
+<td class="fielddoc">
+CAN ID used to receive Flow Control. </td></tr>
+<tr><td class="fieldtype">
+<a id="a49ba84d61378aeb2a353535a45276700"></a><a class="el" href="group___c_a_n___a_p_i.html#ga53c4e33251303d21001492ce38ca51ff">can_frame_format_t</a></td>
+<td class="fieldname">
+can_type</td>
+<td class="fielddoc">
+CAN frame type. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac38e4e5bc0de2c1c65fbe46e618de8f4"></a><a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a></td>
+<td class="fieldname">
+tx_buf</td>
+<td class="fielddoc">
+CAN TX buffer index. </td></tr>
+<tr><td class="fieldtype">
+<a id="a756747895c1bb0d41e1505b8e3baffb1"></a>uint32_t</td>
+<td class="fieldname">
+total_len</td>
+<td class="fielddoc">
+Total payload length. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6e0ec6bcb35689e4401b7ed5ff6ce2aa"></a>uint32_t</td>
+<td class="fieldname">
+offset</td>
+<td class="fielddoc">
+Current offset in TX buffer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a98156a0b9d969df9c134926f0208c891"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gab1aed0ccf262ff538195c1dd4956a140">can_transport_tx_state_t</a></td>
+<td class="fieldname">
+state</td>
+<td class="fielddoc">
+TX state machine state. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0d0a2d72497c4f5a75fffa83515258e3"></a>uint16_t</td>
+<td class="fieldname">
+n_as_tks</td>
+<td class="fielddoc">
+N_As timeout in ticks. </td></tr>
+<tr><td class="fieldtype">
+<a id="a376a53383a94e3306c0ffe5019c94532"></a>uint16_t</td>
+<td class="fieldname">
+n_bs_tks</td>
+<td class="fielddoc">
+N_Bs timeout in ticks. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae4908bf8dc8260a4d2bae20dca5a6fa0"></a>uint16_t</td>
+<td class="fieldname">
+n_as_cnt</td>
+<td class="fielddoc">
+N_As runtime counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad8a50c14383c0469e39a529b1dd0fd6f"></a>uint16_t</td>
+<td class="fieldname">
+n_bs_cnt</td>
+<td class="fielddoc">
+N_Bs runtime counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a992deebe6645a9bfcf6514b30607acf7"></a>uint16_t</td>
+<td class="fieldname">
+stmin_cnt</td>
+<td class="fielddoc">
+STmin runtime counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a99a9db2af56b0efe731c5fe00e415e4a"></a>uint8_t</td>
+<td class="fieldname">
+max_dlc</td>
+<td class="fielddoc">
+Maximum CAN DLC supported (8/64) </td></tr>
+<tr><td class="fieldtype">
+<a id="a2adaceacffe6fd593ced2707d9b27fcd"></a>uint8_t</td>
+<td class="fieldname">
+bs</td>
+<td class="fielddoc">
+Block Size. </td></tr>
+<tr><td class="fieldtype">
+<a id="a13c7eb99e96d5ceb8e3fffaaf5f81610"></a>uint8_t</td>
+<td class="fieldname">
+stmin</td>
+<td class="fielddoc">
+STmin to apply between CFs, ISO 15765-2 encoded (from the last FC) </td></tr>
+<tr><td class="fieldtype">
+<a id="a63a7ad76e5682ff7ca51535222b9208d"></a>uint8_t</td>
+<td class="fieldname">
+sn</td>
+<td class="fielddoc">
+Sequence Number for CF. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab68b9635d4443a6198228958a6499c33"></a>uint8_t</td>
+<td class="fieldname">
+bs_cnt</td>
+<td class="fielddoc">
+Block counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a66c9409c0278ecdbd1c22d663d147379"></a>uint8_t</td>
+<td class="fieldname">
+waiting_fc</td>
+<td class="fielddoc">
+Waiting state. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__transport__rx__session" id="structst__can__transport__rx__session"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__rx__session">&#9670;&nbsp;</a></span>st_can_transport_rx_session</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_rx_session</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN Transport RX session structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aea718d1d48bf0954bcaf84bd225a6db3"></a>uint8_t *</td>
+<td class="fieldname">
+p_buf</td>
+<td class="fielddoc">
+RX buffer pointer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a545de872ed5594e5e2078edda50f7b1f"></a>uint32_t</td>
+<td class="fieldname">
+rx_id</td>
+<td class="fielddoc">
+CAN ID used for reception. </td></tr>
+<tr><td class="fieldtype">
+<a id="a599731dc1e8a0641d2d767b31f968c39"></a>uint32_t</td>
+<td class="fieldname">
+fc_tx_id</td>
+<td class="fielddoc">
+CAN ID used to send Flow Control. </td></tr>
+<tr><td class="fieldtype">
+<a id="a86b2d158b4946128dd3ed94f8e6bc671"></a><a class="el" href="group___c_a_n___a_p_i.html#ga53c4e33251303d21001492ce38ca51ff">can_frame_format_t</a></td>
+<td class="fieldname">
+can_type</td>
+<td class="fielddoc">
+CAN frame type. </td></tr>
+<tr><td class="fieldtype">
+<a id="afc1d2179223199194ac594e9b88b7576"></a>uint32_t</td>
+<td class="fieldname">
+buf_size</td>
+<td class="fielddoc">
+RX buffer size. </td></tr>
+<tr><td class="fieldtype">
+<a id="adf46ac6c9bbb01ace2b76f9a678951d6"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga307faf05ee2b7a673beaf0765882616b">can_transport_rx_mode_t</a></td>
+<td class="fieldname">
+rx_buf_mode</td>
+<td class="fielddoc">
+RX buffer mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae9af5ea4f54198e393476a09660a3dde"></a>uint32_t</td>
+<td class="fieldname">
+total_len</td>
+<td class="fielddoc">
+Total expected length. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3a0cfc7c43dfecc99222e940ec77a03b"></a>uint32_t</td>
+<td class="fieldname">
+offset</td>
+<td class="fielddoc">
+Current offset received. </td></tr>
+<tr><td class="fieldtype">
+<a id="aab96b4c42d06542b7b2f441d9f6b0a0b"></a>uint32_t</td>
+<td class="fieldname">
+pre_offset</td>
+<td class="fielddoc">
+Before offset received. </td></tr>
+<tr><td class="fieldtype">
+<a id="a305f4b926917aaf3f88fd777fcc03aa3"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga147199fd1c86ca5c49b18508d7dfa59d">can_transport_rx_state_t</a></td>
+<td class="fieldname">
+state</td>
+<td class="fielddoc">
+RX state machine state. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5d85eb3f005d78b115b40905bc54f74a"></a>uint16_t</td>
+<td class="fieldname">
+n_ar_tks</td>
+<td class="fielddoc">
+N_Ar timeout in ticks. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5b736c604b84fb25840ef29a6aad4638"></a>uint16_t</td>
+<td class="fieldname">
+n_ar_cnt</td>
+<td class="fielddoc">
+N_Ar runtime counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a331ac9f7a3c93f48d2212f1f0e2eb14c"></a>uint16_t</td>
+<td class="fieldname">
+n_cr_tks</td>
+<td class="fielddoc">
+N_Cr timeout in ticks. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac649ee297d607d8cc6e41e8b3b21a6f1"></a>uint16_t</td>
+<td class="fieldname">
+n_cr_cnt</td>
+<td class="fielddoc">
+N_Cr runtime counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8ce849001553ae3b32a3ac15b4bcb260"></a>uint16_t</td>
+<td class="fieldname">
+n_br_tks</td>
+<td class="fielddoc">
+N_Br (FC.WAIT poll) timeout in ticks. </td></tr>
+<tr><td class="fieldtype">
+<a id="a482cec2af9e9b371d5afb7d3e9eeda0c"></a>uint16_t</td>
+<td class="fieldname">
+n_br_cnt</td>
+<td class="fielddoc">
+N_Br runtime counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a511e84300efa68b69fec040316f8ff87"></a>uint8_t</td>
+<td class="fieldname">
+max_dlc</td>
+<td class="fielddoc">
+Maximum CAN DLC supported. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6b1fcd2894b17ef83a0e185bc2f7e98d"></a>uint8_t</td>
+<td class="fieldname">
+rx_dl</td>
+<td class="fielddoc">
+RX_DL derived from the First Frame CAN_DL. </td></tr>
+<tr><td class="fieldtype">
+<a id="a19ca38ae539d270a19cd80bd0d0948c8"></a>uint8_t</td>
+<td class="fieldname">
+bs</td>
+<td class="fielddoc">
+Block Size. </td></tr>
+<tr><td class="fieldtype">
+<a id="a43922656c6eafe0f84bc1bf5bbf13a42"></a>uint8_t</td>
+<td class="fieldname">
+stmin</td>
+<td class="fielddoc">
+STmin announced in sent FC frames, ISO 15765-2 encoded. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5cc2010277aff927f8d62b14dd9cd415"></a>uint8_t</td>
+<td class="fieldname">
+expected_sn</td>
+<td class="fielddoc">
+Expected Sequence Number. </td></tr>
+<tr><td class="fieldtype">
+<a id="adc54647e8b2309623e73d995a80a513e"></a>uint8_t</td>
+<td class="fieldname">
+bs_cnt</td>
+<td class="fielddoc">
+Received block counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1cf2751ee66d1af9edee898e690f112c"></a>uint8_t</td>
+<td class="fieldname">
+wft_cnt</td>
+<td class="fielddoc">
+Waiting frame counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="af246813b71d7b717ec830c405471bb4d"></a>uint8_t</td>
+<td class="fieldname">
+pending_fc_fs</td>
+<td class="fielddoc">
+Pending Flow Control Status. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__transport__extended__cfg" id="structst__can__transport__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__extended__cfg">&#9670;&nbsp;</a></span>st_can_transport_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN Transport extended configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a58a0cbef487fcf0b0dc8b7297c0c3cd7"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga176bb2b514a8bd3e525b47801f2b1615">can_transport_driver_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_drivers</td>
+<td class="fielddoc">
+Driver config table. </td></tr>
+<tr><td class="fieldtype">
+<a id="a60b86792af3f233c20998b24b5101d00"></a>can_transport_connection_table_t *</td>
+<td class="fieldname">
+p_connections_cfg</td>
+<td class="fielddoc">
+Pointer to connection table. </td></tr>
+<tr><td class="fieldtype">
+<a id="ade971c0d0faeb1ced45f183d02433c86"></a>uint8_t</td>
+<td class="fieldname">
+tick_period_ms</td>
+<td class="fielddoc">
+Period for mainFunction (ms) </td></tr>
+<tr><td class="fieldtype">
+<a id="ac9fe786b062a2da799efc2bfeca54a75"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga52909a3cbef57b777651f3f0da472eff">can_transport_half_duplex_mode_t</a></td>
+<td class="fieldname">
+half_duplex</td>
+<td class="fielddoc">
+Half-duplex mode enable. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae33ec57b1adf776d26545cb0577069f0"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga4946016de5d4e782ccab130ccd6493ba">can_transport_tx_session_t</a> *</td>
+<td class="fieldname">
+p_tx_session</td>
+<td class="fielddoc">
+Pointer to TX sessions. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4a13ca669e0499d1af58bf7dcfb820c2"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga5d39badfd1dc2d1a4e25c284c1367a47">can_transport_rx_session_t</a> *</td>
+<td class="fieldname">
+p_rx_session</td>
+<td class="fielddoc">
+Pointer to RX sessions. </td></tr>
+<tr><td class="fieldtype">
+<a id="a230d7586dde003ae2050feac2c47b51c"></a><a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *</td>
+<td class="fieldname">
+p_can_tx_frame</td>
+<td class="fielddoc">
+Pointer to TX frame. </td></tr>
+<tr><td class="fieldtype">
+<a id="af7d942ad344c9825fe6b5962e7d5f29e"></a><a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *</td>
+<td class="fieldname">
+p_can_rx_frame</td>
+<td class="fielddoc">
+Pointer to RX frame. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__transport__instance__ctrl" id="structst__can__transport__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__instance__ctrl">&#9670;&nbsp;</a></span>st_can_transport_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN Transport instance control structure </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a3a9c968ca381ee822dc1407dc6356389"><td class="memItemLeft" align="right" valign="top"><a id="a3a9c968ca381ee822dc1407dc6356389"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#a3a9c968ca381ee822dc1407dc6356389">p_cfg</a></td></tr>
+<tr class="memdesc:a3a9c968ca381ee822dc1407dc6356389"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer of configuration structure. <br /></td></tr>
+<tr class="separator:a3a9c968ca381ee822dc1407dc6356389"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe3a9ea85b4e1ed8615ea2967fb38479"><td class="memItemLeft" align="right" valign="top"><a id="abe3a9ea85b4e1ed8615ea2967fb38479"></a>
+<a class="el" href="group___c_a_n___a_p_i.html#gae0ccd59928a45a119e6132114f4438aa">can_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#abe3a9ea85b4e1ed8615ea2967fb38479">p_can</a></td></tr>
+<tr class="memdesc:abe3a9ea85b4e1ed8615ea2967fb38479"><td class="mdescLeft">&#160;</td><td class="mdescRight">CAN drivers control block. <br /></td></tr>
+<tr class="separator:abe3a9ea85b4e1ed8615ea2967fb38479"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae12391183b652376c01ff992f26f5050"><td class="memItemLeft" align="right" valign="top"><a id="ae12391183b652376c01ff992f26f5050"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ae12391183b652376c01ff992f26f5050">p_callback</a> )(can_transport_callback_args_t *)</td></tr>
+<tr class="memdesc:ae12391183b652376c01ff992f26f5050"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback. <br /></td></tr>
+<tr class="separator:ae12391183b652376c01ff992f26f5050"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24ed9190ba711eca8ea1c28b5063e7c6"><td class="memItemLeft" align="right" valign="top"><a id="a24ed9190ba711eca8ea1c28b5063e7c6"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#a24ed9190ba711eca8ea1c28b5063e7c6">p_context</a></td></tr>
+<tr class="memdesc:a24ed9190ba711eca8ea1c28b5063e7c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context to be passed into callback function. <br /></td></tr>
+<tr class="separator:a24ed9190ba711eca8ea1c28b5063e7c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b17da7a92a3df29bc52b96b3379b81b"><td class="memItemLeft" align="right" valign="top"><a id="a0b17da7a92a3df29bc52b96b3379b81b"></a>
+can_transport_callback_args_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#a0b17da7a92a3df29bc52b96b3379b81b">p_callback_memory</a></td></tr>
+<tr class="memdesc:a0b17da7a92a3df29bc52b96b3379b81b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to optional callback argument memory. <br /></td></tr>
+<tr class="separator:a0b17da7a92a3df29bc52b96b3379b81b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2787828e3a9472b274b35d1d1c0eee87"><td class="memItemLeft" align="right" valign="top"><a id="a2787828e3a9472b274b35d1d1c0eee87"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga4946016de5d4e782ccab130ccd6493ba">can_transport_tx_session_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#a2787828e3a9472b274b35d1d1c0eee87">p_tx_session</a></td></tr>
+<tr class="memdesc:a2787828e3a9472b274b35d1d1c0eee87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to TX sessions. <br /></td></tr>
+<tr class="separator:a2787828e3a9472b274b35d1d1c0eee87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05c26ad335637074bcf218f7558fc9f4"><td class="memItemLeft" align="right" valign="top"><a id="a05c26ad335637074bcf218f7558fc9f4"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga5d39badfd1dc2d1a4e25c284c1367a47">can_transport_rx_session_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#a05c26ad335637074bcf218f7558fc9f4">p_rx_session</a></td></tr>
+<tr class="memdesc:a05c26ad335637074bcf218f7558fc9f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to RX sessions. <br /></td></tr>
+<tr class="separator:a05c26ad335637074bcf218f7558fc9f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae21a4eefa2285c9271f3383fe1eb3ace"><td class="memItemLeft" align="right" valign="top"><a id="ae21a4eefa2285c9271f3383fe1eb3ace"></a>
+<a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ae21a4eefa2285c9271f3383fe1eb3ace">p_can_tx_frame</a></td></tr>
+<tr class="memdesc:ae21a4eefa2285c9271f3383fe1eb3ace"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to TX frame. <br /></td></tr>
+<tr class="separator:ae21a4eefa2285c9271f3383fe1eb3ace"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf10860c1e0b2fa5d3e2dfee2b7257be"><td class="memItemLeft" align="right" valign="top"><a id="aaf10860c1e0b2fa5d3e2dfee2b7257be"></a>
+<a class="el" href="group___c_a_n___a_p_i.html#gaa9aad99ad0c67e0573a43f5266c7b89d">can_frame_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#aaf10860c1e0b2fa5d3e2dfee2b7257be">p_can_rx_frame</a></td></tr>
+<tr class="memdesc:aaf10860c1e0b2fa5d3e2dfee2b7257be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to RX frame. <br /></td></tr>
+<tr class="separator:aaf10860c1e0b2fa5d3e2dfee2b7257be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa76d71ec70b35038811f61b09a9b72d"><td class="memItemLeft" align="right" valign="top"><a id="afa76d71ec70b35038811f61b09a9b72d"></a>
+can_transport_connection_table_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#afa76d71ec70b35038811f61b09a9b72d">p_connections_cfg</a></td></tr>
+<tr class="memdesc:afa76d71ec70b35038811f61b09a9b72d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to connection table. <br /></td></tr>
+<tr class="separator:afa76d71ec70b35038811f61b09a9b72d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12492e7e9e1dd8e4dc91c7a016946b61"><td class="memItemLeft" align="right" valign="top"><a id="a12492e7e9e1dd8e4dc91c7a016946b61"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#a12492e7e9e1dd8e4dc91c7a016946b61">open</a></td></tr>
+<tr class="memdesc:a12492e7e9e1dd8e4dc91c7a016946b61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to determine if the channel is configured. <br /></td></tr>
+<tr class="separator:a12492e7e9e1dd8e4dc91c7a016946b61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af812ae08aaeaea23057b371b7a929528"><td class="memItemLeft" align="right" valign="top"><a id="af812ae08aaeaea23057b371b7a929528"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaa9d5baa851500b2d11845415d75ab0a2">can_transport_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#af812ae08aaeaea23057b371b7a929528">mode</a></td></tr>
+<tr class="memdesc:af812ae08aaeaea23057b371b7a929528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current mode. <br /></td></tr>
+<tr class="separator:af812ae08aaeaea23057b371b7a929528"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga52909a3cbef57b777651f3f0da472eff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga52909a3cbef57b777651f3f0da472eff">&#9670;&nbsp;</a></span>can_transport_half_duplex_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaf3f14c4e74bafd59debe7a73849a84ef">e_can_transport_half_duplex_mode</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga52909a3cbef57b777651f3f0da472eff">can_transport_half_duplex_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Half Duplex Mode </p>
+
+</div>
+</div>
+<a id="ga62653ecc228bcd593c16479d011e12bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga62653ecc228bcd593c16479d011e12bf">&#9670;&nbsp;</a></span>can_transport_frame_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga37354b3a53624531b6b153ce717e3493">e_can_transport_frame_type</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga62653ecc228bcd593c16479d011e12bf">can_transport_frame_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport Frame Type </p>
+
+</div>
+</div>
+<a id="gab1aed0ccf262ff538195c1dd4956a140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab1aed0ccf262ff538195c1dd4956a140">&#9670;&nbsp;</a></span>can_transport_tx_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8529877eb262d6495f1b9fafc7844f4c">e_can_transport_tx_state</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gab1aed0ccf262ff538195c1dd4956a140">can_transport_tx_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport Transmission State </p>
+
+</div>
+</div>
+<a id="ga147199fd1c86ca5c49b18508d7dfa59d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga147199fd1c86ca5c49b18508d7dfa59d">&#9670;&nbsp;</a></span>can_transport_rx_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaeee4c2716e00c5cb9c5985d793f5ed02">e_can_transport_rx_state</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga147199fd1c86ca5c49b18508d7dfa59d">can_transport_rx_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport Reception State </p>
+
+</div>
+</div>
+<a id="ga4946016de5d4e782ccab130ccd6493ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4946016de5d4e782ccab130ccd6493ba">&#9670;&nbsp;</a></span>can_transport_tx_session_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__tx__session">st_can_transport_tx_session</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga4946016de5d4e782ccab130ccd6493ba">can_transport_tx_session_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport TX session structure </p>
+
+</div>
+</div>
+<a id="ga5d39badfd1dc2d1a4e25c284c1367a47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5d39badfd1dc2d1a4e25c284c1367a47">&#9670;&nbsp;</a></span>can_transport_rx_session_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__rx__session">st_can_transport_rx_session</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga5d39badfd1dc2d1a4e25c284c1367a47">can_transport_rx_session_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport RX session structure </p>
+
+</div>
+</div>
+<a id="ga202f75d3134f7cec9a58969f895f775f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga202f75d3134f7cec9a58969f895f775f">&#9670;&nbsp;</a></span>can_transport_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__extended__cfg">st_can_transport_extended_cfg</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga202f75d3134f7cec9a58969f895f775f">can_transport_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport extended configuration </p>
+
+</div>
+</div>
+<a id="gab8433fb977b87c80b191faf193181a04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab8433fb977b87c80b191faf193181a04">&#9670;&nbsp;</a></span>can_transport_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#structst__can__transport__instance__ctrl">st_can_transport_instance_ctrl</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gab8433fb977b87c80b191faf193181a04">can_transport_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport instance control structure </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaf3f14c4e74bafd59debe7a73849a84ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf3f14c4e74bafd59debe7a73849a84ef">&#9670;&nbsp;</a></span>e_can_transport_half_duplex_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaf3f14c4e74bafd59debe7a73849a84ef">e_can_transport_half_duplex_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Half Duplex Mode </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf3f14c4e74bafd59debe7a73849a84efa91bdd3ae9ae02f62bd720d52a564833e"></a>CAN_TRANSPORT_HALF_DUPLEX_MODE_DISABLE&#160;</td><td class="fielddoc"><p>Half-duplex disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf3f14c4e74bafd59debe7a73849a84efabfc7964b33f5e366a1f80b0ff9c51912"></a>CAN_TRANSPORT_HALF_DUPLEX_MODE_ENABLE&#160;</td><td class="fielddoc"><p>Half-duplex enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga37354b3a53624531b6b153ce717e3493"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37354b3a53624531b6b153ce717e3493">&#9670;&nbsp;</a></span>e_can_transport_frame_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga37354b3a53624531b6b153ce717e3493">e_can_transport_frame_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport Frame Type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga37354b3a53624531b6b153ce717e3493a0f459d6c4fe397fe75e9add9b193b8ea"></a>CAN_TRANSPORT_FRAME_TYPE_SF&#160;</td><td class="fielddoc"><p>Single Frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga37354b3a53624531b6b153ce717e3493a70ca99ac751b167faffa1c422d640827"></a>CAN_TRANSPORT_FRAME_TYPE_FF&#160;</td><td class="fielddoc"><p>First Frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga37354b3a53624531b6b153ce717e3493a05f277b74f8e5223d5bcb0439cbb40d0"></a>CAN_TRANSPORT_FRAME_TYPE_CF&#160;</td><td class="fielddoc"><p>Consecutive Frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga37354b3a53624531b6b153ce717e3493a40860de192c2827a87675521038a3455"></a>CAN_TRANSPORT_FRAME_TYPE_FC&#160;</td><td class="fielddoc"><p>Flow Control Frame. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga37354b3a53624531b6b153ce717e3493a77baa9844956410a9c3d00e4b3cbfae1"></a>CAN_TRANSPORT_FRAME_TYPE_INVALID&#160;</td><td class="fielddoc"><p>Invalid frame type. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga8529877eb262d6495f1b9fafc7844f4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8529877eb262d6495f1b9fafc7844f4c">&#9670;&nbsp;</a></span>e_can_transport_tx_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8529877eb262d6495f1b9fafc7844f4c">e_can_transport_tx_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport Transmission State </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga8529877eb262d6495f1b9fafc7844f4ca0dcc476f0356d833ec84597bb3975b79"></a>CAN_TRANSPORT_TX_STATE_IDLE&#160;</td><td class="fielddoc"><p>Idle. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8529877eb262d6495f1b9fafc7844f4cab2a5be8758e90384bbb1afe3ddda6914"></a>CAN_TRANSPORT_TX_STATE_SF_SENT&#160;</td><td class="fielddoc"><p>Single Frame sent. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8529877eb262d6495f1b9fafc7844f4ca363480d443f1a70e985b903b6775808e"></a>CAN_TRANSPORT_TX_STATE_FF_SENT&#160;</td><td class="fielddoc"><p>First Frame sent. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8529877eb262d6495f1b9fafc7844f4cab88b6258ab724d5f2acfb1827663118c"></a>CAN_TRANSPORT_TX_STATE_WAIT_FC&#160;</td><td class="fielddoc"><p>Waiting for Flow Control. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8529877eb262d6495f1b9fafc7844f4ca0b806fe3f6636bbf4c267fb84f89c831"></a>CAN_TRANSPORT_TX_STATE_SEND_CF&#160;</td><td class="fielddoc"><p>Sending Consecutive Frames. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8529877eb262d6495f1b9fafc7844f4caa59c4d177fd09beb3fa27541c9038c6b"></a>CAN_TRANSPORT_TX_STATE_DONE&#160;</td><td class="fielddoc"><p>Transmission complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8529877eb262d6495f1b9fafc7844f4ca24570be12b3c180990503af4a0601b09"></a>CAN_TRANSPORT_TX_STATE_ABORT&#160;</td><td class="fielddoc"><p>Transmission aborted. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaeee4c2716e00c5cb9c5985d793f5ed02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeee4c2716e00c5cb9c5985d793f5ed02">&#9670;&nbsp;</a></span>e_can_transport_rx_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#gaeee4c2716e00c5cb9c5985d793f5ed02">e_can_transport_rx_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport Reception State </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaeee4c2716e00c5cb9c5985d793f5ed02ac3ce23ef24a12aa512825ea38dbd0afd"></a>CAN_TRANSPORT_RX_STATE_IDLE&#160;</td><td class="fielddoc"><p>Idle. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaeee4c2716e00c5cb9c5985d793f5ed02a1e406dffdd49eccc8872fe7e02c6fd84"></a>CAN_TRANSPORT_RX_STATE_RECV_CF&#160;</td><td class="fielddoc"><p>Receiving Consecutive Frames. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaeee4c2716e00c5cb9c5985d793f5ed02a62915292357e741fa15ec85a768b8f91"></a>CAN_TRANSPORT_RX_STATE_DONE&#160;</td><td class="fielddoc"><p>Reception complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaeee4c2716e00c5cb9c5985d793f5ed02a29d45afdb47e0290a79de2dd9333aad9"></a>CAN_TRANSPORT_RX_STATE_ABORT&#160;</td><td class="fielddoc"><p>Reception aborted. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaeee4c2716e00c5cb9c5985d793f5ed02a8210140e9b571afca2346ae3706cc4f6"></a>CAN_TRANSPORT_RX_STATE_WAIT_FC_TX&#160;</td><td class="fielddoc"><p>Waiting to send Flow Control. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaeee4c2716e00c5cb9c5985d793f5ed02a2ea10af9dd8dd1268f7b0504e5730d2d"></a>CAN_TRANSPORT_RX_STATE_WAIT_FC&#160;</td><td class="fielddoc"><p>Waiting for Flow Control. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga8300f2c138353b2859729f2f35231904"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8300f2c138353b2859729f2f35231904">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_CAN_TRANSPORT_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the CAN Transport module. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6673ccdfab725976744a88518aded0eb">can_transport_api_t::open</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>CAN Transport Driver successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer in the configuration </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_DATA</td><td>A connection is configured with invalid data </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>A connection is configured with an invalid mode </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>A connection is configured with an invalid addressing or Common FIFO setting </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7ca922b80ebfe8bdb1493d91c4fecf92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7ca922b80ebfe8bdb1493d91c4fecf92">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_CAN_TRANSPORT_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables CAN Transport. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a7cbc8d7e348da284b2fbe4fd45be723d">can_transport_api_t::close</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer or return result not success </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga832d6927e47a50e3431dc2d8be8bb402"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga832d6927e47a50e3431dc2d8be8bb402">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_CAN_TRANSPORT_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>connection_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *&#160;</td>
+          <td class="paramname"><em>p_data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write data to the selected CAN connection Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a302c265b862b777559c7a5d1b0fe84a3">can_transport_api_t::write</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Write frame to selected drivers successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>Operation mode for connection is invalid </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Connection id is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_DATA</td><td>Data is invalid: the length is zero or exceeds the maximum payload length. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CAN_TRANSMIT_NOT_READY</td><td>Transmit in progress, cannot write data at this time. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Selected buffer or frame format not supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaec9ef2228fea4992be64041dbe13b627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec9ef2228fea4992be64041dbe13b627">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_CAN_TRANSPORT_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>connection_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *&#160;</td>
+          <td class="paramname"><em>p_buf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramname"><em>p_length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read data from selected CAN connection Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6b64f4a3033f8b2a9d5678f0ef3e1605">can_transport_api_t::read</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data read from the selected connection successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>Operation mode for connection is invalid </td></tr>
+    <tr><td class="paramname">FSP_ERR_BUFFER_EMPTY</td><td>The buffer is empty. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Connection id is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5f9e3704f5776ae0009546fc4f066ce4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5f9e3704f5776ae0009546fc4f066ce4">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_RegisterConnection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_CAN_TRANSPORT_RegisterConnection </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>connection_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga51f037dfe40212b7417d4ad12f2d4c74">can_transport_connection_cfg_t</a> *&#160;</td>
+          <td class="paramname"><em>p_connection_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register CAN connection. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a1e308aabadc03d376d7fb86262a1592d">can_transport_api_t::registerConnection</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Connection registered successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>Operation mode for connection is invalid </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Connection id (unknown, or different from the id in the configuration), addressing or Common FIFO setting is invalid </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_DATA</td><td>Data is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transmit or receive session of the connection is still active.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>When the registration is rejected, the previous configuration of the connection is kept unchanged. </dd></dl>
+
+</div>
+</div>
+<a id="ga26ad59586b371067f2977a6fe5233d5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga26ad59586b371067f2977a6fe5233d5d">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_ModeTransition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_CAN_TRANSPORT_ModeTransition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a>&#160;</td>
+          <td class="paramname"><em>operation_mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a>&#160;</td>
+          <td class="paramname"><em>test_mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mode transition to the selected CAN drivers Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a8cd3b5a208f1e21c99c2f53f1add09e9">can_transport_api_t::modeTransition</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Mode transition successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CAN_MODE_SWITCH_FAILED</td><td>Selected driver that cannot switch mode. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Selected driver is not available. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gada68beabd5bc5282ace6dc65839339e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada68beabd5bc5282ace6dc65839339e6">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_CAN_TRANSPORT_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(can_transport_callback_args_t *)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">can_transport_callback_args_t *&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set callback function and optional context pointer and working memory pointer. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a0a116b734f1ca78a20a29e83c7f0338c">can_transport_api_t::callbackSet</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Control block set in <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t.html#ga8300f2c138353b2859729f2f35231904">RM_CAN_TRANSPORT_Open</a> call. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function to register. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga36349fdd470e040112b7527dee58fc62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga36349fdd470e040112b7527dee58fc62">&#9670;&nbsp;</a></span>RM_CAN_TRANSPORT_MainFunction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void RM_CAN_TRANSPORT_MainFunction </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Main periodic task for CAN Transport. Implements <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6a3ecc9e390f1c3c149787a792272101">can_transport_api_t::mainFunction</a>. </p>
+<p>This function processes the CANTP state machine for all configured connections. It is expected to be called periodically based on configured tick period </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

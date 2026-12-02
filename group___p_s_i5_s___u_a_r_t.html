@@ -1,0 +1,1428 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: UART (r_psi5s_uart)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___p_s_i5_s___u_a_r_t.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">UART (r_psi5s_uart)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___m_o_d_u_l_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga7221ea4e689b2124f1578e1f4bd33e4f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga7221ea4e689b2124f1578e1f4bd33e4f">R_PSI5S_UART_Open</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#ga7d5b4331e86e111cc239dd4bef763e36">uart_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga7221ea4e689b2124f1578e1f4bd33e4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7f3ee594b60e7d974725e69f165cd2fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga7f3ee594b60e7d974725e69f165cd2fa">R_PSI5S_UART_InfoGet</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#ga4d82dd68f9689185209ef287127427cf">uart_info_t</a> *const p_info)</td></tr>
+<tr class="separator:ga7f3ee594b60e7d974725e69f165cd2fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga17161b0041d221c3c421f0d15818caef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga17161b0041d221c3c421f0d15818caef">R_PSI5S_UART_Close</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga17161b0041d221c3c421f0d15818caef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9ea4f98a9bb4d3297c2338ac23c46218"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga9ea4f98a9bb4d3297c2338ac23c46218">R_PSI5S_UART_BaudSet</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, void const *const p_baud_setting)</td></tr>
+<tr class="separator:ga9ea4f98a9bb4d3297c2338ac23c46218"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga18280dfe8297bdd2f646ec9a94bbf9ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga18280dfe8297bdd2f646ec9a94bbf9ed">R_PSI5S_UART_BaudCalculate</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> const *const p_api_ctrl, uint32_t baudrate, uint32_t baud_rate_error_x_1000, <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a> *const p_baud_setting)</td></tr>
+<tr class="separator:ga18280dfe8297bdd2f646ec9a94bbf9ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2fece28818a097436f69b84f0ac7e9bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga2fece28818a097436f69b84f0ac7e9bf">R_PSI5S_UART_Read</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td></tr>
+<tr class="separator:ga2fece28818a097436f69b84f0ac7e9bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae496c85011a7ef6615132bcdf9b90219"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae496c85011a7ef6615132bcdf9b90219">R_PSI5S_UART_Write</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, uint8_t const *const p_src, uint32_t const bytes)</td></tr>
+<tr class="separator:gae496c85011a7ef6615132bcdf9b90219"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9e626abc570641a989a7a1e663f3f59f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga9e626abc570641a989a7a1e663f3f59f">R_PSI5S_UART_CallbackSet</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *p_args), void *p_context, <a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga9e626abc570641a989a7a1e663f3f59f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga68e3d8924295161319eb88d94734e4a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga68e3d8924295161319eb88d94734e4a1">R_PSI5S_UART_ReadStop</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, uint32_t *remaining_bytes)</td></tr>
+<tr class="separator:ga68e3d8924295161319eb88d94734e4a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad49a5f058c5c2591e5e26531800f4d5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad49a5f058c5c2591e5e26531800f4d5d">R_PSI5S_UART_Abort</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#gaffd331f3d0756f03e112f69630f92e1c">uart_dir_t</a> communication_to_abort)</td></tr>
+<tr class="separator:gad49a5f058c5c2591e5e26531800f4d5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga30e5f6ce24873d87ff2a47285c7efe59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga30e5f6ce24873d87ff2a47285c7efe59">R_PSI5S_UART_ReceiveSuspend</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga30e5f6ce24873d87ff2a47285c7efe59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae31b3d272c0827ea8e4e88cb09c5906c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae31b3d272c0827ea8e4e88cb09c5906c">R_PSI5S_UART_ReceiveResume</a> (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gae31b3d272c0827ea8e4e88cb09c5906c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the PSI5S UART mode peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___u_a_r_t___a_p_i.html">UART Interface</a>. </p>
+<h1><a class="anchor" id="r-psi5s-uart-overview"></a>
+Overview</h1>
+<h2><a class="anchor" id="r-psi5s-uart-features"></a>
+Features</h2>
+<p>The PSI5S UART module supports the following features:</p>
+<ul>
+<li>Full-duplex UART communication<a class="anchor" id="um_psi5s_uart_read"></a><a class="anchor" id="um_psi5s_uart_write"></a></li>
+<li>Interrupt-driven data transmission and reception<a class="anchor" id="um_psi5s_uart_transmission_end_notification"></a><a class="anchor" id="um_psi5s_uart_back_to_back_writes"></a><a class="anchor" id="um_psi5s_uart_reception_complete_notification"></a></li>
+<li>Invoking the user-callback function with an event code (RX/TX complete, RX char, error, etc)</li>
+<li>Baud-rate change at run-time<a class="anchor" id="um_psi5s_uart_baud_rate"></a></li>
+<li>Noise cancellation<a class="anchor" id="um_psi5s_uart_noise_cancellation"></a></li>
+<li>Abort in-progress read/write operations<a class="anchor" id="um_psi5s_uart_abort"></a></li>
+<li>Frame format (total of 10 or 11 bits) include start bit (1 bit), Data (8 bits), Parity (None, even parity, 0 parity, or odd parity) and Stop bit (1 bit)</li>
+</ul>
+<h2><a class="anchor" id="r-psi5s-uart-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="1">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td rowspan="1">RH850U2C</td><td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-psi5s-uart-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_psi5s_uart</h2>
+The following build time configurations are defined in fsp_cfg/r_psi5s_uart_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Connectivity &gt; PSI5S UART Driver on r_psi5s_uart</h2>
+This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; PSI5S UART Driver on r_psi5s_uart.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_psi5s_uart0 </td><td>Module name </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Unit</td><td>Value must be an integer</td><td>0 </td><td>Specifies the hardware unit </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Data Bits</td><td>8bits</td><td>8bits </td><td>Select the number of bits per word. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Parity</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+None</li>
+<li>
+Odd</li>
+<li>
+Even</li>
+<li>
+Zero</li>
+</ul>
+</td><td>None </td><td>Select the parity mode. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Stop Bits</td><td>1bit</td><td>1bit </td><td>Select the number of stop bits. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Baud  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Baud Rate</td><td>Value must be an integer greater than 0</td><td>115200 </td><td>Enter the desired baud rate. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Max Error (%)</td><td>Must be a valid non negative integer with a maximum configurable value of 100</td><td>5 </td><td>Maximum percent error allowed during baud calculation. This is used by the algorithm to determine whether or not to consider using less accurate alternative register settings.<br />
+<br />
+NOTE: The baud calculation does not show an error in the tool if this percent error was not achieved. The calculated percent error is recorded in a comment in the generated <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a> structure. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Extra  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Operation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+TX only</li>
+<li>
+RX only</li>
+<li>
+Both TX RX</li>
+</ul>
+</td><td>Both TX RX </td><td>Select the number of bits per word. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Noise Filter</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enable</li>
+<li>
+Disable</li>
+</ul>
+</td><td>Disable </td><td>Enable the digital noise filter on the RXDn pin. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Expansion Bit Enable</td><td>Disable</td><td>Disable </td><td>Reserved for future use - expansion bit operation is not yet applied by this driver. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TX Buffer</td><td>Value must be an integer between 0 and 9, value 1-9 only available in 7 or 8 bit transmission</td><td>0 </td><td>Reserved for future use - buffer transmission is not yet implemented by this driver. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Expansion Bit Comparison Enable</td><td>Disable</td><td>Disable </td><td>Reserved for future use - expansion bit comparison is not yet applied by this driver. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Byte Space</td><td>0 bit</td><td>0 bit </td><td>Reserved for future use - inter-byte spacing is not yet implemented by this driver. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Bit Parity Detection</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enable</li>
+<li>
+Disable</li>
+</ul>
+</td><td>Disable </td><td>Enable bit error detection, generate interrupt </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Overrun Error Detection</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enable</li>
+<li>
+Disable</li>
+</ul>
+</td><td>Disable </td><td>Enable overrun error detection, generate interrupt </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame Error Detection</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enable</li>
+<li>
+Disable</li>
+</ul>
+</td><td>Disable </td><td>Enable framing error detection, generate interrupt </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmission Interrupt Generation Timing Select</td><td>Completion of transmission</td><td>Completion of transmission </td><td>Reserved for future use - not yet applied by this driver. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer Order</td><td>LSB First</td><td>LSB First </td><td>LSB/MSB First </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Invert Output</td><td>Normal Output</td><td>Normal Output </td><td>Normal output or Invert output </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Invert Input</td><td>Normal Input</td><td>Normal Input </td><td>Normal input or Invert input </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function can be provided. If this callback function is provided, it will be called from the interrupt service routine (ISR). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmit End Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the transmit end interrupt priority. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Receive Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the receive interrupt priority. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-psi5s-uart-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The psi5s_UART peripheral module uses the CLK_PSI5S as its clock source. The clock source for the baud-rate clock generator CLK_PSI5S can be set in the range of 4MHz to 40MHz. The external clock is supplied to the X1 and X2 pin.<a class="anchor" id="um_psi5s_uart_clock_configuration"></a> </p>
+<h2><a class="anchor" id="r-psi5s-uart-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module uses TXD and RXD to communicate to external devices.</p>
+<h2><a class="anchor" id="r-psi5s-uart-limitations"></a>
+Limitations</h2>
+<ul>
+<li>Reception interrupt is enabled after <a class="el" href="group___u_a_r_t___a_p_i.html#a4bd28ff5a5ff11fd55a2713fab4b8c07">uart_api_t::open</a> API is called and only disabled when call <a class="el" href="group___u_a_r_t___a_p_i.html#a7613a4cf9a23921b1c75f0a35670ca54">uart_api_t::close</a>. Any received characters after open with no receive buffer will arrive via the callback function with event UART_EVENT_RX_CHAR.</li>
+<li>DMA/DTS has not been supported yet. </li>
+</ul>
+<h1><a class="anchor" id="r-psi5s-uart-examples"></a>
+Examples</h1>
+<p>These Example can be executed on default configuration in E2 Studio</p>
+<p>Clock: CLK_PSI5S = 80MHz and baudrate = 115200</p>
+<p>Hardware connection: PSI5S_TX Pin &ndash;&gt; PSI5S_RX Pin (Loopback)</p>
+<h2>PSI5S UART Example</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#if 0 == TRANSFER_LENGTH_READ</span></div><div class="line">uint8_t g_dest[1];</div><div class="line"><span class="preprocessor">#else</span></div><div class="line">uint8_t g_dest[TRANSFER_LENGTH_READ];</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line">uint8_t  g_src[TRANSFER_LENGTH_WRITE];</div><div class="line">uint8_t  g_out_of_band_received[TRANSFER_LENGTH_WRITE];</div><div class="line">uint32_t g_transfer_completed = 0;</div><div class="line">uint32_t g_receive_completed  = 0;</div><div class="line">uint32_t g_out_of_band_index  = 0;</div><div class="line"><span class="keywordtype">void</span> r_psi5s_uart_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Initialize p_src to known data */</span></div><div class="line">    <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; TRANSFER_LENGTH_WRITE; i++)</div><div class="line">    {</div><div class="line">        g_src[i] = (uint8_t) (<span class="charliteral">&#39;A&#39;</span> + (i % 26));</div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open the transfer instance with initial configuration. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#ga7221ea4e689b2124f1578e1f4bd33e4f">R_PSI5S_UART_Open</a>(&amp;g_uart_ctrl, &amp;g_uart_cfg);</div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#ga2fece28818a097436f69b84f0ac7e9bf">R_PSI5S_UART_Read</a>(&amp;g_uart_ctrl, g_dest, TRANSFER_LENGTH_READ);</div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#gae496c85011a7ef6615132bcdf9b90219">R_PSI5S_UART_Write</a>(&amp;g_uart_ctrl, g_src, TRANSFER_LENGTH_WRITE);</div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_transfer_completed)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Verify the read data */</span></div><div class="line"><span class="preprocessor">#if 0 == TRANSFER_LENGTH_READ</span></div><div class="line">    <span class="keywordflow">while</span> (TRANSFER_LENGTH_WRITE != g_out_of_band_index)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    assert(0U == memcmp(g_src, g_out_of_band_received, TRANSFER_LENGTH_WRITE));</div><div class="line"><span class="preprocessor">#else</span></div><div class="line">    <span class="keywordflow">while</span> (!g_receive_completed)</div><div class="line">    {</div><div class="line">    }</div><div class="line">    assert(0U == memcmp(g_src, g_dest, TRANSFER_LENGTH_READ));</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"></div><div class="line">    err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#ga17161b0041d221c3c421f0d15818caef">R_PSI5S_UART_Close</a>(&amp;g_uart_ctrl);</div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keywordtype">void</span> example_callback (<a class="code" href="group___u_a_r_t___a_p_i.html#structst__uart__callback__arg">uart_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    <span class="comment">/* Handle the UART event */</span></div><div class="line">    <span class="keywordflow">switch</span> (p_args-&gt;<a class="code" href="group___u_a_r_t___a_p_i.html#af5cde5b0bfa23111db6b65a654103e6b">event</a>)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Received a character */</span></div><div class="line">        <span class="keywordflow">case</span> <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#ggaedf77faad6ca4a51dd061742a02f1dc2a794925d1c74f16bde84152508e66a6bd">UART_EVENT_RX_CHAR</a>:</div><div class="line">        {</div><div class="line">            <span class="comment">/* Only put the next character in the receive buffer if there is space for it */</span></div><div class="line">            <span class="keywordflow">if</span> (<span class="keyword">sizeof</span>(g_out_of_band_received) &gt; g_out_of_band_index)</div><div class="line">            {</div><div class="line">                <span class="comment">/* Write either the next one or two bytes depending on the receive data size */</span></div><div class="line">                <span class="keywordflow">if</span> (<a class="code" href="group___u_a_r_t___a_p_i.html#gga5319ee4853a55070e167ce641327704dad768185f3773e2d5953b28f3345561db">UART_DATA_BITS_8</a> &gt;= g_uart_cfg.data_bits)</div><div class="line">                {</div><div class="line">                    g_out_of_band_received[g_out_of_band_index++] = (uint8_t) p_args-&gt;<a class="code" href="group___u_a_r_t___a_p_i.html#af3b6a90a82588a2c718ac9f2780c92d6">data</a>;</div><div class="line">                }</div><div class="line">                <span class="keywordflow">else</span></div><div class="line">                {</div><div class="line">                    uint16_t * p_dest = (uint16_t *) &amp;g_out_of_band_received[g_out_of_band_index];</div><div class="line">                    *p_dest              = (uint16_t) p_args-&gt;<a class="code" href="group___u_a_r_t___a_p_i.html#af3b6a90a82588a2c718ac9f2780c92d6">data</a>;</div><div class="line">                    g_out_of_band_index += 2;</div><div class="line">                }</div><div class="line">            }</div><div class="line"></div><div class="line">            <span class="keywordflow">break</span>;</div><div class="line">        }</div><div class="line"></div><div class="line">        <span class="comment">/* Receive complete */</span></div><div class="line">        <span class="keywordflow">case</span> <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#ggaedf77faad6ca4a51dd061742a02f1dc2abe2b1428416bd300ee15a2608df30837">UART_EVENT_RX_COMPLETE</a>:</div><div class="line">        {</div><div class="line">            g_receive_completed = 1;</div><div class="line">            <span class="keywordflow">break</span>;</div><div class="line">        }</div><div class="line"></div><div class="line">        <span class="comment">/* Transmit complete */</span></div><div class="line">        <span class="keywordflow">case</span> <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#ggaedf77faad6ca4a51dd061742a02f1dc2a56867c1db03ea3ee2c704604ac94b767">UART_EVENT_TX_COMPLETE</a>:</div><div class="line">        {</div><div class="line">            g_transfer_completed = 1;</div><div class="line">            <span class="keywordflow">break</span>;</div><div class="line">        }</div><div class="line"></div><div class="line">        <span class="keywordflow">default</span>:</div><div class="line">        {</div><div class="line">        }</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>PSI5S UART Baud Set Example</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define PSI5S_UART_BAUDRATE_19200    (19200)</span></div><div class="line"><span class="keywordtype">void</span> r_psi5s_uart_baud_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a> baud_setting;</div><div class="line">    uint32_t baud_rate         = PSI5S_UART_BAUDRATE_19200;</div><div class="line">    uint32_t error_rate_x_1000 = 5000;</div><div class="line"></div><div class="line">    <span class="comment">/* Open the transfer instance with initial configuration. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#ga7221ea4e689b2124f1578e1f4bd33e4f">R_PSI5S_UART_Open</a>(&amp;g_uart_ctrl, &amp;g_uart_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#ga18280dfe8297bdd2f646ec9a94bbf9ed">R_PSI5S_UART_BaudCalculate</a>(&amp;g_uart_ctrl, baud_rate, error_rate_x_1000, &amp;baud_setting);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#ga9ea4f98a9bb4d3297c2338ac23c46218">R_PSI5S_UART_BaudSet</a>(&amp;g_uart_ctrl, (<span class="keywordtype">void</span> *) &amp;baud_setting);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___p_s_i5_s___u_a_r_t.html#ga17161b0041d221c3c421f0d15818caef">R_PSI5S_UART_Close</a>(&amp;g_uart_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__psi5s__uart__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#structst__psi5s__uart__instance__ctrl">st_psi5s_uart_instance_ctrl</a></td></tr>
+<tr class="separator:structst__psi5s__uart__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structpsi5s__uart__baud__setting__t"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a></td></tr>
+<tr class="separator:structpsi5s__uart__baud__setting__t"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__psi5s__uart__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#structst__psi5s__uart__extended__cfg">st_psi5s_uart_extended_cfg</a></td></tr>
+<tr class="separator:structst__psi5s__uart__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga81d9cef4a634f4d184f467290c84fa8e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad84f4215b07950cb6983bdb5fd2fa90a">e_psi5s_uart_input</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga81d9cef4a634f4d184f467290c84fa8e">psi5s_uart_input_t</a></td></tr>
+<tr class="separator:ga81d9cef4a634f4d184f467290c84fa8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga45f6667780462fb8220fd8087a8640ac"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae588aa04afc894e74b3ce754d55a5ab7">e_psi5s_uart_output</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga45f6667780462fb8220fd8087a8640ac">psi5s_uart_output_t</a></td></tr>
+<tr class="separator:ga45f6667780462fb8220fd8087a8640ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4e8c2c362282414c24f9af3fe3d193dd"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga3ae82825dca366faeaecca9167811a81">e_psi5s_uart_transfer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga4e8c2c362282414c24f9af3fe3d193dd">psi5s_uart_transfer_t</a></td></tr>
+<tr class="separator:ga4e8c2c362282414c24f9af3fe3d193dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gade83540ba34babeb77d30a5d7c0fa1d9"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gaf7481b017d55b2696a40f5699d1c5cde">e_psi5s_uart_noise_cancellation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gade83540ba34babeb77d30a5d7c0fa1d9">psi5s_uart_noise_cancellation_t</a></td></tr>
+<tr class="separator:gade83540ba34babeb77d30a5d7c0fa1d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga97b5d5461f152160d35deb4b56123964"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga70ee2b130a3d0622f2289092c0f28d46">e_psi5s_uart_transmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga97b5d5461f152160d35deb4b56123964">psi5s_uart_transmission_t</a></td></tr>
+<tr class="separator:ga97b5d5461f152160d35deb4b56123964"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga118c2b883d35a4a2b87f7da215021ac1"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structst__psi5s__uart__instance__ctrl">st_psi5s_uart_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga118c2b883d35a4a2b87f7da215021ac1">psi5s_uart_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga118c2b883d35a4a2b87f7da215021ac1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2be51174f45dddd614f67f8a7abaf000"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga131359c5059693217b917670f7498d39">e_psi5s_uart_expansion_bit_comparison</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga2be51174f45dddd614f67f8a7abaf000">psi5s_uart_expansion_bit_comparison_t</a></td></tr>
+<tr class="separator:ga2be51174f45dddd614f67f8a7abaf000"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad908c2fc442ca9003589af52bd1dd4a0"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae2e2de4e04888e6860c631ff8ebce37f">e_psi5s_uart_expansion_Enable</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad908c2fc442ca9003589af52bd1dd4a0">psi5s_uart_expansion_bit_enable_t</a></td></tr>
+<tr class="separator:gad908c2fc442ca9003589af52bd1dd4a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga10f36173194c287a200eb0623d8f9be9"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga10f36173194c287a200eb0623d8f9be9">psi5s_uart_baud_setting_t</a></td></tr>
+<tr class="separator:ga10f36173194c287a200eb0623d8f9be9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga58127830f9c3eff9ae3f23258b0a4611"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structst__psi5s__uart__extended__cfg">st_psi5s_uart_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga58127830f9c3eff9ae3f23258b0a4611">psi5s_uart_extended_cfg_t</a></td></tr>
+<tr class="separator:ga58127830f9c3eff9ae3f23258b0a4611"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gad84f4215b07950cb6983bdb5fd2fa90a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad84f4215b07950cb6983bdb5fd2fa90a">e_psi5s_uart_input</a> </td></tr>
+<tr class="separator:gad84f4215b07950cb6983bdb5fd2fa90a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae588aa04afc894e74b3ce754d55a5ab7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae588aa04afc894e74b3ce754d55a5ab7">e_psi5s_uart_output</a> </td></tr>
+<tr class="separator:gae588aa04afc894e74b3ce754d55a5ab7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3ae82825dca366faeaecca9167811a81"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga3ae82825dca366faeaecca9167811a81">e_psi5s_uart_transfer</a> </td></tr>
+<tr class="separator:ga3ae82825dca366faeaecca9167811a81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf7481b017d55b2696a40f5699d1c5cde"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gaf7481b017d55b2696a40f5699d1c5cde">e_psi5s_uart_noise_cancellation</a> </td></tr>
+<tr class="separator:gaf7481b017d55b2696a40f5699d1c5cde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga70ee2b130a3d0622f2289092c0f28d46"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga70ee2b130a3d0622f2289092c0f28d46">e_psi5s_uart_transmission</a> </td></tr>
+<tr class="separator:ga70ee2b130a3d0622f2289092c0f28d46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga131359c5059693217b917670f7498d39"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga131359c5059693217b917670f7498d39">e_psi5s_uart_expansion_bit_comparison</a> </td></tr>
+<tr class="separator:ga131359c5059693217b917670f7498d39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae2e2de4e04888e6860c631ff8ebce37f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae2e2de4e04888e6860c631ff8ebce37f">e_psi5s_uart_expansion_Enable</a> </td></tr>
+<tr class="separator:gae2e2de4e04888e6860c631ff8ebce37f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__psi5s__uart__instance__ctrl" id="structst__psi5s__uart__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__psi5s__uart__instance__ctrl">&#9670;&nbsp;</a></span>st_psi5s_uart_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_psi5s_uart_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>UART instance control block. </p>
+</div>
+</div>
+</div>
+<a name="structpsi5s__uart__baud__setting__t" id="structpsi5s__uart__baud__setting__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structpsi5s__uart__baud__setting__t">&#9670;&nbsp;</a></span>psi5s_uart_baud_setting_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct psi5s_uart_baud_setting_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Register settings to acheive a desired baud rate </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a7dfa63350a0d3f15c450e72382b1932a"></a>uint8_t</td>
+<td class="fieldname">
+bit_sampling</td>
+<td class="fielddoc">
+Set value (5-15) for (6-16) bit sampling. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3f9762a2a7951a8eaa1556f41a08b558"></a>uint8_t</td>
+<td class="fieldname">
+divider</td>
+<td class="fielddoc">
+Prescaler clock select. </td></tr>
+<tr><td class="fieldtype">
+<a id="aff963d9508759197d2eb1885f84fc3b3"></a>uint16_t</td>
+<td class="fieldname">
+prescaler</td>
+<td class="fielddoc">
+UART Baud Rate Prescaler. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__psi5s__uart__extended__cfg" id="structst__psi5s__uart__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__psi5s__uart__extended__cfg">&#9670;&nbsp;</a></span>st_psi5s_uart_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_psi5s_uart_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>UART on PSI5S device Configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a0d3043503e2a4356364d0ac3c04a1e8d"></a><a class="el" href="group___u_a_r_t___a_p_i.html#gaffd331f3d0756f03e112f69630f92e1c">uart_dir_t</a></td>
+<td class="fieldname">
+operation_enable</td>
+<td class="fielddoc">
+TX, RX only or both RX_TX. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9db45273522c06343a5bdc173bb66314"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga81d9cef4a634f4d184f467290c84fa8e">psi5s_uart_input_t</a></td>
+<td class="fieldname">
+invert_input</td>
+<td class="fielddoc">
+Invert input at RX pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9e17634f865159698ea404fedd90ceee"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga45f6667780462fb8220fd8087a8640ac">psi5s_uart_output_t</a></td>
+<td class="fieldname">
+invert_output</td>
+<td class="fielddoc">
+Invert output at TX pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="af698d6c9770111f250fc3af4a56ea3c3"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga4e8c2c362282414c24f9af3fe3d193dd">psi5s_uart_transfer_t</a></td>
+<td class="fieldname">
+transfer_order</td>
+<td class="fielddoc">
+LSB or MSB. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0b7e5b2e93a9984153d55a37aa0f60fe"></a>uint8_t</td>
+<td class="fieldname">
+tx_buffer</td>
+<td class="fielddoc">
+Reserved for future use - buffer transmission is not yet implemented by this driver. </td></tr>
+<tr><td class="fieldtype">
+<a id="a750721c83efc903c82adf4ee9dfda71f"></a>uint8_t</td>
+<td class="fieldname">
+enb_parity_err: 1</td>
+<td class="fielddoc">
+Bit error detection enable. </td></tr>
+<tr><td class="fieldtype">
+<a id="a53121811ea8b567f921fcec129cfc33a"></a>uint8_t</td>
+<td class="fieldname">
+enb_overrun_err: 1</td>
+<td class="fielddoc">
+Overrun error detection enble. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1221ead877543a0121eabb9fdef2158d"></a>uint8_t</td>
+<td class="fieldname">
+enb_frame_err: 1</td>
+<td class="fielddoc">
+Framing error detection enable. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab6c217505270f238b65368107de5c736"></a>uint8_t</td>
+<td class="fieldname">
+inter_byte_space: 2</td>
+<td class="fielddoc">
+Reserved for future use - inter-byte spacing is not yet implemented by this driver. </td></tr>
+<tr><td class="fieldtype">
+<a id="a37c8b73728c7c33e1a55076083969a66"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gade83540ba34babeb77d30a5d7c0fa1d9">psi5s_uart_noise_cancellation_t</a></td>
+<td class="fieldname">
+noise_cancel</td>
+<td class="fielddoc">
+Noise cancellation setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a443a6f270db242d4c5989ae1e6786ab4"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a> *</td>
+<td class="fieldname">
+p_baud_setting</td>
+<td class="fielddoc">
+Register settings for a desired baud rate. </td></tr>
+<tr><td class="fieldtype">
+<a id="a97937c81b2ff755944fff7e751f40aeb"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga2be51174f45dddd614f67f8a7abaf000">psi5s_uart_expansion_bit_comparison_t</a></td>
+<td class="fieldname">
+expansion_bit_comparison</td>
+<td class="fielddoc">
+Reserved for future use - not yet applied by this driver. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac3ddf45e64fbacd361361a5de3c75946"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad908c2fc442ca9003589af52bd1dd4a0">psi5s_uart_expansion_bit_enable_t</a></td>
+<td class="fieldname">
+expansion_bit_enable</td>
+<td class="fielddoc">
+Reserved for future use - not yet applied by this driver. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab087f303d9ed99d77435379854d6d5d5"></a><a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga97b5d5461f152160d35deb4b56123964">psi5s_uart_transmission_t</a></td>
+<td class="fieldname">
+timing_select</td>
+<td class="fielddoc">
+Reserved for future use - not yet applied by this driver. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga81d9cef4a634f4d184f467290c84fa8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga81d9cef4a634f4d184f467290c84fa8e">&#9670;&nbsp;</a></span>psi5s_uart_input_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad84f4215b07950cb6983bdb5fd2fa90a">e_psi5s_uart_input</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga81d9cef4a634f4d184f467290c84fa8e">psi5s_uart_input_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Input Polarity Switch </p>
+
+</div>
+</div>
+<a id="ga45f6667780462fb8220fd8087a8640ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga45f6667780462fb8220fd8087a8640ac">&#9670;&nbsp;</a></span>psi5s_uart_output_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae588aa04afc894e74b3ce754d55a5ab7">e_psi5s_uart_output</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga45f6667780462fb8220fd8087a8640ac">psi5s_uart_output_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Output Polarity Switch </p>
+
+</div>
+</div>
+<a id="ga4e8c2c362282414c24f9af3fe3d193dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4e8c2c362282414c24f9af3fe3d193dd">&#9670;&nbsp;</a></span>psi5s_uart_transfer_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga3ae82825dca366faeaecca9167811a81">e_psi5s_uart_transfer</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga4e8c2c362282414c24f9af3fe3d193dd">psi5s_uart_transfer_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Transfer Format Order Select </p>
+
+</div>
+</div>
+<a id="gade83540ba34babeb77d30a5d7c0fa1d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade83540ba34babeb77d30a5d7c0fa1d9">&#9670;&nbsp;</a></span>psi5s_uart_noise_cancellation_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gaf7481b017d55b2696a40f5699d1c5cde">e_psi5s_uart_noise_cancellation</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gade83540ba34babeb77d30a5d7c0fa1d9">psi5s_uart_noise_cancellation_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Noise cancellation configuration. </p>
+
+</div>
+</div>
+<a id="ga97b5d5461f152160d35deb4b56123964"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga97b5d5461f152160d35deb4b56123964">&#9670;&nbsp;</a></span>psi5s_uart_transmission_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga70ee2b130a3d0622f2289092c0f28d46">e_psi5s_uart_transmission</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga97b5d5461f152160d35deb4b56123964">psi5s_uart_transmission_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Transmission Interrupt Generation Timing Select </p>
+
+</div>
+</div>
+<a id="ga118c2b883d35a4a2b87f7da215021ac1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga118c2b883d35a4a2b87f7da215021ac1">&#9670;&nbsp;</a></span>psi5s_uart_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structst__psi5s__uart__instance__ctrl">st_psi5s_uart_instance_ctrl</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga118c2b883d35a4a2b87f7da215021ac1">psi5s_uart_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART instance control block. </p>
+
+</div>
+</div>
+<a id="ga2be51174f45dddd614f67f8a7abaf000"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2be51174f45dddd614f67f8a7abaf000">&#9670;&nbsp;</a></span>psi5s_uart_expansion_bit_comparison_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga131359c5059693217b917670f7498d39">e_psi5s_uart_expansion_bit_comparison</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga2be51174f45dddd614f67f8a7abaf000">psi5s_uart_expansion_bit_comparison_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Expansion Bit Comparison Disable </p>
+
+</div>
+</div>
+<a id="gad908c2fc442ca9003589af52bd1dd4a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad908c2fc442ca9003589af52bd1dd4a0">&#9670;&nbsp;</a></span>psi5s_uart_expansion_bit_enable_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae2e2de4e04888e6860c631ff8ebce37f">e_psi5s_uart_expansion_Enable</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad908c2fc442ca9003589af52bd1dd4a0">psi5s_uart_expansion_bit_enable_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Expansion Bit Comparison Disable </p>
+
+</div>
+</div>
+<a id="ga10f36173194c287a200eb0623d8f9be9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga10f36173194c287a200eb0623d8f9be9">&#9670;&nbsp;</a></span>psi5s_uart_baud_setting_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Register settings to acheive a desired baud rate </p>
+
+</div>
+</div>
+<a id="ga58127830f9c3eff9ae3f23258b0a4611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga58127830f9c3eff9ae3f23258b0a4611">&#9670;&nbsp;</a></span>psi5s_uart_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structst__psi5s__uart__extended__cfg">st_psi5s_uart_extended_cfg</a>  <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga58127830f9c3eff9ae3f23258b0a4611">psi5s_uart_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART on PSI5S device Configuration </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gad84f4215b07950cb6983bdb5fd2fa90a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad84f4215b07950cb6983bdb5fd2fa90a">&#9670;&nbsp;</a></span>e_psi5s_uart_input</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gad84f4215b07950cb6983bdb5fd2fa90a">e_psi5s_uart_input</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Input Polarity Switch </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad84f4215b07950cb6983bdb5fd2fa90aadba8517603af1f06cf7ae0727d9ac09f"></a>PSI5S_UART_INPUT_NORMAL&#160;</td><td class="fielddoc"><p>Reception data normal output. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad84f4215b07950cb6983bdb5fd2fa90aa740567abf7bbfc9ab094214b428af3c9"></a>PSI5S_UART_INPUT_INVERT&#160;</td><td class="fielddoc"><p>Reception data with inverted output. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae588aa04afc894e74b3ce754d55a5ab7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae588aa04afc894e74b3ce754d55a5ab7">&#9670;&nbsp;</a></span>e_psi5s_uart_output</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae588aa04afc894e74b3ce754d55a5ab7">e_psi5s_uart_output</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Output Polarity Switch </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae588aa04afc894e74b3ce754d55a5ab7ae96393f84ac3ba6d323cf92f938f0144"></a>PSI5S_UART_OUTPUT_NORMAL&#160;</td><td class="fielddoc"><p>Transmission data normal output. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae588aa04afc894e74b3ce754d55a5ab7a137dc99cc4cd08e97a92ccca42d74cf6"></a>PSI5S_UART_OUTPUT_INVERT&#160;</td><td class="fielddoc"><p>Transmission data with inverted output. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga3ae82825dca366faeaecca9167811a81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3ae82825dca366faeaecca9167811a81">&#9670;&nbsp;</a></span>e_psi5s_uart_transfer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga3ae82825dca366faeaecca9167811a81">e_psi5s_uart_transfer</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Transfer Format Order Select </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3ae82825dca366faeaecca9167811a81af8eeb970673fc444ff099029e931009a"></a>PSI5S_UART_TRANSFER_LSB_FIRST&#160;</td><td class="fielddoc"><p>LSB First. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3ae82825dca366faeaecca9167811a81a0cd1d79108298913d77d5bb0ab32c7e6"></a>PSI5S_UART_TRANSFER_MSB_FIRST&#160;</td><td class="fielddoc"><p>MSB First. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaf7481b017d55b2696a40f5699d1c5cde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf7481b017d55b2696a40f5699d1c5cde">&#9670;&nbsp;</a></span>e_psi5s_uart_noise_cancellation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gaf7481b017d55b2696a40f5699d1c5cde">e_psi5s_uart_noise_cancellation</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Noise cancellation configuration. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf7481b017d55b2696a40f5699d1c5cdeab4106ca824d969f4ba54684c65cc1d23"></a>PSI5S_UART_NOISE_CANCELLATION_DISABLE&#160;</td><td class="fielddoc"><p>Disable noise cancellation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf7481b017d55b2696a40f5699d1c5cdea8f4bde8c3c737822a39139de5c750282"></a>PSI5S_UART_NOISE_CANCELLATION_ENABLE&#160;</td><td class="fielddoc"><p>Enable noise cancellation. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga70ee2b130a3d0622f2289092c0f28d46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga70ee2b130a3d0622f2289092c0f28d46">&#9670;&nbsp;</a></span>e_psi5s_uart_transmission</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga70ee2b130a3d0622f2289092c0f28d46">e_psi5s_uart_transmission</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Transmission Interrupt Generation Timing Select </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga70ee2b130a3d0622f2289092c0f28d46a6d39a604c25cd1b94beeed3123312e2d"></a>PSI5S_UART_TRANSMISSION_START&#160;</td><td class="fielddoc"><p>The transmission interrupt is generated at the start of transmission. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga70ee2b130a3d0622f2289092c0f28d46a13afdf2e9ab4dc0917ae8fa206c93fe6"></a>PSI5S_UART_TRANSMISSION_COMPLETE&#160;</td><td class="fielddoc"><p>The transmission interrupt is generated at the completion of transmission. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga131359c5059693217b917670f7498d39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga131359c5059693217b917670f7498d39">&#9670;&nbsp;</a></span>e_psi5s_uart_expansion_bit_comparison</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#ga131359c5059693217b917670f7498d39">e_psi5s_uart_expansion_bit_comparison</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Expansion Bit Comparison Disable </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga131359c5059693217b917670f7498d39a40f27a8b8267cdad6d97bbfb038cfa2a"></a>PSI5S_UART_EXPANSION_BIT_COMPARISON_DISABLE&#160;</td><td class="fielddoc"><p>Disables expansion bit comparison. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga131359c5059693217b917670f7498d39a2bc1c7b666799dfb919a4b0868ee6dd0"></a>PSI5S_UART_EXPANSION_BIT_COMPARISON_ENABLE&#160;</td><td class="fielddoc"><p>Enables expansion bit comparison. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae2e2de4e04888e6860c631ff8ebce37f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae2e2de4e04888e6860c631ff8ebce37f">&#9670;&nbsp;</a></span>e_psi5s_uart_expansion_Enable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_s_i5_s___u_a_r_t.html#gae2e2de4e04888e6860c631ff8ebce37f">e_psi5s_uart_expansion_Enable</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Expansion Bit Comparison Disable </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae2e2de4e04888e6860c631ff8ebce37fa895d0c27a58625783fdc41e1f8c8e686"></a>PSI5S_UART_EXPANSION_BIT_DISABLE&#160;</td><td class="fielddoc"><p>Disables expansion bit operation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae2e2de4e04888e6860c631ff8ebce37fa37b3b06dd5c5cff889b44df46c4fc9b0"></a>PSI5S_UART_EXPANSION_BIT_ENABLE&#160;</td><td class="fielddoc"><p>Enables expansion bit operation. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga7221ea4e689b2124f1578e1f4bd33e4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7221ea4e689b2124f1578e1f4bd33e4f">&#9670;&nbsp;</a></span>R_PSI5S_UART_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#ga7d5b4331e86e111cc239dd4bef763e36">uart_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configures the UART driver based on the input configurations. If reception is enabled at compile time, reception is enabled at the end of this function. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#a4bd28ff5a5ff11fd55a2713fab4b8c07">uart_api_t::open</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel opened successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block or configuration structure is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Control block has already been opened or channel is being used by another instance. Call close() then open() to reconfigure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7f3ee594b60e7d974725e69f165cd2fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7f3ee594b60e7d974725e69f165cd2fa">&#9670;&nbsp;</a></span>R_PSI5S_UART_InfoGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_InfoGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#ga4d82dd68f9689185209ef287127427cf">uart_info_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Provides the driver information, including the maximum number of bytes that can be received or transmitted at a time. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#a61cc7eddc68bfbd1b87eff113b5fea2c">uart_api_t::infoGet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Information stored in provided p_info. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga17161b0041d221c3c421f0d15818caef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga17161b0041d221c3c421f0d15818caef">&#9670;&nbsp;</a></span>R_PSI5S_UART_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Aborts any in progress transfers. Disables interrupts, receiver, and transmitter. Closes lower level transfer drivers if used. Removes power. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#a7613a4cf9a23921b1c75f0a35670ca54">uart_api_t::close</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9ea4f98a9bb4d3297c2338ac23c46218"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9ea4f98a9bb4d3297c2338ac23c46218">&#9670;&nbsp;</a></span>R_PSI5S_UART_BaudSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_BaudSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const&#160;</td>
+          <td class="paramname"><em>p_baud_setting</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the baud rate using the clock selected in Open. p_baud_setting is a pointer to a <a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a> structure. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#a08d524aeae6f3f879f5f0eb535e7d761">uart_api_t::baudSet</a></p>
+<dl class="section warning"><dt>Warning</dt><dd>This terminates any in-progress transmission.</dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Baud rate was successfully changed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block is NULL or the UART is not configured to use the internal clock. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga18280dfe8297bdd2f646ec9a94bbf9ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga18280dfe8297bdd2f646ec9a94bbf9ed">&#9670;&nbsp;</a></span>R_PSI5S_UART_BaudCalculate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_BaudCalculate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>baudrate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>baud_rate_error_x_1000</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___p_s_i5_s___u_a_r_t.html#structpsi5s__uart__baud__setting__t">psi5s_uart_baud_setting_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_baud_setting</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculates baud rate register settings. Evaluates and determines the best possible settings set to the baud rate related registers.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to UART specific configuration structure </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">baudrate</td><td>Baud rate [bps]. For example, 19200, 57600, 115200, etc. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">baud_rate_error_x_1000</td><td>Max baud rate error. At most &lt;baud_rate_percent_error&gt; x 1000 required for module to function. Absolute max baud_rate_error is 15000 (15%). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_baud_setting</td><td>Baud setting information stored here if successful.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Baud rate is set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Baud rate is '0', error in calculated baud rate is larger than requested max error, or requested max error in baud rate is larger than 15%. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2fece28818a097436f69b84f0ac7e9bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2fece28818a097436f69b84f0ac7e9bf">&#9670;&nbsp;</a></span>R_PSI5S_UART_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_dest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Receives user specified number of bytes into destination buffer pointer. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#ac92eb87dc186a3779be2832b94bb633b">uart_api_t::read</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data reception successfully ends. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block is NULL. Number of transfers outside the max or min boundary when transfer instance used. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Destination address or data size is not valid for 9-bit mode. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A previous read operation is still in progress. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>p_extend-&gt;operation_enable is set to 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae496c85011a7ef6615132bcdf9b90219"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae496c85011a7ef6615132bcdf9b90219">&#9670;&nbsp;</a></span>R_PSI5S_UART_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const *const&#160;</td>
+          <td class="paramname"><em>p_src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Transmits user specified number of bytes from the source buffer pointer. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#a32c211cc326847c2a362df97c39576a1">uart_api_t::write</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data transmission finished successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block is NULL. Number of transfers outside the max or min boundary when transfer instance used. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Source address or data size is not valid for 9-bit mode. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A UART transmission is in progress. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>p_extend-&gt;operation_enable is set to 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9e626abc570641a989a7a1e663f3f59f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9e626abc570641a989a7a1e663f3f59f">&#9670;&nbsp;</a></span>R_PSI5S_UART_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#aa0b51dc193ba8d0f8dd914dbe69b7541">uart_api_t::callbackSet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga68e3d8924295161319eb88d94734e4a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga68e3d8924295161319eb88d94734e4a1">&#9670;&nbsp;</a></span>R_PSI5S_UART_ReadStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_ReadStop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramname"><em>remaining_bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Provides API to abort ongoing read. Reception is still enabled after abort(). Any characters received after abort() and before the transfer is reset in the next call to read(), will arrive via the callback function with event UART_EVENT_RX_CHAR. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#aa18a67b0e854cd46e7f2d3ff7e670163">uart_api_t::readStop</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>UART transaction aborted successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad49a5f058c5c2591e5e26531800f4d5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad49a5f058c5c2591e5e26531800f4d5d">&#9670;&nbsp;</a></span>R_PSI5S_UART_Abort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_Abort </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gaffd331f3d0756f03e112f69630f92e1c">uart_dir_t</a>&#160;</td>
+          <td class="paramname"><em>communication_to_abort</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Provides API to abort ongoing transfer. Transmission is aborted after the current character is transmitted. Reception is still enabled after abort(). Any characters received after abort() and before the transfer is reset in the next call to read(), will arrive via the callback function with event UART_EVENT_RX_CHAR. Implements <a class="el" href="group___u_a_r_t___a_p_i.html#a585f1cd7ec16f70195d17c181ee8eec1">uart_api_t::communicationAbort</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>UART transaction aborted successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to UART control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The requested Abort direction is unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga30e5f6ce24873d87ff2a47285c7efe59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga30e5f6ce24873d87ff2a47285c7efe59">&#9670;&nbsp;</a></span>R_PSI5S_UART_ReceiveSuspend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_ReceiveSuspend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Suspend Reception</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Functionality not supported by this driver instance </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae31b3d272c0827ea8e4e88cb09c5906c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae31b3d272c0827ea8e4e88cb09c5906c">&#9670;&nbsp;</a></span>R_PSI5S_UART_ReceiveResume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_PSI5S_UART_ReceiveResume </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Resume Reception</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Functionality not supported by this driver instance </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

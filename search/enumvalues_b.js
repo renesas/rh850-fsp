@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['ostm_5fcounter_5fstart_5freload_5fdisable',['OSTM_COUNTER_START_RELOAD_DISABLE',['../group___o_s_t_m.html#gga164e2e749ca691b55b4680d4e67e23f8a70113d04dcc31711f06a559151996040',1,'r_ostm.h']]],
+  ['ostm_5fcounter_5fstart_5freload_5fenable',['OSTM_COUNTER_START_RELOAD_ENABLE',['../group___o_s_t_m.html#gga164e2e749ca691b55b4680d4e67e23f8accfc93158b83910a595a4be53487ee68',1,'r_ostm.h']]],
+  ['ostm_5fgiws_5ftype_5fdisabled',['OSTM_GIWS_TYPE_DISABLED',['../group___o_s_t_m.html#gga9f92c3d07435d323a451b118af66903ea8017890ec356dfffa040793d36292c44',1,'r_ostm.h']]],
+  ['ostm_5fgiws_5ftype_5fenabled',['OSTM_GIWS_TYPE_ENABLED',['../group___o_s_t_m.html#gga9f92c3d07435d323a451b118af66903eaf6be43c5860920bb7c693586b9cd50a9',1,'r_ostm.h']]],
+  ['ostm_5foutput_5fhigh',['OSTM_OUTPUT_HIGH',['../group___o_s_t_m.html#ggac66d23a4d2a7d7fc31bd97519c93f2bbae0542ba381a0bb604cf560520c43c540',1,'r_ostm.h']]],
+  ['ostm_5foutput_5flow',['OSTM_OUTPUT_LOW',['../group___o_s_t_m.html#ggac66d23a4d2a7d7fc31bd97519c93f2bbaae9de7f1c6b434fce11aec25c1892c77',1,'r_ostm.h']]],
+  ['ostm_5foutput_5fsoftware_5fcontrol_5fmode',['OSTM_OUTPUT_SOFTWARE_CONTROL_MODE',['../group___o_s_t_m.html#gga10bc63bd54dad610faf6259ff9ea1b6ea2def50c2735b5e7689af659beb808553',1,'r_ostm.h']]],
+  ['ostm_5foutput_5ftoggle_5fmode',['OSTM_OUTPUT_TOGGLE_MODE',['../group___o_s_t_m.html#gga10bc63bd54dad610faf6259ff9ea1b6ea9836d1dfa9c32251a91ae27d58455a3d',1,'r_ostm.h']]],
+  ['ostm_5ftimer_5fmode_5ffreerun',['OSTM_TIMER_MODE_FREERUN',['../group___o_s_t_m.html#ggaacf6e2ae33f1c31a651862ed23a0e1c7a35c29d37bb2659c0caf66f555573a06e',1,'r_ostm.h']]],
+  ['ostm_5ftimer_5fmode_5finterval',['OSTM_TIMER_MODE_INTERVAL',['../group___o_s_t_m.html#ggaacf6e2ae33f1c31a651862ed23a0e1c7ae54255eb86982feceba3718223483464',1,'r_ostm.h']]],
+  ['ots_5fthreshold_5fhigh_5ftemperature_5fa_5ffalling',['OTS_THRESHOLD_HIGH_TEMPERATURE_A_FALLING',['../group___o_t_s.html#ggac24a311b40ebea719ac39352ca438924a4b213529b5d22dd690680edfbd234259',1,'r_ots.h']]],
+  ['ots_5fthreshold_5fhigh_5ftemperature_5fa_5frising',['OTS_THRESHOLD_HIGH_TEMPERATURE_A_RISING',['../group___o_t_s.html#ggac24a311b40ebea719ac39352ca438924a1898e027a2ab5ed49a90928dda6cf01a',1,'r_ots.h']]],
+  ['ots_5fthreshold_5fhigh_5ftemperature_5fb_5ffalling',['OTS_THRESHOLD_HIGH_TEMPERATURE_B_FALLING',['../group___o_t_s.html#ggac24a311b40ebea719ac39352ca438924a49aab51ff6e79352a6284382d481faac',1,'r_ots.h']]],
+  ['ots_5fthreshold_5fhigh_5ftemperature_5fb_5frising',['OTS_THRESHOLD_HIGH_TEMPERATURE_B_RISING',['../group___o_t_s.html#ggac24a311b40ebea719ac39352ca438924a6e2339b1dfe2f1cc544475af44aca93b',1,'r_ots.h']]],
+  ['ots_5fthreshold_5flow_5ftemperature_5fa_5ffalling',['OTS_THRESHOLD_LOW_TEMPERATURE_A_FALLING',['../group___o_t_s.html#ggac24a311b40ebea719ac39352ca438924a85d6ccd0aea16a830fc4ba473297c228',1,'r_ots.h']]],
+  ['ots_5fthreshold_5flow_5ftemperature_5fa_5frising',['OTS_THRESHOLD_LOW_TEMPERATURE_A_RISING',['../group___o_t_s.html#ggac24a311b40ebea719ac39352ca438924adba78908abcb68bc25e092ce8185321c',1,'r_ots.h']]]
+];

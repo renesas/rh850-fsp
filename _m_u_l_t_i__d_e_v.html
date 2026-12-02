@@ -1,0 +1,717 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Multicore Development</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('_m_u_l_t_i__d_e_v.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="headertitle">
+<div class="title">Multicore Development </div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul><li class="level1"><a href="#multicore-development-introduction">Multicore Development Introduction</a><ul><li class="level2"><a href="#tutorial-multicore-intro">Introduction</a></li>
+<li class="level2"><a href="#multicore-implementation">Implementation</a><ul><li class="level3"><a href="#multicore-ram">RAM</a></li>
+<li class="level3"><a href="#multicore-rom">ROM</a></li>
+<li class="level3"><a href="#multicore-peripheral">Peripheral</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#multicore-initialization_and_operation">CPUn Core Initialization and Operation</a></li>
+<li class="level2"><a href="#multicore-support">Multicore support on FSP</a></li>
+</ul>
+</li>
+<li class="level1"><a href="#multicore-development-project-creatation">Multicore Development Project Creation</a><ul><li class="level2"><a href="#tutorial-multicore-project-gen">Generate Multicore Project</a></li>
+<li class="level2"><a href="#tutorial-multicore-core-configuration">Core Configuration</a><ul><li class="level3"><a href="#tutorial-create-amp-multicore-project">AMP Project Setup</a></li>
+<li class="level3"><a href="#multicore_cpux_standalone">Creating the Project on CPUn Standalone (Without CPU0)</a><ul><li class="level4"><a href="#multicore_cpux_standalone_ddsc">Option 1: Disable the DDSC Builder</a></li>
+<li class="level4"><a href="#multicore_cpux_standalone_none">Option 2: Select None for Preceding Project and Override Memory Regions</a></li>
+</ul>
+</li>
+<li class="level3"><a href="#tutorial-create-smp-multicore-project">SMP Project Setup</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#tutorial-multicore-configuration">Configurator Projects</a><ul><li class="level3"><a href="#tutorial-amp-multicore-project">AMP Project</a></li>
+<li class="level3"><a href="#tutorial-smp-multicore-project">SMP Project</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#tutorial-multicore-hal-entry-changes">Information On Multicore Related Changes To hal_entry.c</a></li>
+<li class="level2"><a href="#tutorial-multicore-debugging-control">Multicore Debugging Control</a></li>
+<li class="level2"><a href="#tutorial-multicore-build">Build Projects</a><ul><li class="level3"><a href="#tutorial-build-amp-multicore-project">AMP Project</a></li>
+<li class="level3"><a href="#tutorial-build-smp-multicore-project">SMP Project</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#tutorial-multicore-launch-cfgs">Information On Multicore Related Changes To Launch Configs</a><ul><li class="level3"><a href="#tutorial-launch-amp-multicore-project">AMP Project</a></li>
+<li class="level3"><a href="#tutorial-launch-smp-multicore-project">SMP Project</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#tutorial-multicore-start-debugging">Start Debugging</a><ul><li class="level3"><a href="#tutorial-debugging-amp-multicore-project">AMP Project</a></li>
+<li class="level3"><a href="#tutorial-debugging-smp-multicore-project">SMP Project</a></li>
+</ul>
+</li>
+<li class="level2"><a href="#multicore-limitation">Limitation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="textblock"><h1><a class="anchor" id="multicore-development-introduction"></a>
+Multicore Development Introduction</h1>
+<h2><a class="anchor" id="tutorial-multicore-intro"></a>
+Introduction</h2>
+<p>Multicore support includes both SMP (Symmetric Multiprocessing) and AMP (Asymmetric Multiprocessing) concepts, enabling compatibility with a wide range of applications.</p>
+<p><b>Supported Multicore Architectures</b></p>
+<p>Multicore development on U2x devices supports two primary models:</p>
+<p><b>AMP (Asymmetric Multiprocessing)</b>:</p><ul>
+<li>Each core runs its own independent application. Suitable for use cases where tasks are isolated and require dedicated resources.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_amp_concept.png" alt="bsp_multicore_amp_concept.png"/>
+<div class="caption">
+AMP Concept</div></div>
+<p> <b>Example</b>:</p>
+<p>Below is an example project using Renesas RH850 U2x FSP for handling AMP projects.</p>
+<p>(Smart Bundle (*.sbd) file support in e&sup2; studio was used during its creation)</p>
+<dl class="section note"><dt>Note</dt><dd>The Smart Bundle file (*.sbd) is a project metadata file generated by e&sup2; studio. It supports displaying summary information such as configured cores, device part numbers, FSP version, memory zone usage, peripheral assignments, and partition symbols. It is used to store configuration details and can be reused or imported into subsequent projects for continuity and validation.</dd></dl>
+ <div class="image">
+<img src="bsp_multicore_amp_concept_01.png" alt="bsp_multicore_amp_concept_01.png"/>
+<div class="caption">
+AMP Project Example</div></div>
+<p> <b>SMP (Symmetric Multiprocessing)</b>:</p><ul>
+<li>All cores share the same application and memory space. Ideal for parallel processing and shared task execution.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_smp_concept.png" alt="bsp_multicore_smp_concept.png"/>
+<div class="caption">
+SMP Concept</div></div>
+<p> <b>Example</b>:</p>
+<p>Below is an example project using Renesas RH850 U2x FSP for handling SMP projects.</p>
+ <div class="image">
+<img src="bsp_multicore_smp_concept_01.png" alt="bsp_multicore_smp_concept_01.png"/>
+<div class="caption">
+SMP Project Example</div></div>
+<p> Depending on the application, choose the appropriate type accordingly.</p>
+<h2><a class="anchor" id="multicore-implementation"></a>
+Implementation</h2>
+<p>To implement a multicore project, ensure the correct values representing each core are enabled in OPBT.</p>
+<p>Example:  <div class="image">
+<img src="bsp_multicore_setting_opbt.png" alt="bsp_multicore_setting_opbt.png"/>
+<div class="caption">
+OPBT Setting of U2Bx for Multicore</div></div>
+<p> Multicore support is configured by updating the linker file (via subcommand when using the CC-RH compiler) to map memory appropriately for each core.</p>
+<h3><a class="anchor" id="multicore-ram"></a>
+RAM</h3>
+<ul>
+<li>Shares the same address space with the main CPU (CPU0).</li>
+<li>Includes a dedicated region for each core, known as the Local CPU area, optimized for core-specific operations.</li>
+</ul>
+<h3><a class="anchor" id="multicore-rom"></a>
+ROM</h3>
+<ul>
+<li>Shares the same address space with the main CPU (CPU0), allowing unified access for boot and read-only operations.</li>
+</ul>
+<table class="doxtable">
+<tr>
+<th>Category </th><th>Memory Type </th><th>CPU0 </th><th>CPUn  </th></tr>
+<tr>
+<td>ROM </td><td>Code flash </td><td>√ </td><td>√ </td></tr>
+<tr>
+<td>RAM </td><td>Local RAM (self) </td><td>√ </td><td>√ </td></tr>
+<tr>
+<td>RAM </td><td>Local RAM (CPU0) </td><td>√ </td><td>x </td></tr>
+<tr>
+<td>RAM </td><td>Local RAM (CPUn) </td><td>x </td><td>√ </td></tr>
+<tr>
+<td>RAM </td><td>Cluster RAM </td><td>√ </td><td>√ </td></tr>
+<tr>
+<td>RAM </td><td>Retention RAM </td><td>√ </td><td>√ </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd>: CPUn is the remaining CPUs of the device (n is the number from 1 to maximum numbers of core that the device has).</dd></dl>
+<h3><a class="anchor" id="multicore-peripheral"></a>
+Peripheral</h3>
+<p>In multicore applications, hardware peripherals may be assigned to specific cores depending on the use case.</p>
+<p>However, some peripherals share common registers. Avoid concurrent access to these shared registers. Use appropriate synchronization mechanisms.</p>
+<p>If a register must remain consistent across cores, ensure identical configuration values are applied.</p>
+<p>Interrupts on the U2x device are raised for the respective core during execution.</p>
+<h2><a class="anchor" id="multicore-initialization_and_operation"></a>
+CPUn Core Initialization and Operation</h2>
+ <div class="image">
+<img src="bsp_multicore_startup_flow.png" alt="bsp_multicore_startup_flow.png"/>
+<div class="caption">
+Startup Flow</div></div>
+<p> <b>Startup Sequence and Core Communication in CPUn Systems</b>:</p>
+<p>By default, the main core (CPU0) is enabled, while the remaining CPUs in a wait state. The startup sequence begins with the CPU0.</p>
+<p><b>When the debugger is connected, all cores are enabled simultaneously, regardless of the BOOTCTRL setting</b>, execute the program on CPU0 first since for RAM initialization, and only CPU0 can configure Guard Protection, other CPUs cannot due to default access permissions assigned exclusively to CPU0. Once initialization is complete, trigger CPUn to begin its normal boot process.</p>
+<p>After both cores are initialized, each can run its own application independently.</p>
+<p>When using non-debugger, the device will run CPU0 first. After finishing the initialization, CPU0 will trigger CPUn to begin its normal boot process.</p>
+<h2><a class="anchor" id="multicore-support"></a>
+Multicore support on FSP</h2>
+<p>The Flexible Software Package (FSP) offers foundational support for integrating multicore functionality between CPU0 and CPUn. This includes:</p><ul>
+<li>System initialization: Ensures proper boot sequencing and core activation.</li>
+<li>Development environment setup: Provides configuration options and templates to enable CPUn cores during project creation.</li>
+</ul>
+<p><b>Core Functions</b></p>
+<p>The operation depends on the use case and the application's requirements:</p><ul>
+<li><b>main_PE[n]()</b>: The main entry point for each CPUn core, where [n] represents the core index (e.g., main_PE1() for CPU1).</li>
+<li><b>hal_entry_pe[n]()</b>: Handles operations executed on CPUn cores.</li>
+</ul>
+<p><b>Customization Guidelines</b></p>
+<p>Once the project is set up with CPUn support, further customization may be required to align with specific application needs. Recommended steps include:</p><ul>
+<li>Linker file review: Update memory mapping and segment definitions to ensure each core has access to its designated memory regions.</li>
+<li>Startup configuration: Adjust boot control registers and vector tables to reflect the correct startup sequence for each core.</li>
+<li>Peripheral access control: Define access rules for shared peripherals to avoid race conditions and ensure synchronization.</li>
+</ul>
+<h1><a class="anchor" id="multicore-development-project-creatation"></a>
+Multicore Development Project Creation</h1>
+<p>This section provides detailed guidance on how to create and debug multicore projects using e&sup2; studio and FSP for RH850 U2x FSP.</p>
+<p>For AMP architecture, each multicore application will consist of a dedicated project for each core, allowing independent execution that requires dedicated resources.</p>
+<p>For SMP architecture, all cores share the same application and memory space, allowing coordinated execution, parallel processing and shared task execution.</p>
+<p><b>Note:</b> This section assumes the user is already familiar with using Renesas RH850 U2x FSP and e² studio.</p>
+<h2><a class="anchor" id="tutorial-multicore-project-gen"></a>
+Generate Multicore Project</h2>
+<p><b>Project Creation Workflow</b> e&sup2; studio now offers a mechanism to generate a multicore project pair using a single run through the project wizard. This is accessed via the "Renesas RH850 C/C++ FSP Project" option:</p>
+<p><b>Step 01</b>: Project Option</p>
+ <div class="image">
+<img src="bsp_multicore_prj_creation_01.png" alt="bsp_multicore_prj_creation_01.png"/>
+<div class="caption">
+Project Generator - U2x FSP Solution</div></div>
+<p> <b>Step 02</b>: Launch the Project Wizard</p>
+<p>Enter a name that will be used for the Solution project and the prefix for individual core projects if needed.</p>
+ <div class="image">
+<img src="bsp_multicore_prj_creation_02.png" alt="bsp_multicore_prj_creation_02.png"/>
+<div class="caption">
+Project Generator - Enter Root Name</div></div>
+<p> <b>Step 03</b>: Board and Toolchain Selection</p>
+<p>Choose the board you are using and confirm the toolchain you wish to use.</p>
+ <div class="image">
+<img src="bsp_board_toolchain_selection.png" alt="bsp_board_toolchain_selection.png"/>
+<div class="caption">
+Project Generator - Board and Toolchain Selection</div></div>
+<p> Choose the project template. This template will be used for creating the projects for expected cores.</p>
+<h2><a class="anchor" id="tutorial-multicore-core-configuration"></a>
+Core Configuration</h2>
+<p>In the core configuration file:</p>
+<p>Example:</p><ul>
+<li>G4MH CPUn: The project runs on a single core. Select the appropriate core (e.g., CPU0, CPU1, CPU2, etc.).</li>
+<li>G4MH CPUx (SMP): The project can run on multiple cores. Select CPUx and configure the number of cores in the configurator.</li>
+</ul>
+<h3><a class="anchor" id="tutorial-create-amp-multicore-project"></a>
+AMP Project Setup</h3>
+<p>In an AMP configuration:</p><ul>
+<li>Each core (e.g., CPU0, CPU1) has its own project and runs independently.</li>
+<li>Startup sequence must be defined, typically with CPU0 initializing and triggering other cores via BOOTCTRL.</li>
+<li>Memory and peripheral access must be isolated to avoid conflicts.</li>
+<li>Debugging is performed per core, with separate images loaded for each.</li>
+</ul>
+<p><b>CPU0</b>:  <div class="image">
+<img src="bsp_multicore_cpu0_prj_creation_01.png" alt="bsp_multicore_cpu0_prj_creation_01.png"/>
+<div class="caption">
+Core Selection on CPU0</div></div>
+ <dl class="section note"><dt>Note</dt><dd>To create the next project for other cores, the project on CPU0 must be built successfully to generate the smart bundle file (*.sbd).</dd></dl>
+<p><b>CPUn</b>: Refer to <b>Step 01</b> and <b>Step 02</b> in the <b>Project Creation Workflow</b> section to create a new project for another CPUn.</p>
+ <div class="image">
+<img src="bsp_multicore_cpu1_prj_creation_01.png" alt="bsp_multicore_cpu1_prj_creation_01.png"/>
+<div class="caption">
+CPU1 Project Name</div></div>
+  <div class="image">
+<img src="bsp_multicore_cpu1_prj_creation_02.png" alt="bsp_multicore_cpu1_prj_creation_02.png"/>
+<div class="caption">
+CPU1 Core Selection</div></div>
+  <div class="image">
+<img src="bsp_multicore_cpu1_prj_creation_03.png" alt="bsp_multicore_cpu1_prj_creation_03.png"/>
+<div class="caption">
+CPU1 Preceding Project</div></div>
+ <h3><a class="anchor" id="multicore_cpux_standalone"></a>
+Creating the Project on CPUn Standalone (Without CPU0)</h3>
+<p>To create the project independently on CPUn without relying on CPU0, either of the two approaches below can be used.</p>
+<h4><a class="anchor" id="multicore_cpux_standalone_ddsc"></a>
+Option 1: Disable the DDSC Builder</h4>
+<p>This approach starts from a project created with a <b>Preceding Project</b> link (e.g. to CPU0's project), then detaches the automatic synchronization to it afterward. The <b>Memory Region Override</b> values (see Option 2) are inherited from the preceding project, so check them for the new core: if CPU0 narrowed a region to its own share, the new project starts with the same share until the value is changed.</p>
+<p>In the Properties panel, disable the DDSC option:  <div class="image">
+<img src="bsp_multicore_cpun_standalone.png" alt="bsp_multicore_cpun_standalone.png"/>
+<div class="caption">
+CPUn Standalone Project: Disable DDSC Option</div></div>
+<p> And follow the instructions below:</p>
+<ul>
+<li><b>Linker File Modification</b> Update the linker script to define memory mapping and segment allocations specific to CPUn. Ensure that each core accesses only its assigned memory regions to maintain system stability.</li>
+<li><b>Startup Configuration</b> Configure the boot control registers and vector tables to establish the correct startup sequence for CPUn. Include synchronization mechanisms between CPU0 and CPUn to ensure coordinated initialization.</li>
+<li><b>Reset Vector Setup for CPUn Execution</b> Set the reset vector (PEn) in the configuration area to the appropriate start address for CPUn. This ensures CPUn begins execution from the intended entry point.</li>
+</ul>
+<p>Example of linker file update when creating a standalone project for CPU1 while an existing project for CPU0 is already in place:</p>
+ <div class="image">
+<img src="bsp_multicore_memory_region_cpu1.png" alt="bsp_multicore_memory_region_cpu1.png"/>
+<div class="caption">
+Project Creation - Linker file update for CPU1</div></div>
+ <dl class="section note"><dt>Note</dt><dd>For AMP projects, the memory resources allocated to each CPU can be controlled by modifying memory_regions.ld, memory_regions.inc, and memory_regions.h. This allows the memory layout and PEn_VTOR settings for each CPU to be adjusted without rebuilding separate projects from the beginning. However, any modifications made to these files may be overwritten during project regeneration. If manual changes are required, ensure that all stack and project configurations have been finalized before modifying these files. Consider disabling automatic regeneration once the project configuration is finalized to prevent generated files from being overwritten.</dd></dl>
+<h4><a class="anchor" id="multicore_cpux_standalone_none"></a>
+Option 2: Select None for Preceding Project and Override Memory Regions</h4>
+<p>Instead of linking the new project to a preceding project (e.g. CPU0's project) and detaching it afterward with Option 1, <b>None</b> can be selected for "Preceding Project or Smart Bundle Selection" at project creation time. The project is then standalone from the start, with no preceding-project link to disable later.</p>
+ <div class="image">
+<img src="bsp_multicore_cpun_standalone_none.png" alt="bsp_multicore_cpun_standalone_none.png"/>
+<div class="caption">
+Project Creation - Preceding Project or Smart Bundle Selection: None</div></div>
+<p> With <b>None</b> selected, there is no preceding project to inherit memory settings from. Memory regions for that CPU are configured instead through the <b>Memory Region Override</b> property group in each multicore-capable device's BSP configuration, rather than by editing memory_regions.ld/.inc/.h directly, which are regenerated by the tool and can silently discard manual edits, as described in the note under Option 1 above. Values set through these properties are stored as part of the project configuration and are kept across "Generate Code" and project regeneration.</p>
+<dl class="section note"><dt>Note</dt><dd>Because there is no preceding project to inherit from, <b>all</b> memory regions used by the CPU must be configured through <b>Memory Region Override</b>, not only the ones intended to change from the device default. Any region that is not overridden falls back to the device's single-core default, which can overlap with regions already assigned to the other CPUn projects. Typically these are <code>CODE FLASH</code> (or the <code>CODE FLASH</code> bank selected by the memory map mode) and the <code>CLUSTER RAM</code> that holds the data and stack sections; <code>DATA FLASH DATA AREA</code> only needs to be overridden if more than one core uses it. The startup code of CPU0 clears its Local RAM, every <code>CLUSTER RAM</code>, and the <code>RETENTION RAM</code> over their full size. If another core keeps data in one of these regions, set the region in the CPU0 project to CPU0's own share, or to size <code>0</code> if CPU0 does not use it, so that the CPU0 startup code skips it.</dd></dl>
+<p><b>Location</b>: The <b>Memory Region Override</b> category is available under the device's BSP properties, in the project's Property view (e&sup2; studio: the BSP tab in Smart Configurator).</p>
+ <div class="image">
+<img src="bsp_multicore_memory_region_override_property.png" alt="bsp_multicore_memory_region_override_property.png"/>
+<div class="caption">
+BSP Property View - Memory Region Override Category</div></div>
+<p> <b>Usage</b>:</p><ol type="1">
+<li>For each memory region used by the CPU (e.g. <code>LOCAL RAM CPU1</code> for an AMP core's local RAM), set both <b>Region Start (bytes)</b> and <b>Region Size (bytes)</b> (e.g. start <code>0xFDA00000</code> and size <code>0x10000</code> for <code>LOCAL RAM CPU1</code>; the size of this region is <code>0x20000</code> on some devices, and the default start and size of every region are in the generated <code>memory_regions.h</code>). A start without a size keeps the default size, which usually runs past the end of the region.<ul>
+<li><code>CODE FLASH</code> and <code>CODE FLASH SINGLE/DOUBLE MODE BANK *</code> regions must be a multiple of <code>0x200</code>.</li>
+<li>All other regions (<code>RETENTION RAM</code>, <code>LOCAL RAM CPUx</code>/<code>SELF</code>, <code>CLUSTER RAM x</code>, <code>DATA FLASH DATA AREA</code>) must be a multiple of <code>0x4</code>.</li>
+<li>Values must be in the range <code>0</code> to <code>0xFFFFFFFF</code>. The tool does not check that the region lies inside the device memory or that it does not overlap the regions of the other cores.</li>
+</ul>
+</li>
+<li>A field left empty falls back to the device's default value (as defined in <code>memory_regions.h</code> for that device group). Overriding is per-field, so the full region list for the device should be reviewed to decide, region by region, whether the default is safe to keep or needs to be set explicitly.</li>
+<li>The overridden values are re-applied automatically on regeneration, instead of being reset.</li>
+</ol>
+<dl class="section note"><dt>Note</dt><dd>The available region list differs per device (not every part exposes the same number of CODE FLASH banks or CPU/Cluster RAM instances); the property only affects regions that exist for the selected device.</dd></dl>
+<p>See <a class="el" href="_s_t_a_r_t__d_e_v.html#memory-region-override">Overriding Memory Regions via Smart Configurator</a> in the Linker Script documentation for how these values map onto the generated <code>memory_regions.ld</code>.</p>
+<h3><a class="anchor" id="tutorial-create-smp-multicore-project"></a>
+SMP Project Setup</h3>
+<p>In an SMP configuration:</p><ul>
+<li>All cores share the same project and memory space.</li>
+<li>The same binary image is shared across all cores.</li>
+<li>Synchronization mechanisms (e.g., barriers) are required to manage concurrent access.</li>
+<li>Debugging is unified, with a single binary image launched across multiple cores.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpux_prj_creation_01.png" alt="bsp_multicore_cpux_prj_creation_01.png"/>
+<div class="caption">
+Core Selection</div></div>
+ <h2><a class="anchor" id="tutorial-multicore-configuration"></a>
+Configurator Projects</h2>
+<p>Depending on the type of multicore architecture selected (AMP or SMP), specific configuration steps are required to define which CPU cores (CPUx) will be used in the project:</p>
+<p><b>Project Configuration Overview</b></p><ul>
+<li><b>G4MH CPUn (AMP Project)</b>: If the startup core is not CPU0, it must be explicitly triggered via the BOOTCTRL register from CPU0. This ensures proper boot sequencing and activation of secondary cores.</li>
+</ul>
+<dl class="section note"><dt>Note</dt><dd>BOOTCTRL configuration is critical in AMP/SMP setups where each core runs independently. CPU0 acts as the master controller to initiate other cores.</dd></dl>
+ <div class="image">
+<img src="bsp_multicore_cpu0_configuration_01.png" alt="bsp_multicore_cpu0_configuration_01.png"/>
+<div class="caption">
+CPU0 BOOTCTRL</div></div>
+<ul>
+<li><b>G4MH CPUx (SMP Project)</b>: In SMP configurations, multiple cores share the same project and memory space. Must define the number of active cores using the "PEx Enable" parameter in the configurator.<ul>
+<li>This parameter allows you to specify which cores (e.g., CPU1, CPU2, etc.) are enabled and participate in the shared execution.</li>
+<li>Ensure that memory and peripheral access are synchronized across cores to avoid conflicts.</li>
+</ul>
+</li>
+</ul>
+<h3><a class="anchor" id="tutorial-amp-multicore-project"></a>
+AMP Project</h3>
+<p>The step to select which core is enabled is not required in an AMP project. This step is only required for SMP projects.</p>
+<h3><a class="anchor" id="tutorial-smp-multicore-project"></a>
+SMP Project</h3>
+ <div class="image">
+<img src="bsp_multicore_cpux_configuration_01.png" alt="bsp_multicore_cpux_configuration_01.png"/>
+<div class="caption">
+CPUx enable</div></div>
+ <h2><a class="anchor" id="tutorial-multicore-hal-entry-changes"></a>
+Information On Multicore Related Changes To hal_entry.c</h2>
+<p>Define entry points for each core using hal_entry_pe[n]() and main_PE[n]() functions.</p>
+<h2><a class="anchor" id="tutorial-multicore-debugging-control"></a>
+Multicore Debugging Control</h2>
+<p>To ensure stable and predictable behavior during multicore debugging, synchronization between cores is essential.</p>
+<p>A synchronous barrier mechanism is applied to coordinate execution across all active cores. This ensures that each core reaches a defined synchronization point before proceeding, preventing timing mismatches and race conditions during debugging.</p>
+<p><b>Synchronization API Functions</b>: The following functions are provided to manage synchronization between CPU0 and CPUn cores:</p><ul>
+<li><b>void R_BSP_PESyncCheck (bsp_barrier_sync_channel_t channel)</b>: Checks whether the synchronization mechanism is enabled for the specified channel. This function is typically used to verify that the synchronization setup is active before initiating multicore operations</li>
+<li><b>void R_BSP_PESyncEnable (bsp_barrier_sync_channel_t channel, uint32_t pe_bitmask)</b>: Enables synchronization for the specified channel and sets the participating cores using a bitmask.</li>
+<li><b>void R_BSP_PESyncComplete (bsp_barrier_sync_channel_t channel, uint8_t peid)</b>: Notify that PEm has arrived at the barrier of channel n and checks whether the specified core (peid) has completed synchronization on the given channel.</li>
+</ul>
+<p><b>Example: Synchronization Between CPU0 and CPU1</b>:</p><ul>
+<li><b>On CPU0</b>:<ul>
+<li>Enable synchronization for CPU0 and CPU1 using bitmask 0b00000011 (0x03): <b>R_BSP_PESyncEnable(BSP_BARRIER_SYNC_CHANNEL_0, (1 &lt;&lt; 0 | 1 &lt;&lt; 1))</b> or <b>R_BSP_PESyncEnable(BSP_BARRIER_SYNC_CHANNEL_0, (BSP_BARRIER_SYNC_CPU0 | BSP_BARRIER_SYNC_CPU1))</b></li>
+<li>Notify that CPU0 has arrived at the barrier of channel n and waiting for all CPUs has completed synchronization: <b>R_BSP_PESyncComplete(BSP_BARRIER_SYNC_CHANNEL_0, 0)</b> or <b>R_BSP_PESyncComplete(BSP_BARRIER_SYNC_CHANNEL_0, BSP_CPU0)</b></li>
+</ul>
+</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpu0_barrier_synchronization_01.png" alt="bsp_multicore_cpu0_barrier_synchronization_01.png"/>
+<div class="caption">
+On CPU0</div></div>
+<ul>
+<li><b>On CPU1</b>:<ul>
+<li>Check if synchronization is active on channel 0: <b>R_BSP_PESyncCheck(BSP_BARRIER_SYNC_CHANNEL_0)</b></li>
+<li>Notify that CPU1 has arrived at the barrier of channel n and waiting for all CPUs has completed synchronization: <b>R_BSP_PESyncComplete(BSP_BARRIER_SYNC_CHANNEL_0, 1)</b> or <b>R_BSP_PESyncComplete(BSP_BARRIER_SYNC_CHANNEL_0, BSP_CPU1)</b></li>
+</ul>
+</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpu0_barrier_synchronization_02.png" alt="bsp_multicore_cpu0_barrier_synchronization_02.png"/>
+<div class="caption">
+On CPU1</div></div>
+ <h2><a class="anchor" id="tutorial-multicore-build"></a>
+Build Projects</h2>
+<h3><a class="anchor" id="tutorial-build-amp-multicore-project"></a>
+AMP Project</h3>
+<p>In an AMP configuration, each core runs its own independent application. The build process involves the following steps:</p>
+<p><b>Step 01</b>: Configure PEn_VECTOR in CPU0 Project</p>
+<dl class="section note"><dt>Note</dt><dd>n represents the core index, typically starting from n = 0 up to the maximum number of cores supported by the device.</dd></dl>
+<p>In the CPU0 project, define the PEn_VECTOR values to specify the entry vector table for each CPUn core.</p>
+<p>The number of PEn_VECTOR entries should match the number of cores you intend to activate.</p>
+<p>To define the assembler symbol PEn_VECTOR, right-click on the project, then go to Properties -&gt; C/C++ Build -&gt; Settings -&gt; Assembler -&gt; Preprocessor. Under 'Defined symbols (-D)', input the value for PEn_VECTOR</p>
+ <div class="image">
+<img src="bsp_multicore_cpu0_add_reset_vector.png" alt="bsp_multicore_cpu0_add_reset_vector.png"/>
+<div class="caption">
+CPUn Reset Vector</div></div>
+  <div class="image">
+<img src="bsp_multicore_cpu0_add_reset_vector_01.png" alt="bsp_multicore_cpu0_add_reset_vector_01.png"/>
+<div class="caption">
+CPUn Reset Vector</div></div>
+<p> <b>Step 02</b>: Build CPU0 Project</p>
+<p>Start by building the project for CPU0. This ensures the boot sequence and vector table are correctly initialized.</p>
+ <div class="image">
+<img src="bsp_multicore_cpu0_project_build_01.png" alt="bsp_multicore_cpu0_project_build_01.png"/>
+<div class="caption">
+CPU0 Project Build</div></div>
+<p> <b>Step 03</b>: Start build the project on other core</p>
+<p>Next, build the projects for each CPUn core individually. Each core will have its own configuration and memory mapping.</p>
+ <div class="image">
+<img src="bsp_multicore_cpu1_project_build_01.png" alt="bsp_multicore_cpu1_project_build_01.png"/>
+<div class="caption">
+CPUn Project Build</div></div>
+<p> <b>Step 04</b>: Update Smart Bundle File</p>
+<p>After successfully building all configured cores:</p><ul>
+<li>Open the Smart Bundle file in the CPU[n] project.</li>
+<li>Input the actual reset vector values (start address values) for each CPUn core.</li>
+<li>Save the changes.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpu1_smart_bundle_01.png" alt="bsp_multicore_cpu1_smart_bundle_01.png"/>
+<div class="caption">
+CPUn Reset Vector After Build Other CPUn</div></div>
+  <div class="image">
+<img src="bsp_multicore_cpu0_reconfigure_pen_vector.png" alt="bsp_multicore_cpu0_reconfigure_pen_vector.png"/>
+<div class="caption">
+CPUn Reset Vector After Build Other CPUn</div></div>
+<p> <b>Step 05</b>: Rebuild CPU0 Project</p>
+<p>Rebuild the CPU0 project to apply the updated vector table and finalize the multicore configuration.</p>
+ <div class="image">
+<img src="bsp_multicore_cpu0_rebuild_prj_01.png" alt="bsp_multicore_cpu0_rebuild_prj_01.png"/>
+<div class="caption">
+CPU0 Project Re-Build</div></div>
+  <div class="image">
+<img src="bsp_multicore_cpu0_rebuild_prj_02.png" alt="bsp_multicore_cpu0_rebuild_prj_02.png"/>
+<div class="caption">
+CPU0 Project Re-Build</div></div>
+ <h3><a class="anchor" id="tutorial-build-smp-multicore-project"></a>
+SMP Project</h3>
+<p>In a SMP configuration, all cores share the same application code and memory space. The build process for SMP projects is similar to standard single-core development in U2x FSP, with a few additional steps to enable multicore execution.</p>
+<p><b>Build Process Overview</b>:</p><ul>
+<li>Use the same project structure and development flow as a typical U2x FSP project.</li>
+<li>Ensure that the "PEx Enable" parameter is correctly set in the configurator to specify the number of active cores.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_pex_enable.png" alt="bsp_multicore_pex_enable.png"/>
+<div class="caption">
+PEx Enable Option</div></div>
+ <h2><a class="anchor" id="tutorial-multicore-launch-cfgs"></a>
+Information On Multicore Related Changes To Launch Configs</h2>
+<p>To enable debugging for multicore projects in e&sup2; studio, you must configure the debugger settings for each core involved in the project.</p>
+<p>In the "Debug Configuration" window, navigate to the "Multiple Core Setting" tab under the "Debugger" section.</p>
+<p>Enable the cores that correspond to the projects you have created (e.g., CPU0, CPU1, CPU2, etc.)</p>
+ <div class="image">
+<img src="bsp_multicore_cpu01_debugger_option_01.png" alt="bsp_multicore_cpu01_debugger_option_01.png"/>
+<div class="caption">
+Debugger Option</div></div>
+ <h3><a class="anchor" id="tutorial-launch-amp-multicore-project"></a>
+AMP Project</h3>
+<p>For <b>AMP</b> projects:</p><ul>
+<li>Each core runs a separate image.</li>
+<li>In the debugger configuration, assign the specific image built for each core.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpu01_debugger_option_02.png" alt="bsp_multicore_cpu01_debugger_option_02.png"/>
+<div class="caption">
+Debugger Option</div></div>
+ <h3><a class="anchor" id="tutorial-launch-smp-multicore-project"></a>
+SMP Project</h3>
+<p>For <b>SMP</b> projects:</p><ul>
+<li>All cores share the same image.</li>
+<li>In the debugger configuration, duplicate the same image across all enabled cores.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpu01_debugger_option_03.png" alt="bsp_multicore_cpu01_debugger_option_03.png"/>
+<div class="caption">
+Debugger Option</div></div>
+ <h2><a class="anchor" id="tutorial-multicore-start-debugging"></a>
+Start Debugging</h2>
+<p>Before starting the debugging process for multicore projects, ensure that all configurations are correctly set and that synchronization mechanisms are in place to avoid race conditions during execution.</p>
+<h3><a class="anchor" id="tutorial-debugging-amp-multicore-project"></a>
+AMP Project</h3>
+<p>For <b>AMP</b> projects:</p><ul>
+<li>Each core has its own dedicated project and runs independently.</li>
+<li>Begin by launching the debugger for CPU0, which handles system initialization and triggers the startup of other cores.</li>
+<li>Once CPU0 is running, start debugging the remaining CPUn cores individually.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpu01_debug_step_01.png" alt="bsp_multicore_cpu01_debug_step_01.png"/>
+<div class="caption">
+Debug Step</div></div>
+  <div class="image">
+<img src="bsp_multicore_cpu01_debug_step_02.png" alt="bsp_multicore_cpu01_debug_step_02.png"/>
+<div class="caption">
+Debug Step</div></div>
+ <h3><a class="anchor" id="tutorial-debugging-smp-multicore-project"></a>
+SMP Project</h3>
+<p>For <b>SMP</b> projects:</p><ul>
+<li>All cores share the same project and execute the same application code.</li>
+<li>Start debugging with CPU0, then proceed to launch the debugger for the other CPUn cores.</li>
+<li>The same image is used across all cores, and synchronization mechanisms should be applied to manage shared resources.</li>
+</ul>
+ <div class="image">
+<img src="bsp_multicore_cpux_debug_step_01.png" alt="bsp_multicore_cpux_debug_step_01.png"/>
+<div class="caption">
+Debug Step</div></div>
+  <div class="image">
+<img src="bsp_multicore_cpux_debug_step_02.png" alt="bsp_multicore_cpux_debug_step_02.png"/>
+<div class="caption">
+Debug Step</div></div>
+ <dl class="section note"><dt>Note</dt><dd>Use barriers to coordinate execution between cores and prevent data conflicts.</dd></dl>
+<h2><a class="anchor" id="multicore-limitation"></a>
+Limitation</h2>
+<ul>
+<li>Although MEV-based spinlocks and barrier-synchronization mechanisms provide foundational primitives for coordinating multicore behavior, correct synchronization still depends on how these primitives are applied within the software design. Spinlocks and barrier synchronization must be incorporated at appropriate execution points to ensure that shared operations are serialized or aligned as intended.</li>
+<li>Access to shared peripherals requires explicit synchronization to avoid race conditions and maintain stable multicore operation. For peripherals containing common registers, all participating cores must apply identical configuration values. Any deviation in initialization or runtime configuration may result in contradictory register states or unpredictable behavior. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

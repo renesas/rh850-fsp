@@ -1,0 +1,645 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: PMIC SPI Transport</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___r_m___p_m_i_c___s_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle">
+<div class="title">PMIC SPI Transport<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___p_m_i_c___i_n_t_e_r_f_a_c_e_s.html">Power</a> &raquo; <a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html">PMIC Transport Interface</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga0784adf0e155af0deb731aff501553f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#ga0784adf0e155af0deb731aff501553f8">RM_PMIC_SPI_Open</a> (<a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga3d7f87b991bde7b438e34a1fb43da0d3">pmic_transport_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga6d74c5a906f696fc50e4d60e439a1e74">pmic_transport_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga0784adf0e155af0deb731aff501553f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5f444f839bf30d4122815eb457781ee8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#ga5f444f839bf30d4122815eb457781ee8">RM_PMIC_SPI_Close</a> (<a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga3d7f87b991bde7b438e34a1fb43da0d3">pmic_transport_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga5f444f839bf30d4122815eb457781ee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabc7596a09a9799ae9a21cbe93afe37f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#gabc7596a09a9799ae9a21cbe93afe37f7">RM_PMIC_SPI_Transfer</a> (<a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga3d7f87b991bde7b438e34a1fb43da0d3">pmic_transport_ctrl_t</a> *const p_api_ctrl, uint8_t const *const p_tx, uint32_t const tx_length, uint8_t *const p_rx, uint32_t const rx_length)</td></tr>
+<tr class="separator:gabc7596a09a9799ae9a21cbe93afe37f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga140b7291d47ce28bf6286f9f36622de9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#ga140b7291d47ce28bf6286f9f36622de9">rm_pmic_spi_callback</a> (<a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *p_args)</td></tr>
+<tr class="separator:ga140b7291d47ce28bf6286f9f36622de9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>SPI transport for PMIC middleware drivers. </p>
+<dl class="section note"><dt>Note</dt><dd>The configured SPI instance must remain valid while the transport is open. </dd></dl>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__pmic__spi__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#structst__pmic__spi__extended__cfg">st_pmic_spi_extended_cfg</a></td></tr>
+<tr class="separator:structst__pmic__spi__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__pmic__spi__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#structst__pmic__spi__instance__ctrl">st_pmic_spi_instance_ctrl</a></td></tr>
+<tr class="separator:structst__pmic__spi__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga6e659ae1f1e3da73d21f096d5f2ebdf9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#ga6e659ae1f1e3da73d21f096d5f2ebdf9">RM_PMIC_SPI_DEFAULT_TIMEOUT_MS</a></td></tr>
+<tr class="separator:ga6e659ae1f1e3da73d21f096d5f2ebdf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga613ab2c1f0f1d6e516d7869dec32587f"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___s_p_i.html#structst__pmic__spi__extended__cfg">st_pmic_spi_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#ga613ab2c1f0f1d6e516d7869dec32587f">pmic_spi_extended_cfg_t</a></td></tr>
+<tr class="separator:ga613ab2c1f0f1d6e516d7869dec32587f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab55458d1f581a8fc22fc22491f4691c8"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___p_m_i_c___s_p_i.html#structst__pmic__spi__instance__ctrl">st_pmic_spi_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#gab55458d1f581a8fc22fc22491f4691c8">pmic_spi_instance_ctrl_t</a></td></tr>
+<tr class="separator:gab55458d1f581a8fc22fc22491f4691c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga4a21865fa7a2bfca44b0c8d43fb02244"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga7da780306cfcb2d6950b995665ab8fb7">pmic_transport_api_t</a> const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___p_m_i_c___s_p_i.html#ga4a21865fa7a2bfca44b0c8d43fb02244">g_pmic_transport_on_pmic_spi</a></td></tr>
+<tr class="separator:ga4a21865fa7a2bfca44b0c8d43fb02244"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__pmic__spi__extended__cfg" id="structst__pmic__spi__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__spi__extended__cfg">&#9670;&nbsp;</a></span>st_pmic_spi_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_spi_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC SPI transport extended configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a8e0f5b6cdaa1377b577de6f9bef7357d"></a><a class="el" href="group___s_p_i___a_p_i.html#ga86393f7a727c30319cdf8af9a2a5d968">spi_instance_t</a> const  *</td>
+<td class="fieldname">
+p_spi_instance</td>
+<td class="fielddoc">
+SPI instance used for PMIC transfers. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab9a0f9bc29aac8a2d6111062cba7405d"></a>uint32_t</td>
+<td class="fieldname">
+timeout_ms</td>
+<td class="fielddoc">
+Transfer timeout in milliseconds. Set to 0 to use RM_PMIC_SPI_DEFAULT_TIMEOUT_MS. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__pmic__spi__instance__ctrl" id="structst__pmic__spi__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__pmic__spi__instance__ctrl">&#9670;&nbsp;</a></span>st_pmic_spi_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_pmic_spi_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>PMIC SPI transport instance control block. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a4d093a6429721485ec8432799e8cd61b"></a>uint32_t</td>
+<td class="fieldname">
+open</td>
+<td class="fielddoc">
+Module open state marker. </td></tr>
+<tr><td class="fieldtype">
+<a id="a40c492f2dc546e643eef6b43a10c585c"></a><a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga6d74c5a906f696fc50e4d60e439a1e74">pmic_transport_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to PMIC transport configuration. </td></tr>
+<tr><td class="fieldtype">
+<a id="a75aaeb7de2ff086ecee2d7e9c122b4ac"></a><a class="el" href="group___s_p_i___a_p_i.html#ga86393f7a727c30319cdf8af9a2a5d968">spi_instance_t</a> const  *</td>
+<td class="fieldname">
+p_spi_instance</td>
+<td class="fielddoc">
+Pointer to SPI instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3f4d2f02b56fc1f85854fd69b57b8fe9"></a>volatile bool</td>
+<td class="fieldname">
+transfer_done</td>
+<td class="fielddoc">
+Set by callback when a terminal SPI event is received. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4532d4868e77ce10d65063480f617a0c"></a>volatile bool</td>
+<td class="fieldname">
+transfer_in_progress</td>
+<td class="fielddoc">
+true while a PMIC SPI transfer is active. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad5356f6920093a2fad81570b45b53574"></a>volatile bool</td>
+<td class="fieldname">
+faulted</td>
+<td class="fielddoc">
+true after a transfer timeout or transport fault. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6ab10729471f48828575c0e72a257d57"></a>volatile bool</td>
+<td class="fieldname">
+closing</td>
+<td class="fielddoc">
+true while close is in progress. </td></tr>
+<tr><td class="fieldtype">
+<a id="a259710e8eb9f594bae9eda783bdd4ce7"></a>volatile <a class="el" href="group___s_p_i___a_p_i.html#gabe25ed8be79f49a58b814642683dff40">spi_event_t</a></td>
+<td class="fieldname">
+spi_event</td>
+<td class="fielddoc">
+Last terminal SPI event received by callback. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1dbca6e9130f72d99c27e2f98fbda0ad"></a>uint32_t</td>
+<td class="fieldname">
+timeout_ms</td>
+<td class="fielddoc">
+Active transfer timeout in milliseconds. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ga6e659ae1f1e3da73d21f096d5f2ebdf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6e659ae1f1e3da73d21f096d5f2ebdf9">&#9670;&nbsp;</a></span>RM_PMIC_SPI_DEFAULT_TIMEOUT_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RM_PMIC_SPI_DEFAULT_TIMEOUT_MS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Default blocking transfer timeout in milliseconds. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga613ab2c1f0f1d6e516d7869dec32587f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga613ab2c1f0f1d6e516d7869dec32587f">&#9670;&nbsp;</a></span>pmic_spi_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___s_p_i.html#structst__pmic__spi__extended__cfg">st_pmic_spi_extended_cfg</a>  <a class="el" href="group___r_m___p_m_i_c___s_p_i.html#ga613ab2c1f0f1d6e516d7869dec32587f">pmic_spi_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC SPI transport extended configuration. </p>
+
+</div>
+</div>
+<a id="gab55458d1f581a8fc22fc22491f4691c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab55458d1f581a8fc22fc22491f4691c8">&#9670;&nbsp;</a></span>pmic_spi_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___p_m_i_c___s_p_i.html#structst__pmic__spi__instance__ctrl">st_pmic_spi_instance_ctrl</a>  <a class="el" href="group___r_m___p_m_i_c___s_p_i.html#gab55458d1f581a8fc22fc22491f4691c8">pmic_spi_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC SPI transport instance control block. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga0784adf0e155af0deb731aff501553f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0784adf0e155af0deb731aff501553f8">&#9670;&nbsp;</a></span>RM_PMIC_SPI_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_PMIC_SPI_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga3d7f87b991bde7b438e34a1fb43da0d3">pmic_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga6d74c5a906f696fc50e4d60e439a1e74">pmic_transport_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open the PMIC SPI transport instance.</p>
+<p>This function opens the configured SPI instance, installs the PMIC SPI callback, and initializes runtime transfer state.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to PMIC SPI transport control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to PMIC SPI transport configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>PMIC SPI transport was opened successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>PMIC SPI transport is already open. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Other SPI driver-specific error code.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The configuration and SPI instance referenced by <code>p_cfg</code> must remain valid while this transport is open. </dd></dl>
+
+</div>
+</div>
+<a id="ga5f444f839bf30d4122815eb457781ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5f444f839bf30d4122815eb457781ee8">&#9670;&nbsp;</a></span>RM_PMIC_SPI_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_PMIC_SPI_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga3d7f87b991bde7b438e34a1fb43da0d3">pmic_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the PMIC SPI transport instance.</p>
+<p>This function closes the configured SPI instance and clears the PMIC SPI transport runtime state.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to PMIC SPI transport control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>PMIC SPI transport was closed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>PMIC SPI transport is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transfer is in progress or close is already in progress. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Other SPI driver-specific close error. </dd></dl>
+
+</div>
+</div>
+<a id="gabc7596a09a9799ae9a21cbe93afe37f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc7596a09a9799ae9a21cbe93afe37f7">&#9670;&nbsp;</a></span>RM_PMIC_SPI_Transfer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_PMIC_SPI_Transfer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga3d7f87b991bde7b438e34a1fb43da0d3">pmic_transport_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const *const&#160;</td>
+          <td class="paramname"><em>p_tx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>tx_length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_rx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>rx_length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Transfer one full-duplex SPI frame and wait for completion.</p>
+<dl class="section note"><dt>Note</dt><dd>After a timeout the transport is faulted. Close and reopen it to recover.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to PMIC SPI transport control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_tx</td><td>Pointer to transmit buffer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tx_length</td><td>Number of bytes to transmit. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_rx</td><td>Pointer to receive buffer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rx_length</td><td>Number of bytes to receive. Must match <code>tx_length</code>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transfer completed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Transfer parameters are invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>PMIC SPI transport is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transfer or close operation is already in progress. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ABORTED</td><td>Transfer completed with an error event or transport is faulted. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TIMEOUT</td><td>Transfer did not complete before the configured timeout. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Other SPI driver-specific transfer error. </dd></dl>
+
+</div>
+</div>
+<a id="ga140b7291d47ce28bf6286f9f36622de9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga140b7291d47ce28bf6286f9f36622de9">&#9670;&nbsp;</a></span>rm_pmic_spi_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rm_pmic_spi_callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *&#160;</td>
+          <td class="paramname"><em>p_args</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SPI callback used by the PMIC SPI transport.</p>
+<p>This callback records terminal SPI events while a PMIC SPI transfer is active.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_args</td><td>Pointer to SPI callback arguments. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ga4a21865fa7a2bfca44b0c8d43fb02244"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a21865fa7a2bfca44b0c8d43fb02244">&#9670;&nbsp;</a></span>g_pmic_transport_on_pmic_spi</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_m___p_m_i_c___t_r_a_n_s_p_o_r_t.html#ga7da780306cfcb2d6950b995665ab8fb7">pmic_transport_api_t</a> const g_pmic_transport_on_pmic_spi</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>PMIC SPI transport API instance. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

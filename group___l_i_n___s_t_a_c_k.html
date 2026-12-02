@@ -1,0 +1,2267 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: LIN Stack (rm_lin_stack)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___l_i_n___s_t_a_c_k.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">LIN Stack (rm_lin_stack)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___m_o_d_u_l_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaf11141d1a695c0a5de2d50d93e119411"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga31da3359db7d79c2023ef3d646c1f89b">lin_stack_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gaf11141d1a695c0a5de2d50d93e119411"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadc4f3dc47927937501cdf883470dd8b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gadc4f3dc47927937501cdf883470dd8b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga829e7c94cd59a7a0133a324aa576d278"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga829e7c94cd59a7a0133a324aa576d278">RM_LIN_STACK_Write</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a> schedule_handle, uint8_t frame_slot_idx)</td></tr>
+<tr class="separator:ga829e7c94cd59a7a0133a324aa576d278"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a1572cd3a65bfa06ab395bdd7868772"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga4a1572cd3a65bfa06ab395bdd7868772">RM_LIN_STACK_Read</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a> schedule_handle, uint8_t frame_slot_idx)</td></tr>
+<tr class="separator:ga4a1572cd3a65bfa06ab395bdd7868772"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac0af89ac83c522faa2d5b88298c00e2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gac0af89ac83c522faa2d5b88298c00e2f">RM_LIN_STACK_CallbackSet</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga9c88d1e2a341bd1233fc2a2e40af3562">lin_stack_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga9c88d1e2a341bd1233fc2a2e40af3562">lin_stack_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:gac0af89ac83c522faa2d5b88298c00e2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8b8216b7ae04a868c19d9f75fec0bb37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga829e2baebf9dd47dc44e76a8bf71c183">lin_stack_schedule_table_t</a> *const p_schedule_tbl, uint8_t num_schedule)</td></tr>
+<tr class="separator:ga8b8216b7ae04a868c19d9f75fec0bb37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad2791870f8ffdf479a4a035ab276e1f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a> schedule_handle, uint8_t frame_slot_idx)</td></tr>
+<tr class="separator:gad2791870f8ffdf479a4a035ab276e1f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga620afe41861ed28db795686f0bcd1775"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga620afe41861ed28db795686f0bcd1775">RM_LIN_STACK_ScheduleTick</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga620afe41861ed28db795686f0bcd1775"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa9af0cdf501444ee85db99fb1895a8fc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa9af0cdf501444ee85db99fb1895a8fc">RM_LIN_STACK_TimeoutService</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gaa9af0cdf501444ee85db99fb1895a8fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacf10a1dfd8f03b51ed924a623adb972b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gacf10a1dfd8f03b51ed924a623adb972b">RM_LIN_STACK_LdAssignNad</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, uint8_t initial_nad, uint16_t supplier_id, uint16_t function_id, uint8_t new_nad)</td></tr>
+<tr class="separator:gacf10a1dfd8f03b51ed924a623adb972b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5dc2abea343a05c9a10c4b5cfc76d679"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga5dc2abea343a05c9a10c4b5cfc76d679">RM_LIN_STACK_LdAssignFrameIdRange</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, uint8_t nad, uint8_t start_index, const uint8_t *const p_pids)</td></tr>
+<tr class="separator:ga5dc2abea343a05c9a10c4b5cfc76d679"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa0fa981a1239379ce3bc889f1d4455d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa0fa981a1239379ce3bc889f1d4455d1">RM_LIN_STACK_LdSaveConfiguration</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, uint8_t nad)</td></tr>
+<tr class="separator:gaa0fa981a1239379ce3bc889f1d4455d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9a4a9c1741958cc12ab94219cb86b311"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga9a4a9c1741958cc12ab94219cb86b311">RM_LIN_STACK_LdConfigurationSet</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl, const uint8_t *const p_data, uint16_t length)</td></tr>
+<tr class="separator:ga9a4a9c1741958cc12ab94219cb86b311"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga31fa6fdb8ea7ea22af09b32798b14b73"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga31fa6fdb8ea7ea22af09b32798b14b73">RM_LIN_STACK_Sleep</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga31fa6fdb8ea7ea22af09b32798b14b73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabcf6f036a0d05bff865f41d460c4f032"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gabcf6f036a0d05bff865f41d460c4f032">RM_LIN_STACK_Wake</a> (<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gabcf6f036a0d05bff865f41d460c4f032"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for the LIN Stack middleware on RH850 U2x MCUs. This module implements the <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html">LIN Stack Middleware Interface</a>. </p>
+<h1><a class="anchor" id="rm-lin-stack-overview"></a>
+Overview</h1>
+<p>The LIN Stack Middleware is an intermediate software layer between the LIN low-level driver and the application layer. It utilizes the LIN driver and Timer driver to provide LIN protocol functionality, including frame transmission and reception, schedule table handling with timeout setting for Master mode, automatic slave response for configured frame IDs, transport layer support for multi-frame communication, error detection and reporting for communication faults, and network management for mode transitions between normal operation and sleep. All supported features are implemented in compliance with ISO 17987 (LIN) standard.</p>
+<h2><a class="anchor" id="rm-lin-stack-features"></a>
+Features</h2>
+<p>The LIN Stack module provides the following features:</p>
+<ul>
+<li>Transmission and reception of LIN frames</li>
+<li>Master schedule table management, including frame timing and timeout control</li>
+<li>Network management: Wake up and Sleep</li>
+<li>Automatic slave response based on configured frame identifiers (IDs)</li>
+<li>Transport layer support for LIN diagnostic communication</li>
+</ul>
+<p>These features are implemented in compliance with the ISO 17987 LIN specification.</p>
+<h2><a class="anchor" id="rm-lin-stack-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-lin-stack-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for rm_lin_stack</h2>
+The following build time configurations are defined in fsp_cfg/rm_lin_stack_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+<tr class="tree_none">
+<td>Custom Save Node Configuration Service Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Select custom save node configuration service or not. </td></tr>
+</table>
+ <h2>Configurations for Connectivity &gt; LIN Stack (rm_lin_stack)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; LIN Stack (rm_lin_stack).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_lin_stack0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Schedule  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Schedule Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Oneshot mode</li>
+<li>
+Continuous mode</li>
+<li>
+Disable schedule mode</li>
+</ul>
+</td><td>LIN_STACK_SCH_CONTINUOUS </td><td>Select LIN Stack transfer mode </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Network management  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Time slot for Sleep frame</td><td>Value must be an integer greater than 0.</td><td>50 </td><td>Time slot for Sleep frame. The unit is ms. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Transport layer  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TX Buffer Size</td><td>TX Buffer Size must be a valid integer between 1 and 5464.</td><td>5464 </td><td>Specify the number of bytes that can be stored in the TX N_PDU buffer </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">RX Buffer Size</td><td>RX Buffer Size must be a valid integer between 1 and 5464.</td><td>5464 </td><td>Specify the number of bytes that can be stored in the RX N_PDU buffer </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Node Configuration  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Node Configuration &gt; NAD Information  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Initial NAD</td><td>Value must be an integer between 0 and 255.</td><td>0x7F </td><td>Specify the initial node address of the LIN node </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Node Configuration &gt; Product Identifier  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Supplier ID</td><td>Value must be an integer between 0 and 65535.</td><td>0x00 </td><td>Specify supplier identifier for LIN node </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Function ID</td><td>Value must be an integer between 0 and 65535.</td><td>0x00 </td><td>Specify function identifier for LIN node </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Variant ID</td><td>Value must be an integer between 0 and 255.</td><td>0x00 </td><td>Specify variant identifier for LIN node </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Node Configuration &gt; Serial Number  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Data 1</td><td>Value must be an integer between 0 and 255.</td><td>0x00 </td><td>Specify data 1 of serial number for LIN node </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Data 2</td><td>Value must be an integer between 0 and 255.</td><td>0x00 </td><td>Specify data 2 of serial number for LIN node </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Data 3</td><td>Value must be an integer between 0 and 255.</td><td>0x00 </td><td>Specify data 3 of serial number for LIN node </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Data 4</td><td>Value must be an integer between 0 and 255.</td><td>0x00 </td><td>Specify data 4 of serial number for LIN node </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Node Configuration &gt; Identifier  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Identifiers List Array</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Specify name of identifier frame number for LIN node </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Number of Array Elements</td><td>Value must be an integer between 1 and 255.</td><td>255 </td><td>Specify number of identifier frame number for LIN node </td></tr>
+<tr class="tree_none">
+<td>Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function can be provided. If this callback function is provided, it will be called from all three interrupt service routines (ISR). </td></tr>
+<tr class="tree_none">
+<td>Custom Save Node Configuration Service</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Set custom node configuration. User-defined save configuration function. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="rm-lin-stack-clock-configuration"></a>
+Clock Configuration</h2>
+<p>This driver uses clock configuration of included LIN Driver.</p>
+<h2><a class="anchor" id="rm-lin-stack-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This driver uses the pin configuration provided by the included LIN driver.</p>
+<h1><a class="anchor" id="rm-lin-stack-usage-notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="rm-lin-stack-tx-rx"></a>
+LIN Stack Transmission and Reception</h2>
+<p>The LIN Stack module supports two transmission and reception modes:</p>
+<ul>
+<li>Master mode: The master node can transmit and receive LIN frames either individually or according to a configured schedule table.</li>
+<li>Slave mode: The slave node automatically responds to received LIN headers based on the list of configured frame identifiers (IDs)</li>
+</ul>
+<h3><a class="anchor" id="rm-lin-stack-master-mode"></a>
+Master Mode Transmission and Reception</h3>
+<p>Before any transmission and reception frame in master mode, must be assigned schedule table frames for the master instance by successfully calling to API <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign()</a>.</p>
+<p>LIN Stack module provides two types of schedule mode: Schedule continuous mode and Schedule oneshot mode.</p><ul>
+<li>Schedule continuous mode: Transmission/reception with schedule frame and timeout setting, The active schedule table shall be processed until another requested schedule table is selected. When the end of the current schedule is reached, the schedule is started again at the beginning of the schedule. The actual switch to the new schedule is made at start of a frame slot. This means that a schedule table switch request shall not interrupt any on-going transmission on the bus. Calling <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga620afe41861ed28db795686f0bcd1775">RM_LIN_STACK_ScheduleTick()</a>.</li>
+<li>Schedule oneshot mode: Transmission and reception using a schedule table with timeout settings. The operation finishes after all frames in the schedule are executed once. Calling <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga620afe41861ed28db795686f0bcd1775">RM_LIN_STACK_ScheduleTick()</a>.</li>
+</ul>
+<p>LIN Stack provides a function to switch schedule frames in runtime by calling <a class="el" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet()</a>. This function only stages the requested schedule; the switch is applied by <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga620afe41861ed28db795686f0bcd1775">RM_LIN_STACK_ScheduleTick()</a> at the start of the next frame slot, so it is safe to call <a class="el" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet()</a> while a schedule is currently running — it will not interrupt an in-progress frame.</p>
+<p>LIN Stack also provides a function to stop communication with the schedule frames by switching the schedule frames to NULL, calling <a class="el" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet()</a>.</p>
+<h3><a class="anchor" id="rm-lin-stack-slave-mode"></a>
+Slave Mode Transmission and Reception</h3>
+<p>Before any transmission and reception frame in slave mode, must be assigned schedule table frames for the slave instance by successfully calling to API <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign()</a>.</p>
+<p>The LIN Stack provides automatic reaction based on the list of IDs assigned previously in slave mode.</p>
+<ul>
+<li>Slave auto mode: When detecting a header frame, it will automatically compare it with the list of IDs configured in the slave.<ul>
+<li>If it matches an ID in the list, the slave will automatically transmit/receive a response frame.</li>
+<li>If it does not match any ID in the list, the slave will ignore this frame.</li>
+</ul>
+</li>
+</ul>
+<h2><a class="anchor" id="rm-lin-stack-tp-tx-rx"></a>
+LIN Stack Transport Layer Transmission and Reception</h2>
+<h3><a class="anchor" id="rm-lin-stack-tp-tx"></a>
+Transport layer Transmission</h3>
+<p>LIN Stack transport layer will convert an N_SDU (Network Service Data Unit) into one or more N_PDUs (Network Protocol Data Units — Single Frame, First Frame, or Consecutive Frame), then fill them into the transport layer transmission buffer and wait for the LIN Stack interface to transfer to LIN lower layer and send them to the LIN bus. The N_PDU segmentation depends on message length:</p>
+<ul>
+<li>Messages of 1-6 bytes are sent as a single Single Frame (SF) N_PDU.</li>
+<li>Longer messages are sent as one First Frame (FF, up to 5 payload bytes) followed by one or more Consecutive Frames (CF, up to 6 payload bytes each).</li>
+</ul>
+<p>Error handling follows ISO 17987-2 standard</p>
+<p>A diagnostic frame is transmitted the same way as any other schedule frame: assign a schedule table entry of type <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga43b5ab5658ef8dc24ac298eccfff5275a21faade74d4ef5e9cfdd7725d2d670ca">LIN_STACK_FRAME_DIAG</a> for it via <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign()</a>, then select and run that schedule with <a class="el" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet()</a> and <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga620afe41861ed28db795686f0bcd1775">RM_LIN_STACK_ScheduleTick()</a>. Transmission completion is reported through the <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16ca4e3c6c6d8667c9f249d986327029a3f0">LIN_STACK_EVENT_FRAME_DIAG_TX_COMPLETE</a> callback event.</p>
+<h3><a class="anchor" id="rm-lin-stack-tp-rx"></a>
+Transport layer Reception</h3>
+<p>LIN Stack transport layer will receive N_PDUs from the LIN lower layer, process the received data, dispatch it to the appropriate UDS service, and reassemble the N_PDUs back into an N_SDU, which is stored into the LIN Stack receive buffer.</p>
+<p>Note: For messages with length &lt;= 6 bytes, a SingleFrame (SF) N_PDU is used. Per ISO 17987-2 Table 6, valid SF_DL values are in range 1 to 6; a length of 0 shall not be used and will be treated as invalid. A received First Frame advertising a total length greater than the receiver's configured "RX Buffer Size" is silently ignored, and the receiver does not start the segmented reception (see <a class="el" href="group___l_i_n___s_t_a_c_k.html#rm-lin-stack-limitations">Limitations</a>).</p>
+<p>Error handling follows ISO 17987-2 standard</p>
+<p>Diagnostic frame reception uses the same schedule table mechanism as transmission: assign the <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga43b5ab5658ef8dc24ac298eccfff5275a21faade74d4ef5e9cfdd7725d2d670ca">LIN_STACK_FRAME_DIAG</a> schedule entry via <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign()</a>, then run it with <a class="el" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet()</a> and <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga620afe41861ed28db795686f0bcd1775">RM_LIN_STACK_ScheduleTick()</a>. Reception completion is reported through the <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16ca73f0178edfdcdcea9a818d599748b673">LIN_STACK_EVENT_FRAME_DIAG_RX_COMPLETE</a> callback event, and the received N_SDU can then be read out with <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga4a1572cd3a65bfa06ab395bdd7868772">RM_LIN_STACK_Read()</a>.</p>
+<h2><a class="anchor" id="rm-lin-stack-network-management"></a>
+Network management</h2>
+<h3><a class="anchor" id="rm-lin-stack-wakeup"></a>
+Wake up</h3>
+<p><a class="el" href="group___l_i_n___s_t_a_c_k.html#gabcf6f036a0d05bff865f41d460c4f032">RM_LIN_STACK_Wake()</a> transmits a single wake-up signal per call. Per ISO 17987-2, 5.3.3, if no response is received within 150 ms to 250 ms, the caller is responsible for re-issuing the wake-up signal, and after three failed attempts, waiting a minimum of 1.5 s before a fourth attempt. This retry/backoff logic is NOT implemented internally by <a class="el" href="group___l_i_n___s_t_a_c_k.html#gabcf6f036a0d05bff865f41d460c4f032">RM_LIN_STACK_Wake()</a> and must be implemented by the application.</p>
+<h3><a class="anchor" id="rm-lin-stack-limitations-timeout"></a>
+Timeout</h3>
+<p>Developers should handle the following timeout mechanisms: The timeout timer must be implemented and managed by the developers.</p>
+<p><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga620afe41861ed28db795686f0bcd1775">RM_LIN_STACK_ScheduleTick()</a> and <a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa9af0cdf501444ee85db99fb1895a8fc">RM_LIN_STACK_TimeoutService()</a> must be called periodically every 1 ms. Both APIs should be called from the same periodic timer callback.</p>
+<p>Must be set timeout for LIN slot in schedule compliant with the following:</p>
+<ul>
+<li>T_FRAME_SLOT = 1 ms * n</li>
+<li>T_FRAME_SLOT &gt; jitter + T_FRAME_MAX If this condition is not satisfied, it may lead to frame overlap or communication errors. Reference to chapter 5.3 in ISO 17987-3 standard</li>
+</ul>
+<h2><a class="anchor" id="rm-lin-stack-limitations"></a>
+Limitations</h2>
+<h3><a class="anchor" id="rm-lin-stack-limitations-node-config"></a>
+Node Configuration</h3>
+<p>The following node configuration and identification services are not supported:</p><ul>
+<li>0xB0: Assign NAD</li>
+<li>0xB7: Assign Frame Identifier Range</li>
+<li>0xB6: Save Configuration</li>
+</ul>
+<p>The transport layer TX/RX buffer size is configurable in the range 1-5464 bytes and bounds the largest diagnostic (transport layer) message this node can send or receive</p>
+<p>A received First Frame that advertises a total N_SDU length greater than the receiver's configured RX Buffer Size is silently ignored; the receiver does not start the segmented reception.</p>
+<p>Multi-channel operation is supported by opening one control block per LIN channel; there is no shared state between instances, and each instance must be driven independently by the application.</p>
+<h1><a class="anchor" id="rm-lin-stack-examples"></a>
+Examples</h1>
+<p>This example uses the following LIN configurations:</p>
+<p><b>LIN Stack master Unit Configuration:</b></p><ul>
+<li><b>Transfer Mode</b>: Schedule continuous mode</li>
+<li><b>TX Buffer Size</b>: 5464</li>
+<li><b>RX Buffer Size</b>: 5464</li>
+</ul>
+<p><b>LIN Stack slave Unit Configuration:</b></p><ul>
+<li><b>Transfer Mode</b>: Slave auto mode</li>
+<li><b>TX Buffer Size</b>: 5464</li>
+<li><b>RX Buffer Size</b>: 5464</li>
+<li><b>Initial NAD</b>: 0xF</li>
+<li><b>Supplier ID</b>: 0x1234</li>
+<li><b>Function ID</b>: 0x4321</li>
+<li><b>Variant ID</b>: 0xFF</li>
+</ul>
+<p><b>LIN master Unit Configuration:</b></p><ul>
+<li><b>Name</b>: g_lin0</li>
+<li><b>Channel</b>: 0</li>
+<li><b>Operation</b>: Master</li>
+<li><b>Baud Rate</b>: 19200</li>
+<li><b>Max Error (%)</b>: 5</li>
+<li><b>Noise Filter</b>: Enable</li>
+<li><b>Wakeup Clock Source</b>: LIN 2.x fa Clock</li>
+<li><b>Wakeup Low level width</b>: 1Tbit</li>
+<li><b>Interrupt Output</b>: RLIN3URx: RX, TX, Error Interrupt</li>
+<li><b>System Clock</b>: fa (Clock generated by baud rate prescaler 0)</li>
+<li><b>Break High Width</b>: 0Tbit</li>
+<li><b>Break Low Width</b>: 13Tbit</li>
+<li><b>Inter_Byte Space</b>: 0Tbit</li>
+<li><b>Response Space</b>: 0Tbit</li>
+<li><b>Callback</b>: rm_lin_stack_lin_callback</li>
+<li><b>Common Interrupt Priority</b>: priority 10</li>
+<li><b>Successful Reception Interrupt Priority</b>: priority 10</li>
+<li><b>Transmission Interrupt Priority</b>: priority 10</li>
+<li><b>Status Interrupt Priority</b>: priority 10</li>
+</ul>
+<p><b>LIN slave Unit Configuration:</b></p><ul>
+<li><b>Name</b>: g_lin1</li>
+<li><b>Channel</b>: 1</li>
+<li><b>Operation</b>: Slave</li>
+<li><b>Baud Rate</b>: 19200</li>
+<li><b>Max Error (%)</b>: 5</li>
+<li><b>Noise Filter</b>: Enable</li>
+<li><b>Wakeup Clock Source</b>: LIN 2.x fa Clock</li>
+<li><b>Wakeup Low level width</b>: 1Tbit</li>
+<li><b>Interrupt Output</b>: RLIN3URx: RX, TX, Error Interrupt</li>
+<li><b>System Clock</b>: fa (Clock generated by baud rate prescaler 0)</li>
+<li><b>Break High Width</b>: 0Tbit</li>
+<li><b>Break Low Width</b>: Slave 9.5 or 10 Tbits</li>
+<li><b>Inter_Byte Space</b>: 0Tbit</li>
+<li><b>Response Space</b>: 0Tbit</li>
+<li><b>Callback</b>: rm_lin_stack_lin_callback</li>
+<li><b>Common Interrupt Priority</b>: priority 10</li>
+<li><b>Successful Reception Interrupt Priority</b>: priority 10</li>
+<li><b>Transmission Interrupt Priority</b>: priority 10</li>
+<li><b>Status Interrupt Priority</b>: priority 10</li>
+<li><b>TIMER configuration:</b><ul>
+<li><b>Channel</b>: OSTM0</li>
+<li><b>OSTM Mode</b>:OSTM interval timer mode</li>
+<li><b>Counter load at start</b>: Enable</li>
+<li><b>Generate interrupt when start</b>: Disable</li>
+<li><b>Callback</b>: tick_schedule_callback</li>
+<li><b>OSTM Interrupt Priority</b>: Priority 12</li>
+</ul>
+</li>
+</ul>
+<h2>LIN STACK MASTER SCHEDULE CONTINUOUS MODE</h2>
+<p>The following example demonstrates master schedule continuous mode operation, where unconditional frames are transmitted and received according to the configured schedule, and the slave automatically responds based on the frame ID.</p>
+<p><b>Processing</b></p><ul>
+<li>Open the LIN Stack for both the master and slave nodes.</li>
+<li>Assign the schedule table to the LIN Stack master.</li>
+<li>Configure the list of frame IDs for the LIN Stack slave.</li>
+<li>Set the LIN Stack master to Schedule continuous mode.</li>
+<li>Start the schedule table on the LIN Stack master.</li>
+<li>Switch to another schedule table on the LIN Stack master.</li>
+<li>Stop schedule execution by switching the schedule table to NULL.</li>
+<li>Restart the schedule table on the LIN Stack master.</li>
+<li>Stop schedule execution by switching the schedule table to NULL.</li>
+<li>Close the LIN Stack for both the master and slave nodes.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> rm_lin_stack_basic_LIN_STACK_SCHEDULE_CONTINUOUS_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line"></div><div class="line">    <span class="comment">/* Open the LIN stack. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_master_ctrl, &amp;g_lin_stack_cfg_master);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_slave_ctrl, &amp;g_lin_stack_cfg_slave);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Assign schedule tables. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_master_ctrl,</div><div class="line">                                           g_lin_stack_master_sch_tbl,</div><div class="line">                                           LIN_STACK_TEST_MASTER_NUM_SCHEDULE);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_slave_ctrl,</div><div class="line">                                           g_lin_stack_slave_sch_tbl,</div><div class="line">                                           LIN_STACK_TEST_SLAVE_NUM_SCHEDULE);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_schedule_timer_ctrl, &amp;g_schedule_timer_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gaff5702c7c4c2143a5f6a527cdab7e9bb">R_OSTM_Start</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Set transfer mode. */</span></div><div class="line">    g_lin_stack_master_ctrl.schedule_mode = <a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ggab167a0d29903c28c6f677a61deee535baea36e3b8d5bffaf02d003c50bccb60e1">LIN_STACK_SCH_CONTINUOUS</a>;</div><div class="line">    rm_lin_stack_clear_flags();</div><div class="line"></div><div class="line">    <span class="comment">/* Start the normal master schedule. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, LIN_SCHEDULE_ID_NORMAL, 0U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for normal frame transmission and reception to complete. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for the complete schedule table. */</span></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(1000U, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Check normal schedule data. */</span></div><div class="line">    assert(0 == memcmp(g_lin_master_frame1, g_lin_slave_frame1, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame2, g_lin_slave_frame2, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame3, g_lin_slave_frame3, 8U));</div><div class="line"></div><div class="line">    rm_lin_stack_clear_flags();</div><div class="line"></div><div class="line">    <span class="comment">/* Switch to the flexible master schedule, starting from entry 1. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, LIN_SCHEDULE_ID_FLEX, 1U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for flexible frame transmission and reception to complete. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for the complete schedule table. */</span></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(1000U, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Check flexible schedule data. */</span></div><div class="line">    assert(0 == memcmp(g_lin_master_frame4, g_lin_slave_frame4, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame5, g_lin_slave_frame5, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame6, g_lin_slave_frame6, 8U));</div><div class="line"></div><div class="line">    <span class="comment">/* Stop the master schedule. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, LIN_SCHEDULE_ID_NULL, 0U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(100U, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line">    rm_lin_stack_clear_flags();</div><div class="line"></div><div class="line">    <span class="comment">/* Restart the normal master schedule. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, LIN_SCHEDULE_ID_NORMAL, 0U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for restarted frame transmission and reception to complete. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for the complete schedule table. */</span></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(1000U, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Check data after restarting the normal schedule. */</span></div><div class="line">    assert(0 == memcmp(g_lin_master_frame1, g_lin_slave_frame1, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame2, g_lin_slave_frame2, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame3, g_lin_slave_frame3, 8U));</div><div class="line"></div><div class="line">    <span class="comment">/* Stop the master schedule. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, LIN_SCHEDULE_ID_NULL, 0U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Stop and close timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gab7dd5f4aee46ec55648f294f268325ed">R_OSTM_Stop</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the LIN stack. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_slave_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>LIN STACK MASTER SCHEDULE ONESHOT MODE</h2>
+<p>The following example demonstrates master schedule oneshot mode operation without diagnostic frames, where unconditional frames are transmitted and received once according to the configured schedule.</p>
+<p><b>Processing</b></p><ul>
+<li>Open the LIN Stack for both the master and slave nodes.</li>
+<li>Assign the schedule table to the LIN Stack master.</li>
+<li>Configure the list of frame IDs for the LIN Stack slave.</li>
+<li>Set the LIN Stack master to master schedule oneshot mode.</li>
+<li>Start the schedule table on the LIN Stack master.</li>
+<li>Check the data transferred matches between master and slave.</li>
+<li>Close the LIN Stack for both the master and slave nodes.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> rm_lin_stack_basic_LIN_STACK_SCHEDULE_ONESHOT_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line"></div><div class="line">    <span class="comment">/* Open the LIN stack. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_master_ctrl, &amp;g_lin_stack_cfg_master);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_slave_ctrl, &amp;g_lin_stack_cfg_slave);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Assign schedule tables. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_master_ctrl,</div><div class="line">                                           g_lin_stack_master_sch_tbl,</div><div class="line">                                           LIN_STACK_TEST_MASTER_NUM_SCHEDULE);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_slave_ctrl,</div><div class="line">                                           g_lin_stack_slave_sch_tbl,</div><div class="line">                                           LIN_STACK_TEST_SLAVE_NUM_SCHEDULE);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_schedule_timer_ctrl, &amp;g_schedule_timer_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gaff5702c7c4c2143a5f6a527cdab7e9bb">R_OSTM_Start</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Set transfer mode. */</span></div><div class="line">    g_lin_stack_master_ctrl.schedule_mode = <a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ggab167a0d29903c28c6f677a61deee535bab7b6a18c684c21e66e7337c033f02abd">LIN_STACK_SCH_ONESHOT</a>;</div><div class="line">    rm_lin_stack_clear_flags();</div><div class="line"></div><div class="line">    <span class="comment">/* Start the normal master schedule. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, LIN_SCHEDULE_ID_NORMAL, 0U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for frame transmission and reception to complete. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for the complete schedule table. */</span></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(1000U, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Check data. */</span></div><div class="line">    assert(0 == memcmp(g_lin_master_frame1, g_lin_slave_frame1, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame2, g_lin_slave_frame2, 8U));</div><div class="line">    assert(0 == memcmp(g_lin_master_frame3, g_lin_slave_frame3, 8U));</div><div class="line"></div><div class="line">    <span class="comment">/* Stop and close timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gab7dd5f4aee46ec55648f294f268325ed">R_OSTM_Stop</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the LIN stack. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_slave_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>LIN STACK MASTER SCHEDULE ONESHOT MODE WITH DIAGNOSTIC FRAME — SLAVE RESPONSE</h2>
+<p>The following example demonstrates master schedule oneshot mode operation combined with a diagnostic frame, where the master requests a diagnostic response and the slave automatically responds based on the frame ID.</p>
+<p><b>Processing</b></p><ul>
+<li>Open the LIN Stack for both the master and slave nodes.</li>
+<li>Assign the schedule table to the LIN Stack master.</li>
+<li>Configure the list of frame IDs for the LIN Stack slave.</li>
+<li>Set the LIN Stack master to master schedule oneshot mode.</li>
+<li>Start the schedule table on the LIN Stack master.</li>
+<li>Wait for the diagnostic frame transmission to complete on the slave and the reception to complete on the master.</li>
+<li>Check the data received by the master matches the data published by the slave.</li>
+<li>Close the LIN Stack for both the master and slave nodes.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> rm_lin_stack_basic_LIN_STACK_SCHEDULE_ONESHOT_WITH_DIAGFRAME_SLAVE_RESP_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Initialize diagnostic data. */</span></div><div class="line">    rm_lin_stack_init_test_data(g_lin_master_frame_diag2, RM_LIN_STACK_SDU_MAX);</div><div class="line">    rm_lin_stack_init_test_data(g_lin_slave_frame_diag4, RM_LIN_STACK_SDU_MAX);</div><div class="line">    memset(g_lin_master_frame_diag4, 0, RM_LIN_STACK_SDU_MAX);</div><div class="line">    memset(g_lin_slave_frame_diag2, 0, RM_LIN_STACK_SDU_MAX);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open the LIN stack. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_master_ctrl, &amp;g_lin_stack_cfg_master);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_slave_ctrl, &amp;g_lin_stack_cfg_slave);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Assign the slave-response diagnostic schedule to the master. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_master_ctrl, g_lin_stack_master_sch_tbl1, 1U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_slave_ctrl,</div><div class="line">                                           g_lin_stack_slave_sch_tbl,</div><div class="line">                                           LIN_STACK_TEST_SLAVE_NUM_SCHEDULE);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_schedule_timer_ctrl, &amp;g_schedule_timer_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gaff5702c7c4c2143a5f6a527cdab7e9bb">R_OSTM_Start</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Set transfer mode. */</span></div><div class="line">    g_lin_stack_master_ctrl.schedule_mode = <a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ggab167a0d29903c28c6f677a61deee535bab7b6a18c684c21e66e7337c033f02abd">LIN_STACK_SCH_ONESHOT</a>;</div><div class="line">    rm_lin_stack_clear_flags();</div><div class="line"></div><div class="line">    <span class="comment">/* Start the slave-response diagnostic schedule. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, 0U, 0U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for diagnostic frame transmission to complete. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_diag_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for diagnostic frame reception to complete. The application is responsible for</span></div><div class="line"><span class="comment">     * timing out if data is not received within the expected time interval. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_diag_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for the complete schedule table. */</span></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(1000U, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Check data. */</span></div><div class="line">    assert(0 == memcmp(g_lin_master_frame_diag4, g_lin_slave_frame_diag4, RM_LIN_STACK_SDU_MAX));</div><div class="line">    assert(<a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16ca73f0178edfdcdcea9a818d599748b673">LIN_STACK_EVENT_FRAME_DIAG_RX_COMPLETE</a> == g_lin_stack_test_master_cb_args.event);</div><div class="line">    assert(<a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16ca4e3c6c6d8667c9f249d986327029a3f0">LIN_STACK_EVENT_FRAME_DIAG_TX_COMPLETE</a> == g_lin_stack_test_slave_cb_args.event);</div><div class="line"></div><div class="line">    <span class="comment">/* Stop and close timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gab7dd5f4aee46ec55648f294f268325ed">R_OSTM_Stop</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the LIN stack. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_slave_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>LIN STACK MASTER SCHEDULE ONESHOT MODE WITH DIAGNOSTIC FRAME — MASTER REQUEST</h2>
+<p>The following example demonstrates the reverse direction: the master publishes a diagnostic request and the slave receives it.</p>
+<p><b>Processing</b></p><ul>
+<li>Open the LIN Stack for both the master and slave nodes.</li>
+<li>Assign the schedule table to the LIN Stack master.</li>
+<li>Configure the list of frame IDs for the LIN Stack slave.</li>
+<li>Set the LIN Stack master to master schedule oneshot mode.</li>
+<li>Start the schedule table on the LIN Stack master.</li>
+<li>Wait for the diagnostic frame transmission to complete on the master and the reception to complete on the slave.</li>
+<li>Check the data received by the slave matches the data published by the master.</li>
+<li>Close the LIN Stack for both the master and slave nodes.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> rm_lin_stack_basic_LIN_STACK_SCHEDULE_ONESHOT_WITH_DIAGFRAME_MASTER_REQ_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Initialize diagnostic data. */</span></div><div class="line">    rm_lin_stack_init_test_data(g_lin_master_frame_diag2, RM_LIN_STACK_SDU_MAX);</div><div class="line">    rm_lin_stack_init_test_data(g_lin_slave_frame_diag4, RM_LIN_STACK_SDU_MAX);</div><div class="line">    memset(g_lin_master_frame_diag4, 0, RM_LIN_STACK_SDU_MAX);</div><div class="line">    memset(g_lin_slave_frame_diag2, 0, RM_LIN_STACK_SDU_MAX);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open the LIN stack. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_master_ctrl, &amp;g_lin_stack_cfg_master);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gaf11141d1a695c0a5de2d50d93e119411">RM_LIN_STACK_Open</a>(&amp;g_lin_stack_slave_ctrl, &amp;g_lin_stack_cfg_slave);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Assign schedule tables. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_master_ctrl,</div><div class="line">                                           g_lin_stack_master_sch_tbl,</div><div class="line">                                           LIN_STACK_TEST_MASTER_NUM_SCHEDULE);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#ga8b8216b7ae04a868c19d9f75fec0bb37">RM_LIN_STACK_ScheduleTableAssign</a>(&amp;g_lin_stack_slave_ctrl,</div><div class="line">                                           g_lin_stack_slave_sch_tbl,</div><div class="line">                                           LIN_STACK_TEST_SLAVE_NUM_SCHEDULE);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_schedule_timer_ctrl, &amp;g_schedule_timer_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gaff5702c7c4c2143a5f6a527cdab7e9bb">R_OSTM_Start</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Set transfer mode. */</span></div><div class="line">    g_lin_stack_master_ctrl.schedule_mode = <a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ggab167a0d29903c28c6f677a61deee535bab7b6a18c684c21e66e7337c033f02abd">LIN_STACK_SCH_ONESHOT</a>;</div><div class="line">    rm_lin_stack_clear_flags();</div><div class="line"></div><div class="line">    <span class="comment">/* Start the master-request diagnostic schedule. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gad2791870f8ffdf479a4a035ab276e1f7">RM_LIN_STACK_ScheduleSet</a>(&amp;g_lin_stack_master_ctrl, LIN_SCHEDULE_ID_DIAG, 0U);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for diagnostic frame transmission to complete. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_diag_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for diagnostic frame reception to complete. The application is responsible for</span></div><div class="line"><span class="comment">     * timing out if data is not received within the expected time interval. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_diag_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for the remaining slave-response entry in the one-shot diagnostic schedule. */</span></div><div class="line">    <span class="keywordflow">while</span> (!g_slave_data_frame_diag_tx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (!g_master_data_frame_diag_rx_complete)</div><div class="line">    {</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for the complete schedule table. */</span></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(1000U, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Check master-request data. */</span></div><div class="line">    assert(0 == memcmp(g_lin_master_frame_diag2, g_lin_slave_frame_diag2, RM_LIN_STACK_SDU_MAX));</div><div class="line">    assert(<a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16ca4e3c6c6d8667c9f249d986327029a3f0">LIN_STACK_EVENT_FRAME_DIAG_TX_COMPLETE</a> == g_lin_stack_test_master_cb_args.event);</div><div class="line">    assert(<a class="code" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16ca73f0178edfdcdcea9a818d599748b673">LIN_STACK_EVENT_FRAME_DIAG_RX_COMPLETE</a> == g_lin_stack_test_slave_cb_args.event);</div><div class="line"></div><div class="line">    <span class="comment">/* Stop and close timer. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gab7dd5f4aee46ec55648f294f268325ed">R_OSTM_Stop</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_schedule_timer_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the LIN stack. */</span></div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    err = <a class="code" href="group___l_i_n___s_t_a_c_k.html#gadc4f3dc47927937501cdf883470dd8b9">RM_LIN_STACK_Close</a>(&amp;g_lin_stack_slave_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <dl class="section note"><dt>Note</dt><dd>Both examples above use a single diagnostic message sized up to the configured buffer's maximum; the transport layer transparently segments messages longer than 6 bytes into First Frame/Consecutive Frame N_PDUs as described in <a class="el" href="group___l_i_n___s_t_a_c_k.html#rm-lin-stack-tp-tx-rx">LIN Stack Transport Layer Transmission and Reception</a>.</dd></dl>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__lin__stack__product__id"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__product__id">st_lin_stack_product_id</a></td></tr>
+<tr class="separator:structst__lin__stack__product__id"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__lin__stack__serial__num"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__serial__num">st_lin_stack_serial_num</a></td></tr>
+<tr class="separator:structst__lin__stack__serial__num"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__lin__stack__node__config"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__node__config">st_lin_stack_node_config</a></td></tr>
+<tr class="separator:structst__lin__stack__node__config"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__lin__stack__tp__buffer"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__buffer">st_lin_stack_tp_buffer</a></td></tr>
+<tr class="separator:structst__lin__stack__tp__buffer"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__lin__stack__tp__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__info">st_lin_stack_tp_info</a></td></tr>
+<tr class="separator:structst__lin__stack__tp__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__lin__stack__tp__receive"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__receive">st_lin_stack_tp_receive</a></td></tr>
+<tr class="separator:structst__lin__stack__tp__receive"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structlin__stack__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structlin__stack__instance__ctrl">lin_stack_instance_ctrl</a></td></tr>
+<tr class="separator:structlin__stack__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__lin__stack__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__extended__cfg">st_lin_stack_extended_cfg</a></td></tr>
+<tr class="separator:structst__lin__stack__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga34d590c2eda8b2e10847d09bb01d8075"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga6d308589202307c6b729327849be2bb4">e_lin_stack_tp_pci</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga34d590c2eda8b2e10847d09bb01d8075">lin_stack_tp_pci_t</a></td></tr>
+<tr class="separator:ga34d590c2eda8b2e10847d09bb01d8075"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga517e4a8f35f7091f32b6dce57a1d8f02"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1451ded110b9332ecd64e918ed5c7ecf">e_lin_stack_tp_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga517e4a8f35f7091f32b6dce57a1d8f02">lin_stack_tp_state_t</a></td></tr>
+<tr class="separator:ga517e4a8f35f7091f32b6dce57a1d8f02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5c53cad172f700cb25e76ba77f1c6047"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga987f92ac786e45f6eb98b9176df61208">e_lin_stack_tp_sdu_rx_prepare</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga5c53cad172f700cb25e76ba77f1c6047">lin_stack_tp_sdu_rx_prepare_t</a></td></tr>
+<tr class="separator:ga5c53cad172f700cb25e76ba77f1c6047"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6862c9a5c0864b6214b8f030043ff95a"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga0a44d063f40100a79051ae911a41aabb">e_lin_stack_tp_msg_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga6862c9a5c0864b6214b8f030043ff95a">lin_stack_tp_msg_state_t</a></td></tr>
+<tr class="separator:ga6862c9a5c0864b6214b8f030043ff95a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1b2c861b2d9e1285981ed33606478b51"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa12b3c8a5e605639ef79ffb8f312fb27">e_lin_stack_ld_configure_set</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1b2c861b2d9e1285981ed33606478b51">lin_stack_ld_configure_t</a></td></tr>
+<tr class="separator:ga1b2c861b2d9e1285981ed33606478b51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga09a182c4682642a9142044e7528b5b73"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga012a09087a75c2569a186f2268051d95">e_lin_stack_ld_service_id</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga09a182c4682642a9142044e7528b5b73">lin_stack_ld_service_id_t</a></td></tr>
+<tr class="separator:ga09a182c4682642a9142044e7528b5b73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3adaa96527c8311cf5819b9692031381"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#gac22d737be3a31799e3f97ab693cc6b59">e_lin_stack_ld_response</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga3adaa96527c8311cf5819b9692031381">lin_stack_ld_response_t</a></td></tr>
+<tr class="separator:ga3adaa96527c8311cf5819b9692031381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga07367eb5af2e3e0bcda6838fc0e2dac1"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__product__id">st_lin_stack_product_id</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga07367eb5af2e3e0bcda6838fc0e2dac1">lin_stack_product_id_t</a></td></tr>
+<tr class="separator:ga07367eb5af2e3e0bcda6838fc0e2dac1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2c64913c828c231eab6ac24a5bb5c389"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__serial__num">st_lin_stack_serial_num</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga2c64913c828c231eab6ac24a5bb5c389">lin_stack_serial_num_t</a></td></tr>
+<tr class="separator:ga2c64913c828c231eab6ac24a5bb5c389"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1f16353c2ff4e42d77dafd5575de030a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__node__config">st_lin_stack_node_config</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1f16353c2ff4e42d77dafd5575de030a">lin_stack_node_config_t</a></td></tr>
+<tr class="separator:ga1f16353c2ff4e42d77dafd5575de030a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0c136a351e4855761303500f60ebbe87"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__buffer">st_lin_stack_tp_buffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga0c136a351e4855761303500f60ebbe87">lin_stack_tp_buffer_t</a></td></tr>
+<tr class="separator:ga0c136a351e4855761303500f60ebbe87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaad55a0c96c4c0456672cab1641e4a65d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__info">st_lin_stack_tp_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gaad55a0c96c4c0456672cab1641e4a65d">lin_stack_tp_info_t</a></td></tr>
+<tr class="separator:gaad55a0c96c4c0456672cab1641e4a65d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a094e90e9c9dea7d17309e1fa67f463"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__receive">st_lin_stack_tp_receive</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga4a094e90e9c9dea7d17309e1fa67f463">lin_stack_tp_receive_t</a></td></tr>
+<tr class="separator:ga4a094e90e9c9dea7d17309e1fa67f463"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa06ffaf005ba4789f1f34ba9781b962e"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structlin__stack__instance__ctrl">lin_stack_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa06ffaf005ba4789f1f34ba9781b962e">lin_stack_instance_ctrl_t</a></td></tr>
+<tr class="separator:gaa06ffaf005ba4789f1f34ba9781b962e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7fbe41d4a5246f6ed5e14208169a8a7b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__extended__cfg">st_lin_stack_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga7fbe41d4a5246f6ed5e14208169a8a7b">lin_stack_extended_cfg_t</a></td></tr>
+<tr class="separator:ga7fbe41d4a5246f6ed5e14208169a8a7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga6d308589202307c6b729327849be2bb4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga6d308589202307c6b729327849be2bb4">e_lin_stack_tp_pci</a> </td></tr>
+<tr class="separator:ga6d308589202307c6b729327849be2bb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1451ded110b9332ecd64e918ed5c7ecf"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1451ded110b9332ecd64e918ed5c7ecf">e_lin_stack_tp_state</a> </td></tr>
+<tr class="separator:ga1451ded110b9332ecd64e918ed5c7ecf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga987f92ac786e45f6eb98b9176df61208"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga987f92ac786e45f6eb98b9176df61208">e_lin_stack_tp_sdu_rx_prepare</a> </td></tr>
+<tr class="separator:ga987f92ac786e45f6eb98b9176df61208"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0a44d063f40100a79051ae911a41aabb"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga0a44d063f40100a79051ae911a41aabb">e_lin_stack_tp_msg_state</a> </td></tr>
+<tr class="separator:ga0a44d063f40100a79051ae911a41aabb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa12b3c8a5e605639ef79ffb8f312fb27"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa12b3c8a5e605639ef79ffb8f312fb27">e_lin_stack_ld_configure_set</a> </td></tr>
+<tr class="separator:gaa12b3c8a5e605639ef79ffb8f312fb27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga012a09087a75c2569a186f2268051d95"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga012a09087a75c2569a186f2268051d95">e_lin_stack_ld_service_id</a> </td></tr>
+<tr class="separator:ga012a09087a75c2569a186f2268051d95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac22d737be3a31799e3f97ab693cc6b59"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#gac22d737be3a31799e3f97ab693cc6b59">e_lin_stack_ld_response</a> </td></tr>
+<tr class="separator:gac22d737be3a31799e3f97ab693cc6b59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__lin__stack__product__id" id="structst__lin__stack__product__id"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__lin__stack__product__id">&#9670;&nbsp;</a></span>st_lin_stack_product_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_lin_stack_product_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>LIN Stack product identifier </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aae116035582ca214ab14504c2a6cbc2d"></a>uint16_t</td>
+<td class="fieldname">
+supplier_id</td>
+<td class="fielddoc">
+Supplier identifier information of LIN node. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5b4139d0c1cfd9c8ecca1845be4be2b2"></a>uint16_t</td>
+<td class="fieldname">
+function_id</td>
+<td class="fielddoc">
+Function identifier information of LIN node. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8ee8e07c6be45e5ee3dc6bd3a659bb52"></a>uint8_t</td>
+<td class="fieldname">
+variant_id</td>
+<td class="fielddoc">
+Variant identifier information. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__lin__stack__serial__num" id="structst__lin__stack__serial__num"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__lin__stack__serial__num">&#9670;&nbsp;</a></span>st_lin_stack_serial_num</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_lin_stack_serial_num</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>LIN Stack Serial number </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ad470ad91567ac59d2e94ec0e12bef422"></a>uint8_t</td>
+<td class="fieldname">
+serial_1</td>
+<td class="fielddoc">
+Serial number data 1 of LIN node. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad689dca492fe20cd0d8d68d6b84325e6"></a>uint8_t</td>
+<td class="fieldname">
+serial_2</td>
+<td class="fielddoc">
+Serial number data 2 of LIN node. </td></tr>
+<tr><td class="fieldtype">
+<a id="abbe4bfac8064248ecdf77456b8fde3e5"></a>uint8_t</td>
+<td class="fieldname">
+serial_3</td>
+<td class="fielddoc">
+Serial number data 3 of LIN node. </td></tr>
+<tr><td class="fieldtype">
+<a id="a73558a52261d8cbdc0baa60b79a62c22"></a>uint8_t</td>
+<td class="fieldname">
+serial_4</td>
+<td class="fielddoc">
+Serial number data 4 of LIN node. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__lin__stack__node__config" id="structst__lin__stack__node__config"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__lin__stack__node__config">&#9670;&nbsp;</a></span>st_lin_stack_node_config</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_lin_stack_node_config</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>LIN Stack node configure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aad803ec17ada94d9c0035b73f850a7d8"></a>const <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga07367eb5af2e3e0bcda6838fc0e2dac1">lin_stack_product_id_t</a></td>
+<td class="fieldname">
+product_id</td>
+<td class="fielddoc">
+Product identifier information. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa015b7a7de6d779037bc931b97d2cfdb"></a>const uint8_t</td>
+<td class="fieldname">
+initial_nad</td>
+<td class="fielddoc">
+Node address initialize. </td></tr>
+<tr><td class="fieldtype">
+<a id="a82e396f49d4be20affec8fb499bc2b6c"></a>const <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga2c64913c828c231eab6ac24a5bb5c389">lin_stack_serial_num_t</a></td>
+<td class="fieldname">
+serial_num</td>
+<td class="fielddoc">
+Serial number information. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__lin__stack__tp__buffer" id="structst__lin__stack__tp__buffer"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__lin__stack__tp__buffer">&#9670;&nbsp;</a></span>st_lin_stack_tp_buffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_lin_stack_tp_buffer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>LIN Stack transport layer buffer </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aefcb81cf50a7cca3125e4de995ca9892"></a>const uint16_t</td>
+<td class="fieldname">
+tp_tx_size</td>
+<td class="fielddoc">
+Size of Tx transport layer buffer. </td></tr>
+<tr><td class="fieldtype">
+<a id="acb3077e2bdec9001b6de58e3cbb6d5f7"></a>const uint16_t</td>
+<td class="fieldname">
+tp_rx_size</td>
+<td class="fielddoc">
+Size of Rx transport layer buffer. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac80f1e8d7dadb508afc3dfde32f4ffb7"></a>uint8_t *</td>
+<td class="fieldname">
+tp_tx_buffer</td>
+<td class="fielddoc">
+Tx transport layer buffer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a41cdbca5b36ab0ca50504163b897fddd"></a>uint8_t *</td>
+<td class="fieldname">
+tp_rx_buffer</td>
+<td class="fielddoc">
+Rx transport layer buffer. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__lin__stack__tp__info" id="structst__lin__stack__tp__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__lin__stack__tp__info">&#9670;&nbsp;</a></span>st_lin_stack_tp_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_lin_stack_tp_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>LIN Stack transport layer information </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="abcca7b0ad60126bfa53f1298cf8dc94a"></a><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga517e4a8f35f7091f32b6dce57a1d8f02">lin_stack_tp_state_t</a></td>
+<td class="fieldname">
+tp_tx_state</td>
+<td class="fielddoc">
+Transport layer transmission state. </td></tr>
+<tr><td class="fieldtype">
+<a id="a765869b16baf3440be0b158517d808fc"></a><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga517e4a8f35f7091f32b6dce57a1d8f02">lin_stack_tp_state_t</a></td>
+<td class="fieldname">
+tp_rx_state</td>
+<td class="fielddoc">
+Transport layer reception state. </td></tr>
+<tr><td class="fieldtype">
+<a id="adf4d2dccf4d9ca7739a3af9ebec659f0"></a>uint16_t</td>
+<td class="fieldname">
+tp_msg_size</td>
+<td class="fielddoc">
+Transport layer message size. </td></tr>
+<tr><td class="fieldtype">
+<a id="a682a584d4d917f714c0ab089544d8a18"></a>volatile uint16_t</td>
+<td class="fieldname">
+tp_tx_current_msg</td>
+<td class="fielddoc">
+Transport layer current tx message. </td></tr>
+<tr><td class="fieldtype">
+<a id="accf9fdb2cd551586b77f823f0afddda8"></a>volatile uint16_t</td>
+<td class="fieldname">
+tp_rx_current_msg</td>
+<td class="fielddoc">
+Transport layer current rx message. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad9f038e740e031af58a34ee0e292e9f4"></a>volatile uint16_t</td>
+<td class="fieldname">
+bytes_received</td>
+<td class="fielddoc">
+Transport layer number of byte received. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac053f5aa8a33fa6361ef310dd53e1a60"></a>volatile uint8_t</td>
+<td class="fieldname">
+tp_current_sn</td>
+<td class="fielddoc">
+Transport layer current sequence number. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__lin__stack__tp__receive" id="structst__lin__stack__tp__receive"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__lin__stack__tp__receive">&#9670;&nbsp;</a></span>st_lin_stack_tp_receive</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_lin_stack_tp_receive</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Transport layer receive information </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a076696988207880b3f74aad9991dbeb3"></a>uint16_t</td>
+<td class="fieldname">
+tp_length_pdu</td>
+<td class="fielddoc">
+Length of data protocol unit. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9efe9d9bbdb3869a2e4bc1a13426c2f9"></a>uint8_t *</td>
+<td class="fieldname">
+p_tp_receive_data</td>
+<td class="fielddoc">
+Pointer to buffer receive data. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8718a0e8187deb8790cf76c4db33f4b5"></a>uint8_t *</td>
+<td class="fieldname">
+p_tp_receive_nad</td>
+<td class="fielddoc">
+Pointer to Node address. </td></tr>
+<tr><td class="fieldtype">
+<a id="a63b9fe21df307e619a972bd53afbe685"></a>uint16_t *</td>
+<td class="fieldname">
+p_tp_receive_length</td>
+<td class="fielddoc">
+Pointer to length data receive. </td></tr>
+<tr><td class="fieldtype">
+<a id="a359b412186f1a184970ecb6176599a5f"></a><a class="el" href="group___l_i_n___s_t_a_c_k.html#ga5c53cad172f700cb25e76ba77f1c6047">lin_stack_tp_sdu_rx_prepare_t</a></td>
+<td class="fieldname">
+tp_prepare_receive</td>
+<td class="fielddoc">
+Transport layer prepare receive data state. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structlin__stack__instance__ctrl" id="structlin__stack__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structlin__stack__instance__ctrl">&#9670;&nbsp;</a></span>lin_stack_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct lin_stack_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>LIN Stack control block used to maintain runtime state and configurations </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a41730bac2aa587c4f88fd4544c5bcebc"><td class="memItemLeft" align="right" valign="top"><a id="a41730bac2aa587c4f88fd4544c5bcebc"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a41730bac2aa587c4f88fd4544c5bcebc">open</a></td></tr>
+<tr class="memdesc:a41730bac2aa587c4f88fd4544c5bcebc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether or not this control block is initialized. <br /></td></tr>
+<tr class="separator:a41730bac2aa587c4f88fd4544c5bcebc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c3937a2241debf37d7afab82c2b2b91"><td class="memItemLeft" align="right" valign="top"><a id="a1c3937a2241debf37d7afab82c2b2b91"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga31da3359db7d79c2023ef3d646c1f89b">lin_stack_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a1c3937a2241debf37d7afab82c2b2b91">p_cfg</a></td></tr>
+<tr class="memdesc:a1c3937a2241debf37d7afab82c2b2b91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial configurations. <br /></td></tr>
+<tr class="separator:a1c3937a2241debf37d7afab82c2b2b91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3993fe563946c1762251f8c8bf4eae39"><td class="memItemLeft" align="right" valign="top"><a id="a3993fe563946c1762251f8c8bf4eae39"></a>
+<a class="el" href="group___l_i_n___a_p_i.html#gaa998e982a7ef1db3c72a5e118581bfcf">lin_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a3993fe563946c1762251f8c8bf4eae39">p_lin</a></td></tr>
+<tr class="memdesc:a3993fe563946c1762251f8c8bf4eae39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to LIN driver instance. <br /></td></tr>
+<tr class="separator:a3993fe563946c1762251f8c8bf4eae39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a789bf784e8a72bea5c97a7901acf368a"><td class="memItemLeft" align="right" valign="top"><a id="a789bf784e8a72bea5c97a7901acf368a"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga829e2baebf9dd47dc44e76a8bf71c183">lin_stack_schedule_table_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a789bf784e8a72bea5c97a7901acf368a">p_schedule_tbl</a></td></tr>
+<tr class="memdesc:a789bf784e8a72bea5c97a7901acf368a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to schedule table for LIN Stack. <br /></td></tr>
+<tr class="separator:a789bf784e8a72bea5c97a7901acf368a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbfb9ae5cce8076bdbb53a0041b3ad4e"><td class="memItemLeft" align="right" valign="top"><a id="afbfb9ae5cce8076bdbb53a0041b3ad4e"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#afbfb9ae5cce8076bdbb53a0041b3ad4e">num_schedule_tbl</a></td></tr>
+<tr class="memdesc:afbfb9ae5cce8076bdbb53a0041b3ad4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of schedule in schedule table. <br /></td></tr>
+<tr class="separator:afbfb9ae5cce8076bdbb53a0041b3ad4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa18c6c4109c4fde60b04d73453d989a9"><td class="memItemLeft" align="right" valign="top"><a id="aa18c6c4109c4fde60b04d73453d989a9"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#aa18c6c4109c4fde60b04d73453d989a9">frame_slot_idx</a></td></tr>
+<tr class="memdesc:aa18c6c4109c4fde60b04d73453d989a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current frame index inside that schedule. <br /></td></tr>
+<tr class="separator:aa18c6c4109c4fde60b04d73453d989a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3a286e75d87fbc3388e925097920519"><td class="memItemLeft" align="right" valign="top"><a id="ab3a286e75d87fbc3388e925097920519"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ab3a286e75d87fbc3388e925097920519">start_frame_idx</a></td></tr>
+<tr class="memdesc:ab3a286e75d87fbc3388e925097920519"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the first frame in the schedule. <br /></td></tr>
+<tr class="separator:ab3a286e75d87fbc3388e925097920519"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0be40fd851e5955f354ec4db36d8c4e5"><td class="memItemLeft" align="right" valign="top"><a id="a0be40fd851e5955f354ec4db36d8c4e5"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a0be40fd851e5955f354ec4db36d8c4e5">current_schedule_handle</a></td></tr>
+<tr class="memdesc:a0be40fd851e5955f354ec4db36d8c4e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the current schedule table handle. <br /></td></tr>
+<tr class="separator:a0be40fd851e5955f354ec4db36d8c4e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18d25ca30ca9d443efbaa136dd22bd55"><td class="memItemLeft" align="right" valign="top"><a id="a18d25ca30ca9d443efbaa136dd22bd55"></a>
+volatile <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a18d25ca30ca9d443efbaa136dd22bd55">next_schedule_handle</a></td></tr>
+<tr class="memdesc:a18d25ca30ca9d443efbaa136dd22bd55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select schedule frames to switch. <br /></td></tr>
+<tr class="separator:a18d25ca30ca9d443efbaa136dd22bd55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a109d040e7521406a41e3cf04df63feb4"><td class="memItemLeft" align="right" valign="top"><a id="a109d040e7521406a41e3cf04df63feb4"></a>
+volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a109d040e7521406a41e3cf04df63feb4">next_frame_slot_idx</a></td></tr>
+<tr class="memdesc:a109d040e7521406a41e3cf04df63feb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select frame start in the schedule frame. <br /></td></tr>
+<tr class="separator:a109d040e7521406a41e3cf04df63feb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ea01506356937ad8e8096a0877f0957"><td class="memItemLeft" align="right" valign="top"><a id="a1ea01506356937ad8e8096a0877f0957"></a>
+volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a1ea01506356937ad8e8096a0877f0957">schedule_pending</a></td></tr>
+<tr class="memdesc:a1ea01506356937ad8e8096a0877f0957"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag to process switch schedule. <br /></td></tr>
+<tr class="separator:a1ea01506356937ad8e8096a0877f0957"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af036f05280ed4c8770a4fb11024f9fd1"><td class="memItemLeft" align="right" valign="top"><a id="af036f05280ed4c8770a4fb11024f9fd1"></a>
+volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#af036f05280ed4c8770a4fb11024f9fd1">schedule_active</a></td></tr>
+<tr class="memdesc:af036f05280ed4c8770a4fb11024f9fd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates current schedule status. <br /></td></tr>
+<tr class="separator:af036f05280ed4c8770a4fb11024f9fd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a577c941d61f047da31c355be6d3e42e2"><td class="memItemLeft" align="right" valign="top"><a id="a577c941d61f047da31c355be6d3e42e2"></a>
+volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a577c941d61f047da31c355be6d3e42e2">pre_schedule_active</a></td></tr>
+<tr class="memdesc:a577c941d61f047da31c355be6d3e42e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates previous schedule status. <br /></td></tr>
+<tr class="separator:a577c941d61f047da31c355be6d3e42e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae32408daf1b1f54893e7dec00cf3124c"><td class="memItemLeft" align="right" valign="top"><a id="ae32408daf1b1f54893e7dec00cf3124c"></a>
+volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ae32408daf1b1f54893e7dec00cf3124c">sleep_request</a></td></tr>
+<tr class="memdesc:ae32408daf1b1f54893e7dec00cf3124c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag to indicate if sleep is requested. <br /></td></tr>
+<tr class="separator:ae32408daf1b1f54893e7dec00cf3124c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a001aa1e891e578c164107338d272fb95"><td class="memItemLeft" align="right" valign="top"><a id="a001aa1e891e578c164107338d272fb95"></a>
+volatile uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a001aa1e891e578c164107338d272fb95">tick_counter</a></td></tr>
+<tr class="memdesc:a001aa1e891e578c164107338d272fb95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scheduler tick counter. <br /></td></tr>
+<tr class="separator:a001aa1e891e578c164107338d272fb95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad915b908e6b9f67c5af602ee10708814"><td class="memItemLeft" align="right" valign="top"><a id="ad915b908e6b9f67c5af602ee10708814"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga57b46bac33409f2f5f3f25e78d27477b">lin_stack_sch_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ad915b908e6b9f67c5af602ee10708814">schedule_mode</a></td></tr>
+<tr class="memdesc:ad915b908e6b9f67c5af602ee10708814"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer mode operation. <br /></td></tr>
+<tr class="separator:ad915b908e6b9f67c5af602ee10708814"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41f050a8ac4733092874f6a3dac60e20"><td class="memItemLeft" align="right" valign="top"><a id="a41f050a8ac4733092874f6a3dac60e20"></a>
+volatile uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a41f050a8ac4733092874f6a3dac60e20">n_as_timeout</a></td></tr>
+<tr class="memdesc:a41f050a8ac4733092874f6a3dac60e20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates N_AS timeout. <br /></td></tr>
+<tr class="separator:a41f050a8ac4733092874f6a3dac60e20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47ebe88bf2788a847a6b937d3683561f"><td class="memItemLeft" align="right" valign="top"><a id="a47ebe88bf2788a847a6b937d3683561f"></a>
+volatile uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a47ebe88bf2788a847a6b937d3683561f">n_cr_timeout</a></td></tr>
+<tr class="memdesc:a47ebe88bf2788a847a6b937d3683561f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates N_CR timeout. <br /></td></tr>
+<tr class="separator:a47ebe88bf2788a847a6b937d3683561f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cb142f42f02d41992b3b1a7a7de1127"><td class="memItemLeft" align="right" valign="top"><a id="a8cb142f42f02d41992b3b1a7a7de1127"></a>
+volatile uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a8cb142f42f02d41992b3b1a7a7de1127">st_min</a></td></tr>
+<tr class="memdesc:a8cb142f42f02d41992b3b1a7a7de1127"><td class="mdescLeft">&#160;</td><td class="mdescRight">STmin. <br /></td></tr>
+<tr class="separator:a8cb142f42f02d41992b3b1a7a7de1127"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a1bcc36766dfa504841881a44ddff59"><td class="memItemLeft" align="right" valign="top"><a id="a8a1bcc36766dfa504841881a44ddff59"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a8a1bcc36766dfa504841881a44ddff59">n_cr_timeout_start</a></td></tr>
+<tr class="memdesc:a8a1bcc36766dfa504841881a44ddff59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether N_CR timeout counter is active. <br /></td></tr>
+<tr class="separator:a8a1bcc36766dfa504841881a44ddff59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13a36d51a68e27130d95c7d41f88adc3"><td class="memItemLeft" align="right" valign="top"><a id="a13a36d51a68e27130d95c7d41f88adc3"></a>
+lin_stack_tp_ctrl_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a13a36d51a68e27130d95c7d41f88adc3">tp_ctrl</a></td></tr>
+<tr class="memdesc:a13a36d51a68e27130d95c7d41f88adc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transport layer control information. <br /></td></tr>
+<tr class="separator:a13a36d51a68e27130d95c7d41f88adc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae82584b374898adfb9fd9e644171b7f8"><td class="memItemLeft" align="right" valign="top"><a id="ae82584b374898adfb9fd9e644171b7f8"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ae82584b374898adfb9fd9e644171b7f8">configured_nad</a></td></tr>
+<tr class="memdesc:ae82584b374898adfb9fd9e644171b7f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Node address in runtime. <br /></td></tr>
+<tr class="separator:ae82584b374898adfb9fd9e644171b7f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafc01e9172187aaa8b1028a39967bb75"><td class="memItemLeft" align="right" valign="top"><a id="aafc01e9172187aaa8b1028a39967bb75"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1b2c861b2d9e1285981ed33606478b51">lin_stack_ld_configure_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#aafc01e9172187aaa8b1028a39967bb75">ld_configure_set_state</a></td></tr>
+<tr class="memdesc:aafc01e9172187aaa8b1028a39967bb75"><td class="mdescLeft">&#160;</td><td class="mdescRight">LIN diagnostic configuration set state. <br /></td></tr>
+<tr class="separator:aafc01e9172187aaa8b1028a39967bb75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b4e65108971a785bb85983bee827879"><td class="memItemLeft" align="right" valign="top"><a id="a0b4e65108971a785bb85983bee827879"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a0b4e65108971a785bb85983bee827879">num_pids</a></td></tr>
+<tr class="memdesc:a0b4e65108971a785bb85983bee827879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of protected identifier frames. <br /></td></tr>
+<tr class="separator:a0b4e65108971a785bb85983bee827879"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f2b22973fd17cb7092758886dc86a96"><td class="memItemLeft" align="right" valign="top"><a id="a5f2b22973fd17cb7092758886dc86a96"></a>
+uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a5f2b22973fd17cb7092758886dc86a96">p_list_pids_ram</a></td></tr>
+<tr class="memdesc:a5f2b22973fd17cb7092758886dc86a96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffer storing protected identifiers in RAM. <br /></td></tr>
+<tr class="separator:a5f2b22973fd17cb7092758886dc86a96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af932532c082ce6bd2f5b7253227fe011"><td class="memItemLeft" align="right" valign="top"><a id="af932532c082ce6bd2f5b7253227fe011"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#af932532c082ce6bd2f5b7253227fe011">p_callback</a> )(<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga9c88d1e2a341bd1233fc2a2e40af3562">lin_stack_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:af932532c082ce6bd2f5b7253227fe011"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to user callback function. <br /></td></tr>
+<tr class="separator:af932532c082ce6bd2f5b7253227fe011"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a894f90e2dfaab9a08bd8c411b4e4169f"><td class="memItemLeft" align="right" valign="top"><a id="a894f90e2dfaab9a08bd8c411b4e4169f"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga9c88d1e2a341bd1233fc2a2e40af3562">lin_stack_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a894f90e2dfaab9a08bd8c411b4e4169f">p_callback_memory</a></td></tr>
+<tr class="memdesc:a894f90e2dfaab9a08bd8c411b4e4169f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to optional callback argument memory. <br /></td></tr>
+<tr class="separator:a894f90e2dfaab9a08bd8c411b4e4169f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a7e5c1111fdb6026ee517820f55afe5"><td class="memItemLeft" align="right" valign="top"><a id="a7a7e5c1111fdb6026ee517820f55afe5"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a7a7e5c1111fdb6026ee517820f55afe5">p_context</a></td></tr>
+<tr class="memdesc:a7a7e5c1111fdb6026ee517820f55afe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined context passed into callback function. <br /></td></tr>
+<tr class="separator:a7a7e5c1111fdb6026ee517820f55afe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__lin__stack__extended__cfg" id="structst__lin__stack__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__lin__stack__extended__cfg">&#9670;&nbsp;</a></span>st_lin_stack_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_lin_stack_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>LIN Stack configuration extension. This extension is optional. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:abab2eda76c477e471b74d1ab56cd5272"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___l_i_n___a_p_i.html#gaa998e982a7ef1db3c72a5e118581bfcf">lin_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#abab2eda76c477e471b74d1ab56cd5272">p_lin</a></td></tr>
+<tr class="separator:abab2eda76c477e471b74d1ab56cd5272"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade337ae2a9d83ab2b4d198f8173a24df"><td class="memItemLeft" align="right" valign="top"><a id="ade337ae2a9d83ab2b4d198f8173a24df"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga57b46bac33409f2f5f3f25e78d27477b">lin_stack_sch_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#ade337ae2a9d83ab2b4d198f8173a24df">schedule_mode</a></td></tr>
+<tr class="memdesc:ade337ae2a9d83ab2b4d198f8173a24df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer mode operation. <br /></td></tr>
+<tr class="separator:ade337ae2a9d83ab2b4d198f8173a24df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adec39778f3a473349b0631acea877984"><td class="memItemLeft" align="right" valign="top"><a id="adec39778f3a473349b0631acea877984"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga829e2baebf9dd47dc44e76a8bf71c183">lin_stack_schedule_table_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#adec39778f3a473349b0631acea877984">p_sleep_schedule_tbl</a></td></tr>
+<tr class="memdesc:adec39778f3a473349b0631acea877984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to sleep schedule table. <br /></td></tr>
+<tr class="separator:adec39778f3a473349b0631acea877984"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae5ce7c30e628d4ab58b46657ad2543a"><td class="memItemLeft" align="right" valign="top"><a id="aae5ce7c30e628d4ab58b46657ad2543a"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k.html#ga0c136a351e4855761303500f60ebbe87">lin_stack_tp_buffer_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#aae5ce7c30e628d4ab58b46657ad2543a">tp_buffer</a></td></tr>
+<tr class="memdesc:aae5ce7c30e628d4ab58b46657ad2543a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffer for transport layer. <br /></td></tr>
+<tr class="separator:aae5ce7c30e628d4ab58b46657ad2543a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f5c166e7d55807e3e9ff00cc3f1c087"><td class="memItemLeft" align="right" valign="top"><a id="a9f5c166e7d55807e3e9ff00cc3f1c087"></a>
+<a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1f16353c2ff4e42d77dafd5575de030a">lin_stack_node_config_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a9f5c166e7d55807e3e9ff00cc3f1c087">node_config</a></td></tr>
+<tr class="memdesc:a9f5c166e7d55807e3e9ff00cc3f1c087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Node configure information. <br /></td></tr>
+<tr class="separator:a9f5c166e7d55807e3e9ff00cc3f1c087"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe103aeebc39e8bb4e2f2da4ec24d2cc"><td class="memItemLeft" align="right" valign="top"><a id="afe103aeebc39e8bb4e2f2da4ec24d2cc"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#afe103aeebc39e8bb4e2f2da4ec24d2cc">num_pids</a></td></tr>
+<tr class="memdesc:afe103aeebc39e8bb4e2f2da4ec24d2cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of protected identifier frames. <br /></td></tr>
+<tr class="separator:afe103aeebc39e8bb4e2f2da4ec24d2cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86664474bf7cb25c2c4a588cf5061957"><td class="memItemLeft" align="right" valign="top"><a id="a86664474bf7cb25c2c4a588cf5061957"></a>
+uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a86664474bf7cb25c2c4a588cf5061957">p_list_pids_ram</a></td></tr>
+<tr class="memdesc:a86664474bf7cb25c2c4a588cf5061957"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffer storing protected identifiers in RAM. <br /></td></tr>
+<tr class="separator:a86664474bf7cb25c2c4a588cf5061957"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95fc8f57cd91f7f2eed3592b963286f3"><td class="memItemLeft" align="right" valign="top"><a id="a95fc8f57cd91f7f2eed3592b963286f3"></a>
+const uint8_t *const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a95fc8f57cd91f7f2eed3592b963286f3">p_list_pids_rom</a></td></tr>
+<tr class="memdesc:a95fc8f57cd91f7f2eed3592b963286f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffer number of protected identifier frames store in ROM. <br /></td></tr>
+<tr class="separator:a95fc8f57cd91f7f2eed3592b963286f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46475de37959428e1b0f334e13379a6e"><td class="memItemLeft" align="right" valign="top"><a id="a46475de37959428e1b0f334e13379a6e"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___l_i_n___s_t_a_c_k.html#a46475de37959428e1b0f334e13379a6e">p_node_cfg_handle</a> )(<a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa06ffaf005ba4789f1f34ba9781b962e">lin_stack_instance_ctrl_t</a> *p_instance_ctrl)</td></tr>
+<tr class="memdesc:a46475de37959428e1b0f334e13379a6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">User define function to handle save node configuration. <br /></td></tr>
+<tr class="separator:a46475de37959428e1b0f334e13379a6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="abab2eda76c477e471b74d1ab56cd5272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abab2eda76c477e471b74d1ab56cd5272">&#9670;&nbsp;</a></span>p_lin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___l_i_n___a_p_i.html#gaa998e982a7ef1db3c72a5e118581bfcf">lin_instance_t</a> const* st_lin_stack_extended_cfg::p_lin</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>To use LIN driver during play, link a LIN driver instance here. Set to NULL if unused. </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga34d590c2eda8b2e10847d09bb01d8075"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga34d590c2eda8b2e10847d09bb01d8075">&#9670;&nbsp;</a></span>lin_stack_tp_pci_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga6d308589202307c6b729327849be2bb4">e_lin_stack_tp_pci</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga34d590c2eda8b2e10847d09bb01d8075">lin_stack_tp_pci_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer pci type </p>
+
+</div>
+</div>
+<a id="ga517e4a8f35f7091f32b6dce57a1d8f02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga517e4a8f35f7091f32b6dce57a1d8f02">&#9670;&nbsp;</a></span>lin_stack_tp_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1451ded110b9332ecd64e918ed5c7ecf">e_lin_stack_tp_state</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga517e4a8f35f7091f32b6dce57a1d8f02">lin_stack_tp_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer state </p>
+
+</div>
+</div>
+<a id="ga5c53cad172f700cb25e76ba77f1c6047"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5c53cad172f700cb25e76ba77f1c6047">&#9670;&nbsp;</a></span>lin_stack_tp_sdu_rx_prepare_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga987f92ac786e45f6eb98b9176df61208">e_lin_stack_tp_sdu_rx_prepare</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga5c53cad172f700cb25e76ba77f1c6047">lin_stack_tp_sdu_rx_prepare_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack sdu receive state </p>
+
+</div>
+</div>
+<a id="ga6862c9a5c0864b6214b8f030043ff95a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6862c9a5c0864b6214b8f030043ff95a">&#9670;&nbsp;</a></span>lin_stack_tp_msg_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga0a44d063f40100a79051ae911a41aabb">e_lin_stack_tp_msg_state</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga6862c9a5c0864b6214b8f030043ff95a">lin_stack_tp_msg_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer message state </p>
+
+</div>
+</div>
+<a id="ga1b2c861b2d9e1285981ed33606478b51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1b2c861b2d9e1285981ed33606478b51">&#9670;&nbsp;</a></span>lin_stack_ld_configure_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa12b3c8a5e605639ef79ffb8f312fb27">e_lin_stack_ld_configure_set</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1b2c861b2d9e1285981ed33606478b51">lin_stack_ld_configure_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack Configure node status </p>
+
+</div>
+</div>
+<a id="ga09a182c4682642a9142044e7528b5b73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga09a182c4682642a9142044e7528b5b73">&#9670;&nbsp;</a></span>lin_stack_ld_service_id_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga012a09087a75c2569a186f2268051d95">e_lin_stack_ld_service_id</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga09a182c4682642a9142044e7528b5b73">lin_stack_ld_service_id_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack service identifier </p>
+
+</div>
+</div>
+<a id="ga3adaa96527c8311cf5819b9692031381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3adaa96527c8311cf5819b9692031381">&#9670;&nbsp;</a></span>lin_stack_ld_response_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#gac22d737be3a31799e3f97ab693cc6b59">e_lin_stack_ld_response</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga3adaa96527c8311cf5819b9692031381">lin_stack_ld_response_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack diagnostic response type </p>
+
+</div>
+</div>
+<a id="ga07367eb5af2e3e0bcda6838fc0e2dac1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga07367eb5af2e3e0bcda6838fc0e2dac1">&#9670;&nbsp;</a></span>lin_stack_product_id_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__product__id">st_lin_stack_product_id</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga07367eb5af2e3e0bcda6838fc0e2dac1">lin_stack_product_id_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack product identifier </p>
+
+</div>
+</div>
+<a id="ga2c64913c828c231eab6ac24a5bb5c389"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2c64913c828c231eab6ac24a5bb5c389">&#9670;&nbsp;</a></span>lin_stack_serial_num_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__serial__num">st_lin_stack_serial_num</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga2c64913c828c231eab6ac24a5bb5c389">lin_stack_serial_num_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack Serial number </p>
+
+</div>
+</div>
+<a id="ga1f16353c2ff4e42d77dafd5575de030a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1f16353c2ff4e42d77dafd5575de030a">&#9670;&nbsp;</a></span>lin_stack_node_config_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__node__config">st_lin_stack_node_config</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1f16353c2ff4e42d77dafd5575de030a">lin_stack_node_config_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack node configure </p>
+
+</div>
+</div>
+<a id="ga0c136a351e4855761303500f60ebbe87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0c136a351e4855761303500f60ebbe87">&#9670;&nbsp;</a></span>lin_stack_tp_buffer_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__buffer">st_lin_stack_tp_buffer</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga0c136a351e4855761303500f60ebbe87">lin_stack_tp_buffer_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer buffer </p>
+
+</div>
+</div>
+<a id="gaad55a0c96c4c0456672cab1641e4a65d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaad55a0c96c4c0456672cab1641e4a65d">&#9670;&nbsp;</a></span>lin_stack_tp_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__info">st_lin_stack_tp_info</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#gaad55a0c96c4c0456672cab1641e4a65d">lin_stack_tp_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer information </p>
+
+</div>
+</div>
+<a id="ga4a094e90e9c9dea7d17309e1fa67f463"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a094e90e9c9dea7d17309e1fa67f463">&#9670;&nbsp;</a></span>lin_stack_tp_receive_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__tp__receive">st_lin_stack_tp_receive</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga4a094e90e9c9dea7d17309e1fa67f463">lin_stack_tp_receive_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Transport layer receive information </p>
+
+</div>
+</div>
+<a id="gaa06ffaf005ba4789f1f34ba9781b962e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa06ffaf005ba4789f1f34ba9781b962e">&#9670;&nbsp;</a></span>lin_stack_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structlin__stack__instance__ctrl">lin_stack_instance_ctrl</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa06ffaf005ba4789f1f34ba9781b962e">lin_stack_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack control block used to maintain runtime state and configurations </p>
+
+</div>
+</div>
+<a id="ga7fbe41d4a5246f6ed5e14208169a8a7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7fbe41d4a5246f6ed5e14208169a8a7b">&#9670;&nbsp;</a></span>lin_stack_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___l_i_n___s_t_a_c_k.html#structst__lin__stack__extended__cfg">st_lin_stack_extended_cfg</a>  <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga7fbe41d4a5246f6ed5e14208169a8a7b">lin_stack_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack configuration extension. This extension is optional. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga6d308589202307c6b729327849be2bb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6d308589202307c6b729327849be2bb4">&#9670;&nbsp;</a></span>e_lin_stack_tp_pci</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga6d308589202307c6b729327849be2bb4">e_lin_stack_tp_pci</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer pci type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6d308589202307c6b729327849be2bb4a84962c2b298e0f888771532ae9bff975"></a>LIN_STACK_TP_PCI_SF&#160;</td><td class="fielddoc"><p>LIN Stack single frame pci type. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6d308589202307c6b729327849be2bb4af05dd05b35819dd8139ba4ba3a71fbdd"></a>LIN_STACK_TP_PCI_FF&#160;</td><td class="fielddoc"><p>LIN Stack first frame pci type. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6d308589202307c6b729327849be2bb4a73479ceee8cb730b9f2d14ff71fd094e"></a>LIN_STACK_TP_PCI_CF&#160;</td><td class="fielddoc"><p>LIN Stack consecutive frame pci type. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga1451ded110b9332ecd64e918ed5c7ecf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1451ded110b9332ecd64e918ed5c7ecf">&#9670;&nbsp;</a></span>e_lin_stack_tp_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga1451ded110b9332ecd64e918ed5c7ecf">e_lin_stack_tp_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer state </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1451ded110b9332ecd64e918ed5c7ecfa0195604c698c7a4bc5a2d73d92b83095"></a>LIN_STACK_TP_STATE_IDLE&#160;</td><td class="fielddoc"><p>The transmission is idle. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1451ded110b9332ecd64e918ed5c7ecfab6f59f8bbff5a967e110e2308c2c9cf6"></a>LIN_STACK_TP_STATE_IN_PROGRESS&#160;</td><td class="fielddoc"><p>The transmission is not yet completed. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1451ded110b9332ecd64e918ed5c7ecfa1084bb2f267c5cb87830060637b4b80e"></a>LIN_STACK_TP_STATE_FAILED&#160;</td><td class="fielddoc"><p>The transmission has failed. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1451ded110b9332ecd64e918ed5c7ecfa08b424148a4588ac249aa0bfeeae50f8"></a>LIN_STACK_TP_STATE_N_CR_TIMEOUT&#160;</td><td class="fielddoc"><p>The reception N_CR timeout error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1451ded110b9332ecd64e918ed5c7ecfa767963adc37f72ebe13362446a4766d7"></a>LIN_STACK_TP_STATE_N_AS_TIMEOUT&#160;</td><td class="fielddoc"><p>The transmission N_AS timeout error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1451ded110b9332ecd64e918ed5c7ecfa8c3ce7b9549887f5a05e45d16e9b3977"></a>LIN_STACK_TP_STATE_SN_WRONG&#160;</td><td class="fielddoc"><p>The reception sequence number error. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga987f92ac786e45f6eb98b9176df61208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga987f92ac786e45f6eb98b9176df61208">&#9670;&nbsp;</a></span>e_lin_stack_tp_sdu_rx_prepare</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga987f92ac786e45f6eb98b9176df61208">e_lin_stack_tp_sdu_rx_prepare</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack sdu receive state </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga987f92ac786e45f6eb98b9176df61208a8ec45f19dab68336711d0151eeb8e832"></a>LIN_STACK_TP_SDU_RX_PREPARE_NO_AVAILABLE&#160;</td><td class="fielddoc"><p>RX sdu is not ready to receive. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga987f92ac786e45f6eb98b9176df61208af4db204f43dc284d845c457cddced8e8"></a>LIN_STACK_TP_SDU_RX_PREPARE_READY&#160;</td><td class="fielddoc"><p>RX sdu ready to receive. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0a44d063f40100a79051ae911a41aabb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0a44d063f40100a79051ae911a41aabb">&#9670;&nbsp;</a></span>e_lin_stack_tp_msg_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga0a44d063f40100a79051ae911a41aabb">e_lin_stack_tp_msg_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack transport layer message state </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0a44d063f40100a79051ae911a41aabbaaff0736b0b582cf5de294508295ac05d"></a>LIN_STACK_TP_MSG_STATE_RX_PASS&#160;</td><td class="fielddoc"><p>State of the rx pdu message ready to receive. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0a44d063f40100a79051ae911a41aabba2ce0912758a54479eaef71dc8c792221"></a>LIN_STACK_TP_MSG_STATE_RX_ABORT&#160;</td><td class="fielddoc"><p>State of the rx pdu message abort. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0a44d063f40100a79051ae911a41aabba7aec148996087272c447a9c1da23c39f"></a>LIN_STACK_TP_MSG_STATE_TX_ABORT&#160;</td><td class="fielddoc"><p>State of the tx pdu message abort. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0a44d063f40100a79051ae911a41aabba5836b920bcaf999bd8fc9fb8f721c330"></a>LIN_STACK_TP_MSG_STATE_RX_IGNORE&#160;</td><td class="fielddoc"><p>State of the rx pdu message ignore. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaa12b3c8a5e605639ef79ffb8f312fb27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa12b3c8a5e605639ef79ffb8f312fb27">&#9670;&nbsp;</a></span>e_lin_stack_ld_configure_set</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#gaa12b3c8a5e605639ef79ffb8f312fb27">e_lin_stack_ld_configure_set</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack Configure node status </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaa12b3c8a5e605639ef79ffb8f312fb27ad5d49d6f06eef5430e1dfb04d2bc98e3"></a>LIN_STACK_LD_CONFIGURE_SET_OK&#160;</td><td class="fielddoc"><p>LIN Stack If the service was successful. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa12b3c8a5e605639ef79ffb8f312fb27ab6f7af0420fa40f34d7b86d62e8bc9f7"></a>LIN_STACK_LD_CONFIGURE_LENGTH_NOT_CORRECT&#160;</td><td class="fielddoc"><p>LIN Stack If the required size of the configuration is not equal to the given length. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa12b3c8a5e605639ef79ffb8f312fb27a231ccad642e3d93ffd580090f0598e1e"></a>LIN_STACK_LD_CONFIGURE_DATA_ERROR&#160;</td><td class="fielddoc"><p>LIN Stack The set of configuration could not be made. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga012a09087a75c2569a186f2268051d95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga012a09087a75c2569a186f2268051d95">&#9670;&nbsp;</a></span>e_lin_stack_ld_service_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#ga012a09087a75c2569a186f2268051d95">e_lin_stack_ld_service_id</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack service identifier </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga012a09087a75c2569a186f2268051d95aaf2bb4c65ca90026754b52e21528dc94"></a>LIN_STACK_LD_SERVICE_ID_ASSIGN_NAD&#160;</td><td class="fielddoc"><p>Service Assign node address. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga012a09087a75c2569a186f2268051d95a8732c53bc02bf3914d5ef68ff2e9684d"></a>LIN_STACK_LD_SERVICE_ID_SAVE_CONFIGURATION&#160;</td><td class="fielddoc"><p>Service Save configuration service. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga012a09087a75c2569a186f2268051d95a5e945ec44e41098fe200eabbd0a243a2"></a>LIN_STACK_LD_SERVICE_ID_ASSIGN_FRAME_IDENTIFIER_RANGE&#160;</td><td class="fielddoc"><p>Service Assign frame identifier range. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac22d737be3a31799e3f97ab693cc6b59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac22d737be3a31799e3f97ab693cc6b59">&#9670;&nbsp;</a></span>e_lin_stack_ld_response</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___l_i_n___s_t_a_c_k.html#gac22d737be3a31799e3f97ab693cc6b59">e_lin_stack_ld_response</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>LIN Stack diagnostic response type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac22d737be3a31799e3f97ab693cc6b59ab1f3f34c5d493480eceb724a05621792"></a>LIN_STACK_LD_RESPONSE_POSITIVE&#160;</td><td class="fielddoc"><p>Positive response for diagnostic service. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac22d737be3a31799e3f97ab693cc6b59af571d52d1557aa825dfa745462526cf3"></a>LIN_STACK_LD_RESPONSE_NEGATIVE&#160;</td><td class="fielddoc"><p>Negative response for diagnostic service. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gaf11141d1a695c0a5de2d50d93e119411"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf11141d1a695c0a5de2d50d93e119411">&#9670;&nbsp;</a></span>RM_LIN_STACK_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga31da3359db7d79c2023ef3d646c1f89b">lin_stack_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initializes and opens the LIN Stack.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a18da82832c36477030201e05ddf6bf2f">lin_stack_api_t::open</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. Must be declared by user. Elements set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. All elements of this structure must be set by user.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>LIN Stack channel opened successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN control block or configuration structure is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Control block has already been opened or channel is being used by another instance. Call close() then open() to reconfigure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="gadc4f3dc47927937501cdf883470dd8b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadc4f3dc47927937501cdf883470dd8b9">&#9670;&nbsp;</a></span>RM_LIN_STACK_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the LIN Stack.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a274d236ee115610d5c7597c3c331a599">lin_stack_api_t::close</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the LIN Stack control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block or configuration structure is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga829e7c94cd59a7a0133a324aa576d278"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga829e7c94cd59a7a0133a324aa576d278">&#9670;&nbsp;</a></span>RM_LIN_STACK_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a>&#160;</td>
+          <td class="paramname"><em>schedule_handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>frame_slot_idx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Writes data according to the selected LIN frame.</p>
+<p>On successful information frame transmission, the callback is called with event <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16cabf65d38ad688986269078f5590a02abb">lin_stack_event_t::LIN_STACK_EVENT_FRAME_TX_COMPLETE</a>.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ac8df1bc71ee4ec15fb6e827b9c359d77">lin_stack_api_t::write</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">schedule_handle</td><td>Index of schedule in table schedule selected to process. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame_slot_idx</td><td>Index of frame in schedule selected to process.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data transmission started successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_SIZE</td><td>Input PDU size larger than TP buffer size.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga4a1572cd3a65bfa06ab395bdd7868772"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a1572cd3a65bfa06ab395bdd7868772">&#9670;&nbsp;</a></span>RM_LIN_STACK_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a>&#160;</td>
+          <td class="paramname"><em>schedule_handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>frame_slot_idx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reads data according to the selected LIN frame.</p>
+<p>On successful data frame reception, the callback is called with event <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#gga1fed107705b997de3dc1e5b0652ac16cad2a2e4fb6767cd24e56071ae2e6bc1b4">lin_stack_event_t::LIN_STACK_EVENT_FRAME_RX_COMPLETE</a>.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ab6d8249a86ae4babe7504933d9ef1b2f">lin_stack_api_t::read</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">schedule_handle</td><td>Index of schedule in table schedule selected to process. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame_slot_idx</td><td>Index of frame in schedule selected to process.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data reception started successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="gac0af89ac83c522faa2d5b88298c00e2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac0af89ac83c522faa2d5b88298c00e2f">&#9670;&nbsp;</a></span>RM_LIN_STACK_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga9c88d1e2a341bd1233fc2a2e40af3562">lin_stack_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga9c88d1e2a341bd1233fc2a2e40af3562">lin_stack_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a48ab1519c8cad14d022c81b743e2ea47">lin_stack_api_t::callbackSet</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to the LIN Stack control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback_memory</td><td>Pointer to memory for callback structure</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN control block or callback is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga8b8216b7ae04a868c19d9f75fec0bb37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8b8216b7ae04a868c19d9f75fec0bb37">&#9670;&nbsp;</a></span>RM_LIN_STACK_ScheduleTableAssign()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_ScheduleTableAssign </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga829e2baebf9dd47dc44e76a8bf71c183">lin_stack_schedule_table_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_schedule_tbl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>num_schedule</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Assigns Schedule table for LIN Stack instance.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a18da82832c36477030201e05ddf6bf2f">lin_stack_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_schedule_tbl</td><td>Pointer schedule table selected to process. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">num_schedule</td><td>Number of schedule in table.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Schedule table assigned successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad2791870f8ffdf479a4a035ab276e1f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad2791870f8ffdf479a4a035ab276e1f7">&#9670;&nbsp;</a></span>RM_LIN_STACK_ScheduleSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_ScheduleSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga0eff36c97f9c5172ffaef0cd98ed952a">lin_stack_schedule_handle_t</a>&#160;</td>
+          <td class="paramname"><em>schedule_handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>frame_slot_idx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Switch schedule according to selected schedule.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a2367c0a2bacf9c2bc2d0de8ddd142f63">lin_stack_api_t::scheduleSet</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">schedule_handle</td><td>Index of schedule in table schedule selected to process. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame_slot_idx</td><td>Index of frame in schedule selected to process.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Schedule set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga620afe41861ed28db795686f0bcd1775"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga620afe41861ed28db795686f0bcd1775">&#9670;&nbsp;</a></span>RM_LIN_STACK_ScheduleTick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_ScheduleTick </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Start schedule according to selected schedule.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#af1ad3ff9c6b684af9485b19f874ce8fc">lin_stack_api_t::scheduleTick</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>The new frame slot has successfully scheduled. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>The current frame slot is running. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ABORTED</td><td>The current schedule has been aborted or there is no frame in schedule has been assigned. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa9af0cdf501444ee85db99fb1895a8fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa9af0cdf501444ee85db99fb1895a8fc">&#9670;&nbsp;</a></span>RM_LIN_STACK_TimeoutService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_TimeoutService </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Checks if the current frame has timed out and update timeout counter.</p>
+<p>Implements <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#aa64a68fff9bca455fe95f9d65b1e3eb5">lin_stack_api_t::timeoutService</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Timeout service completed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacf10a1dfd8f03b51ed924a623adb972b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf10a1dfd8f03b51ed924a623adb972b">&#9670;&nbsp;</a></span>RM_LIN_STACK_LdAssignNad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_LdAssignNad </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>initial_nad</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>supplier_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>function_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>new_nad</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Node configuration and identification service Upper layer sends a request assign node address.</p>
+<p>Master node only This call assigns the NAD (node diagnostic address) of all slave nodes that matches the initial_NAD, the supplier ID and the function ID. The new NAD of the slave node will be new_NAD</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a18da82832c36477030201e05ddf6bf2f">lin_stack_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">initial_nad</td><td>Address of node will receive this request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">supplier_id</td><td>Supplier identifier of node will receive this request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">function_id</td><td>Function identifier of node will receive this request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">new_nad</td><td>New address of node process this request.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Assign NAD request sent successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block is NULL.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga5dc2abea343a05c9a10c4b5cfc76d679"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5dc2abea343a05c9a10c4b5cfc76d679">&#9670;&nbsp;</a></span>RM_LIN_STACK_LdAssignFrameIdRange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_LdAssignFrameIdRange </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>nad</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>start_index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_pids</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Upper layer sends a request assign list protected identifier.</p>
+<p>Master node only This call assigns the protected identifier of up to four frames in the slave node with the addressed NAD. The PIDs parameter shall be four bytes long, each byte shall contain a PID, do not care or unassign value </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a18da82832c36477030201e05ddf6bf2f">lin_stack_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nad</td><td>NAD of the node that will receive this request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">start_index</td><td>The number for candidate start assign identifier. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_pids</td><td>The list protected identifier used to assign.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Assign PIDs request sent successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, pids is NULL.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="gaa0fa981a1239379ce3bc889f1d4455d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa0fa981a1239379ce3bc889f1d4455d1">&#9670;&nbsp;</a></span>RM_LIN_STACK_LdSaveConfiguration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_LdSaveConfiguration </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>nad</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Upper layer sends a request save current configuration. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#a18da82832c36477030201e05ddf6bf2f">lin_stack_api_t::open</a> call for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nad</td><td>NAD of the node that will receive this request.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Master only This call will make a save configuration request to a specific slave node with the given NAD, or to all slave nodes if NAD is set to broadcast. </p><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Save configuration request sent successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block is NULL.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga9a4a9c1741958cc12ab94219cb86b311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9a4a9c1741958cc12ab94219cb86b311">&#9670;&nbsp;</a></span>RM_LIN_STACK_LdConfigurationSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_LdConfigurationSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Dynamic node configuration for NAD and PIDs used after initialize.</p>
+<p>Slave node only This call will not transport anything on the bus. The function will configure the NAD and the PIDs according to the configuration given by data. The intended usage is to restore a saved configuration or set an initial configuration (e.g. coded by I/O pins). The function shall be called after calling l_ifc_init. The caller shall set the size of the data area before calling the function.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_data</td><td>Data containing NAD and PIDs to configure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>Length of data.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Configuration set successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga31fa6fdb8ea7ea22af09b32798b14b73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga31fa6fdb8ea7ea22af09b32798b14b73">&#9670;&nbsp;</a></span>RM_LIN_STACK_Sleep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_Sleep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Master node sends a request to sleep.</p>
+<p>Master node only This call will make a sleep request to all slave nodes. The master node will enter sleep mode after sending the request successfully.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Master request send the sleep command successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid input parameter. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabcf6f036a0d05bff865f41d460c4f032"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabcf6f036a0d05bff865f41d460c4f032">&#9670;&nbsp;</a></span>RM_LIN_STACK_Wake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_LIN_STACK_Wake </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___l_i_n___s_t_a_c_k___a_p_i.html#ga2be31cfd2988ba9992f0e0eed4d156a6">lin_stack_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Master/Slave node send a wake-up signal.</p>
+<p>The function will transmit one wake up signal. The wake up signal will be transmitted directly when this function is called. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block of LIN Stack.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Master/Slave node send the wake-up signal successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to LIN Stack control block, schedule is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

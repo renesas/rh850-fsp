@@ -1,0 +1,1719 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Motor 180 ADC and PWM Modulation (rm_motor_180_driver)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___m_o_t_o_r__180___d_r_i_v_e_r.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Motor 180 ADC and PWM Modulation (rm_motor_180_driver)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga539f0cd811578483b2347c4d170012a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga539f0cd811578483b2347c4d170012a1">RM_MOTOR_180_DRIVER_Open</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#gafef19e81fcfc29b63047b6de57b41f0f">motor_180_driver_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga539f0cd811578483b2347c4d170012a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the motor 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#aa6b08588275579fb2b68b9a3838b2184">motor_180_driver_api_t::open</a>.  <a href="#ga539f0cd811578483b2347c4d170012a1">More...</a><br /></td></tr>
+<tr class="separator:ga539f0cd811578483b2347c4d170012a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae8caaeef233635a1a3ab61001efdbbb0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gae8caaeef233635a1a3ab61001efdbbb0">RM_MOTOR_180_DRIVER_Close</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gae8caaeef233635a1a3ab61001efdbbb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables specified motor 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a7c25228b42819fca6d966e72b66ba5ad">motor_180_driver_api_t::close</a>.  <a href="#gae8caaeef233635a1a3ab61001efdbbb0">More...</a><br /></td></tr>
+<tr class="separator:gae8caaeef233635a1a3ab61001efdbbb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae57b22b95fd6db2cb8ab62f09942c667"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gae57b22b95fd6db2cb8ab62f09942c667">RM_MOTOR_180_DRIVER_Run</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gae57b22b95fd6db2cb8ab62f09942c667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run motor (Start motor rotation). Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a31acb7c72b1ed578d2be7b3cb1cc97f1">motor_180_driver_api_t::run</a>.  <a href="#gae57b22b95fd6db2cb8ab62f09942c667">More...</a><br /></td></tr>
+<tr class="separator:gae57b22b95fd6db2cb8ab62f09942c667"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3ce93fef0d47cdcf8de7e5bfe7469b4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3ce93fef0d47cdcf8de7e5bfe7469b4a">RM_MOTOR_180_DRIVER_Stop</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga3ce93fef0d47cdcf8de7e5bfe7469b4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop motor (Stop motor rotation). Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a59be88478f68cf28bb267a79894062e3">motor_180_driver_api_t::stop</a>.  <a href="#ga3ce93fef0d47cdcf8de7e5bfe7469b4a">More...</a><br /></td></tr>
+<tr class="separator:ga3ce93fef0d47cdcf8de7e5bfe7469b4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga354f4741371fb920978f44d61938697a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga354f4741371fb920978f44d61938697a">RM_MOTOR_180_DRIVER_Reset</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga354f4741371fb920978f44d61938697a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset variables of motor 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a3c4e1767b4b0df7654023b796161335c">motor_180_driver_api_t::reset</a>.  <a href="#ga354f4741371fb920978f44d61938697a">More...</a><br /></td></tr>
+<tr class="separator:ga354f4741371fb920978f44d61938697a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaeb2d730fd421f67599e5229160ba0f7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaeb2d730fd421f67599e5229160ba0f7d">RM_MOTOR_180_DRIVER_PhaseVoltageSet</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl, float const u_voltage, float const v_voltage, float const w_voltage)</td></tr>
+<tr class="memdesc:gaeb2d730fd421f67599e5229160ba0f7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set phase voltage data to calculate PWM duty. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a1a6cabb984ecd9e293c7e8772b7d333b">motor_180_driver_api_t::phaseVoltageSet</a>.  <a href="#gaeb2d730fd421f67599e5229160ba0f7d">More...</a><br /></td></tr>
+<tr class="separator:gaeb2d730fd421f67599e5229160ba0f7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabce840bbe94c43ec2c96134daccb463f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gabce840bbe94c43ec2c96134daccb463f">RM_MOTOR_180_DRIVER_PhasePatternSet</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga11528b71a4e541310467a42d191258ab">motor_180_driver_phase_pattern_t</a> const pattern)</td></tr>
+<tr class="memdesc:gabce840bbe94c43ec2c96134daccb463f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set phase voltage pattern. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a91e49a499c1f52cb7137bceb17e3ff2c">motor_180_driver_api_t::phasePatternSet</a>.  <a href="#gabce840bbe94c43ec2c96134daccb463f">More...</a><br /></td></tr>
+<tr class="separator:gabce840bbe94c43ec2c96134daccb463f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa95e6bd0d9ee58a20437d06dbd24f85d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaa95e6bd0d9ee58a20437d06dbd24f85d">RM_MOTOR_180_DRIVER_CurrentGet</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga880fe47970b9953c47ca5474fcb28268">motor_180_driver_current_status_t</a> *const p_current_status)</td></tr>
+<tr class="memdesc:gaa95e6bd0d9ee58a20437d06dbd24f85d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get calculated phase current, Vdc &amp; Va_max data. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a7b3187ba25de314389680ec80ae6601d">motor_180_driver_api_t::currentGet</a>.  <a href="#gaa95e6bd0d9ee58a20437d06dbd24f85d">More...</a><br /></td></tr>
+<tr class="separator:gaa95e6bd0d9ee58a20437d06dbd24f85d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3460bbe0fea0e790ce1c93307af88c7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3460bbe0fea0e790ce1c93307af88c7c">RM_MOTOR_180_DRIVER_CurrentOffsetCalc</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga3460bbe0fea0e790ce1c93307af88c7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current offset detection. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a280360f50c34736216a62b2a1d05b495">motor_180_driver_api_t::currentOffsetCalc</a>.  <a href="#ga3460bbe0fea0e790ce1c93307af88c7c">More...</a><br /></td></tr>
+<tr class="separator:ga3460bbe0fea0e790ce1c93307af88c7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacc0d57e707d886fc8c0aa479bf07109a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gacc0d57e707d886fc8c0aa479bf07109a">RM_MOTOR_180_DRIVER_FlagCurrentOffsetGet</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga0fb76f263167be7f355656120d849bde">motor_180_driver_flag_offset_calc_t</a> *const p_flag_offset)</td></tr>
+<tr class="memdesc:gacc0d57e707d886fc8c0aa479bf07109a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the flag of finish current offset detection. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#aecfb83faed16596f3b103d9f778a7730">motor_180_driver_api_t::flagCurrentOffsetGet</a>.  <a href="#gacc0d57e707d886fc8c0aa479bf07109a">More...</a><br /></td></tr>
+<tr class="separator:gacc0d57e707d886fc8c0aa479bf07109a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2e1eebc39879b589c6a67800893cab76"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga2e1eebc39879b589c6a67800893cab76">RM_MOTOR_180_DRIVER_ParameterUpdate</a> (<a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#gafef19e81fcfc29b63047b6de57b41f0f">motor_180_driver_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga2e1eebc39879b589c6a67800893cab76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a81d34650328b3660e42b6c11ee07c291">motor_180_driver_api_t::parameterUpdate</a>.  <a href="#ga2e1eebc39879b589c6a67800893cab76">More...</a><br /></td></tr>
+<tr class="separator:ga2e1eebc39879b589c6a67800893cab76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Low-level ADC feedback and PWM output driver for 180-degree sinusoidal BLDC/PMSM motor control on RH850 U2x MCUs. This module implements the <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html">Motor 180-Degree Driver Interface</a>. </p>
+<h1><a class="anchor" id="rm-motor_180_driver-overview"></a>
+Overview</h1>
+<p>The Motor 180 Driver module is the low-level driver layer used by 180-degree motor control modules such as Hall-sensor control and sensorless control.</p>
+<p>This module does not decide the motor control algorithm by itself. Instead, it provides the hardware-facing functions required by the upper motor control layer:</p>
+<ul>
+<li>Receives U/V/W phase voltage commands from the motor control module.</li>
+<li>Converts phase voltage commands to PWM duty cycles.</li>
+<li>Outputs 180-degree sinusoidal PWM using TAUD3P or TSG3 hardware.</li>
+<li>Reads ADC conversion results for phase current, phase voltage, and DC bus voltage.</li>
+<li>Performs current and voltage offset calibration.</li>
+<li>Provides measured current and voltage feedback to the upper control module.</li>
+<li>Controls PWM output enable/disable behavior during run and stop.</li>
+<li>Supports rotation direction setting.</li>
+<li>Forwards ADC timing events to the upper control module through callbacks.</li>
+</ul>
+<p>In a typical application, the user does not call this driver directly for motor control. Instead, this module is configured as the underlying driver instance of a higher-level motor control module, for example:</p>
+<ul>
+<li><code>rm_motor_180_control_hall</code></li>
+<li><code>rm_motor_180_control_sensorless</code></li>
+<li><code>rm_motor_180_degree</code></li>
+</ul>
+<p>The typical application flow is:</p>
+<ol type="1">
+<li>Configure this driver with PWM, ADC, pin, and modulation parameters.</li>
+<li>Configure the upper 180-degree motor control module to use this driver instance.</li>
+<li>Open the upper motor control module. The upper module opens this driver.</li>
+<li>Run the motor through the upper module.</li>
+<li>The upper module sends phase voltage commands to this driver.</li>
+<li>This driver converts the commands to PWM and returns current/voltage feedback.</li>
+</ol>
+<h1><a class="anchor" id="rm-motor_180_driver-block-diagram"></a>
+System Block Diagram</h1>
+<p>The following PlantUML diagram shows the relationship between the upper motor control module, this driver, ADC, PWM hardware, and the inverter.</p>
+ <div class="image">
+<img src="rm_motor_180_driver_block_diagram.png" alt="rm_motor_180_driver_block_diagram.png"/>
+<div class="caption">
+Motor 180 Driver Block Diagram</div></div>
+ <h1><a class="anchor" id="rm-motor_180_driver-responsibility"></a>
+Module Responsibility</h1>
+<h2>This module handles</h2>
+<ul>
+<li>Opening and closing the configured ADC module.</li>
+<li>Opening and closing the configured PWM output module.</li>
+<li>Opening and closing the optional PIC module.</li>
+<li>Starting and stopping PWM output.</li>
+<li>Receiving U/V/W phase voltage commands.</li>
+<li>Converting U/V/W phase voltage commands to PWM duty values.</li>
+<li>Applying neutral duty offset.</li>
+<li>Applying duty min/max limits.</li>
+<li>Applying optional dead-time compensation.</li>
+<li>Writing U/V/W PWM duty values to TAUD3P or TSG3.</li>
+<li>Reading ADC conversion values.</li>
+<li>Scaling ADC values to current and voltage feedback.</li>
+<li>Calculating the third phase current from the measured two phase currents.</li>
+<li>Performing current and voltage offset calibration.</li>
+<li>Returning current, phase voltage, and DC bus voltage feedback.</li>
+<li>Forwarding ADC timing callback events to the upper motor control module.</li>
+<li>Setting rotation direction information.</li>
+</ul>
+<h2>This module does not directly handle</h2>
+<ul>
+<li>High-level motor STOP/RUN/ERROR state management.</li>
+<li>Hall sensor pattern validation.</li>
+<li>Sensorless BEMF observer or PLL processing.</li>
+<li>Speed control PI calculation.</li>
+<li>Electrical angle generation.</li>
+<li>Motor startup sequence.</li>
+<li>System-level fault judgment such as over-current, over-voltage, low-voltage, or over-speed.</li>
+<li>User-level motor control state transition.</li>
+</ul>
+<p>These functions are handled by the upper motor control module or the application.</p>
+<h1><a class="anchor" id="rm-motor_180_driver-features"></a>
+Features</h1>
+<p>The Motor 180 Driver module provides the following features:</p>
+<ul>
+<li>180-degree sinusoidal PWM output support.</li>
+<li>Phase voltage to PWM duty conversion.</li>
+<li>Supports TAUD3P PWM output.</li>
+<li>Supports TSG3 PWM output.</li>
+<li>ADC feedback acquisition for:<ul>
+<li>U-phase current.</li>
+<li>W-phase current.</li>
+<li>DC bus voltage.</li>
+<li>U-phase voltage.</li>
+<li>V-phase voltage.</li>
+<li>W-phase voltage.</li>
+</ul>
+</li>
+<li>V-phase current calculation from U/W current:<ul>
+<li><code>iv = -(iu + iw)</code></li>
+</ul>
+</li>
+<li>Current offset calibration.</li>
+<li>Phase voltage offset calibration.</li>
+<li>Different offset handling for Hall-sensor and sensorless control types.</li>
+<li>PWM output enable and disable handling.</li>
+<li>Safe output state handling during stop/reset.</li>
+<li>Optional dead-time compensation based on phase current polarity.</li>
+<li>Duty cycle min/max limiting.</li>
+<li>Rotation direction setting.</li>
+<li>Callback event forwarding to the upper control module.</li>
+<li>Runtime parameter update support.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor_180_driver-control-flow"></a>
+Control Flow</h1>
+<p>This module mainly operates in the ADC conversion complete callback.</p>
+<h2>ADC conversion callback processing</h2>
+<p>The driver callback is normally called when ADC conversion is completed.</p>
+<p>Main processing:</p>
+<ol type="1">
+<li>Check that the driver is open.</li>
+<li>Read ADC converted data.</li>
+<li>Convert ADC values to current and voltage feedback.</li>
+<li>Call the configured callback with <code>MOTOR_180_DRIVER_EVENT_FORWARD</code>.</li>
+<li>Call the configured callback with <code>MOTOR_180_DRIVER_EVENT_180_CONTROL</code>.</li>
+<li>Call the configured callback with <code>MOTOR_180_DRIVER_EVENT_BACKWARD</code>.</li>
+</ol>
+<p>The upper motor control module normally performs its real-time control process during the <code>MOTOR_180_DRIVER_EVENT_180_CONTROL</code> event.</p>
+<h2>ADC software trigger processing</h2>
+<p>If the ADC scan group is configured for software trigger, this driver can register a timer callback to trigger ADC conversion at PWM peak/trough timing.</p>
+<p>When this callback runs:</p>
+<ol type="1">
+<li>It checks the ADC scan group status.</li>
+<li>If the previous scan is still active, it stops the scan group.</li>
+<li>It starts a new ADC scan group.</li>
+</ol>
+<p>This prevents a stale or stuck ADC scan request from blocking the next sampling cycle.</p>
+<h1><a class="anchor" id="rm-motor_180_driver-pwm-output"></a>
+PWM Output Operation</h1>
+<p>The upper motor control module sets phase voltage commands by calling:</p>
+<div class="fragment"><div class="line"><a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaeb2d730fd421f67599e5229160ba0f7d">RM_MOTOR_180_DRIVER_PhaseVoltageSet</a>(p_ctrl, u_voltage, v_voltage, w_voltage);</div></div><!-- fragment --><p>The voltage commands are stored internally.</p>
+<p>The PWM duty calculation is executed when the upper control module calls:</p>
+<div class="fragment"><div class="line"><a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gabce840bbe94c43ec2c96134daccb463f">RM_MOTOR_180_DRIVER_PhasePatternSet</a>(p_ctrl, <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ggab6e5e11223ce98863911c8319ff942b7a28b7820b0d1177ce2f7cd086d47b88fe">MOTOR_180_DRIVER_PHASE_PATTERN_SINE_ALL</a>);</div></div><!-- fragment --><p>For sine output, the driver calculates duty approximately as:</p>
+<div class="fragment"><div class="line">duty_u = u_voltage / vdc + neutral_duty</div><div class="line">duty_v = v_voltage / vdc + neutral_duty</div><div class="line">duty_w = w_voltage / vdc + neutral_duty</div></div><!-- fragment --><p>Then the driver:</p>
+<ol type="1">
+<li>Applies optional dead-time compensation.</li>
+<li>Clamps the duty values to the configured min/max duty range.</li>
+<li>Writes duty values to the selected PWM hardware.</li>
+</ol>
+<p>The selected PWM hardware can be:</p>
+<ul>
+<li>TAUD3P.</li>
+<li>TSG3.</li>
+</ul>
+<p>The PWM output path is selected by build configuration.</p>
+<h1><a class="anchor" id="rm-motor_180_driver-phase-pattern"></a>
+Phase Pattern</h1>
+<p>This driver supports the sine output phase pattern:</p>
+<table class="doxtable">
+<tr>
+<th>Phase pattern </th><th>Description  </th></tr>
+<tr>
+<td><code>MOTOR_180_DRIVER_PHASE_PATTERN_SINE_ALL</code> </td><td>Outputs all three phases as sinusoidal PWM based on U/V/W voltage commands. </td></tr>
+</table>
+<p>When this pattern is selected:</p>
+<ul>
+<li>All three phases are active.</li>
+<li>U/V/W voltage commands are converted to bipolar PWM duty around neutral duty.</li>
+<li>PWM duty is limited by configured min/max duty.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor_180_driver-adc-feedback"></a>
+ADC Feedback</h1>
+<p>The driver reads ADC data for motor feedback.</p>
+<p>Typical ADC channels are:</p>
+<table class="doxtable">
+<tr>
+<th>Feedback item </th><th>Description  </th></tr>
+<tr>
+<td>U-phase current </td><td>Measured current for U phase. </td></tr>
+<tr>
+<td>W-phase current </td><td>Measured current for W phase. </td></tr>
+<tr>
+<td>DC bus voltage </td><td>Main line voltage used for PWM duty calculation and monitoring. </td></tr>
+<tr>
+<td>U-phase voltage </td><td>Phase voltage feedback for offset and monitoring. </td></tr>
+<tr>
+<td>V-phase voltage </td><td>Phase voltage feedback for offset and monitoring. </td></tr>
+<tr>
+<td>W-phase voltage </td><td>Phase voltage feedback for offset and monitoring. </td></tr>
+</table>
+<p>The driver calculates V-phase current from the two measured currents:</p>
+<div class="fragment"><div class="line">iv = -(iu + iw)</div></div><!-- fragment --><p>The <code>CurrentGet()</code> API returns:</p>
+<table class="doxtable">
+<tr>
+<th>Field </th><th>Description  </th></tr>
+<tr>
+<td><code>iu</code> </td><td>Offset-compensated U-phase current. </td></tr>
+<tr>
+<td><code>iv</code> </td><td>Calculated V-phase current. </td></tr>
+<tr>
+<td><code>iw</code> </td><td>Offset-compensated W-phase current. </td></tr>
+<tr>
+<td><code>vdc</code> </td><td>DC bus voltage. </td></tr>
+<tr>
+<td><code>vu</code> </td><td>U-phase voltage feedback. </td></tr>
+<tr>
+<td><code>vv</code> </td><td>V-phase voltage feedback. </td></tr>
+<tr>
+<td><code>vw</code> </td><td>W-phase voltage feedback. </td></tr>
+</table>
+<h1><a class="anchor" id="rm-motor_180_driver-offset-calibration"></a>
+Offset Calibration</h1>
+<p>The driver provides offset calibration through:</p>
+<ul>
+<li><code>CurrentOffsetCalc()</code></li>
+<li><code>FlagCurrentOffsetGet()</code></li>
+</ul>
+<p>The upper motor control module calls <code>CurrentOffsetCalc()</code> cyclically until <code>FlagCurrentOffsetGet()</code> reports that offset calibration is complete.</p>
+<p>The calibration behavior depends on the configured motor 180 control type.</p>
+<h2>Hall-sensor control type</h2>
+<p>For Hall-sensor control, the driver:</p>
+<ol type="1">
+<li>Outputs neutral duty.</li>
+<li>Accumulates ADC samples for current and voltage offset.</li>
+<li>Calculates current offset and off-state voltage offset.</li>
+<li>Reports offset calibration complete.</li>
+</ol>
+<h2>Sensorless control type</h2>
+<p>For sensorless control, additional phase voltage offset calibration is required.</p>
+<p>The driver:</p>
+<ol type="1">
+<li>Outputs neutral duty.</li>
+<li>Accumulates ADC samples for current and off-state voltage offset.</li>
+<li>Starts PWM output temporarily.</li>
+<li>Accumulates ADC samples for on-state phase voltage offset.</li>
+<li>Stops PWM output.</li>
+<li>Reports offset calibration complete.</li>
+</ol>
+<h1><a class="anchor" id="rm-motor_180_driver-run-stop"></a>
+Run / Stop Behavior</h1>
+<h2>Run</h2>
+<p>When <code>Run()</code> is called:</p>
+<ol type="1">
+<li>The driver active flag is set.</li>
+<li>PWM output is prepared in a safe neutral state.</li>
+<li>Output pins or PWM hardware are enabled according to the selected PWM module and pin-control mode.</li>
+</ol>
+<h2>Stop</h2>
+<p>When <code>Stop()</code> is called:</p>
+<ol type="1">
+<li>The driver active flag is cleared.</li>
+<li>Internal current, voltage, and phase voltage command values are cleared.</li>
+<li>PWM output is disabled.</li>
+<li>PWM pins are returned to a safe disabled state when applicable.</li>
+</ol>
+<h2>Reset</h2>
+<p>When <code>Reset()</code> is called:</p>
+<ol type="1">
+<li>Internal variables are reset.</li>
+<li>PWM output is stopped.</li>
+<li>Offset calibration state is cleared.</li>
+<li>Direction is reset to the default direction.</li>
+<li>Pin peripheral mode state is cleared.</li>
+</ol>
+<h1><a class="anchor" id="rm-motor_180_driver-api-summary"></a>
+API Summary</h1>
+<p>The module implements the standard 180-degree motor driver API.</p>
+<table class="doxtable">
+<tr>
+<th>API </th><th>Description  </th></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga539f0cd811578483b2347c4d170012a1" title="Opens and configures the motor 180 driver module. Implements motor_180_driver_api_t::open. ">RM_MOTOR_180_DRIVER_Open()</a></code> </td><td>Opens and initializes the driver. It opens the optional PIC module, selected PWM module, and ADC module. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gae8caaeef233635a1a3ab61001efdbbb0" title="Disables specified motor 180 driver module. Implements motor_180_driver_api_t::close. ">RM_MOTOR_180_DRIVER_Close()</a></code> </td><td>Closes the driver and closes ADC, PWM, and optional PIC modules. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gae57b22b95fd6db2cb8ab62f09942c667" title="Run motor (Start motor rotation). Implements motor_180_driver_api_t::run. ">RM_MOTOR_180_DRIVER_Run()</a></code> </td><td>Starts driver operation and enables PWM output in a safe neutral state. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3ce93fef0d47cdcf8de7e5bfe7469b4a" title="Stop motor (Stop motor rotation). Implements motor_180_driver_api_t::stop. ">RM_MOTOR_180_DRIVER_Stop()</a></code> </td><td>Stops driver operation, clears feedback/command values, and disables PWM output. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga354f4741371fb920978f44d61938697a" title="Reset variables of motor 180 driver module. Implements motor_180_driver_api_t::reset. ">RM_MOTOR_180_DRIVER_Reset()</a></code> </td><td>Resets driver internal variables and stops PWM output. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaeb2d730fd421f67599e5229160ba0f7d" title="Set phase voltage data to calculate PWM duty. Implements motor_180_driver_api_t::phaseVoltageSet. ">RM_MOTOR_180_DRIVER_PhaseVoltageSet()</a></code> </td><td>Stores U/V/W phase voltage commands used for duty calculation. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gabce840bbe94c43ec2c96134daccb463f" title="Set phase voltage pattern. Implements motor_180_driver_api_t::phasePatternSet. ">RM_MOTOR_180_DRIVER_PhasePatternSet()</a></code> </td><td>Applies the selected phase pattern. For <code>SINE_ALL</code>, it converts voltage commands to PWM duty and writes duty to PWM hardware. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaa95e6bd0d9ee58a20437d06dbd24f85d" title="Get calculated phase current, Vdc &amp; Va_max data. Implements motor_180_driver_api_t::currentGet. ">RM_MOTOR_180_DRIVER_CurrentGet()</a></code> </td><td>Gets offset-compensated current, phase voltage, and DC bus voltage feedback. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3460bbe0fea0e790ce1c93307af88c7c" title="Current offset detection. Implements motor_180_driver_api_t::currentOffsetCalc. ">RM_MOTOR_180_DRIVER_CurrentOffsetCalc()</a></code> </td><td>Performs current and phase voltage offset calibration. This API is normally called cyclically by the upper control module. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gacc0d57e707d886fc8c0aa479bf07109a" title="Get the flag of finish current offset detection. Implements motor_180_driver_api_t::flagCurrentOffset...">RM_MOTOR_180_DRIVER_FlagCurrentOffsetGet()</a></code> </td><td>Gets the offset calibration status. </td></tr>
+<tr>
+<td><code><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga2e1eebc39879b589c6a67800893cab76" title="Update the parameters of 180 driver module. Implements motor_180_driver_api_t::parameterUpdate. ">RM_MOTOR_180_DRIVER_ParameterUpdate()</a></code> </td><td>Updates driver parameters such as PWM carrier base, deadtime, and modulation settings. </td></tr>
+</table>
+<h1><a class="anchor" id="rm-motor_180_driver-callback-events"></a>
+Callback Events</h1>
+<p>If a callback is configured, the driver forwards ADC timing events to the upper motor control module or application.</p>
+<table class="doxtable">
+<tr>
+<th>Driver callback event </th><th>Typical purpose  </th></tr>
+<tr>
+<td><code>MOTOR_180_DRIVER_EVENT_FORWARD</code> </td><td>Timing point before the main 180-degree control process. </td></tr>
+<tr>
+<td><code>MOTOR_180_DRIVER_EVENT_180_CONTROL</code> </td><td>Main control timing. Upper control modules typically update voltage commands here. </td></tr>
+<tr>
+<td><code>MOTOR_180_DRIVER_EVENT_BACKWARD</code> </td><td>Timing point after the main 180-degree control process. </td></tr>
+</table>
+<p>The callback is invoked only when <code>p_callback</code> is configured.</p>
+<h2><a class="anchor" id="rm-motor-180-driver-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-motor_180_driver-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for rm_motor_180_driver</h2>
+The following build time configurations are defined in fsp_cfg/rm_motor_180_driver_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> PWM Driver Select  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TSG3 Three Phase Select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Enables the TSG3 three-phase PWM output path. Enable this only when the motor inverter is driven by the TSG3 PWM peripheral. Exactly one PWM output type, TSG3 or TAUD, must be enabled. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Three Phase Select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Enables the TAUD three-phase PWM output path. Enable this only when the motor inverter is driven by the TAUD three-phase PWM peripheral. Exactly one PWM output type, TSG3 or TAUD, must be enabled. </td></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>Enables runtime parameter checking. When enabled, APIs check for NULL pointers and invalid arguments. Disable only if the application guarantees all inputs are valid. Disabling reduces code size but removes runtime safety checks. </td></tr>
+<tr class="tree_none">
+<td>Dead-time Compensation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enables PWM dead-time compensation. When enabled, the driver adds a small duty offset based on phase current direction to reduce voltage error caused by inverter dead time. This can improve low-speed torque smoothness and reduce current distortion. Disable this option if motor vibration, audible noise, or current ripple increases after enabling it. </td></tr>
+</table>
+ <h2>Configurations for Motor &gt; Motor 180 ADC and PWM Modulation (rm_motor_180_driver)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Motor &gt; Motor 180 ADC and PWM Modulation (rm_motor_180_driver).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_motor_180_driver0 </td><td>Unique C variable name for this module instance. Use only letters, numbers, and underscores. Do not use spaces or special characters. This name is used for the generated configuration variables. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">180 degree control type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Hall</li>
+<li>
+Sensorless</li>
+</ul>
+</td><td>Hall </td><td>Selects the rotor position feedback type used by the 180-degree motor control system. Select Hall when using rm_motor_180_control_hall. Select Sensorless when using rm_motor_180_control_sensorless. This setting must match the motor 180 control module connected above. If it does not match, current offset calibration and control behavior may be incorrect. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Input voltage</td><td>Must be a valid non-negative value.</td><td>24.0 </td><td>Nominal DC bus voltage in volts. This value is stored for reference and display only. It is not used for PWM duty calculation or current calculation; the driver uses the real-time measured DC bus voltage from the ADC. Set this to the expected nominal supply voltage. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> PWM Settings  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM output port UP</td><td>Manual Entry</td><td>0 </td><td>GPIO pin connected to the U-phase high-side PWM input of the inverter gate driver. Set this according to the board schematic and selected device pinout. This setting is used only when PWM pin control by IO port is required for the selected PWM peripheral/device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM output port UN</td><td>Manual Entry</td><td>0 </td><td>GPIO pin connected to the U-phase low-side PWM input of the inverter gate driver. Set this according to the board schematic and selected device pinout. This setting is used only when PWM pin control by IO port is required for the selected PWM peripheral/device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM output port VP</td><td>Manual Entry</td><td>0 </td><td>GPIO pin connected to the V-phase high-side PWM input of the inverter gate driver. Set this according to the board schematic and selected device pinout. This setting is used only when PWM pin control by IO port is required for the selected PWM peripheral/device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM output port VN</td><td>Manual Entry</td><td>0 </td><td>GPIO pin connected to the V-phase low-side PWM input of the inverter gate driver. Set this according to the board schematic and selected device pinout. This setting is used only when PWM pin control by IO port is required for the selected PWM peripheral/device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM output port WP</td><td>Manual Entry</td><td>0 </td><td>GPIO pin connected to the W-phase high-side PWM input of the inverter gate driver. Set this according to the board schematic and selected device pinout. This setting is used only when PWM pin control by IO port is required for the selected PWM peripheral/device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM output port WN</td><td>Manual Entry</td><td>0 </td><td>GPIO pin connected to the W-phase low-side PWM input of the inverter gate driver. Set this according to the board schematic and selected device pinout. This setting is used only when PWM pin control by IO port is required for the selected PWM peripheral/device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM timer frequency (MHz)</td><td>Must be a valid non-negative value.</td><td>80 </td><td>Clock frequency of the PWM timer in MHz. This value must match the actual timer clock used by the selected TAUD or TSG3 PWM peripheral. If this value is incorrect, PWM timing and duty calculation will be incorrect. Set this value greater than 0. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM carrier period (Microseconds)</td><td>Must be a valid non-negative value.</td><td>50 </td><td>PWM carrier period in microseconds. This defines the PWM switching period. Example: 50 us = 20 kHz. This value is used for PWM timing and dead-time related calculations. It must match the PWM period used by the motor control ADC period setting. Set this value greater than 0. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM Dead time (Raw counts)</td><td>Must be a valid non-negative value.</td><td>240 </td><td>PWM dead time in raw timer counts. Dead time is inserted between complementary high-side and low-side PWM switching to prevent inverter shoot-through. Set this according to the gate driver and power device requirements, converted to timer clock counts. Too small may risk shoot-through; too large reduces effective output voltage and can increase current distortion. Set this value greater than 0. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM Maximum duty</td><td>Must be a valid non-negative value.</td><td>0.9375 </td><td>Maximum PWM duty cycle limit. This value limits the maximum duty applied to each phase. Set within the range 0.0 to 1.0, and higher than the minimum duty calculated from dead time. A lower value provides more safety margin but reduces maximum output voltage. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> ADC Settings  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Current range (A)</td><td>Must be a valid non-negative value.</td><td>8.25 </td><td>Full-scale measurable phase current range in amperes. Set this to the current sensor range represented by the ADC full-scale value. If this value is incorrect, measured phase current will be scaled incorrectly, which can affect protection and motor control behavior. Example: use 8.25 if the current sensing circuit maps the ADC full-scale range to +/-8.25 A. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Voltage range (V)</td><td>Must be a valid non-negative value.</td><td>73.26 </td><td>Full-scale voltage measurement range in volts. Set this to the actual voltage represented by the ADC full-scale value after the voltage sensing circuit scaling. This value is used to convert ADC readings to DC bus voltage and phase voltages. If incorrect, voltage measurement and PWM duty calculation will have proportional error. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Resolution of A/D conversion</td><td>Must be a valid Resolution of ADC.</td><td>0xFFF </td><td>ADC full-scale count used for ADC-to-physical-unit conversion. Set this according to the ADC resolution. Typical value is 4095 (0xFFF) for a 12-bit ADC. If this value is incorrect, all measured current and voltage values will be scaled incorrectly. Set this value greater than 0. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Offset of A/D conversion for current</td><td>Must be a valid non-negative value.</td><td>0x800 </td><td>ADC count corresponding to zero phase current. This offset is subtracted from the raw ADC current reading before converting to amperes. For a 12-bit ADC with mid-scale zero-current output, the typical value is 2048 (0x800). If this value is incorrect, measured current will have a DC offset and motor control accuracy may degrade. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Voltage sensing conversion ratio</td><td>Must be a valid non-negative value.</td><td>1.0 </td><td>Voltage sensing conversion ratio between the actual voltage and the ADC input voltage. Set this according to the resistor divider or voltage sensing circuit on the board. Example: 1.0 means the ADC input voltage is 100% of the actual measured voltage. If this value is incorrect, DC bus and phase voltage measurements will be scaled incorrectly. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Counts for current offset measurement</td><td>Must be a valid non-negative value.</td><td>500 </td><td>Number of ADC samples averaged during current offset calibration. A larger value improves offset accuracy but increases calibration time. Each sample takes one ADC/PWM period. Typical values are 100 to 1000. Set this value greater than 0. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for U phase current</td><td>Value must be a supported channel number</td><td>0 </td><td>ADC virtual channel number used to read U-phase current. Set this to the ADC channel assigned to the U-phase current sensor in the ADC scan group. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for W phase current</td><td>Value must be a supported channel number</td><td>1 </td><td>ADC virtual channel number used to read W-phase current. Set this to the ADC channel assigned to the W-phase current sensor in the ADC scan group. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for main line voltage</td><td>Value must be a supported channel number</td><td>2 </td><td>ADC virtual channel number used to read the DC bus voltage. Set this to the ADC channel assigned to the DC bus voltage sensing input in the ADC scan group. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for U phase voltage</td><td>Value must be a supported channel number</td><td>3 </td><td>ADC virtual channel number used to read U-phase voltage. This is used for phase voltage offset calibration. Set this to the ADC channel assigned to the U-phase voltage sensing input. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for V phase voltage</td><td>Value must be a supported channel number</td><td>4 </td><td>ADC virtual channel number used to read V-phase voltage. This is used for phase voltage offset calibration. Set this to the ADC channel assigned to the V-phase voltage sensing input. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for W phase voltage</td><td>Value must be a supported channel number</td><td>5 </td><td>ADC virtual channel number used to read W-phase voltage. This is used for phase voltage offset calibration. Set this to the ADC channel assigned to the W-phase voltage sensing input. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Using ADC Scan Group</td><td>Manual Entry</td><td>ADC_GROUP_MASK_0 </td><td>ADC scan group used for motor control current and voltage sampling. This must match the ADC scan group where the motor current and voltage channels are configured. If this does not match, the driver may read invalid or stale ADC data. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Dead-time Compensation  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Peak Duty Offset</td><td>Must be a valid non-negative value.</td><td>0.02 </td><td>Maximum duty offset added for dead-time compensation. A typical starting value is dead_time / PWM_period. Increase this value if low-speed torque ripple remains. Decrease it if the motor vibrates, becomes noisy, or draws excessive current. Recommended range: 0.0 to 0.1. Used only when Dead-time Compensation is enabled. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Current Threshold (A)</td><td>Must be a valid non-negative value.</td><td>0.04 </td><td>Phase current threshold used to smoothly apply dead-time compensation around zero current. Increasing this value makes compensation change more gradually near zero current and may reduce audible noise. Decrease it if low-current torque is still uneven. Typical value is 0.04 A. Recommended range: 0.01 to 1.0 A. Used only when Dead-time Compensation is enabled. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Optional user callback function called from the ADC conversion finish interrupt. It is called before control processing, during the main 180-control event, and after control processing. The callback receives the event type and user context pointer. Keep the callback short and ISR-safe to avoid motor control timing issues. Set to NULL if no application notification is required. </td></tr>
+</table>
+</p>
+<p>Important configuration items include:</p>
+<table class="doxtable">
+<tr>
+<th>Configuration item </th><th>Description  </th></tr>
+<tr>
+<td>PWM carrier frequency </td><td>Used to calculate PWM period and duty base. Must be non-zero. </td></tr>
+<tr>
+<td>PWM timer frequency </td><td>Used with carrier frequency to calculate PWM counts. Must be non-zero. </td></tr>
+<tr>
+<td>Deadtime </td><td>Deadtime count for PWM output. Must be non-zero. </td></tr>
+<tr>
+<td>Modulation parameters </td><td>Includes minimum duty, maximum duty, and neutral duty calculation. </td></tr>
+<tr>
+<td>ADC resolution </td><td>Used to scale ADC counts to current and voltage. Must be non-zero. </td></tr>
+<tr>
+<td>Current range </td><td>Used to convert ADC current values to ampere. </td></tr>
+<tr>
+<td>DC bus voltage range </td><td>Used to convert ADC voltage values to volt. </td></tr>
+<tr>
+<td>ADC voltage conversion factor </td><td>Used for voltage scaling. </td></tr>
+<tr>
+<td>ADC instance </td><td>ADC module used to sample current, phase voltage, and Vdc. </td></tr>
+<tr>
+<td>ADC scan group </td><td>ADC scan group used by this driver. </td></tr>
+<tr>
+<td>PWM output module </td><td>Selects TAUD3P or TSG3 through build configuration. </td></tr>
+<tr>
+<td>TAUD3P three-phase instance </td><td>Three-phase PWM instance used when TAUD3P output is selected. </td></tr>
+<tr>
+<td>TSG3 three-phase instance </td><td>Timer/PWM instance used when TSG3 output is selected. </td></tr>
+<tr>
+<td>Optional PIC instance </td><td>PIC module instance if used by the system. </td></tr>
+<tr>
+<td>PWM output pins </td><td>UP/UN, VP/VN, WP/WN output pins. </td></tr>
+<tr>
+<td>ADC channels </td><td>ADC channels for current, phase voltage, and DC bus voltage feedback. </td></tr>
+<tr>
+<td>Offset calculation count </td><td>Number of ADC samples used for offset calculation. </td></tr>
+<tr>
+<td>Motor 180 control type </td><td>Selects Hall-sensor or sensorless offset calibration behavior. </td></tr>
+<tr>
+<td>Dead-time compensation parameters </td><td>Duty amount and current threshold used when dead-time compensation is enabled. </td></tr>
+</table>
+<h1><a class="anchor" id="rm-motor_180_driver-clock-configuration"></a>
+Clock Configuration</h1>
+<p>This module depends on clock and timer settings through the configured PWM and ADC modules.</p>
+<p>The following settings must be configured correctly:</p>
+<ul>
+<li>PWM timer clock.</li>
+<li>PWM carrier frequency.</li>
+<li>Deadtime count.</li>
+<li>ADC clock.</li>
+<li>ADC sampling timing.</li>
+<li>ADC scan trigger source.</li>
+<li>TAUD3P or TSG3 timer configuration.</li>
+</ul>
+<p>Incorrect clock or timer settings can cause:</p>
+<ul>
+<li>Incorrect PWM frequency.</li>
+<li>Incorrect duty output.</li>
+<li>ADC sampling at the wrong timing.</li>
+<li>Unstable current or voltage feedback.</li>
+<li>Motor startup failure.</li>
+<li>Excessive current or motor noise.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor_180_driver-pin-configuration"></a>
+Pin Configuration</h1>
+<p>This module depends on pins configured for PWM output and ADC feedback.</p>
+<p>The following pins are typically required:</p>
+<h2>PWM output pins</h2>
+<ul>
+<li>U high-side PWM pin.</li>
+<li>U low-side PWM pin.</li>
+<li>V high-side PWM pin.</li>
+<li>V low-side PWM pin.</li>
+<li>W high-side PWM pin.</li>
+<li>W low-side PWM pin.</li>
+</ul>
+<p>These are commonly named:</p>
+<ul>
+<li><code>UP</code></li>
+<li><code>UN</code></li>
+<li><code>VP</code></li>
+<li><code>VN</code></li>
+<li><code>WP</code></li>
+<li><code>WN</code></li>
+</ul>
+<p>Depending on configuration and device support, the driver can switch PWM pins between:</p>
+<ul>
+<li>GPIO safe state.</li>
+<li>Peripheral PWM output state.</li>
+</ul>
+<h2>ADC input pins</h2>
+<ul>
+<li>U-phase current input.</li>
+<li>W-phase current input.</li>
+<li>DC bus voltage input.</li>
+<li>U-phase voltage input.</li>
+<li>V-phase voltage input.</li>
+<li>W-phase voltage input.</li>
+</ul>
+<h2>Other pins</h2>
+<p>Depending on the system, additional pins can be required by:</p>
+<ul>
+<li>PIC module.</li>
+<li>Inverter enable/disable circuit.</li>
+<li>Fault input circuit.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor_180_driver-return-values"></a>
+Return Values and Error Handling</h1>
+<p>The APIs return standard FSP error codes.</p>
+<p>Common return values include:</p>
+<table class="doxtable">
+<tr>
+<th>Return value </th><th>Meaning  </th></tr>
+<tr>
+<td><code>FSP_SUCCESS</code> </td><td>Operation completed successfully. </td></tr>
+<tr>
+<td><code>FSP_ERR_ASSERTION</code> </td><td>A required pointer is NULL or parameter checking failed. </td></tr>
+<tr>
+<td><code>FSP_ERR_ALREADY_OPEN</code> </td><td>The driver has already been opened. </td></tr>
+<tr>
+<td><code>FSP_ERR_NOT_OPEN</code> </td><td>The driver has not been opened. </td></tr>
+<tr>
+<td><code>FSP_ERR_INVALID_ARGUMENT</code> </td><td>An input parameter or configuration value is invalid. </td></tr>
+<tr>
+<td><code>FSP_ERR_TIMEOUT</code> </td><td>ADC scan did not complete within the expected wait count during open. </td></tr>
+</table>
+<p>Some APIs can forward return values from lower-level ADC, PWM, timer, or PIC modules.</p>
+<p>The user should always check the return value of each API call.</p>
+<h1><a class="anchor" id="rm-motor_180_driver-usage_notes"></a>
+Usage Notes</h1>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use this driver as the underlying driver instance for a 180-degree motor control module.</li>
+<li>Configure the ADC module before opening this driver.</li>
+<li>Configure the selected PWM module, TAUD3P or TSG3, before opening this driver.</li>
+<li>Configure PWM output pins and ADC input pins correctly.</li>
+<li>Configure modulation min/max duty values correctly.</li>
+<li>Configure ADC scaling values correctly.</li>
+<li>Configure the motor control type correctly: Hall-sensor or sensorless.</li>
+<li>Always call <code>Open()</code> before using any other API.</li>
+<li>Do not call <code>Open()</code> more than once without calling <code>Close()</code>.</li>
+<li>Do not call <code>PhasePatternSet(SINE_ALL)</code> before a valid DC bus voltage is available.</li>
+<li>Run offset calibration before relying on current or voltage feedback.</li>
+<li>Always check API return values.</li>
+</ul>
+<h2>Voltage Command Notes</h2>
+<p><code>PhaseVoltageSet()</code> only stores phase voltage commands. It does not immediately update PWM duty by itself.</p>
+<p>PWM duty is updated when <code>PhasePatternSet(SINE_ALL)</code> is called.</p>
+<p>The upper motor control module normally calls both APIs in the correct control timing.</p>
+<h2>DC Bus Voltage Notes</h2>
+<p>The driver uses measured DC bus voltage to convert voltage commands into PWM duty.</p>
+<p>If DC bus voltage is too low, duty calculation is skipped to avoid division by an invalid or very small voltage.</p>
+<p>Make sure the DC bus voltage feedback circuit and ADC scaling are correct.</p>
+<h2>Duty Limit Notes</h2>
+<p>The driver clamps calculated duty values to the configured min/max duty range.</p>
+<p>Recommended checks:</p>
+<ul>
+<li><code>min_duty</code> must be lower than <code>max_duty</code>.</li>
+<li><code>max_duty</code> should be equal to or lower than 1.0.</li>
+<li><code>min_duty</code> should be higher than 0.0 if required by hardware.</li>
+<li>Neutral duty is calculated from min/max duty.</li>
+</ul>
+<p>Incorrect duty limits can prevent correct sine modulation.</p>
+<h2>Dead-time Compensation Notes</h2>
+<p>If dead-time compensation is enabled, the driver adjusts each phase duty based on the sign of the phase current.</p>
+<p>This can reduce voltage error caused by inverter deadtime.</p>
+<p>The compensation uses:</p>
+<ul>
+<li>Measured U-phase current.</li>
+<li>Calculated V-phase current.</li>
+<li>Measured W-phase current.</li>
+<li>Dead-time compensation duty.</li>
+<li>Current threshold around zero-crossing.</li>
+</ul>
+<p>If compensation parameters are too large, PWM distortion or current ripple can increase.</p>
+<h2>Offset Calibration Notes</h2>
+<p>Current and voltage offset calibration must complete before stable motor control is expected.</p>
+<p>The upper motor control module normally calls <code>CurrentOffsetCalc()</code> and checks <code>FlagCurrentOffsetGet()</code>.</p>
+<p>If offset calibration does not complete, check:</p>
+<ul>
+<li>ADC configuration.</li>
+<li>ADC callback execution.</li>
+<li>Offset calculation count.</li>
+<li>Current/voltage sensing circuit.</li>
+<li>PWM output enable behavior for sensorless offset calibration.</li>
+</ul>
+<h2>ADC Feedback Notes</h2>
+<p>The driver measures U and W phase currents and calculates V phase current.</p>
+<p>If current signs or scaling are incorrect, the upper control algorithm can become unstable.</p>
+<p>Check the following if motor behavior is abnormal:</p>
+<ul>
+<li>Current sensor polarity.</li>
+<li>ADC channel assignment.</li>
+<li>ADC resolution.</li>
+<li>Current range.</li>
+<li>Offset values.</li>
+<li>Phase current wiring.</li>
+<li>U/V/W phase order.</li>
+</ul>
+<h2>PWM Output Notes</h2>
+<p>The driver supports TAUD3P and TSG3 PWM output depending on build configuration and device support.</p>
+<p>Check the following if PWM output is not observed:</p>
+<ul>
+<li>Selected PWM output module build configuration.</li>
+<li>PWM timer instance configuration.</li>
+<li>PWM carrier frequency.</li>
+<li>PWM output pin assignment.</li>
+<li>Pin peripheral function.</li>
+<li>Driver <code>Run()</code> state.</li>
+<li>Whether <code>PhasePatternSet(SINE_ALL)</code> is being called.</li>
+<li>DC bus voltage feedback.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor_180_driver-limitations"></a>
+Limitations</h1>
+<ul>
+<li>The driver does not perform speed control by itself.</li>
+<li>The driver does not perform Hall sensor processing by itself.</li>
+<li>The driver does not perform sensorless BEMF estimation by itself.</li>
+<li>The driver does not perform high-level motor error state management by itself.</li>
+<li>Correct ADC scaling and offset calibration are required for reliable feedback.</li>
+<li>Correct PWM timer and pin configuration are required for PWM output.</li>
+<li>Only the configured PWM output module is used: TAUD3P or TSG3.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor_180_driver-examples"></a>
+Basic Example</h1>
+<p>The following is a simplified example of how to use the module.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> motor_180_driver_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga539f0cd811578483b2347c4d170012a1">RM_MOTOR_180_DRIVER_Open</a>(g_motor_180_driver0.p_ctrl, g_motor_180_driver0.p_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Activate the driver (enable PWM outputs). */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gae57b22b95fd6db2cb8ab62f09942c667">RM_MOTOR_180_DRIVER_Run</a>(g_motor_180_driver0.p_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Basically run this module at cyclic interrupt. This implementation is an example. */</span></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Calculate current A/D offset (call at startup before driving). */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3460bbe0fea0e790ce1c93307af88c7c">RM_MOTOR_180_DRIVER_CurrentOffsetCalc</a>(g_motor_180_driver0.p_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get the flag indicating A/D current offset calibration status. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gacc0d57e707d886fc8c0aa479bf07109a">RM_MOTOR_180_DRIVER_FlagCurrentOffsetGet</a>(g_motor_180_driver0.p_ctrl, &amp;smpl_flag_offset);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get phase currents, phase voltages and main line voltage. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaa95e6bd0d9ee58a20437d06dbd24f85d">RM_MOTOR_180_DRIVER_CurrentGet</a>(g_motor_180_driver0.p_ctrl, &amp;smpl_current_status);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set phase voltage pattern (all phases active for 180-degree SPWM). */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gabce840bbe94c43ec2c96134daccb463f">RM_MOTOR_180_DRIVER_PhasePatternSet</a>(g_motor_180_driver0.p_ctrl, <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ggab6e5e11223ce98863911c8319ff942b7a28b7820b0d1177ce2f7cd086d47b88fe">MOTOR_180_DRIVER_PHASE_PATTERN_SINE_ALL</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set phase voltage references (calculated by the current/control module). */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaeb2d730fd421f67599e5229160ba0f7d">RM_MOTOR_180_DRIVER_PhaseVoltageSet</a>(g_motor_180_driver0.p_ctrl, 1.0F, 1.0F, 1.0F);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Update configuration parameters at runtime. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga2e1eebc39879b589c6a67800893cab76">RM_MOTOR_180_DRIVER_ParameterUpdate</a>(g_motor_180_driver0.p_ctrl, g_motor_180_driver0.p_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Deactivate the driver (disable PWM outputs). */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3ce93fef0d47cdcf8de7e5bfe7469b4a">RM_MOTOR_180_DRIVER_Stop</a>(g_motor_180_driver0.p_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Reset internal state. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga354f4741371fb920978f44d61938697a">RM_MOTOR_180_DRIVER_Reset</a>(g_motor_180_driver0.p_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the module. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gae8caaeef233635a1a3ab61001efdbbb0">RM_MOTOR_180_DRIVER_Close</a>(g_motor_180_driver0.p_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__motor__180__driver__modulation"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#structst__motor__180__driver__modulation">st_motor_180_driver_modulation</a></td></tr>
+<tr class="separator:structst__motor__180__driver__modulation"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__180__driver__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#structst__motor__180__driver__extended__cfg">st_motor_180_driver_extended_cfg</a></td></tr>
+<tr class="separator:structst__motor__180__driver__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaa2248cbadc905567f2b0c5beaaefd029"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gacc90e5296bfccaf9204a1427ffb58bf7">e_motor_180_driver_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaa2248cbadc905567f2b0c5beaaefd029">motor_180_driver_status_t</a></td></tr>
+<tr class="separator:gaa2248cbadc905567f2b0c5beaaefd029"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac51de9148e898e9379af7f0c0fa1d9c6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gab3daaa580d3690b5a4e7a09b00f4bfe3">e_motor_180_driver_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gac51de9148e898e9379af7f0c0fa1d9c6">motor_180_driver_type_t</a></td></tr>
+<tr class="separator:gac51de9148e898e9379af7f0c0fa1d9c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3ed2ee2087c1b73f1ef0690e709cdbd5"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#structst__motor__180__driver__modulation">st_motor_180_driver_modulation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3ed2ee2087c1b73f1ef0690e709cdbd5">motor_180_driver_modulation_t</a></td></tr>
+<tr class="separator:ga3ed2ee2087c1b73f1ef0690e709cdbd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6b95ac902337e5ea20535c92a996b26e"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#structst__motor__180__driver__extended__cfg">st_motor_180_driver_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga6b95ac902337e5ea20535c92a996b26e">motor_180_driver_extended_cfg_t</a></td></tr>
+<tr class="separator:ga6b95ac902337e5ea20535c92a996b26e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gacc90e5296bfccaf9204a1427ffb58bf7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gacc90e5296bfccaf9204a1427ffb58bf7">e_motor_180_driver_status</a> </td></tr>
+<tr class="separator:gacc90e5296bfccaf9204a1427ffb58bf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab3daaa580d3690b5a4e7a09b00f4bfe3"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gab3daaa580d3690b5a4e7a09b00f4bfe3">e_motor_180_driver_type</a> </td></tr>
+<tr class="separator:gab3daaa580d3690b5a4e7a09b00f4bfe3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__motor__180__driver__modulation" id="structst__motor__180__driver__modulation"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__180__driver__modulation">&#9670;&nbsp;</a></span>st_motor_180_driver_modulation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_180_driver_modulation</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Modulation parameter </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a23ce0efcb8fc83dc602364c8749874f7"></a>float</td>
+<td class="fieldname">
+f4_vdc</td>
+<td class="fielddoc">
+Main line voltage (VDC) (V) </td></tr>
+<tr><td class="fieldtype">
+<a id="a0a4c35708c40548fac5b922063e4cbd8"></a>float</td>
+<td class="fieldname">
+f4_max_duty</td>
+<td class="fielddoc">
+Maximum duty cycle. </td></tr>
+<tr><td class="fieldtype">
+<a id="a64dae71508cd833466eaee215482f9f9"></a>float</td>
+<td class="fieldname">
+f4_min_duty</td>
+<td class="fielddoc">
+Minimum duty cycle. </td></tr>
+<tr><td class="fieldtype">
+<a id="acd4e994004be2fa2c923a0dae8cdbedf"></a>float</td>
+<td class="fieldname">
+f4_neutral_duty</td>
+<td class="fielddoc">
+Duty cycle that represents 0 (V) </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__180__driver__extended__cfg" id="structst__motor__180__driver__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__180__driver__extended__cfg">&#9670;&nbsp;</a></span>st_motor_180_driver_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_180_driver_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Extended configurations for motor 180 driver </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a49976b71c37f8bc6b9d4723527a40fbd"></a><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gac51de9148e898e9379af7f0c0fa1d9c6">motor_180_driver_type_t</a></td>
+<td class="fieldname">
+motor_180_type</td>
+<td class="fielddoc">
+180 degree control type </td></tr>
+<tr><td class="fieldtype">
+<a id="a5e7f8591edc7747387e9e96064e40b94"></a><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a></td>
+<td class="fieldname">
+iu_ad_ch</td>
+<td class="fielddoc">
+A/D channel for U phase current. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4bfd16f7b74087259946c834f3e34306"></a><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a></td>
+<td class="fieldname">
+iw_ad_ch</td>
+<td class="fielddoc">
+A/D channel for W phase current. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4e45a5ac32fbf0db313bb52aeb765fd9"></a><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a></td>
+<td class="fieldname">
+vdc_ad_ch</td>
+<td class="fielddoc">
+A/D channel for main line voltage. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2f21d1fef929256e834048547b8be168"></a><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a></td>
+<td class="fieldname">
+vu_ad_ch</td>
+<td class="fielddoc">
+A/D channel for U phase voltage. </td></tr>
+<tr><td class="fieldtype">
+<a id="aedd86a2ed80a548057fa683d533c5922"></a><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a></td>
+<td class="fieldname">
+vv_ad_ch</td>
+<td class="fielddoc">
+A/D channel for V phase voltage. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5606be53dc83601d90f7cf0712be9773"></a><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a></td>
+<td class="fieldname">
+vw_ad_ch</td>
+<td class="fielddoc">
+A/D channel for W phase voltage. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9a997ed35c3d08838b3ecd64baffaef7"></a>adc_group_mask_t</td>
+<td class="fieldname">
+adc_group</td>
+<td class="fielddoc">
+Used ADC scan group. </td></tr>
+<tr><td class="fieldtype">
+<a id="a729681bb9e1b204f5202fde6ea463262"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_up</td>
+<td class="fielddoc">
+PWM output port Up. </td></tr>
+<tr><td class="fieldtype">
+<a id="adbfbd363cec07376d492ceebed868c0a"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_un</td>
+<td class="fielddoc">
+PWM output port Un. </td></tr>
+<tr><td class="fieldtype">
+<a id="a853671f4756184f4f92c0245e8163fb7"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_vp</td>
+<td class="fielddoc">
+PWM output port Vp. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3cb2808d77ebe61dabd1dd35f26b2201"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_vn</td>
+<td class="fielddoc">
+PWM output port Vn. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7c9feda9429f723cb7b5f0b460859078"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_wp</td>
+<td class="fielddoc">
+PWM output port Wp. </td></tr>
+<tr><td class="fieldtype">
+<a id="a526707e53c0974b323acffcfa27a2e18"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+port_wn</td>
+<td class="fielddoc">
+PWM output port Wn. </td></tr>
+<tr><td class="fieldtype">
+<a id="a49f2c0f0bd10f9bca1f4fab6a42505bc"></a>uint32_t</td>
+<td class="fieldname">
+u4_pwm_timer_freq</td>
+<td class="fielddoc">
+PWM timer frequency (MHz) </td></tr>
+<tr><td class="fieldtype">
+<a id="a001e341b22b6e2c5ee9da803ebaa5204"></a>uint32_t</td>
+<td class="fieldname">
+u4_pwm_carrier_freq</td>
+<td class="fielddoc">
+PWM carrier frequency (KHz) </td></tr>
+<tr><td class="fieldtype">
+<a id="a487ad984fa1530f94aebcb0b984f0c2a"></a>uint32_t</td>
+<td class="fieldname">
+u4_deadtime</td>
+<td class="fielddoc">
+PWM dead time (Usec) </td></tr>
+<tr><td class="fieldtype">
+<a id="a1331b30d01aa8d6d8cf0aefcc4af396a"></a>float</td>
+<td class="fieldname">
+f_current_range</td>
+<td class="fielddoc">
+A/D current measure range (max current) (A) </td></tr>
+<tr><td class="fieldtype">
+<a id="aedbb5b7e7a9a33c6c743eeb2e0133540"></a>float</td>
+<td class="fieldname">
+f_vdc_range</td>
+<td class="fielddoc">
+A/D main line voltage measure range (max voltage) (V) </td></tr>
+<tr><td class="fieldtype">
+<a id="ab8529d7e597f9dd90f86103e74beb492"></a>float</td>
+<td class="fieldname">
+f_ad_resolution</td>
+<td class="fielddoc">
+A/D resolution. </td></tr>
+<tr><td class="fieldtype">
+<a id="a84655be0149e67d65470445ab3597097"></a>float</td>
+<td class="fieldname">
+f_ad_current_offset</td>
+<td class="fielddoc">
+A/D offset (Center value) </td></tr>
+<tr><td class="fieldtype">
+<a id="a93c4af9e76a0045436b961522664c4f6"></a>float</td>
+<td class="fieldname">
+f_ad_voltage_conversion</td>
+<td class="fielddoc">
+A/D conversion level. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5b0de76f8f4ef84f6f3e7a9ad158c57c"></a>uint32_t</td>
+<td class="fieldname">
+u4_offset_calc_count</td>
+<td class="fielddoc">
+Calculation counts for current offset. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3792d44ac26ce4ae56336a29f35d15e8"></a><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3ed2ee2087c1b73f1ef0690e709cdbd5">motor_180_driver_modulation_t</a></td>
+<td class="fieldname">
+mod_param</td>
+<td class="fielddoc">
+Modulation parameter. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae928dc69bc3f03cd85bec6fdce75d27d"></a>float</td>
+<td class="fieldname">
+f_dt_comp_duty</td>
+<td class="fielddoc">
+Peak duty offset for dead-time compensation. </td></tr>
+<tr><td class="fieldtype">
+<a id="adcf4b0d2175f0bad17d3904011cd348f"></a>float</td>
+<td class="fieldname">
+f_dt_comp_i_thr</td>
+<td class="fielddoc">
+Current threshold [A] for full compensation. </td></tr>
+<tr><td class="fieldtype">
+<a id="a57a5ab0ffddd483e03908260fd576400"></a><a class="el" href="group___a_d_c___a_p_i.html#gaa9a641e2cf817ada182b16933e9115e6">adc_instance_t</a> const  *</td>
+<td class="fieldname">
+p_adc_instance</td>
+<td class="fielddoc">
+Select ADC module instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a901dd130b09bfd7ef0e45cef8a066c81"></a><a class="el" href="group___p_i_c___a_p_i.html#ga09f22e64b3e034ca72b8623ab5b55831">pic_instance_t</a> const  *</td>
+<td class="fieldname">
+p_pic_instance</td>
+<td class="fielddoc">
+Select PIC as internal signals trigger. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gaa2248cbadc905567f2b0c5beaaefd029"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa2248cbadc905567f2b0c5beaaefd029">&#9670;&nbsp;</a></span>motor_180_driver_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gacc90e5296bfccaf9204a1427ffb58bf7">e_motor_180_driver_status</a>  <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gaa2248cbadc905567f2b0c5beaaefd029">motor_180_driver_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>180 driver active flag </p>
+
+</div>
+</div>
+<a id="gac51de9148e898e9379af7f0c0fa1d9c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac51de9148e898e9379af7f0c0fa1d9c6">&#9670;&nbsp;</a></span>motor_180_driver_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gab3daaa580d3690b5a4e7a09b00f4bfe3">e_motor_180_driver_type</a>  <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gac51de9148e898e9379af7f0c0fa1d9c6">motor_180_driver_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>180 degree control type </p>
+
+</div>
+</div>
+<a id="ga3ed2ee2087c1b73f1ef0690e709cdbd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3ed2ee2087c1b73f1ef0690e709cdbd5">&#9670;&nbsp;</a></span>motor_180_driver_modulation_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#structst__motor__180__driver__modulation">st_motor_180_driver_modulation</a>  <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga3ed2ee2087c1b73f1ef0690e709cdbd5">motor_180_driver_modulation_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Modulation parameter </p>
+
+</div>
+</div>
+<a id="ga6b95ac902337e5ea20535c92a996b26e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6b95ac902337e5ea20535c92a996b26e">&#9670;&nbsp;</a></span>motor_180_driver_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#structst__motor__180__driver__extended__cfg">st_motor_180_driver_extended_cfg</a>  <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#ga6b95ac902337e5ea20535c92a996b26e">motor_180_driver_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Extended configurations for motor 180 driver </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gacc90e5296bfccaf9204a1427ffb58bf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacc90e5296bfccaf9204a1427ffb58bf7">&#9670;&nbsp;</a></span>e_motor_180_driver_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gacc90e5296bfccaf9204a1427ffb58bf7">e_motor_180_driver_status</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>180 driver active flag </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggacc90e5296bfccaf9204a1427ffb58bf7aea7dcbc232a20cee558d2593d48d552b"></a>MOTOR_180_DRIVER_STATUS_INACTIVE&#160;</td><td class="fielddoc"><p>180 driver status inactive </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggacc90e5296bfccaf9204a1427ffb58bf7ab784990083f342deba03e7906fe264e8"></a>MOTOR_180_DRIVER_STATUS_ACTIVE&#160;</td><td class="fielddoc"><p>180 driver status active </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gab3daaa580d3690b5a4e7a09b00f4bfe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3daaa580d3690b5a4e7a09b00f4bfe3">&#9670;&nbsp;</a></span>e_motor_180_driver_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r.html#gab3daaa580d3690b5a4e7a09b00f4bfe3">e_motor_180_driver_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>180 degree control type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggab3daaa580d3690b5a4e7a09b00f4bfe3a5c7f5eeeb8906c74aa3b8ca25a4fea88"></a>MOTOR_180_DRIVER_TYPE_SENSORLESS&#160;</td><td class="fielddoc"><p>180 degree sensorless control </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab3daaa580d3690b5a4e7a09b00f4bfe3a882d0a0e374a65a01c235325e4b863a1"></a>MOTOR_180_DRIVER_TYPE_HALL&#160;</td><td class="fielddoc"><p>180 degree hall control </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga539f0cd811578483b2347c4d170012a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga539f0cd811578483b2347c4d170012a1">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#gafef19e81fcfc29b63047b6de57b41f0f">motor_180_driver_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the motor 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#aa6b08588275579fb2b68b9a3838b2184">motor_180_driver_api_t::open</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Motor 180 driver successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TIMEOUT</td><td>ADC scan did not complete within the expected wait count.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="gae8caaeef233635a1a3ab61001efdbbb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae8caaeef233635a1a3ab61001efdbbb0">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables specified motor 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a7c25228b42819fca6d966e72b66ba5ad">motor_180_driver_api_t::close</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="gae57b22b95fd6db2cb8ab62f09942c667"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae57b22b95fd6db2cb8ab62f09942c667">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_Run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_Run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run motor (Start motor rotation). Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a31acb7c72b1ed578d2be7b3cb1cc97f1">motor_180_driver_api_t::run</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully started. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3ce93fef0d47cdcf8de7e5bfe7469b4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3ce93fef0d47cdcf8de7e5bfe7469b4a">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_Stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_Stop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stop motor (Stop motor rotation). Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a59be88478f68cf28bb267a79894062e3">motor_180_driver_api_t::stop</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully stopped. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga354f4741371fb920978f44d61938697a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga354f4741371fb920978f44d61938697a">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset variables of motor 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a3c4e1767b4b0df7654023b796161335c">motor_180_driver_api_t::reset</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaeb2d730fd421f67599e5229160ba0f7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeb2d730fd421f67599e5229160ba0f7d">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_PhaseVoltageSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_PhaseVoltageSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>u_voltage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>v_voltage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>w_voltage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set phase voltage data to calculate PWM duty. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a1a6cabb984ecd9e293c7e8772b7d333b">motor_180_driver_api_t::phaseVoltageSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is set. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabce840bbe94c43ec2c96134daccb463f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabce840bbe94c43ec2c96134daccb463f">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_PhasePatternSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_PhasePatternSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga11528b71a4e541310467a42d191258ab">motor_180_driver_phase_pattern_t</a> const&#160;</td>
+          <td class="paramname"><em>pattern</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set phase voltage pattern. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a91e49a499c1f52cb7137bceb17e3ff2c">motor_180_driver_api_t::phasePatternSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is set. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Unsupported phase voltage pattern. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa95e6bd0d9ee58a20437d06dbd24f85d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa95e6bd0d9ee58a20437d06dbd24f85d">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_CurrentGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_CurrentGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga880fe47970b9953c47ca5474fcb28268">motor_180_driver_current_status_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_current_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get calculated phase current, Vdc &amp; Va_max data. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a7b3187ba25de314389680ec80ae6601d">motor_180_driver_api_t::currentGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful data get. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3460bbe0fea0e790ce1c93307af88c7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3460bbe0fea0e790ce1c93307af88c7c">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_CurrentOffsetCalc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_CurrentOffsetCalc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Current offset detection. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a280360f50c34736216a62b2a1d05b495">motor_180_driver_api_t::currentOffsetCalc</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful data get. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacc0d57e707d886fc8c0aa479bf07109a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacc0d57e707d886fc8c0aa479bf07109a">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_FlagCurrentOffsetGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_FlagCurrentOffsetGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga0fb76f263167be7f355656120d849bde">motor_180_driver_flag_offset_calc_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_flag_offset</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the flag of finish current offset detection. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#aecfb83faed16596f3b103d9f778a7730">motor_180_driver_api_t::flagCurrentOffsetGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful data get. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2e1eebc39879b589c6a67800893cab76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2e1eebc39879b589c6a67800893cab76">&#9670;&nbsp;</a></span>RM_MOTOR_180_DRIVER_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_180_DRIVER_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#ga7e6d6d2b5e48676525cf2abe2a44a7c6">motor_180_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#gafef19e81fcfc29b63047b6de57b41f0f">motor_180_driver_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of 180 driver module. Implements <a class="el" href="group___m_o_t_o_r__180___d_r_i_v_e_r___a_p_i.html#a81d34650328b3660e42b6c11ee07c291">motor_180_driver_api_t::parameterUpdate</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data was updated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

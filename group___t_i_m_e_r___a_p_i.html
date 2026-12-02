@@ -1,0 +1,1320 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Timer Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___t_i_m_e_r___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Timer Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___t_i_m_e_r_s___i_n_t_e_r_f_a_c_e_s.html">Timers</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for timer functions. </p>
+<h1><a class="anchor" id="TIMER_API_SUMMARY"></a>
+Summary</h1>
+<p>The general timer interface provides standard timer functionality including periodic mode, one-shot mode, PWM output, and free-running timer mode. After each timer cycle (overflow or underflow), an interrupt can be triggered.</p>
+<p>If an instance supports output compare mode, it is provided in the extension configuration timer_on_&lt;instance&gt;_cfg_t defined in r_&lt;instance&gt;.h. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__timer__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__callback__args">st_timer_callback_args</a></td></tr>
+<tr class="separator:structst__timer__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__timer__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__info">st_timer_info</a></td></tr>
+<tr class="separator:structst__timer__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__timer__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__status">st_timer_status</a></td></tr>
+<tr class="separator:structst__timer__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__timer__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__cfg">st_timer_cfg</a></td></tr>
+<tr class="separator:structst__timer__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__timer__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__api">st_timer_api</a></td></tr>
+<tr class="separator:structst__timer__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__timer__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__instance">st_timer_instance</a></td></tr>
+<tr class="separator:structst__timer__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga069bbdbc00e0e08c2c5713f0b1c36091"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga15f3bb3bf0888121d355ba7587888a5e">e_timer_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga069bbdbc00e0e08c2c5713f0b1c36091">timer_event_t</a></td></tr>
+<tr class="separator:ga069bbdbc00e0e08c2c5713f0b1c36091"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafc9d3ee65d3148c6d38e42b3a6c7efff"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3a6985157bfda50eb34ef6c31acf957c">e_timer_variant</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#gafc9d3ee65d3148c6d38e42b3a6c7efff">timer_variant_t</a></td></tr>
+<tr class="separator:gafc9d3ee65d3148c6d38e42b3a6c7efff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3186be121118132f75791c6cc5e453dd"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20">e_timer_compare_match</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3186be121118132f75791c6cc5e453dd">timer_compare_match_t</a></td></tr>
+<tr class="separator:ga3186be121118132f75791c6cc5e453dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac0a610e777b787d7e1b920eca935759c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__callback__args">st_timer_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a></td></tr>
+<tr class="separator:gac0a610e777b787d7e1b920eca935759c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2da99b474151cb687d5882ad21b09c2a"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a></td></tr>
+<tr class="separator:ga2da99b474151cb687d5882ad21b09c2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4e0c380a9259e9d7b9f3c30f2b120a67"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#gab622428f6e36af4c871c8b7edcfbd0c0">e_timer_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga4e0c380a9259e9d7b9f3c30f2b120a67">timer_state_t</a></td></tr>
+<tr class="separator:ga4e0c380a9259e9d7b9f3c30f2b120a67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf4152fadbfdab6084a17afe4293facc4"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#gaaf3026e36f5c8b507fffe89881ac37c7">e_timer_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#gaf4152fadbfdab6084a17afe4293facc4">timer_mode_t</a></td></tr>
+<tr class="separator:gaf4152fadbfdab6084a17afe4293facc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9b4c78014f935c93def5a106a59fd671"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3dd49ba8c9a73d697cd48b0efe5cdc10">e_timer_direction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga9b4c78014f935c93def5a106a59fd671">timer_direction_t</a></td></tr>
+<tr class="separator:ga9b4c78014f935c93def5a106a59fd671"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae0310ce35a72b8fe71a53e68cbcc8501"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga769b1cfa1f66d355aba475a4a51dda09">e_timer_source_div</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#gae0310ce35a72b8fe71a53e68cbcc8501">timer_source_div_t</a></td></tr>
+<tr class="separator:gae0310ce35a72b8fe71a53e68cbcc8501"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga45fd5ffb3c3628d334143019d928bf6b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__info">st_timer_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga45fd5ffb3c3628d334143019d928bf6b">timer_info_t</a></td></tr>
+<tr class="separator:ga45fd5ffb3c3628d334143019d928bf6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga70216fe7789a7638f1e9b82a0108b90a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__status">st_timer_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga70216fe7789a7638f1e9b82a0108b90a">timer_status_t</a></td></tr>
+<tr class="separator:ga70216fe7789a7638f1e9b82a0108b90a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga407f33925835380d1fd46a6e5338d836"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__cfg">st_timer_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a></td></tr>
+<tr class="separator:ga407f33925835380d1fd46a6e5338d836"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga18a0ad3e0c59f0e4b04a8fbe227ab633"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__api">st_timer_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga18a0ad3e0c59f0e4b04a8fbe227ab633">timer_api_t</a></td></tr>
+<tr class="separator:ga18a0ad3e0c59f0e4b04a8fbe227ab633"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3761e8a7152182534fad063c2fe98863"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__instance">st_timer_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a></td></tr>
+<tr class="separator:ga3761e8a7152182534fad063c2fe98863"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga15f3bb3bf0888121d355ba7587888a5e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga15f3bb3bf0888121d355ba7587888a5e">e_timer_event</a> </td></tr>
+<tr class="separator:ga15f3bb3bf0888121d355ba7587888a5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3a6985157bfda50eb34ef6c31acf957c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3a6985157bfda50eb34ef6c31acf957c">e_timer_variant</a> </td></tr>
+<tr class="separator:ga3a6985157bfda50eb34ef6c31acf957c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20">e_timer_compare_match</a> </td></tr>
+<tr class="separator:ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab622428f6e36af4c871c8b7edcfbd0c0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#gab622428f6e36af4c871c8b7edcfbd0c0">e_timer_state</a> </td></tr>
+<tr class="separator:gab622428f6e36af4c871c8b7edcfbd0c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaf3026e36f5c8b507fffe89881ac37c7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#gaaf3026e36f5c8b507fffe89881ac37c7">e_timer_mode</a> </td></tr>
+<tr class="separator:gaaf3026e36f5c8b507fffe89881ac37c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3dd49ba8c9a73d697cd48b0efe5cdc10"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3dd49ba8c9a73d697cd48b0efe5cdc10">e_timer_direction</a> </td></tr>
+<tr class="separator:ga3dd49ba8c9a73d697cd48b0efe5cdc10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga769b1cfa1f66d355aba475a4a51dda09"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga769b1cfa1f66d355aba475a4a51dda09">e_timer_source_div</a> </td></tr>
+<tr class="separator:ga769b1cfa1f66d355aba475a4a51dda09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__timer__callback__args" id="structst__timer__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__timer__callback__args">&#9670;&nbsp;</a></span>st_timer_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_timer_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Callback function parameter data </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a1ea02458415ea84a4b947c6775422268"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+<p>Placeholder for user data. Set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> function in <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a>. </p>
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac1d3593fedee3f94a9f85fdf90ff5096"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga069bbdbc00e0e08c2c5713f0b1c36091">timer_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+The event can be used to identify what caused the callback. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0cf6b54c9b08ea36f30f1516d17f9d2f"></a>uint32_t</td>
+<td class="fieldname">
+capture</td>
+<td class="fielddoc">
+<p>Most recent capture, only valid if event is TIMER_EVENT_CAPTURE_A or TIMER_EVENT_CAPTURE_B. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__timer__info" id="structst__timer__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__timer__info">&#9670;&nbsp;</a></span>st_timer_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_timer_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Timer information structure to store various information for a timer resource </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a07af3eb0f6ae23a289b23e143c25f6ce"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga9b4c78014f935c93def5a106a59fd671">timer_direction_t</a></td>
+<td class="fieldname">
+count_direction</td>
+<td class="fielddoc">
+Clock counting direction of the timer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a44bd265bfbfba0cbc836d8822e761801"></a>uint32_t</td>
+<td class="fieldname">
+clock_frequency</td>
+<td class="fielddoc">
+Clock frequency of the timer counter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9e7d3374da4901d37cd37b826938b7b6"></a>uint32_t</td>
+<td class="fieldname">
+period_counts</td>
+<td class="fielddoc">
+<p>Period in raw timer counts. </p><dl class="section note"><dt>Note</dt><dd>For triangle wave PWM modes, the full period is double this value. </dd></dl>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__timer__status" id="structst__timer__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__timer__status">&#9670;&nbsp;</a></span>st_timer_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_timer_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Current timer status. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a6a5e4b6e3f5a44aed417127e66915e17"></a>uint32_t</td>
+<td class="fieldname">
+counter</td>
+<td class="fielddoc">
+Current counter value. </td></tr>
+<tr><td class="fieldtype">
+<a id="a17446c58933e83771f22a52debf9a7e1"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga4e0c380a9259e9d7b9f3c30f2b120a67">timer_state_t</a></td>
+<td class="fieldname">
+state</td>
+<td class="fielddoc">
+Current timer state (running or stopped) </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__timer__cfg" id="structst__timer__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__timer__cfg">&#9670;&nbsp;</a></span>st_timer_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_timer_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>User configuration structure, used in open function </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:af1a8a4b76e6b919e5a5054f35b1ccd15"><td class="memItemLeft" align="right" valign="top"><a id="af1a8a4b76e6b919e5a5054f35b1ccd15"></a>
+<a class="el" href="group___t_i_m_e_r___a_p_i.html#gaf4152fadbfdab6084a17afe4293facc4">timer_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#af1a8a4b76e6b919e5a5054f35b1ccd15">mode</a></td></tr>
+<tr class="memdesc:af1a8a4b76e6b919e5a5054f35b1ccd15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select enumerated value from <a class="el" href="group___t_i_m_e_r___a_p_i.html#gaf4152fadbfdab6084a17afe4293facc4">timer_mode_t</a>. <br /></td></tr>
+<tr class="separator:af1a8a4b76e6b919e5a5054f35b1ccd15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd918f2163a6c4b617e53e80f07b771c"><td class="memItemLeft" align="right" valign="top"><a id="acd918f2163a6c4b617e53e80f07b771c"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#acd918f2163a6c4b617e53e80f07b771c">period_counts</a></td></tr>
+<tr class="memdesc:acd918f2163a6c4b617e53e80f07b771c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Period in raw timer counts. <br /></td></tr>
+<tr class="separator:acd918f2163a6c4b617e53e80f07b771c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a285dd1c49ef44e3b756f29184a818694"><td class="memItemLeft" align="right" valign="top"><a id="a285dd1c49ef44e3b756f29184a818694"></a>
+<a class="el" href="group___t_i_m_e_r___a_p_i.html#gae0310ce35a72b8fe71a53e68cbcc8501">timer_source_div_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a285dd1c49ef44e3b756f29184a818694">source_div</a></td></tr>
+<tr class="memdesc:a285dd1c49ef44e3b756f29184a818694"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source clock divider. <br /></td></tr>
+<tr class="separator:a285dd1c49ef44e3b756f29184a818694"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab191b89bd61bae561a5e265b4c3eb3a6"><td class="memItemLeft" align="right" valign="top"><a id="ab191b89bd61bae561a5e265b4c3eb3a6"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ab191b89bd61bae561a5e265b4c3eb3a6">duty_cycle_counts</a></td></tr>
+<tr class="memdesc:ab191b89bd61bae561a5e265b4c3eb3a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duty cycle in counts. <br /></td></tr>
+<tr class="separator:ab191b89bd61bae561a5e265b4c3eb3a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e63a2965bff42c6dbb330c7a1c6f134"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a1e63a2965bff42c6dbb330c7a1c6f134">channel</a></td></tr>
+<tr class="separator:a1e63a2965bff42c6dbb330c7a1c6f134"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81024fab85a2b6038d21ac528c20e3f4"><td class="memItemLeft" align="right" valign="top"><a id="a81024fab85a2b6038d21ac528c20e3f4"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a81024fab85a2b6038d21ac528c20e3f4">cycle_end_ipl</a></td></tr>
+<tr class="memdesc:a81024fab85a2b6038d21ac528c20e3f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cycle end interrupt priority. <br /></td></tr>
+<tr class="separator:a81024fab85a2b6038d21ac528c20e3f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a147762f584db48402201b9f0aa886219"><td class="memItemLeft" align="right" valign="top"><a id="a147762f584db48402201b9f0aa886219"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a147762f584db48402201b9f0aa886219">cycle_end_irq</a></td></tr>
+<tr class="memdesc:a147762f584db48402201b9f0aa886219"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cycle end interrupt. <br /></td></tr>
+<tr class="separator:a147762f584db48402201b9f0aa886219"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8121d583899aaf68fbf621aa0d62b21e"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a8121d583899aaf68fbf621aa0d62b21e">p_callback</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *p_args)</td></tr>
+<tr class="separator:a8121d583899aaf68fbf621aa0d62b21e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15406a52c0ee2c33ebf79d33342396ab"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a15406a52c0ee2c33ebf79d33342396ab">p_context</a></td></tr>
+<tr class="separator:a15406a52c0ee2c33ebf79d33342396ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a749ed116e729a24f420da1752922c1d9"><td class="memItemLeft" align="right" valign="top"><a id="a749ed116e729a24f420da1752922c1d9"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a749ed116e729a24f420da1752922c1d9">p_extend</a></td></tr>
+<tr class="memdesc:a749ed116e729a24f420da1752922c1d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extension parameter for hardware specific settings. <br /></td></tr>
+<tr class="separator:a749ed116e729a24f420da1752922c1d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a1e63a2965bff42c6dbb330c7a1c6f134"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e63a2965bff42c6dbb330c7a1c6f134">&#9670;&nbsp;</a></span>channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t st_timer_cfg::channel</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select a channel corresponding to the channel number of the hardware. </p>
+
+</div>
+</div>
+<a id="a8121d583899aaf68fbf621aa0d62b21e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8121d583899aaf68fbf621aa0d62b21e">&#9670;&nbsp;</a></span>p_callback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(*  st_timer_cfg::p_callback) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *p_args)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback provided when a timer ISR occurs. Set to NULL for no CPU interrupt. </p>
+
+</div>
+</div>
+<a id="a15406a52c0ee2c33ebf79d33342396ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15406a52c0ee2c33ebf79d33342396ab">&#9670;&nbsp;</a></span>p_context</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* st_timer_cfg::p_context</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Placeholder for user data. Passed to the user callback in <a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a>. </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__timer__api" id="structst__timer__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__timer__api">&#9670;&nbsp;</a></span>st_timer_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_timer_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Timer API structure. General timer functions implemented at the HAL layer follow this API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a3548b3092de1678abe7064889db0a1a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">open</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a3548b3092de1678abe7064889db0a1a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6838418306dad488b90edfe235573b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ae6838418306dad488b90edfe235573b2">start</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ae6838418306dad488b90edfe235573b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43c1c292183dd01fa92f986f2e3e31bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a43c1c292183dd01fa92f986f2e3e31bb">stop</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a43c1c292183dd01fa92f986f2e3e31bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73fd365bd4545d9198a5c96fa3efc9cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a73fd365bd4545d9198a5c96fa3efc9cd">reset</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a73fd365bd4545d9198a5c96fa3efc9cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b0ae310342ea4207d44da0a4503069c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a1b0ae310342ea4207d44da0a4503069c">enable</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a1b0ae310342ea4207d44da0a4503069c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ba4a92a54bed42261e5842127faa75c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a5ba4a92a54bed42261e5842127faa75c">disable</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a5ba4a92a54bed42261e5842127faa75c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a236f234bcbfb977f227e1f21c58a52ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a236f234bcbfb977f227e1f21c58a52ba">periodSet</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const period)</td></tr>
+<tr class="separator:a236f234bcbfb977f227e1f21c58a52ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a602dcae2ad1e0a957351ad70b6da23e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a602dcae2ad1e0a957351ad70b6da23e7">dutyCycleSet</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const duty_cycle_counts, uint32_t const pin)</td></tr>
+<tr class="separator:a602dcae2ad1e0a957351ad70b6da23e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af85a3c6e6becdea2e578b57041d90b24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#af85a3c6e6becdea2e578b57041d90b24">compareMatchSet</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const compare_match_value, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3186be121118132f75791c6cc5e453dd">timer_compare_match_t</a> const match_channel)</td></tr>
+<tr class="separator:af85a3c6e6becdea2e578b57041d90b24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31a4a58cb488d9fa5097d21823de07a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a31a4a58cb488d9fa5097d21823de07a9">infoGet</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga45fd5ffb3c3628d334143019d928bf6b">timer_info_t</a> *const p_info)</td></tr>
+<tr class="separator:a31a4a58cb488d9fa5097d21823de07a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48b682e70623cd6378b75e159f6464c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a48b682e70623cd6378b75e159f6464c8">statusGet</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga70216fe7789a7638f1e9b82a0108b90a">timer_status_t</a> *const p_status)</td></tr>
+<tr class="separator:a48b682e70623cd6378b75e159f6464c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88dbb9da46dfb40d73070e398df53c60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#a88dbb9da46dfb40d73070e398df53c60">callbackSet</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *), void *const p_context, <a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:a88dbb9da46dfb40d73070e398df53c60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb1dec8eda766fa1f94a4c95c3bbfdbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_i_m_e_r___a_p_i.html#aeb1dec8eda766fa1f94a4c95c3bbfdbc">close</a> )(<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:aeb1dec8eda766fa1f94a4c95c3bbfdbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a3548b3092de1678abe7064889db0a1a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3548b3092de1678abe7064889db0a1a9">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::open) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initial configuration.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. Must be declared by user. Elements set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. All elements of this structure must be set by user. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae6838418306dad488b90edfe235573b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6838418306dad488b90edfe235573b2">&#9670;&nbsp;</a></span>start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::start) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Start the counter.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a43c1c292183dd01fa92f986f2e3e31bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43c1c292183dd01fa92f986f2e3e31bb">&#9670;&nbsp;</a></span>stop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::stop) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stop the counter.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a73fd365bd4545d9198a5c96fa3efc9cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73fd365bd4545d9198a5c96fa3efc9cd">&#9670;&nbsp;</a></span>reset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::reset) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset the counter to the initial value.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1b0ae310342ea4207d44da0a4503069c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b0ae310342ea4207d44da0a4503069c">&#9670;&nbsp;</a></span>enable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::enable) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enables input capture.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5ba4a92a54bed42261e5842127faa75c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ba4a92a54bed42261e5842127faa75c">&#9670;&nbsp;</a></span>disable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::disable) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disables input capture.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a236f234bcbfb977f227e1f21c58a52ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a236f234bcbfb977f227e1f21c58a52ba">&#9670;&nbsp;</a></span>periodSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::periodSet) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const period)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the time until the timer expires. See implementation for details of period update timing.</p>
+<dl class="section note"><dt>Note</dt><dd>Timer expiration may or may not generate a CPU interrupt based on how the timer is configured in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a>. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">period</td><td>Time until timer should expire. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a602dcae2ad1e0a957351ad70b6da23e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a602dcae2ad1e0a957351ad70b6da23e7">&#9670;&nbsp;</a></span>dutyCycleSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::dutyCycleSet) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const duty_cycle_counts, uint32_t const pin)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sets the number of counts for the pin level to be high. If the timer is counting, the updated duty cycle is reflected after the next timer expiration.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">duty_cycle_counts</td><td>Time until duty cycle should expire. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pin</td><td>Which output pin to update. See implementation for details. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af85a3c6e6becdea2e578b57041d90b24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af85a3c6e6becdea2e578b57041d90b24">&#9670;&nbsp;</a></span>compareMatchSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::compareMatchSet) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const compare_match_value, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3186be121118132f75791c6cc5e453dd">timer_compare_match_t</a> const match_channel)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set a compare match value in raw counts.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">compare_match_value</td><td>Timer value to trigger a compare match event. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">match_channel</td><td>Which channel to update. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a31a4a58cb488d9fa5097d21823de07a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31a4a58cb488d9fa5097d21823de07a9">&#9670;&nbsp;</a></span>infoGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::infoGet) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga45fd5ffb3c3628d334143019d928bf6b">timer_info_t</a> *const p_info)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stores timer information in p_info.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_info</td><td>Collection of information for this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a48b682e70623cd6378b75e159f6464c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48b682e70623cd6378b75e159f6464c8">&#9670;&nbsp;</a></span>statusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::statusGet) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga70216fe7789a7638f1e9b82a0108b90a">timer_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the current counter value and timer state and store it in p_status.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Current status of this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a88dbb9da46dfb40d73070e398df53c60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88dbb9da46dfb40d73070e398df53c60">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::callbackSet) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *), void *const p_context, <a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *const p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function to register </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_working_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aeb1dec8eda766fa1f94a4c95c3bbfdbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb1dec8eda766fa1f94a4c95c3bbfdbc">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_timer_api::close) (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Allows driver to be reconfigured and may reduce power consumption.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> call for this timer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__timer__instance" id="structst__timer__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__timer__instance">&#9670;&nbsp;</a></span>st_timer_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_timer_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a6535919e52f99080a8126158e862ee9e"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="adbca0e91247114c8ff8d5cd528a95985"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac63959cd1a6c77a6d573729973cfde77"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga18a0ad3e0c59f0e4b04a8fbe227ab633">timer_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga069bbdbc00e0e08c2c5713f0b1c36091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga069bbdbc00e0e08c2c5713f0b1c36091">&#9670;&nbsp;</a></span>timer_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga15f3bb3bf0888121d355ba7587888a5e">e_timer_event</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga069bbdbc00e0e08c2c5713f0b1c36091">timer_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+
+</div>
+</div>
+<a id="gafc9d3ee65d3148c6d38e42b3a6c7efff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafc9d3ee65d3148c6d38e42b3a6c7efff">&#9670;&nbsp;</a></span>timer_variant_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3a6985157bfda50eb34ef6c31acf957c">e_timer_variant</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#gafc9d3ee65d3148c6d38e42b3a6c7efff">timer_variant_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer variant types. </p>
+
+</div>
+</div>
+<a id="ga3186be121118132f75791c6cc5e453dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3186be121118132f75791c6cc5e453dd">&#9670;&nbsp;</a></span>timer_compare_match_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20">e_timer_compare_match</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3186be121118132f75791c6cc5e453dd">timer_compare_match_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Options for storing compare match value </p>
+
+</div>
+</div>
+<a id="gac0a610e777b787d7e1b920eca935759c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac0a610e777b787d7e1b920eca935759c">&#9670;&nbsp;</a></span>timer_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__callback__args">st_timer_callback_args</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback function parameter data </p>
+
+</div>
+</div>
+<a id="ga2da99b474151cb687d5882ad21b09c2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2da99b474151cb687d5882ad21b09c2a">&#9670;&nbsp;</a></span>timer_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer control block. Allocate an instance specific control block to pass into the timer API calls. </p>
+
+</div>
+</div>
+<a id="ga4e0c380a9259e9d7b9f3c30f2b120a67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4e0c380a9259e9d7b9f3c30f2b120a67">&#9670;&nbsp;</a></span>timer_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#gab622428f6e36af4c871c8b7edcfbd0c0">e_timer_state</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga4e0c380a9259e9d7b9f3c30f2b120a67">timer_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Possible status values returned by <a class="el" href="group___t_i_m_e_r___a_p_i.html#a48b682e70623cd6378b75e159f6464c8">timer_api_t::statusGet</a>. </p>
+
+</div>
+</div>
+<a id="gaf4152fadbfdab6084a17afe4293facc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4152fadbfdab6084a17afe4293facc4">&#9670;&nbsp;</a></span>timer_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#gaaf3026e36f5c8b507fffe89881ac37c7">e_timer_mode</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#gaf4152fadbfdab6084a17afe4293facc4">timer_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer operational modes </p>
+
+</div>
+</div>
+<a id="ga9b4c78014f935c93def5a106a59fd671"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9b4c78014f935c93def5a106a59fd671">&#9670;&nbsp;</a></span>timer_direction_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3dd49ba8c9a73d697cd48b0efe5cdc10">e_timer_direction</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga9b4c78014f935c93def5a106a59fd671">timer_direction_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Direction of timer count </p>
+
+</div>
+</div>
+<a id="gae0310ce35a72b8fe71a53e68cbcc8501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0310ce35a72b8fe71a53e68cbcc8501">&#9670;&nbsp;</a></span>timer_source_div_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga769b1cfa1f66d355aba475a4a51dda09">e_timer_source_div</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#gae0310ce35a72b8fe71a53e68cbcc8501">timer_source_div_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clock source divisors </p>
+
+</div>
+</div>
+<a id="ga45fd5ffb3c3628d334143019d928bf6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga45fd5ffb3c3628d334143019d928bf6b">&#9670;&nbsp;</a></span>timer_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__info">st_timer_info</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga45fd5ffb3c3628d334143019d928bf6b">timer_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer information structure to store various information for a timer resource </p>
+
+</div>
+</div>
+<a id="ga70216fe7789a7638f1e9b82a0108b90a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga70216fe7789a7638f1e9b82a0108b90a">&#9670;&nbsp;</a></span>timer_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__status">st_timer_status</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga70216fe7789a7638f1e9b82a0108b90a">timer_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Current timer status. </p>
+
+</div>
+</div>
+<a id="ga407f33925835380d1fd46a6e5338d836"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga407f33925835380d1fd46a6e5338d836">&#9670;&nbsp;</a></span>timer_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__cfg">st_timer_cfg</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>User configuration structure, used in open function </p>
+
+</div>
+</div>
+<a id="ga18a0ad3e0c59f0e4b04a8fbe227ab633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga18a0ad3e0c59f0e4b04a8fbe227ab633">&#9670;&nbsp;</a></span>timer_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__api">st_timer_api</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga18a0ad3e0c59f0e4b04a8fbe227ab633">timer_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer API structure. General timer functions implemented at the HAL layer follow this API. </p>
+
+</div>
+</div>
+<a id="ga3761e8a7152182534fad063c2fe98863"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3761e8a7152182534fad063c2fe98863">&#9670;&nbsp;</a></span>timer_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_i_m_e_r___a_p_i.html#structst__timer__instance">st_timer_instance</a>  <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga15f3bb3bf0888121d355ba7587888a5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga15f3bb3bf0888121d355ba7587888a5e">&#9670;&nbsp;</a></span>e_timer_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga15f3bb3bf0888121d355ba7587888a5e">e_timer_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5eae310bef0d640f06765c01b4b91a5b84c"></a>TIMER_EVENT_CYCLE_END&#160;</td><td class="fielddoc"><p>Requested timer delay has expired or timer has wrapped around. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5ea73d4afde72c0b28a768c8e6d25c050f8"></a>TIMER_EVENT_CREST&#160;</td><td class="fielddoc"><p>Timer crest event (counter is at a maximum, triangle-wave PWM only) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5ea4bc1252f63147f4a01f7b7ba88afac1d"></a>TIMER_EVENT_CAPTURE_A&#160;</td><td class="fielddoc"><p>A capture has occurred on signal A. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5eab7b635fbf34ede5a3e2f55b5a60ac21b"></a>TIMER_EVENT_CAPTURE_B&#160;</td><td class="fielddoc"><p>A capture has occurred on signal B. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5ea83cb2de8ac629fcd95525e94b94089f0"></a>TIMER_EVENT_TROUGH&#160;</td><td class="fielddoc"><p>Timer trough event (counter is 0, triangle-wave PWM only. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5eabc52a1efe80272e318bc5c62e327f33f"></a>TIMER_EVENT_COMPARE_A&#160;</td><td class="fielddoc"><p>A compare has occurred on signal A. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5ea36d66ed55acda36d3d92b3a497f1d9f5"></a>TIMER_EVENT_COMPARE_B&#160;</td><td class="fielddoc"><p>A compare has occurred on signal B. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5eae970aeb3232263301c02f04c8f78ff94"></a>TIMER_EVENT_COMPARE_C&#160;</td><td class="fielddoc"><p>A compare has occurred on signal C. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5eaf1c67e74a1fc77c76088339cdf2b339d"></a>TIMER_EVENT_COMPARE_D&#160;</td><td class="fielddoc"><p>A compare has occurred on signal D. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5ea2eb051c069316049ec2c6bd912088c54"></a>TIMER_EVENT_COMPARE_E&#160;</td><td class="fielddoc"><p>A compare has occurred on signal E. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5eaee9a4d8067049776bbfdfb55bcf30390"></a>TIMER_EVENT_COMPARE_F&#160;</td><td class="fielddoc"><p>A compare has occurred on signal F. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga15f3bb3bf0888121d355ba7587888a5ea83346d837d9c89b9b1bed8c9a0078660"></a>TIMER_EVENT_DEAD_TIME&#160;</td><td class="fielddoc"><p>Dead time event. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga3a6985157bfda50eb34ef6c31acf957c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3a6985157bfda50eb34ef6c31acf957c">&#9670;&nbsp;</a></span>e_timer_variant</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3a6985157bfda50eb34ef6c31acf957c">e_timer_variant</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer variant types. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3a6985157bfda50eb34ef6c31acf957ca7dddd2791567467dc7bcf74ca2fc2cbb"></a>TIMER_VARIANT_32_BIT&#160;</td><td class="fielddoc"><p>32-bit timer </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3a6985157bfda50eb34ef6c31acf957cab2eba551f1a7140323af63a66a137b49"></a>TIMER_VARIANT_16_BIT&#160;</td><td class="fielddoc"><p>16-bit timer </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20">&#9670;&nbsp;</a></span>e_timer_compare_match</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga6e3cfa0e53fe5e1247b1d5b3ddbb0d20">e_timer_compare_match</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Options for storing compare match value </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20aaaad342d8de564fe934da6046de43b1b"></a>TIMER_COMPARE_MATCH_A&#160;</td><td class="fielddoc"><p>Compare match A value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20af47948172a5aa055bed74ad8c1cdc11d"></a>TIMER_COMPARE_MATCH_B&#160;</td><td class="fielddoc"><p>Compare match B value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20a02dbd4bf976c9c94468ab16e225d0771"></a>TIMER_COMPARE_MATCH_C&#160;</td><td class="fielddoc"><p>Compare match C value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20acad66a928c0e2abdd09d6bfc8b0fc7a2"></a>TIMER_COMPARE_MATCH_D&#160;</td><td class="fielddoc"><p>Compare match D value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20a216c3a1e617bf0fb2a85b573915ab7d1"></a>TIMER_COMPARE_MATCH_E&#160;</td><td class="fielddoc"><p>Compare match E value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20a27a5f4110d793a6fdb27f3026400f4ce"></a>TIMER_COMPARE_MATCH_F&#160;</td><td class="fielddoc"><p>Compare match F value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20a2768f929cf63f14c2b0d88f717b58378"></a>TIMER_COMPARE_MATCH_G&#160;</td><td class="fielddoc"><p>Compare match G value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6e3cfa0e53fe5e1247b1d5b3ddbb0d20abc8610b60c8de3ac1609f68d1f06a03c"></a>TIMER_COMPARE_MATCH_H&#160;</td><td class="fielddoc"><p>Compare match H value. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gab622428f6e36af4c871c8b7edcfbd0c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab622428f6e36af4c871c8b7edcfbd0c0">&#9670;&nbsp;</a></span>e_timer_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#gab622428f6e36af4c871c8b7edcfbd0c0">e_timer_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Possible status values returned by <a class="el" href="group___t_i_m_e_r___a_p_i.html#a48b682e70623cd6378b75e159f6464c8">timer_api_t::statusGet</a>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggab622428f6e36af4c871c8b7edcfbd0c0a92e859c83369128798902fd7a86a3320"></a>TIMER_STATE_STOPPED&#160;</td><td class="fielddoc"><p>Timer is stopped. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab622428f6e36af4c871c8b7edcfbd0c0aba4825c92c8291b64e827943330007b7"></a>TIMER_STATE_COUNTING&#160;</td><td class="fielddoc"><p>Timer is running. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab622428f6e36af4c871c8b7edcfbd0c0ae82995b4262422f87ad9b026ffce72b2"></a>TIMER_STATE_UNKNOWN&#160;</td><td class="fielddoc"><p>Timer state could not be defined. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaaf3026e36f5c8b507fffe89881ac37c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaf3026e36f5c8b507fffe89881ac37c7">&#9670;&nbsp;</a></span>e_timer_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#gaaf3026e36f5c8b507fffe89881ac37c7">e_timer_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer operational modes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaaf3026e36f5c8b507fffe89881ac37c7a78838cf8d728f8c64bb8012d522d1e2e"></a>TIMER_MODE_PERIODIC&#160;</td><td class="fielddoc"><p>Timer restarts after period elapses. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf3026e36f5c8b507fffe89881ac37c7a140f07675d67258a7ca9a95a9a793e3a"></a>TIMER_MODE_ONE_SHOT&#160;</td><td class="fielddoc"><p>Timer stops after period elapses. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf3026e36f5c8b507fffe89881ac37c7aca44e952a6930f39ac05393522392eac"></a>TIMER_MODE_PWM&#160;</td><td class="fielddoc"><p>Timer generates saw-wave PWM output. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf3026e36f5c8b507fffe89881ac37c7afe99f13968cabc479896dfd0bc67fb6a"></a>TIMER_MODE_ONE_SHOT_PULSE&#160;</td><td class="fielddoc"><p>Saw-wave one-shot pulse mode (fixed buffer operation). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf3026e36f5c8b507fffe89881ac37c7a6a3c462f9e9cc1b26ab68f38efd79b14"></a>TIMER_MODE_TRIANGLE_WAVE_SYMMETRIC_PWM&#160;</td><td class="fielddoc"><p>Timer generates symmetric triangle-wave PWM output. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf3026e36f5c8b507fffe89881ac37c7a204001ad413e9ad0db08a66d004a555a"></a>TIMER_MODE_TRIANGLE_WAVE_ASYMMETRIC_PWM&#160;</td><td class="fielddoc"><p>Timer generates asymmetric triangle-wave PWM output. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf3026e36f5c8b507fffe89881ac37c7aa2eb9fa5372856039d5d53dfbbbe6040"></a>TIMER_MODE_TRIANGLE_WAVE_ASYMMETRIC_PWM_MODE3&#160;</td><td class="fielddoc"><p>Timer generates Asymmetric Triangle-wave PWM output. In PWM mode 3, the duty cycle does not need to be updated at each tough/crest interrupt. Instead, the trough and crest duty cycle values can be set once and only need to be updated when the application needs to change the duty cycle. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga3dd49ba8c9a73d697cd48b0efe5cdc10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3dd49ba8c9a73d697cd48b0efe5cdc10">&#9670;&nbsp;</a></span>e_timer_direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3dd49ba8c9a73d697cd48b0efe5cdc10">e_timer_direction</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Direction of timer count </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3dd49ba8c9a73d697cd48b0efe5cdc10a6a5c25392297a9e6adcc2a31d210e654"></a>TIMER_DIRECTION_DOWN&#160;</td><td class="fielddoc"><p>Timer count goes down. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3dd49ba8c9a73d697cd48b0efe5cdc10aa6e92d4dfd3483ec2ca281fae716c3db"></a>TIMER_DIRECTION_UP&#160;</td><td class="fielddoc"><p>Timer count goes up. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga769b1cfa1f66d355aba475a4a51dda09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga769b1cfa1f66d355aba475a4a51dda09">&#9670;&nbsp;</a></span>e_timer_source_div</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga769b1cfa1f66d355aba475a4a51dda09">e_timer_source_div</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clock source divisors </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09a387f7122153dd7d860762a6f73485fb8"></a>TIMER_SOURCE_DIV_1&#160;</td><td class="fielddoc"><p>Timer clock source divided by 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09afa4194764952e26c833bdaa26587f245"></a>TIMER_SOURCE_DIV_2&#160;</td><td class="fielddoc"><p>Timer clock source divided by 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09a6cf9f5fb4095fd15027e6d06a811a3f5"></a>TIMER_SOURCE_DIV_4&#160;</td><td class="fielddoc"><p>Timer clock source divided by 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09aa2da1d2d669ae1f3baf715e96a803be3"></a>TIMER_SOURCE_DIV_8&#160;</td><td class="fielddoc"><p>Timer clock source divided by 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09ae36be19b8ae1b3b3918e39c738e62c82"></a>TIMER_SOURCE_DIV_16&#160;</td><td class="fielddoc"><p>Timer clock source divided by 16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09acccb03dab14c93d036cdff662b1686a1"></a>TIMER_SOURCE_DIV_32&#160;</td><td class="fielddoc"><p>Timer clock source divided by 32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09a1cc7525fed9c5374c3a530e17453e670"></a>TIMER_SOURCE_DIV_64&#160;</td><td class="fielddoc"><p>Timer clock source divided by 64. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09a8828520a3958955a4e2835785787c801"></a>TIMER_SOURCE_DIV_128&#160;</td><td class="fielddoc"><p>Timer clock source divided by 128. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09a6680e947eb6455f9d0ee007645ea707d"></a>TIMER_SOURCE_DIV_256&#160;</td><td class="fielddoc"><p>Timer clock source divided by 256. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09a2bcc6bb5346907da7e45b74449588132"></a>TIMER_SOURCE_DIV_512&#160;</td><td class="fielddoc"><p>Timer clock source divided by 512. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09aee99148dc7c32f0764c7cb3b3e45ca30"></a>TIMER_SOURCE_DIV_1024&#160;</td><td class="fielddoc"><p>Timer clock source divided by 1024. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga769b1cfa1f66d355aba475a4a51dda09a7ab4ccede194937611a0d689c8ab0624"></a>TIMER_SOURCE_DIV_8192&#160;</td><td class="fielddoc"><p>Timer clock source divided by 8192. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP Guard Protection</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___g_u_a_r_d.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#define-members">Macros</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP Guard Protection<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gac54b2313124cd9f215e95174c0fbc7e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#gac54b2313124cd9f215e95174c0fbc7e8">R_BSP_GuardEnableAccessAll</a> (void)</td></tr>
+<tr class="separator:gac54b2313124cd9f215e95174c0fbc7e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0b1552830159bd8dff6073d5f99f275e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga0b1552830159bd8dff6073d5f99f275e">R_BSP_GuardAccessEnable</a> (const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga47158ace50a7585f78b74505e237db9b">bsp_pbg_group_t</a> pbg_group, const uint32_t pbg_channels)</td></tr>
+<tr class="separator:ga0b1552830159bd8dff6073d5f99f275e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafc6540831c7ce886b7624aac4bd092eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#gafc6540831c7ce886b7624aac4bd092eb">R_BSP_GuardAccessDisable</a> (const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga47158ace50a7585f78b74505e237db9b">bsp_pbg_group_t</a> pbg_group, const uint32_t pbg_channels)</td></tr>
+<tr class="separator:gafc6540831c7ce886b7624aac4bd092eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga31e49a165d67759f80cd379ffd9ff9da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga31e49a165d67759f80cd379ffd9ff9da">R_BSP_GuardProtectionSetting</a> (const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga1a258a8a5ff450a844b30203ad278091">bsp_guard_type_t</a> guard_type, const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga088b02568712e52b56954c34baeb4914">bsp_guard_protection_setting_t</a> *p_guard_setting)</td></tr>
+<tr class="memdesc:ga31e49a165d67759f80cd379ffd9ff9da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures access protection for resources managed by the specified guard module.  <a href="#ga31e49a165d67759f80cd379ffd9ff9da">More...</a><br /></td></tr>
+<tr class="separator:ga31e49a165d67759f80cd379ffd9ff9da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3cc38e9cfa2facb373cc930c03560f77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga3cc38e9cfa2facb373cc930c03560f77">R_BSP_GuardProtectionStatus</a> (const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga1a258a8a5ff450a844b30203ad278091">bsp_guard_type_t</a> guard_type, <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#gaaaa60928d4f6f27430b298b23eb53b32">bsp_guard_protection_status_t</a> *p_guard_status)</td></tr>
+<tr class="memdesc:ga3cc38e9cfa2facb373cc930c03560f77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves protection status for the specified guard module.  <a href="#ga3cc38e9cfa2facb373cc930c03560f77">More...</a><br /></td></tr>
+<tr class="separator:ga3cc38e9cfa2facb373cc930c03560f77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This section provides protection support for guarded resources. </p>
+<p>Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga0753301f1a568d1e7f8c262ce5a49223"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga0753301f1a568d1e7f8c262ce5a49223">BSP_PBG_CHANNEL_00</a></td></tr>
+<tr class="memdesc:ga0753301f1a568d1e7f8c262ce5a49223"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 00.  <a href="#ga0753301f1a568d1e7f8c262ce5a49223">More...</a><br /></td></tr>
+<tr class="separator:ga0753301f1a568d1e7f8c262ce5a49223"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga025b86fcccd238d2418d392f92c4c2f8"><td class="memItemLeft" align="right" valign="top"><a id="ga025b86fcccd238d2418d392f92c4c2f8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga025b86fcccd238d2418d392f92c4c2f8">BSP_PBG_CHANNEL_01</a></td></tr>
+<tr class="memdesc:ga025b86fcccd238d2418d392f92c4c2f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 01. <br /></td></tr>
+<tr class="separator:ga025b86fcccd238d2418d392f92c4c2f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafae7eff44c582c3112575be3e3c2a995"><td class="memItemLeft" align="right" valign="top"><a id="gafae7eff44c582c3112575be3e3c2a995"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#gafae7eff44c582c3112575be3e3c2a995">BSP_PBG_CHANNEL_02</a></td></tr>
+<tr class="memdesc:gafae7eff44c582c3112575be3e3c2a995"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 02. <br /></td></tr>
+<tr class="separator:gafae7eff44c582c3112575be3e3c2a995"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabcbdcf08f728aa9f2cc4edb6e79be16b"><td class="memItemLeft" align="right" valign="top"><a id="gabcbdcf08f728aa9f2cc4edb6e79be16b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#gabcbdcf08f728aa9f2cc4edb6e79be16b">BSP_PBG_CHANNEL_03</a></td></tr>
+<tr class="memdesc:gabcbdcf08f728aa9f2cc4edb6e79be16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 03. <br /></td></tr>
+<tr class="separator:gabcbdcf08f728aa9f2cc4edb6e79be16b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga13a9acaefdd497ab215c03ca181cbc86"><td class="memItemLeft" align="right" valign="top"><a id="ga13a9acaefdd497ab215c03ca181cbc86"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga13a9acaefdd497ab215c03ca181cbc86">BSP_PBG_CHANNEL_04</a></td></tr>
+<tr class="memdesc:ga13a9acaefdd497ab215c03ca181cbc86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 04. <br /></td></tr>
+<tr class="separator:ga13a9acaefdd497ab215c03ca181cbc86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4ded82834c3ec141c2ae2c47af4a19cd"><td class="memItemLeft" align="right" valign="top"><a id="ga4ded82834c3ec141c2ae2c47af4a19cd"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga4ded82834c3ec141c2ae2c47af4a19cd">BSP_PBG_CHANNEL_05</a></td></tr>
+<tr class="memdesc:ga4ded82834c3ec141c2ae2c47af4a19cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 05. <br /></td></tr>
+<tr class="separator:ga4ded82834c3ec141c2ae2c47af4a19cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga662d7e347d277f4b118df96fb7ab9b2e"><td class="memItemLeft" align="right" valign="top"><a id="ga662d7e347d277f4b118df96fb7ab9b2e"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga662d7e347d277f4b118df96fb7ab9b2e">BSP_PBG_CHANNEL_06</a></td></tr>
+<tr class="memdesc:ga662d7e347d277f4b118df96fb7ab9b2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 06. <br /></td></tr>
+<tr class="separator:ga662d7e347d277f4b118df96fb7ab9b2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga835011dc108ede7207d626bfd4177f88"><td class="memItemLeft" align="right" valign="top"><a id="ga835011dc108ede7207d626bfd4177f88"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga835011dc108ede7207d626bfd4177f88">BSP_PBG_CHANNEL_07</a></td></tr>
+<tr class="memdesc:ga835011dc108ede7207d626bfd4177f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 07. <br /></td></tr>
+<tr class="separator:ga835011dc108ede7207d626bfd4177f88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab0ce10a504f4981c3188503c578f2715"><td class="memItemLeft" align="right" valign="top"><a id="gab0ce10a504f4981c3188503c578f2715"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#gab0ce10a504f4981c3188503c578f2715">BSP_PBG_CHANNEL_08</a></td></tr>
+<tr class="memdesc:gab0ce10a504f4981c3188503c578f2715"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 08. <br /></td></tr>
+<tr class="separator:gab0ce10a504f4981c3188503c578f2715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5bc7dcebd477374ddac659c03cdac1d8"><td class="memItemLeft" align="right" valign="top"><a id="ga5bc7dcebd477374ddac659c03cdac1d8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga5bc7dcebd477374ddac659c03cdac1d8">BSP_PBG_CHANNEL_09</a></td></tr>
+<tr class="memdesc:ga5bc7dcebd477374ddac659c03cdac1d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 09. <br /></td></tr>
+<tr class="separator:ga5bc7dcebd477374ddac659c03cdac1d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0e19784052598d78eb6f24fc9536ded3"><td class="memItemLeft" align="right" valign="top"><a id="ga0e19784052598d78eb6f24fc9536ded3"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga0e19784052598d78eb6f24fc9536ded3">BSP_PBG_CHANNEL_10</a></td></tr>
+<tr class="memdesc:ga0e19784052598d78eb6f24fc9536ded3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 10. <br /></td></tr>
+<tr class="separator:ga0e19784052598d78eb6f24fc9536ded3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac906022d60bed95f5f566df8e2fae364"><td class="memItemLeft" align="right" valign="top"><a id="gac906022d60bed95f5f566df8e2fae364"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#gac906022d60bed95f5f566df8e2fae364">BSP_PBG_CHANNEL_11</a></td></tr>
+<tr class="memdesc:gac906022d60bed95f5f566df8e2fae364"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 11. <br /></td></tr>
+<tr class="separator:gac906022d60bed95f5f566df8e2fae364"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga820fbfed1c3794ed9098004228e8b691"><td class="memItemLeft" align="right" valign="top"><a id="ga820fbfed1c3794ed9098004228e8b691"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga820fbfed1c3794ed9098004228e8b691">BSP_PBG_CHANNEL_12</a></td></tr>
+<tr class="memdesc:ga820fbfed1c3794ed9098004228e8b691"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 12. <br /></td></tr>
+<tr class="separator:ga820fbfed1c3794ed9098004228e8b691"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga73465f6d56c152b61c5f71bd514c61d1"><td class="memItemLeft" align="right" valign="top"><a id="ga73465f6d56c152b61c5f71bd514c61d1"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga73465f6d56c152b61c5f71bd514c61d1">BSP_PBG_CHANNEL_13</a></td></tr>
+<tr class="memdesc:ga73465f6d56c152b61c5f71bd514c61d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 13. <br /></td></tr>
+<tr class="separator:ga73465f6d56c152b61c5f71bd514c61d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaca3d8923d72a17e03d621b5a7f95258d"><td class="memItemLeft" align="right" valign="top"><a id="gaca3d8923d72a17e03d621b5a7f95258d"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#gaca3d8923d72a17e03d621b5a7f95258d">BSP_PBG_CHANNEL_14</a></td></tr>
+<tr class="memdesc:gaca3d8923d72a17e03d621b5a7f95258d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 14. <br /></td></tr>
+<tr class="separator:gaca3d8923d72a17e03d621b5a7f95258d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga40edf09efdd235b421205e180f3b6790"><td class="memItemLeft" align="right" valign="top"><a id="ga40edf09efdd235b421205e180f3b6790"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga40edf09efdd235b421205e180f3b6790">BSP_PBG_CHANNEL_15</a></td></tr>
+<tr class="memdesc:ga40edf09efdd235b421205e180f3b6790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask for PBG channel 15. <br /></td></tr>
+<tr class="separator:ga40edf09efdd235b421205e180f3b6790"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga948f3585c6ae1eb957ea81489db49382"><td class="memItemLeft" align="right" valign="top"><a id="ga948f3585c6ae1eb957ea81489db49382"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___g_u_a_r_d.html#ga948f3585c6ae1eb957ea81489db49382">BSP_PRV_PBG_WRITE_ENABLE</a></td></tr>
+<tr class="memdesc:ga948f3585c6ae1eb957ea81489db49382"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable bit to allow read/write access to PBG. <br /></td></tr>
+<tr class="separator:ga948f3585c6ae1eb957ea81489db49382"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ga0753301f1a568d1e7f8c262ce5a49223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0753301f1a568d1e7f8c262ce5a49223">&#9670;&nbsp;</a></span>BSP_PBG_CHANNEL_00</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_PBG_CHANNEL_00</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bit mask for PBG channel 00. </p>
+<p>Macros indicate PBG channel bit. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gac54b2313124cd9f215e95174c0fbc7e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac54b2313124cd9f215e95174c0fbc7e8">&#9670;&nbsp;</a></span>R_BSP_GuardEnableAccessAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_GuardEnableAccessAll </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable Write Access of all configured region that is enabled access on BSP MDF. </p>
+
+</div>
+</div>
+<a id="ga0b1552830159bd8dff6073d5f99f275e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0b1552830159bd8dff6073d5f99f275e">&#9670;&nbsp;</a></span>R_BSP_GuardAccessEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_GuardAccessEnable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga47158ace50a7585f78b74505e237db9b">bsp_pbg_group_t</a>&#160;</td>
+          <td class="paramname"><em>pbg_group</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint32_t&#160;</td>
+          <td class="paramname"><em>pbg_channels</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable Write access to guarded region. Region that are guarded cannot be written to. Register guard is control by Peripheral Guard (PBG) and H-Peripheral Guard (HBG).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pbg_group</td><td>Guard group index to enable </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pbg_channels</td><td>Guard channel index to enable </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gafc6540831c7ce886b7624aac4bd092eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafc6540831c7ce886b7624aac4bd092eb">&#9670;&nbsp;</a></span>R_BSP_GuardAccessDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_GuardAccessDisable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga47158ace50a7585f78b74505e237db9b">bsp_pbg_group_t</a>&#160;</td>
+          <td class="paramname"><em>pbg_group</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint32_t&#160;</td>
+          <td class="paramname"><em>pbg_channels</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable Write access guarded region. Region that are guarded cannot be written to. Register guard is control by Peripheral Guard (PBG) and H-Peripheral Guard (HBG).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pbg_group</td><td>Guard group index to enable </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pbg_channels</td><td>Guard channel index to enable </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga31e49a165d67759f80cd379ffd9ff9da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga31e49a165d67759f80cd379ffd9ff9da">&#9670;&nbsp;</a></span>R_BSP_GuardProtectionSetting()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_GuardProtectionSetting </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga1a258a8a5ff450a844b30203ad278091">bsp_guard_type_t</a>&#160;</td>
+          <td class="paramname"><em>guard_type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga088b02568712e52b56954c34baeb4914">bsp_guard_protection_setting_t</a> *&#160;</td>
+          <td class="paramname"><em>p_guard_setting</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configures access protection for resources managed by the specified guard module. </p>
+<p>This API provides a common interface to configure all guard types in the system. Guards control access to protected resources from bus masters. If a guard detects illegal access, guard error notification is signaled to ECM.</p>
+<p>Supported guard types:</p><ul>
+<li>BSP_GUARD_TYPE_PE_GUARD : Protects PE Local RAM and INTC1 registers</li>
+<li>BSP_GUARD_TYPE_CRAM_GUARD : Protects Cluster RAM area</li>
+<li>BSP_GUARD_TYPE_IBUS_GUARD : Protects I-Bus modules (IPIR, BarrierSync, TPTM)</li>
+<li>BSP_GUARD_TYPE_PBUS_GUARD : Protects Peripheral Bus (PBG/HBG) groups</li>
+<li>BSP_GUARD_TYPE_INTC2_GUARD : Protects INTC2 registers</li>
+<li>BSP_GUARD_TYPE_DTS_GUARD : Protects DTS registers</li>
+<li>BSP_GUARD_TYPE_DMAC_GUARD : Protects sDMAC registers</li>
+<li>BSP_GUARD_TYPE_DFP_GUARD : Protects DFP resources (if supported by device)</li>
+<li>BSP_GUARD_TYPE_DFA_GUARD : Protects DFA resources (if supported by device)</li>
+</ul>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">guard_type</td><td>Type of guard module to configure </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_guard_setting</td><td>Pointer to the configuration structure containing guard settings.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>The required fields and configuration options within the structure may vary depending on the specific guard type.</dd>
+<dd>
+For PE Guard, Cluster RAM Guard, and DFP/DFA Guard (if device supports): Regions not covered by any protection setting will deny access by default when at least one channel has guard protection enabled. </dd></dl>
+
+</div>
+</div>
+<a id="ga3cc38e9cfa2facb373cc930c03560f77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3cc38e9cfa2facb373cc930c03560f77">&#9670;&nbsp;</a></span>R_BSP_GuardProtectionStatus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_GuardProtectionStatus </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#ga1a258a8a5ff450a844b30203ad278091">bsp_guard_type_t</a>&#160;</td>
+          <td class="paramname"><em>guard_type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___g_u_a_r_d___u2_a_x.html#gaaaa60928d4f6f27430b298b23eb53b32">bsp_guard_protection_status_t</a> *&#160;</td>
+          <td class="paramname"><em>p_guard_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves protection status for the specified guard module. </p>
+<p>Guards control access to protected resources from bus masters. This API retrieves the current protection status and error information for the specified guard type.</p>
+<p>Supported guard types:</p><ul>
+<li>BSP_GUARD_TYPE_PE_GUARD : Status of PE Local RAM and INTC1 registers protection</li>
+<li>BSP_GUARD_TYPE_CRAM_GUARD : Status of Cluster RAM area protection</li>
+<li>BSP_GUARD_TYPE_IBUS_GUARD : Status of I-Bus modules (IPIR, BarrierSync, TPTM) protection</li>
+<li>BSP_GUARD_TYPE_PBUS_GUARD : Status of Peripheral Bus (PBG/HBG) groups protection</li>
+<li>BSP_GUARD_TYPE_INTC2_GUARD : Status of INTC2 registers protection</li>
+<li>BSP_GUARD_TYPE_DTS_GUARD : Status of DTS registers protection</li>
+<li>BSP_GUARD_TYPE_DMAC_GUARD : Status of sDMAC registers protection</li>
+<li>BSP_GUARD_TYPE_DFP_GUARD : Status of DFP resources protection (if supported by device)</li>
+<li>BSP_GUARD_TYPE_DFA_GUARD : Status of DFA resources protection (if supported by device)</li>
+</ul>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">guard_type</td><td>Type of guard module to query </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_guard_status</td><td>Pointer to structure where protection status will be stored</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Error information includes:<ul>
+<li>Error status : Normal, error occurred, or overflow</li>
+<li>Error address : Address that caused the guard error</li>
+<li>Error attributes : Access type (SEC, DBG, UM, SPID, WRITE/READ)</li>
+<li>Error SPID status : SPID bitmap showing which SPID caused the access error</li>
+</ul>
+</dd>
+<dd>
+The availability and granularity of these details may vary depending on the specific guard type.</dd>
+<dd>
+All error flags are cleared automatically after reading to prepare for next error detection. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

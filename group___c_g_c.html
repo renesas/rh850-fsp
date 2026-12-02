@@ -1,0 +1,1510 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Clock Generation Circuit (r_cgc)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_g_c.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Clock Generation Circuit (r_cgc)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___s_y_s_t_e_m___m_o_d_u_l_e_s.html">System</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga84e412218c7f8074623d521bfc331a3c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_g_c___a_p_i.html#gada70930b3293b715d1e21f9237015f63">cgc_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga84e412218c7f8074623d521bfc331a3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga203fc7fb47f71f67b1ce1c17cea0ec04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga203fc7fb47f71f67b1ce1c17cea0ec04">R_CGC_ClocksCfg</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac86a66dd885d4d31997d4851556b2023">cgc_clocks_cfg_t</a> const *const p_clock_cfg)</td></tr>
+<tr class="separator:ga203fc7fb47f71f67b1ce1c17cea0ec04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9c6dbd3c1987e7b4b24c1e9a481ce24d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga9c6dbd3c1987e7b4b24c1e9a481ce24d">R_CGC_ClockStart</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a> clock_source, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga3ff5c6f565b18224a2263efba2b53a7a">cgc_pll_cfg_t</a> const *const p_pll_cfg)</td></tr>
+<tr class="separator:ga9c6dbd3c1987e7b4b24c1e9a481ce24d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6f3141746cc5f5662df296769487e224"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga6f3141746cc5f5662df296769487e224">R_CGC_ClockStop</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a> clock_source)</td></tr>
+<tr class="separator:ga6f3141746cc5f5662df296769487e224"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7f14fdc1ec5733550f503bd6868f98cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga7f14fdc1ec5733550f503bd6868f98cd">R_CGC_SystemClockSet</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a> clock_source, <a class="el" href="group___c_g_c___a_p_i.html#ga1dc534bb7a8fff7b1d31d3182b0786d9">cgc_divider_cfg_t</a> const *const p_divider_cfg)</td></tr>
+<tr class="separator:ga7f14fdc1ec5733550f503bd6868f98cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga776bc0aec88f510c2cd271e9d4f5de2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga776bc0aec88f510c2cd271e9d4f5de2f">R_CGC_SystemClockGearSet</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gae8dd8234c3d172092c5cd17ceb6a1021">cgc_system_clock_cfg_t</a> const *const p_system_clock_cfg)</td></tr>
+<tr class="memdesc:ga776bc0aec88f510c2cd271e9d4f5de2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">This function configures the system clock operation for the applicable system clock domains. Implements <a class="el" href="group___c_g_c___a_p_i.html#a4ba6fa6928dbe1e98ae8948cf28c7606">cgc_api_t::systemClockGearSet</a>.  <a href="#ga776bc0aec88f510c2cd271e9d4f5de2f">More...</a><br /></td></tr>
+<tr class="separator:ga776bc0aec88f510c2cd271e9d4f5de2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga52e037474dd1e9ebd92c3e3746517557"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga52e037474dd1e9ebd92c3e3746517557">R_CGC_SystemClockGet</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a> *const p_clock_source, <a class="el" href="group___c_g_c___a_p_i.html#ga1dc534bb7a8fff7b1d31d3182b0786d9">cgc_divider_cfg_t</a> *const p_divider_cfg)</td></tr>
+<tr class="separator:ga52e037474dd1e9ebd92c3e3746517557"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga37d44db762e24e44085a7c07228acaf9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga37d44db762e24e44085a7c07228acaf9">R_CGC_ClockCheck</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a> clock_source)</td></tr>
+<tr class="separator:ga37d44db762e24e44085a7c07228acaf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1991738554628217261f4044dea44c1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga1991738554628217261f4044dea44c1b">R_CGC_OscStopDetectEnable</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga1991738554628217261f4044dea44c1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1a02897dd353e879f32de19f7a4fd283"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga1a02897dd353e879f32de19f7a4fd283">R_CGC_OscStopDetectDisable</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga1a02897dd353e879f32de19f7a4fd283"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga00fa9cabb71b0cc504aa413c0d48b916"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga00fa9cabb71b0cc504aa413c0d48b916">R_CGC_OscStopStatusClear</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga00fa9cabb71b0cc504aa413c0d48b916"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga54040d996179cfc250543edaffdac451"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga54040d996179cfc250543edaffdac451">R_CGC_CallbackSet</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___c_g_c___a_p_i.html#ga4b43aaa2af46fd045eaab891d285d8b6">cgc_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___c_g_c___a_p_i.html#ga4b43aaa2af46fd045eaab891d285d8b6">cgc_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga54040d996179cfc250543edaffdac451"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf4a220e7ffbeb997676ba5d84a8c7983"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#gaf4a220e7ffbeb997676ba5d84a8c7983">R_CGC_Close</a> (<a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gaf4a220e7ffbeb997676ba5d84a8c7983"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the CGC peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___c_g_c___a_p_i.html">CGC Interface</a>. </p>
+<dl class="section note"><dt>Note</dt><dd><b>This module is not required for the initial clock configuration. Initial clock settings are configurable on the Clocks tab of the RH850 U2x MCUs Configuration editor. The initial clock settings are applied by the BSP during the startup process before main.</b></dd></dl>
+<h1><a class="anchor" id="r-cgc-overview"></a>
+Overview</h1>
+<p>The CGC (Clock Generation Circuit) module provides an interface for controlling the clock system of the RH850 U2x Devices. It allows users to manage various clock sources, configure system clock settings, and control the operation of clock oscillators. The module is designed to be flexible and efficient, enabling users to optimize the clock configuration for their specific application requirements.</p>
+<h2><a class="anchor" id="r-cgc-features"></a>
+Features</h2>
+<p>Key feature include the following:</p><ul>
+<li>The CGC module supports runtime modifications of system clocks:<ul>
+<li>Start or stop the clock oscillator (Main OSC, Sub OSC and PLL/SSCG/SSCG1).</li>
+<li>Supports change the system clock source following the options (provided they are supported on the MCU):<ul>
+<li>PLL/SSCG/SSCG1.</li>
+<li>Internal OSC clock (IOSC).</li>
+</ul>
+</li>
+<li>Get the current system clock source.</li>
+<li>Check the specified clock for stability.</li>
+</ul>
+</li>
+<li>Clock output (EXTCLK).</li>
+</ul>
+<h2><a class="anchor" id="r-cgc-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-cgc-configuration"></a>
+Configuration</h1>
+<dl class="section note"><dt>Note</dt><dd>The initial clock settings are configurable on the <b>Clocks</b> tab of the RH850 U2x Configuration editor.</dd>
+<dd>
+It is recommended to avoid configuring or enabling peripherals while the clock is unstable, in order to prevent unpredictable behavior or hardware faults.</dd></dl>
+<p><h2>Build Time Configurations for r_cgc</h2>
+The following build time configurations are defined in fsp_cfg/r_cgc_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for System &gt; Clock Generation Circuit (r_cgc)</h2>
+This module can be added to the Stacks tab via New Stack &gt; System &gt; Clock Generation Circuit (r_cgc).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Name</td><td>Name must be a valid C symbol</td><td>g_cgc0 </td><td>Module name. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-cgc-clock-configuration"></a>
+Clock Configuration</h2>
+<p>There are no module specific clock configurations required to use it.</p>
+<h2><a class="anchor" id="r-cgc-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module can use EXTCLK0O and EXTCLK1O pins as clock output signal.</p>
+<h1><a class="anchor" id="r-cgc-usage_notes"></a>
+Usage Notes</h1>
+<h2>Clock Gear Up</h2>
+<p>The operational settings for each peripheral function should be configured after clock gear up is complete. (Except when each function has a specified usage.) The operation of each peripheral function is guaranteed only in the clock gear up state. (Except when permitted by each peripheral function.) For RH850 U2x MCUs: It is recommended to set the external clock output after clock gear up because CLK_MOSC and CLK_SOSC are not stable and CLK_HSB and CLKC_HSB have a different frequency.</p>
+<h2>Internal OSC clock (CLK_IOSC)</h2>
+<p>This clock is selected from CLK_LSIOSC and CLK_HSIOSC and used as startup clock for System clock (CLK_SYS). The clock source of CLK_IOSC is CLK_HSIOSC except in the following case. In the following case, the clock source of CLK_IOSC is CLK_LSIOSC.</p><ul>
+<li>CLK_HSIOSC stops in chip standby mode.</li>
+<li>CLK_HSIOSC stops in case of failure.</li>
+</ul>
+<h2>Start/Stop Clock Oscillators</h2>
+<p>When starting/stopping the Main oscillator or Sub oscillator, any peripheral clocks currently sourcing from that oscillator are automatically switched to a safe alternative clock source before the oscillator is stopped. After the oscillator is started again, those peripheral clocks are automatically restored to their original Main/Sub oscillator source.</p>
+<h1><a class="anchor" id="r-cgc-examples"></a>
+Examples</h1>
+<h2>Clock Oscillators Configuration Example</h2>
+<ul>
+<li>Example of how to stop the PLL clock using the R_CGC_ClocksCfg API.</li>
+<li>The example calls the R_CGC_ClocksCfg API to stop the PLL clock.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> cgc_example_clock_cfg ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the CGC module */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open</a>(&amp;g_cgc_ctrl, &amp;g_cgc_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop the PLL clock */</span></div><div class="line">    <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#structst__cgc__clocks__cfg">cgc_clocks_cfg_t</a> clocks_cfg;</div><div class="line"><span class="preprocessor">#if (BSP_FEATURE_CGC_SUB_OSC_IS_AVAILABLE)</span></div><div class="line">    clocks_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a92c2f1e9302acd5d39e1f7c3852c4473">subosc_state</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggaa7710466b01601ab73ec6767884c9595a4778b4e094845ab42e902ffc9a68842c">CGC_CLOCK_CHANGE_NONE</a>;</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"><span class="preprocessor">#if (BSP_FEATURE_CGC_HAS_CLK_SYS_SSCG)</span></div><div class="line">    clocks_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a88bcf6ea3151a4f8e3126bfba1c00cea">pll_sscg_state</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggaa7710466b01601ab73ec6767884c9595ab254feb9ce2b8227de97b93ab5ea4de5">CGC_CLOCK_CHANGE_STOP</a>;</div><div class="line"><span class="preprocessor">#else</span></div><div class="line">    clocks_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a99bc10b161ffbb57d7959d1847d2bd75">pll_state</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggaa7710466b01601ab73ec6767884c9595ab254feb9ce2b8227de97b93ab5ea4de5">CGC_CLOCK_CHANGE_STOP</a>;</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line">    clocks_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ab5cf0f94620240b3055bf91e26ab6ac3">mainosc_state</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggaa7710466b01601ab73ec6767884c9595a4778b4e094845ab42e902ffc9a68842c">CGC_CLOCK_CHANGE_NONE</a>;</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga203fc7fb47f71f67b1ce1c17cea0ec04">R_CGC_ClocksCfg</a>(&amp;g_cgc_ctrl, &amp;clocks_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_g_c.html#gaf4a220e7ffbeb997676ba5d84a8c7983">R_CGC_Close</a>(&amp;g_cgc_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Start Clock Oscillators Example</h2>
+<ul>
+<li>Example of starting the PLL clock.</li>
+<li>The example calls the R_CGC_ClockStart API to start the PLL clock.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> cgc_example_clock_start ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the CGC module */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open</a>(&amp;g_cgc_ctrl, &amp;g_cgc_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start the PLL clock */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga9c6dbd3c1987e7b4b24c1e9a481ce24d">R_CGC_ClockStart</a>(&amp;g_cgc_ctrl, <a class="code" href="group___c_g_c___a_p_i.html#gga7d2bc092c2671c9c70c51387adb0a65ea14141e6db3711cbc45bb67a3704b3ac3">CGC_CLOCK_PLL</a>, NULL);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_g_c.html#gaf4a220e7ffbeb997676ba5d84a8c7983">R_CGC_Close</a>(&amp;g_cgc_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Stop Clock Oscillators Example</h2>
+<ul>
+<li>Example of stopping the PLL Oscillator clock.</li>
+<li>The example calls the R_CGC_ClockStop API to stop the PLL clock.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> cgc_example_clock_stop ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the CGC module */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open</a>(&amp;g_cgc_ctrl, &amp;g_cgc_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop the PLL clock */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga6f3141746cc5f5662df296769487e224">R_CGC_ClockStop</a>(&amp;g_cgc_ctrl, <a class="code" href="group___c_g_c___a_p_i.html#gga7d2bc092c2671c9c70c51387adb0a65ea14141e6db3711cbc45bb67a3704b3ac3">CGC_CLOCK_PLL</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_g_c.html#gaf4a220e7ffbeb997676ba5d84a8c7983">R_CGC_Close</a>(&amp;g_cgc_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>System Clock Gear Set Example</h2>
+<ul>
+<li>In this example, all system clocks using PLL/SSCG by default are changed, only the system clock SSCG1 on U2Bx devices (default IOSC, disabled) are not changed. The example demonstrates changing the system clock gear down and switching the system clock source to IOSC.</li>
+<li>Changing the system clock source from PLL/SSCG/SSCG1 to IOSC will reduce the operating frequency of the CPU and peripherals, since IOSC has a lower frequency compared to PLL/SSCG/SSCG1.</li>
+<li>The example calls the R_CGC_SystemClockGearSet API to perform the system clock source change.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> cgc_example_system_clock_gear_set ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the CGC module */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open</a>(&amp;g_cgc_ctrl, &amp;g_cgc_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Gear down the system clock.*/</span></div><div class="line">    <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#structst__cgc__system__clock__cfg">cgc_system_clock_cfg_t</a> sys_clk_cfg;</div><div class="line"></div><div class="line"><span class="preprocessor">#if (BSP_FEATURE_CGC_HAS_CLK_SYS)</span></div><div class="line">    sys_clk_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a6677ad4bd2e34df9a09963985b4a1579">sys_clock_gear</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggadde7d12cd26f3baa930ed19dcfb4a4bdadba9d7a88e979067e8224b83dc75572b">CGC_SYSTEM_CLOCK_BEHAVIOR_GEAR_DOWN</a>;</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"><span class="preprocessor">#if (BSP_FEATURE_CGC_HAS_CLK_SYS_CLEAN)</span></div><div class="line">    sys_clk_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a818fd888f2a5ed8417e35e7c852f160c">clean_clock_gear</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggadde7d12cd26f3baa930ed19dcfb4a4bdadba9d7a88e979067e8224b83dc75572b">CGC_SYSTEM_CLOCK_BEHAVIOR_GEAR_DOWN</a>;</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"><span class="preprocessor">#if (BSP_FEATURE_CGC_HAS_CLK_SYS_SSCG)</span></div><div class="line">    sys_clk_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a3707a9c0ca9cfbbe0b20e136428b61dc">sscg_clock_gear</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggadde7d12cd26f3baa930ed19dcfb4a4bdadba9d7a88e979067e8224b83dc75572b">CGC_SYSTEM_CLOCK_BEHAVIOR_GEAR_DOWN</a>;</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"><span class="preprocessor">#if (BSP_FEATURE_CGC_HAS_CLK_SYS_SSCG1)</span></div><div class="line">    sys_clk_cfg.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a1e5a2fbfce6abcfdc1a90747649e504b">sscg1_clock_gear</a> = <a class="code" href="group___c_g_c___a_p_i.html#ggadde7d12cd26f3baa930ed19dcfb4a4bdad9fb3351e6857ec4389559b79efca926">CGC_SYSTEM_CLOCK_BEHAVIOR_UNCHANGED</a>;</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga776bc0aec88f510c2cd271e9d4f5de2f">R_CGC_SystemClockGearSet</a>(&amp;g_cgc_ctrl, &amp;sys_clk_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_g_c.html#gaf4a220e7ffbeb997676ba5d84a8c7983">R_CGC_Close</a>(&amp;g_cgc_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>System Clock Configuration Get Example</h2>
+<ul>
+<li>Example of getting the current system clock configuration.</li>
+<li>The example calls the R_CGC_SystemClockGet API to get the current system clock configuration.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> cgc_example_clock_get ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the CGC module */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open</a>(&amp;g_cgc_ctrl, &amp;g_cgc_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a> clocks[<a class="code" href="group___b_s_p___f_e_a_t_u_r_e___u2_a16.html#ga34026343026339292ce6e0aca1a53ce3">BSP_FEATURE_CGC_NUM_OF_SYSTEM_CLOCK</a>];</div><div class="line"></div><div class="line">    <span class="comment">/* Read the current system clock domain. Expect HOCO */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga52e037474dd1e9ebd92c3e3746517557">R_CGC_SystemClockGet</a>(&amp;g_cgc_ctrl, clocks, NULL);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Confirm that the system clock domain is HOCO */</span></div><div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code" href="group___b_s_p___f_e_a_t_u_r_e___u2_a16.html#ga34026343026339292ce6e0aca1a53ce3">BSP_FEATURE_CGC_NUM_OF_SYSTEM_CLOCK</a>; i++)</div><div class="line">    {</div><div class="line">        assert(<a class="code" href="group___c_g_c___a_p_i.html#gga7d2bc092c2671c9c70c51387adb0a65eaa095d545b0a585466b727a9ec0311b36">CGC_CLOCK_HOCO</a> == clocks[i]);</div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_g_c.html#gaf4a220e7ffbeb997676ba5d84a8c7983">R_CGC_Close</a>(&amp;g_cgc_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Check Clock State Example</h2>
+<ul>
+<li>Example of checking the specified clock for stability.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> cgc_example_clock_check ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the CGC module */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open</a>(&amp;g_cgc_ctrl, &amp;g_cgc_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Check the current state of the Main OSC which is stabilized and active */</span></div><div class="line">    err = <a class="code" href="group___c_g_c.html#ga37d44db762e24e44085a7c07228acaf9">R_CGC_ClockCheck</a>(&amp;g_cgc_ctrl, <a class="code" href="group___c_g_c___a_p_i.html#gga7d2bc092c2671c9c70c51387adb0a65ea196d6c6f8b51c53e520613a529f112e3">CGC_CLOCK_MAIN_OSC</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_g_c.html#gaf4a220e7ffbeb997676ba5d84a8c7983">R_CGC_Close</a>(&amp;g_cgc_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__cgc__sys__clock__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#structst__cgc__sys__clock__info">st_cgc_sys_clock_info</a></td></tr>
+<tr class="separator:structst__cgc__sys__clock__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cgc__peripheral__clock__backup"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#structst__cgc__peripheral__clock__backup">st_cgc_peripheral_clock_backup</a></td></tr>
+<tr class="separator:structst__cgc__peripheral__clock__backup"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cgc__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#structst__cgc__instance__ctrl">st_cgc_instance_ctrl</a></td></tr>
+<tr class="separator:structst__cgc__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga11e07fec5c5c1261e2af79efb7d627bd"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_g_c.html#ga2d0fee1c7ad5a984424676c806c8bdeb">e_cgc_rlin_clk_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga11e07fec5c5c1261e2af79efb7d627bd">cgc_rlin_clk_sel_t</a></td></tr>
+<tr class="separator:ga11e07fec5c5c1261e2af79efb7d627bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga40a404a7a14a9516e7e1d0ff31c6394f"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_g_c.html#ga2cb2b03b55679ee2e2f4db902f93e5b4">e_cgc_tauj_clk_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga40a404a7a14a9516e7e1d0ff31c6394f">cgc_tauj_clk_sel_t</a></td></tr>
+<tr class="separator:ga40a404a7a14a9516e7e1d0ff31c6394f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga52e996718b769d7b64239a5738570450"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_g_c.html#gaa2df841f3236800c44db3f0fd705e27f">e_cgc_mspi_clk_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga52e996718b769d7b64239a5738570450">cgc_mspi_clk_sel_t</a></td></tr>
+<tr class="separator:ga52e996718b769d7b64239a5738570450"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaff7ece2724237952276e769582d78198"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_g_c.html#ga2609cc98b6c8bb21a31bf7c9f4a655c3">e_cgc_rtca_clk_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#gaff7ece2724237952276e769582d78198">cgc_rtca_clk_sel_t</a></td></tr>
+<tr class="separator:gaff7ece2724237952276e769582d78198"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2ba2a071b1cc525ce88a0c1f71275710"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_g_c.html#ga28040399254c1a24da5be2ca20fc9b26">e_cgc_aadc_clk_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga2ba2a071b1cc525ce88a0c1f71275710">cgc_aadc_clk_sel_t</a></td></tr>
+<tr class="separator:ga2ba2a071b1cc525ce88a0c1f71275710"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad78b5c1a00caff79650d7970e867a149"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_g_c.html#ga1a24a8afc7776324c6521ba665ea852e">e_cgc_extclk_clk_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#gad78b5c1a00caff79650d7970e867a149">cgc_extclk_clk_sel_t</a></td></tr>
+<tr class="separator:gad78b5c1a00caff79650d7970e867a149"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga71e2360bdffc47232a7b28cea80106b6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_g_c.html#ga0a6a8bfb819ed29a8bc17eed0dae6eee">e_cgc_canfd_clk_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga71e2360bdffc47232a7b28cea80106b6">cgc_canfd_clk_sel_t</a></td></tr>
+<tr class="separator:ga71e2360bdffc47232a7b28cea80106b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga191d9d987634fba237f1bd3eef93d723"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_g_c.html#structst__cgc__sys__clock__info">st_cgc_sys_clock_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga191d9d987634fba237f1bd3eef93d723">cgc_sys_clock_info_t</a></td></tr>
+<tr class="separator:ga191d9d987634fba237f1bd3eef93d723"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga94f2b9eadb5149fc5f58ccb5a3c014ec"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_g_c.html#structst__cgc__peripheral__clock__backup">st_cgc_peripheral_clock_backup</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga94f2b9eadb5149fc5f58ccb5a3c014ec">cgc_peripheral_clock_backup_t</a></td></tr>
+<tr class="separator:ga94f2b9eadb5149fc5f58ccb5a3c014ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9e1ce66698471182e22820d1a16aa9ca"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_g_c.html#structst__cgc__instance__ctrl">st_cgc_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga9e1ce66698471182e22820d1a16aa9ca">cgc_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga9e1ce66698471182e22820d1a16aa9ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga8cfe8cf383202f896749e4143b5792de"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga8cfe8cf383202f896749e4143b5792de">e_cgc_prv_clock_state</a> </td></tr>
+<tr class="separator:ga8cfe8cf383202f896749e4143b5792de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9541467cf1f04af23a31788b193a47d5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga9541467cf1f04af23a31788b193a47d5">e_cgc_prv_clock_stability_state</a> </td></tr>
+<tr class="separator:ga9541467cf1f04af23a31788b193a47d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2d0fee1c7ad5a984424676c806c8bdeb"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga2d0fee1c7ad5a984424676c806c8bdeb">e_cgc_rlin_clk_sel</a> </td></tr>
+<tr class="separator:ga2d0fee1c7ad5a984424676c806c8bdeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2cb2b03b55679ee2e2f4db902f93e5b4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga2cb2b03b55679ee2e2f4db902f93e5b4">e_cgc_tauj_clk_sel</a> </td></tr>
+<tr class="separator:ga2cb2b03b55679ee2e2f4db902f93e5b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa2df841f3236800c44db3f0fd705e27f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#gaa2df841f3236800c44db3f0fd705e27f">e_cgc_mspi_clk_sel</a> </td></tr>
+<tr class="separator:gaa2df841f3236800c44db3f0fd705e27f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2609cc98b6c8bb21a31bf7c9f4a655c3"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga2609cc98b6c8bb21a31bf7c9f4a655c3">e_cgc_rtca_clk_sel</a> </td></tr>
+<tr class="separator:ga2609cc98b6c8bb21a31bf7c9f4a655c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga28040399254c1a24da5be2ca20fc9b26"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga28040399254c1a24da5be2ca20fc9b26">e_cgc_aadc_clk_sel</a> </td></tr>
+<tr class="separator:ga28040399254c1a24da5be2ca20fc9b26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1a24a8afc7776324c6521ba665ea852e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga1a24a8afc7776324c6521ba665ea852e">e_cgc_extclk_clk_sel</a> </td></tr>
+<tr class="separator:ga1a24a8afc7776324c6521ba665ea852e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0a6a8bfb819ed29a8bc17eed0dae6eee"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga0a6a8bfb819ed29a8bc17eed0dae6eee">e_cgc_canfd_clk_sel</a> </td></tr>
+<tr class="separator:ga0a6a8bfb819ed29a8bc17eed0dae6eee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga97e6c2f913ce471584a5a2bb2400cb34"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga97e6c2f913ce471584a5a2bb2400cb34">e_cgc_prv_sys_clk_src</a> </td></tr>
+<tr class="separator:ga97e6c2f913ce471584a5a2bb2400cb34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6da092e69c98678005dd9a54387c0d14"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ga6da092e69c98678005dd9a54387c0d14">e_cgc_prv_system_clock</a> </td></tr>
+<tr class="separator:ga6da092e69c98678005dd9a54387c0d14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__cgc__sys__clock__info" id="structst__cgc__sys__clock__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cgc__sys__clock__info">&#9670;&nbsp;</a></span>st_cgc_sys_clock_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cgc_sys_clock_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CGC private system clock information </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:aa82356880d4ae697196599aec85c553f"><td class="memItemLeft" align="right" valign="top"><a id="aa82356880d4ae697196599aec85c553f"></a>
+volatile uint32_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#aa82356880d4ae697196599aec85c553f">p_ckd_ctrl</a></td></tr>
+<tr class="memdesc:aa82356880d4ae697196599aec85c553f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divider control register. <br /></td></tr>
+<tr class="separator:aa82356880d4ae697196599aec85c553f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19f81f8c1b725590d3888d10f3740479"><td class="memItemLeft" align="right" valign="top"><a id="a19f81f8c1b725590d3888d10f3740479"></a>
+volatile const uint32_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#a19f81f8c1b725590d3888d10f3740479">p_ckd_stat</a></td></tr>
+<tr class="memdesc:a19f81f8c1b725590d3888d10f3740479"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divider status register. <br /></td></tr>
+<tr class="separator:a19f81f8c1b725590d3888d10f3740479"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2788c072293e3797c837e264d76889f"><td class="memItemLeft" align="right" valign="top"><a id="af2788c072293e3797c837e264d76889f"></a>
+volatile uint32_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#af2788c072293e3797c837e264d76889f">p_cks_ctrl</a></td></tr>
+<tr class="memdesc:af2788c072293e3797c837e264d76889f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clock source control register. <br /></td></tr>
+<tr class="separator:af2788c072293e3797c837e264d76889f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae665b2a6d614bc7a7b5a34fea691603b"><td class="memItemLeft" align="right" valign="top"><a id="ae665b2a6d614bc7a7b5a34fea691603b"></a>
+volatile const uint32_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#ae665b2a6d614bc7a7b5a34fea691603b">p_cks_stat</a></td></tr>
+<tr class="memdesc:ae665b2a6d614bc7a7b5a34fea691603b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clock source status register. <br /></td></tr>
+<tr class="separator:ae665b2a6d614bc7a7b5a34fea691603b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16c6a29ee4c34cace368ff518e5ae5d5"><td class="memItemLeft" align="right" valign="top"><a id="a16c6a29ee4c34cace368ff518e5ae5d5"></a>
+cgc_prv_sys_clk_src_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_g_c.html#a16c6a29ee4c34cace368ff518e5ae5d5">get_clock_source</a> )(void)</td></tr>
+<tr class="memdesc:a16c6a29ee4c34cace368ff518e5ae5d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read current clock source. <br /></td></tr>
+<tr class="separator:a16c6a29ee4c34cace368ff518e5ae5d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__cgc__peripheral__clock__backup" id="structst__cgc__peripheral__clock__backup"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cgc__peripheral__clock__backup">&#9670;&nbsp;</a></span>st_cgc_peripheral_clock_backup</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cgc_peripheral_clock_backup</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CGC private peripheral input clock source information </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a6bd948db512b3416e3740243d7b12afe"></a><a class="el" href="group___c_g_c.html#ga11e07fec5c5c1261e2af79efb7d627bd">cgc_rlin_clk_sel_t</a></td>
+<td class="fieldname">
+clk_rlin</td>
+<td class="fielddoc">
+Backup of RLIN3 clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="a50831092742a91b8e2b3847d1072fc5b"></a><a class="el" href="group___c_g_c.html#ga11e07fec5c5c1261e2af79efb7d627bd">cgc_rlin_clk_sel_t</a></td>
+<td class="fieldname">
+clk_rlin_ch23</td>
+<td class="fielddoc">
+Backup of RLIN3_CH23 clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0a721443339ff33a59310470bf5e1751"></a><a class="el" href="group___c_g_c.html#ga40a404a7a14a9516e7e1d0ff31c6394f">cgc_tauj_clk_sel_t</a></td>
+<td class="fieldname">
+clk_tauj</td>
+<td class="fielddoc">
+Backup of TAUJ clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae5dc372a83f96806896f165fae8d04f6"></a><a class="el" href="group___c_g_c.html#gaff7ece2724237952276e769582d78198">cgc_rtca_clk_sel_t</a></td>
+<td class="fieldname">
+clk_rtca</td>
+<td class="fielddoc">
+Backup of RTCA clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3c8b95643335f00dd5993fb100465a5a"></a><a class="el" href="group___c_g_c.html#ga2ba2a071b1cc525ce88a0c1f71275710">cgc_aadc_clk_sel_t</a></td>
+<td class="fieldname">
+clk_aadc</td>
+<td class="fielddoc">
+Backup of AADC clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad05100ae791b68a775e2bdadae563df0"></a><a class="el" href="group___c_g_c.html#ga52e996718b769d7b64239a5738570450">cgc_mspi_clk_sel_t</a></td>
+<td class="fieldname">
+clk_mspi</td>
+<td class="fielddoc">
+Backup of MSPI clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9db7b94011b44686e0cf8ffa5f0fd0df"></a><a class="el" href="group___c_g_c.html#gad78b5c1a00caff79650d7970e867a149">cgc_extclk_clk_sel_t</a></td>
+<td class="fieldname">
+clk_extclk0</td>
+<td class="fielddoc">
+Backup of EXTCLK0 clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7116c2041ff8697a96439d10fdf07f26"></a><a class="el" href="group___c_g_c.html#gad78b5c1a00caff79650d7970e867a149">cgc_extclk_clk_sel_t</a></td>
+<td class="fieldname">
+clk_extclk1</td>
+<td class="fielddoc">
+Backup of EXTCLK1 clock source. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2ab0b774bccf6fa64c1a1b5f6a9503c6"></a><a class="el" href="group___c_g_c.html#ga71e2360bdffc47232a7b28cea80106b6">cgc_canfd_clk_sel_t</a></td>
+<td class="fieldname">
+clk_canfd</td>
+<td class="fielddoc">
+Backup of CANFD clock source. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__cgc__instance__ctrl" id="structst__cgc__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cgc__instance__ctrl">&#9670;&nbsp;</a></span>st_cgc_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cgc_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CGC private control block. DO NOT MODIFY. Initialization occurs when <a class="el" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open()</a> is called. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ae38b4c39d78b92b1152d0b530bfde955"></a>uint32_t</td>
+<td class="fieldname">
+open</td>
+<td class="fielddoc">
+Open status of CGC. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2eb2963586ce9e8608f7e803fea7f32b"></a><a class="el" href="group___c_g_c.html#ga191d9d987634fba237f1bd3eef93d723">cgc_sys_clock_info_t</a></td>
+<td class="fieldname">
+cgc_sys_clocks[<a class="el" href="group___b_s_p___f_e_a_t_u_r_e___u2_c8.html#ga34026343026339292ce6e0aca1a53ce3">BSP_FEATURE_CGC_NUM_OF_SYSTEM_CLOCK</a>]</td>
+<td class="fielddoc">
+System clock information. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2c321091efbd6fc4299e162289f09d26"></a><a class="el" href="group___c_g_c.html#ga94f2b9eadb5149fc5f58ccb5a3c014ec">cgc_peripheral_clock_backup_t</a></td>
+<td class="fieldname">
+cgc_peripheral_clocks[1]</td>
+<td class="fielddoc">
+Peripheral clock source backup. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga11e07fec5c5c1261e2af79efb7d627bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga11e07fec5c5c1261e2af79efb7d627bd">&#9670;&nbsp;</a></span>cgc_rlin_clk_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_g_c.html#ga2d0fee1c7ad5a984424676c806c8bdeb">e_cgc_rlin_clk_sel</a>  <a class="el" href="group___c_g_c.html#ga11e07fec5c5c1261e2af79efb7d627bd">cgc_rlin_clk_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC RLIN3 clock source </p>
+
+</div>
+</div>
+<a id="ga40a404a7a14a9516e7e1d0ff31c6394f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga40a404a7a14a9516e7e1d0ff31c6394f">&#9670;&nbsp;</a></span>cgc_tauj_clk_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_g_c.html#ga2cb2b03b55679ee2e2f4db902f93e5b4">e_cgc_tauj_clk_sel</a>  <a class="el" href="group___c_g_c.html#ga40a404a7a14a9516e7e1d0ff31c6394f">cgc_tauj_clk_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC TAUJ clock source </p>
+
+</div>
+</div>
+<a id="ga52e996718b769d7b64239a5738570450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga52e996718b769d7b64239a5738570450">&#9670;&nbsp;</a></span>cgc_mspi_clk_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_g_c.html#gaa2df841f3236800c44db3f0fd705e27f">e_cgc_mspi_clk_sel</a>  <a class="el" href="group___c_g_c.html#ga52e996718b769d7b64239a5738570450">cgc_mspi_clk_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC MSPI clock source </p>
+
+</div>
+</div>
+<a id="gaff7ece2724237952276e769582d78198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaff7ece2724237952276e769582d78198">&#9670;&nbsp;</a></span>cgc_rtca_clk_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_g_c.html#ga2609cc98b6c8bb21a31bf7c9f4a655c3">e_cgc_rtca_clk_sel</a>  <a class="el" href="group___c_g_c.html#gaff7ece2724237952276e769582d78198">cgc_rtca_clk_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC RTCA clock source </p>
+
+</div>
+</div>
+<a id="ga2ba2a071b1cc525ce88a0c1f71275710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2ba2a071b1cc525ce88a0c1f71275710">&#9670;&nbsp;</a></span>cgc_aadc_clk_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_g_c.html#ga28040399254c1a24da5be2ca20fc9b26">e_cgc_aadc_clk_sel</a>  <a class="el" href="group___c_g_c.html#ga2ba2a071b1cc525ce88a0c1f71275710">cgc_aadc_clk_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC AADC clock source </p>
+
+</div>
+</div>
+<a id="gad78b5c1a00caff79650d7970e867a149"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad78b5c1a00caff79650d7970e867a149">&#9670;&nbsp;</a></span>cgc_extclk_clk_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_g_c.html#ga1a24a8afc7776324c6521ba665ea852e">e_cgc_extclk_clk_sel</a>  <a class="el" href="group___c_g_c.html#gad78b5c1a00caff79650d7970e867a149">cgc_extclk_clk_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC EXTCLK clock source </p>
+
+</div>
+</div>
+<a id="ga71e2360bdffc47232a7b28cea80106b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga71e2360bdffc47232a7b28cea80106b6">&#9670;&nbsp;</a></span>cgc_canfd_clk_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_g_c.html#ga0a6a8bfb819ed29a8bc17eed0dae6eee">e_cgc_canfd_clk_sel</a>  <a class="el" href="group___c_g_c.html#ga71e2360bdffc47232a7b28cea80106b6">cgc_canfd_clk_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC CANFD clock source </p>
+
+</div>
+</div>
+<a id="ga191d9d987634fba237f1bd3eef93d723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga191d9d987634fba237f1bd3eef93d723">&#9670;&nbsp;</a></span>cgc_sys_clock_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_g_c.html#structst__cgc__sys__clock__info">st_cgc_sys_clock_info</a>  <a class="el" href="group___c_g_c.html#ga191d9d987634fba237f1bd3eef93d723">cgc_sys_clock_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC private system clock information </p>
+
+</div>
+</div>
+<a id="ga94f2b9eadb5149fc5f58ccb5a3c014ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga94f2b9eadb5149fc5f58ccb5a3c014ec">&#9670;&nbsp;</a></span>cgc_peripheral_clock_backup_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_g_c.html#structst__cgc__peripheral__clock__backup">st_cgc_peripheral_clock_backup</a>  <a class="el" href="group___c_g_c.html#ga94f2b9eadb5149fc5f58ccb5a3c014ec">cgc_peripheral_clock_backup_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC private peripheral input clock source information </p>
+
+</div>
+</div>
+<a id="ga9e1ce66698471182e22820d1a16aa9ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9e1ce66698471182e22820d1a16aa9ca">&#9670;&nbsp;</a></span>cgc_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_g_c.html#structst__cgc__instance__ctrl">st_cgc_instance_ctrl</a>  <a class="el" href="group___c_g_c.html#ga9e1ce66698471182e22820d1a16aa9ca">cgc_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC private control block. DO NOT MODIFY. Initialization occurs when <a class="el" href="group___c_g_c.html#ga84e412218c7f8074623d521bfc331a3c">R_CGC_Open()</a> is called. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga8cfe8cf383202f896749e4143b5792de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8cfe8cf383202f896749e4143b5792de">&#9670;&nbsp;</a></span>e_cgc_prv_clock_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga8cfe8cf383202f896749e4143b5792de">e_cgc_prv_clock_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga8cfe8cf383202f896749e4143b5792dea1607389a723cc6a2ef9a132794bf6017"></a>CGC_PRV_CLOCK_STATE_STOPPED&#160;</td><td class="fielddoc"><p>The clock source is stopped. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8cfe8cf383202f896749e4143b5792deab6995a1c0e29b3274267882508d07891"></a>CGC_PRV_CLOCK_STATE_RUNNING&#160;</td><td class="fielddoc"><p>The clock source is running. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga9541467cf1f04af23a31788b193a47d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9541467cf1f04af23a31788b193a47d5">&#9670;&nbsp;</a></span>e_cgc_prv_clock_stability_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga9541467cf1f04af23a31788b193a47d5">e_cgc_prv_clock_stability_state</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga9541467cf1f04af23a31788b193a47d5aed78a1ac9ff9546e550b7c2157497123"></a>CGC_PRV_CLOCK_STABILITY_STATE_NOT_STABLE&#160;</td><td class="fielddoc"><p>The clock source is not stable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9541467cf1f04af23a31788b193a47d5a13816b5ba1e8370db51e6faa7d2e2912"></a>CGC_PRV_CLOCK_STABILITY_STATE_STABLE&#160;</td><td class="fielddoc"><p>The clock source is stable. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2d0fee1c7ad5a984424676c806c8bdeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2d0fee1c7ad5a984424676c806c8bdeb">&#9670;&nbsp;</a></span>e_cgc_rlin_clk_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga2d0fee1c7ad5a984424676c806c8bdeb">e_cgc_rlin_clk_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC RLIN3 clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2d0fee1c7ad5a984424676c806c8bdebaff80601618c252d1822fe11dc055fa4e"></a>CGC_RLIN_CLK_SEL_MOSC&#160;</td><td class="fielddoc"><p>The RLIN3 input clock source is Main OSC. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2d0fee1c7ad5a984424676c806c8bdeba11ad491824d9894ea1bf3ba789cd3c6f"></a>CGC_RLIN_CLK_SEL_HSB&#160;</td><td class="fielddoc"><p>The RLIN3 input clock source is P080. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2d0fee1c7ad5a984424676c806c8bdeba1c82eef1c5e676d0ded88325cde3419a"></a>CGC_RLIN_CLK_SEL_MOSC_DIV_4&#160;</td><td class="fielddoc"><p>The RLIN3 input clock source is CLK_MOSC/4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2d0fee1c7ad5a984424676c806c8bdeba57423e85223e1e1e00334a65ba6976a9"></a>CGC_RLIN_CLK_SEL_MOSC_DIV_8&#160;</td><td class="fielddoc"><p>The RLIN3 input clock source is CLK_MOSC/8. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2cb2b03b55679ee2e2f4db902f93e5b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2cb2b03b55679ee2e2f4db902f93e5b4">&#9670;&nbsp;</a></span>e_cgc_tauj_clk_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga2cb2b03b55679ee2e2f4db902f93e5b4">e_cgc_tauj_clk_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC TAUJ clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2cb2b03b55679ee2e2f4db902f93e5b4ae94a534146aa9c7a8995d37cae0f11bb"></a>CGC_TAUJ_CLK_SEL_LSIOSC&#160;</td><td class="fielddoc"><p>The TAUJ input clock source is EMG. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2cb2b03b55679ee2e2f4db902f93e5b4ab329398f532f056e85738cea78fb855a"></a>CGC_TAUJ_CLK_SEL_HSIOSC_DIV_20&#160;</td><td class="fielddoc"><p>The TAUJ input clock source is CLK_MOSC/8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2cb2b03b55679ee2e2f4db902f93e5b4a13ca85428f4e7460f03104e4e3e97f06"></a>CGC_TAUJ_CLK_SEL_MOSC&#160;</td><td class="fielddoc"><p>The TAUJ input clock source is CLK_MOSC/4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2cb2b03b55679ee2e2f4db902f93e5b4a685201528cbc476411f41b3e836354f9"></a>CGC_TAUJ_CLK_SEL_HSB&#160;</td><td class="fielddoc"><p>The TAUJ input clock source is CLK_MOSC/8. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaa2df841f3236800c44db3f0fd705e27f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa2df841f3236800c44db3f0fd705e27f">&#9670;&nbsp;</a></span>e_cgc_mspi_clk_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#gaa2df841f3236800c44db3f0fd705e27f">e_cgc_mspi_clk_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC MSPI clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaa2df841f3236800c44db3f0fd705e27fa016b96c35abdc1de9fc93badd27bcd8b"></a>CGC_MSPI_CLK_SEL_MOSC&#160;</td><td class="fielddoc"><p>The MSPI input clock source is Main OSC. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa2df841f3236800c44db3f0fd705e27fa6a778064fe0eeeb3c516a6b22e524cc1"></a>CGC_MSPI_CLK_SEL_HSB&#160;</td><td class="fielddoc"><p>The MSPI input clock source is CLK_MOSC/4. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2609cc98b6c8bb21a31bf7c9f4a655c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2609cc98b6c8bb21a31bf7c9f4a655c3">&#9670;&nbsp;</a></span>e_cgc_rtca_clk_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga2609cc98b6c8bb21a31bf7c9f4a655c3">e_cgc_rtca_clk_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC RTCA clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2609cc98b6c8bb21a31bf7c9f4a655c3ac454d01dc66944ccff29e406014f443b"></a>CGC_RTCA_CLK_SEL_MOSC_DIV_16&#160;</td><td class="fielddoc"><p>The RTCA input clock source is CLK_MOSC/16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2609cc98b6c8bb21a31bf7c9f4a655c3a2cb7d559283b7fdb477af33f6b246656"></a>CGC_RTCA_CLK_SEL_LSIOSC&#160;</td><td class="fielddoc"><p>The RTCA input clock source is CLK_LSIOSC. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga28040399254c1a24da5be2ca20fc9b26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga28040399254c1a24da5be2ca20fc9b26">&#9670;&nbsp;</a></span>e_cgc_aadc_clk_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga28040399254c1a24da5be2ca20fc9b26">e_cgc_aadc_clk_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC AADC clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga28040399254c1a24da5be2ca20fc9b26a456b44c0b9d0330cd78a1fc4a923e68c"></a>CGC_AADC_CLK_SEL_MOSC&#160;</td><td class="fielddoc"><p>The AADC input clock source is EMG. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga28040399254c1a24da5be2ca20fc9b26a6956190cbbf15c1d0520b496f9da3051"></a>CGC_AADC_CLK_SEL_HSIOSC_DIV_20&#160;</td><td class="fielddoc"><p>The AADC input clock source is CLK_HSIOSC/20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga28040399254c1a24da5be2ca20fc9b26a356faa0e9bc72a9bada7f5a4a18836f4"></a>CGC_AADC_CLK_SEL_CLKC_LSB&#160;</td><td class="fielddoc"><p>The AADC input clock source is CLK_MOSC/8. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga1a24a8afc7776324c6521ba665ea852e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1a24a8afc7776324c6521ba665ea852e">&#9670;&nbsp;</a></span>e_cgc_extclk_clk_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga1a24a8afc7776324c6521ba665ea852e">e_cgc_extclk_clk_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC EXTCLK clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1a24a8afc7776324c6521ba665ea852eafd4a028f26bd6e57937f45c741460d28"></a>CGC_FOUT_CLK_SEL_MOSC&#160;</td><td class="fielddoc"><p>The FOUT0 input clock source is Main OSC. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1a24a8afc7776324c6521ba665ea852ea9e48b19be63dc531b4b6a260f9efeac8"></a>CGC_FOUT_CLK_SEL_HSB&#160;</td><td class="fielddoc"><p>The FOUT0 input clock source is CLK_HSB. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1a24a8afc7776324c6521ba665ea852ea78786879862ae63dce1c9a0fb121f094"></a>CGC_FOUT_CLK_SEL_LSIOSC&#160;</td><td class="fielddoc"><p>The FOUT0 input clock source is LSIOSC. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1a24a8afc7776324c6521ba665ea852ea025bc1647896415d35097a9aa5a6c333"></a>CGC_FOUT_CLK_SEL_HSIOSC_DIV_20&#160;</td><td class="fielddoc"><p>The FOUT0 input clock source is HSIOSC/20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1a24a8afc7776324c6521ba665ea852ea578a356f30b17aab8d582f84521c89c5"></a>CGC_FOUT_CLK_SEL_MOSC_1&#160;</td><td class="fielddoc"><p>The FOUT0 input clock source is Main OSC. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1a24a8afc7776324c6521ba665ea852ea2b627c0f4b6c207b3322a069c5791e04"></a>CGC_FOUT_CLK_SEL_MOSC_2&#160;</td><td class="fielddoc"><p>The FOUT0 input clock source is Main OSC. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0a6a8bfb819ed29a8bc17eed0dae6eee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0a6a8bfb819ed29a8bc17eed0dae6eee">&#9670;&nbsp;</a></span>e_cgc_canfd_clk_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga0a6a8bfb819ed29a8bc17eed0dae6eee">e_cgc_canfd_clk_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CGC CANFD clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0a6a8bfb819ed29a8bc17eed0dae6eeea7ca60782a482fdbac7787d8f133a3d6b"></a>CGC_CANFD_CLK_SEL_EMG&#160;</td><td class="fielddoc"><p>The CANFD input clock source is EMG. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0a6a8bfb819ed29a8bc17eed0dae6eeea911c5307486f54ae1ab225717a9277c9"></a>CGC_CANFD_CLK_SEL_MOSC&#160;</td><td class="fielddoc"><p>The CANFD input clock source is Main OSC. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0a6a8bfb819ed29a8bc17eed0dae6eeea9274196c15d57bd180071a68ce5df222"></a>CGC_CANFD_CLK_SEL_MOSC_DIV_2&#160;</td><td class="fielddoc"><p>The CANFD input clock source is CLK_MOSC/2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0a6a8bfb819ed29a8bc17eed0dae6eeea3b71d040485cd3b6af98a6c8bfa7b8f4"></a>CGC_CANFD_CLK_SEL_MOSC_DIV_4&#160;</td><td class="fielddoc"><p>The CANFD input clock source is CLK_MOSC/4. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga97e6c2f913ce471584a5a2bb2400cb34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga97e6c2f913ce471584a5a2bb2400cb34">&#9670;&nbsp;</a></span>e_cgc_prv_sys_clk_src</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga97e6c2f913ce471584a5a2bb2400cb34">e_cgc_prv_sys_clk_src</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga97e6c2f913ce471584a5a2bb2400cb34a1d0424822dcf414455813e7b9ff02e73"></a>CGC_PRV_SYS_CLK_SRC_PLLO&#160;</td><td class="fielddoc"><p>The SYS_CLEAN/SSCG/SSCG1 clock source is PLLO/SSCG/SSCG1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga97e6c2f913ce471584a5a2bb2400cb34a081dcbba81e04e72641c943c2e274e5a"></a>CGC_PRV_SYS_CLK_SRC_IOSC&#160;</td><td class="fielddoc"><p>The SYS_CLEAN/SSCG/SSCG1 clock source is IOSC. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga6da092e69c98678005dd9a54387c0d14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6da092e69c98678005dd9a54387c0d14">&#9670;&nbsp;</a></span>e_cgc_prv_system_clock</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_g_c.html#ga6da092e69c98678005dd9a54387c0d14">e_cgc_prv_system_clock</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6da092e69c98678005dd9a54387c0d14ab28514c3f91d02c1af107a9868131875"></a>CGC_PRV_SYSTEM_CLOCK_SYS&#160;</td><td class="fielddoc"><p>The CPU System clock is CLK_SYSSYS. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6da092e69c98678005dd9a54387c0d14abc19b5c3eab0f0ecb770f7d241b07ea3"></a>CGC_PRV_SYSTEM_CLOCK_SYS_CLEAN&#160;</td><td class="fielddoc"><p>The CPU System clock is CLK_SYS_CLEAN. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6da092e69c98678005dd9a54387c0d14ad0e0625279e6ac5b47e9287d23df002d"></a>CGC_PRV_SYSTEM_CLOCK_SYS_SSCG&#160;</td><td class="fielddoc"><p>The CPU System clock is CLK_SYS_SSCG. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6da092e69c98678005dd9a54387c0d14abf4829e3131a96152a352fecff83f25d"></a>CGC_PRV_SYSTEM_CLOCK_SYS_SSCG1&#160;</td><td class="fielddoc"><p>The CPU System clock is CLK_SYS_SSCG1. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga84e412218c7f8074623d521bfc331a3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga84e412218c7f8074623d521bfc331a3c">&#9670;&nbsp;</a></span>R_CGC_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#gada70930b3293b715d1e21f9237015f63">cgc_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize the CGC API. Implements <a class="el" href="group___c_g_c___a_p_i.html#a8a967529fe693526df739cef3d44554b">cgc_api_t::open</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>CGC successfully initialized. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga203fc7fb47f71f67b1ce1c17cea0ec04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga203fc7fb47f71f67b1ce1c17cea0ec04">&#9670;&nbsp;</a></span>R_CGC_ClocksCfg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_ClocksCfg </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac86a66dd885d4d31997d4851556b2023">cgc_clocks_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_clock_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reconfigures all main oscillator clocks. This API can be used for start or stop oscillator clocks</p>
+<p>Configure clock oscillators (Main OSC, Sub OSC, PLL). This function blocks waiting for the stabilization flag of the requested clock source to be set. If the PLL is started while Main OSC is stopped, an error will be returned. Do not disable Main OSC and PLL while CLK_PLL is selected for CLK_SYS.</p>
+<p>Implements <a class="el" href="group___c_g_c___a_p_i.html#a8d4e56a9498b38993937089284df6ff2">cgc_api_t::clocksCfg</a>.</p>
+<p>Do not attempt to stop the requested clock source or the source of a PLL if the PLL will be running after this operation completes.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Clock configuration applied successfully </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_CLOCK_IN_USE</td><td>Clock already running or cannot be stopped </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_CLOCK_INACTIVE</td><td>The PLL clock source is not started </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_NOT_STABILIZED</td><td>Clock failed to stabilize </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_INVALID_CLOCK_SOURCE</td><td>Invalid clock source </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9c6dbd3c1987e7b4b24c1e9a481ce24d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9c6dbd3c1987e7b4b24c1e9a481ce24d">&#9670;&nbsp;</a></span>R_CGC_ClockStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_ClockStart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a>&#160;</td>
+          <td class="paramname"><em>clock_source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga3ff5c6f565b18224a2263efba2b53a7a">cgc_pll_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_pll_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Start the specified clock if it is not currently active. The PLL configuration cannot be changed while the PLL is running.</p>
+<p>Implements <a class="el" href="group___c_g_c___a_p_i.html#afa3b33b03b901dd93de0931edc34ef30">cgc_api_t::clockStart</a>.</p>
+<p>The PLL source clock must be operating and stable prior to starting the PLL.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Clock initialized successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_NOT_STABILIZED</td><td>The clock source is not stabilized </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_INVALID_CLOCK_SOURCE</td><td>Invalid clock source. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_CLOCK_IN_USE</td><td>The clock source has been active. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6f3141746cc5f5662df296769487e224"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6f3141746cc5f5662df296769487e224">&#9670;&nbsp;</a></span>R_CGC_ClockStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_ClockStop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a>&#160;</td>
+          <td class="paramname"><em>clock_source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stop the specified clock if it is active.</p>
+<p>Implements <a class="el" href="group___c_g_c___a_p_i.html#aa99ddd59f6c23576e78a0887f9403047">cgc_api_t::clockStop</a>.</p>
+<p>The main OSC and PLL cannot be disabled while system clock is selected PLL for input source.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Clock stopped successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_CLOCK_IN_USE</td><td>Attempt to stop the HOCO or LOCO </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_INVALID_CLOCK_SOURCE</td><td>Invalid clock source </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_NOT_STABILIZED</td><td>Clock not stabilized after starting. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7f14fdc1ec5733550f503bd6868f98cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7f14fdc1ec5733550f503bd6868f98cd">&#9670;&nbsp;</a></span>R_CGC_SystemClockSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_SystemClockSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a>&#160;</td>
+          <td class="paramname"><em>clock_source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga1dc534bb7a8fff7b1d31d3182b0786d9">cgc_divider_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_divider_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___c_g_c___a_p_i.html#ac55d09984ea2ed00e0b9f67b21ca9953">cgc_api_t::systemClockSet</a> is not supported on the RH850 U2x.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga776bc0aec88f510c2cd271e9d4f5de2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga776bc0aec88f510c2cd271e9d4f5de2f">&#9670;&nbsp;</a></span>R_CGC_SystemClockGearSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_SystemClockGearSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gae8dd8234c3d172092c5cd17ceb6a1021">cgc_system_clock_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_system_clock_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>This function configures the system clock operation for the applicable system clock domains. Implements <a class="el" href="group___c_g_c___a_p_i.html#a4ba6fa6928dbe1e98ae8948cf28c7606">cgc_api_t::systemClockGearSet</a>. </p>
+<p>The system clock gear operation (gear up, gear down, or unchanged) is performed according to the configuration specified for each applicable system clock domain.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Operation performed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_CLOCK_INACTIVE</td><td>The specified clock source is inactive. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_NOT_STABILIZED</td><td>The clock source has not stabilized </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_INVALID_DIVIDER_GEAR_DOWN</td><td>Invalid division ratio of clock source </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_INVALID_GEAR_OPERATION</td><td>The operation is invalid in the current clock state </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga52e037474dd1e9ebd92c3e3746517557"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga52e037474dd1e9ebd92c3e3746517557">&#9670;&nbsp;</a></span>R_CGC_SystemClockGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_SystemClockGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_clock_source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga1dc534bb7a8fff7b1d31d3182b0786d9">cgc_divider_cfg_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_divider_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return the current system clock source. Implements <a class="el" href="group___c_g_c___a_p_i.html#aab4d84b9a18f5ff223fa9d5dbdf2104c">cgc_api_t::systemClockGet</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Parameters returned successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga37d44db762e24e44085a7c07228acaf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37d44db762e24e44085a7c07228acaf9">&#9670;&nbsp;</a></span>R_CGC_ClockCheck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_ClockCheck </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac1dc3beb3da19222516cbf3b8f92c733">cgc_clock_t</a>&#160;</td>
+          <td class="paramname"><em>clock_source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Check the specified clock for stability. Implements <a class="el" href="group___c_g_c___a_p_i.html#ac039e340cd6d3e96a6d3c4a514ca8e18">cgc_api_t::clockCheck</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Clock is running and stable. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_NOT_STABILIZED</td><td>Clock not stabilized. </td></tr>
+    <tr><td class="paramname">FSP_ERR_CGC_CLOCK_INACTIVE</td><td>Clock not turned on. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1991738554628217261f4044dea44c1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1991738554628217261f4044dea44c1b">&#9670;&nbsp;</a></span>R_CGC_OscStopDetectEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_OscStopDetectEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___c_g_c___a_p_i.html#ac5a6467d7f29870c48a7f4e0cc16f3fa">cgc_api_t::oscStopDetectEnable</a> is not supported on the RH850 U2x.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1a02897dd353e879f32de19f7a4fd283"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1a02897dd353e879f32de19f7a4fd283">&#9670;&nbsp;</a></span>R_CGC_OscStopDetectDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_OscStopDetectDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___c_g_c___a_p_i.html#a7df2f7359a1521bf0d6ae79eaa8d396a">cgc_api_t::oscStopDetectDisable</a> is not supported on the RH850 U2x.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga00fa9cabb71b0cc504aa413c0d48b916"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga00fa9cabb71b0cc504aa413c0d48b916">&#9670;&nbsp;</a></span>R_CGC_OscStopStatusClear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_OscStopStatusClear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___c_g_c___a_p_i.html#adec8be986fe880ef29ecc2eed9e89f41">cgc_api_t::oscStopStatusClear</a> is not supported on the RH850 U2x.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga54040d996179cfc250543edaffdac451"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga54040d996179cfc250543edaffdac451">&#9670;&nbsp;</a></span>R_CGC_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___c_g_c___a_p_i.html#ga4b43aaa2af46fd045eaab891d285d8b6">cgc_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga4b43aaa2af46fd045eaab891d285d8b6">cgc_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___c_g_c___a_p_i.html#af64e58979aefdc765b43185fb8920567">cgc_api_t::callbackSet</a> is not supported on the RH850 U2x.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf4a220e7ffbeb997676ba5d84a8c7983"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4a220e7ffbeb997676ba5d84a8c7983">&#9670;&nbsp;</a></span>R_CGC_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CGC_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_g_c___a_p_i.html#ga7d46f6df6a02fa807190bc97103cb5b7">cgc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the CGC module. Implements <a class="el" href="group___c_g_c___a_p_i.html#a13a62b83132e592aa8c9e0071312633a">cgc_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>The module is successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Invalid input argument. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

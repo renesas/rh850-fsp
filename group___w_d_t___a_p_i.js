@@ -1,0 +1,147 @@
+var group___w_d_t___a_p_i =
+[
+    [ "st_wdt_callback_args", "group___w_d_t___a_p_i.html#structst__wdt__callback__args", [
+      [ "p_context", "group___w_d_t___a_p_i.html#a9e9bf3afb7a50302ce2e55391ad161b8", null ]
+    ] ],
+    [ "st_wdt_timeout_values", "group___w_d_t___a_p_i.html#structst__wdt__timeout__values", [
+      [ "clock_frequency_hz", "group___w_d_t___a_p_i.html#a9cb6d40fdc157e1b4ea0390f349925c7", null ],
+      [ "timeout_clocks", "group___w_d_t___a_p_i.html#a9372fe7fe7e15f57b726a65f736cf699", null ]
+    ] ],
+    [ "st_wdt_cfg", "group___w_d_t___a_p_i.html#structst__wdt__cfg", [
+      [ "timeout", "group___w_d_t___a_p_i.html#a8b8219802b38531c0202e57230a46cdc", null ],
+      [ "clock_division", "group___w_d_t___a_p_i.html#aa277bf866dd2720742a03fb790805eb0", null ],
+      [ "window_start", "group___w_d_t___a_p_i.html#a0f8b16305667e54a4f02a846ec63e284", null ],
+      [ "window_end", "group___w_d_t___a_p_i.html#aff0d0f2a1f04368cd210b57e8ceb6f84", null ],
+      [ "reset_control", "group___w_d_t___a_p_i.html#aacf9ced7b5c6b4856cea478865d04167", null ],
+      [ "stop_control", "group___w_d_t___a_p_i.html#a56d6ab0a1aed881178244f16c18b00d7", null ],
+      [ "p_callback", "group___w_d_t___a_p_i.html#a9a42711bf8cae71e978d3c0c6a03eba4", null ],
+      [ "p_context", "group___w_d_t___a_p_i.html#a0b42d9090ffdee1d5bfc751e0c953b20", null ],
+      [ "p_extend", "group___w_d_t___a_p_i.html#a182eb9a31045135e87ff8a6a21bae4f7", null ]
+    ] ],
+    [ "st_wdt_api", "group___w_d_t___a_p_i.html#structst__wdt__api", [
+      [ "open", "group___w_d_t___a_p_i.html#a8fe7a4b847c1a2f113628b5d6f966244", null ],
+      [ "refresh", "group___w_d_t___a_p_i.html#aecd3b0d109532b5d34c1d24fffa40081", null ],
+      [ "statusGet", "group___w_d_t___a_p_i.html#a6e5c69a882a571fce5300fa9a744d0c4", null ],
+      [ "statusClear", "group___w_d_t___a_p_i.html#ac81d2ea9e57b20826465346fcd755428", null ],
+      [ "counterGet", "group___w_d_t___a_p_i.html#ae70a1e09293df63e202cf2eb98ad9eee", null ],
+      [ "timeoutGet", "group___w_d_t___a_p_i.html#a95097095197784f3a4995b7f728929df", null ],
+      [ "callbackSet", "group___w_d_t___a_p_i.html#a5ac82277d0375b7706fa02ea12296ba2", null ]
+    ] ],
+    [ "st_wdt_instance", "group___w_d_t___a_p_i.html#structst__wdt__instance", [
+      [ "p_ctrl", "group___w_d_t___a_p_i.html#a4901f3f7cb8c99b3fc913d1655dbb46a", null ],
+      [ "p_cfg", "group___w_d_t___a_p_i.html#ad7e9756941558d7d98ecc8adf90ec5c1", null ],
+      [ "p_api", "group___w_d_t___a_p_i.html#ae50c6576825d2ad0281812f03cc7bf76", null ]
+    ] ],
+    [ "wdt_timeout_t", "group___w_d_t___a_p_i.html#gae4cd53b97f72a13a2ccc5acf443a3aa9", null ],
+    [ "wdt_clock_division_t", "group___w_d_t___a_p_i.html#ga8853d133c2b068168f11ed67eba61698", null ],
+    [ "wdt_window_start_t", "group___w_d_t___a_p_i.html#ga91fe714fc6c9d7766b3e669fa7f37a6e", null ],
+    [ "wdt_window_end_t", "group___w_d_t___a_p_i.html#ga788a44556fe3055fba4500b21876563f", null ],
+    [ "wdt_reset_control_t", "group___w_d_t___a_p_i.html#gab987016413e578ce2bcd9f520757e409", null ],
+    [ "wdt_stop_control_t", "group___w_d_t___a_p_i.html#ga4a2ad26d01e0531d5a11bcaae4e5d503", null ],
+    [ "wdt_status_t", "group___w_d_t___a_p_i.html#gac5d5dee9077c2da6ca674c03679a2b88", null ],
+    [ "wdt_callback_args_t", "group___w_d_t___a_p_i.html#ga64c7449bf0903047d704f8956520f191", null ],
+    [ "wdt_timeout_values_t", "group___w_d_t___a_p_i.html#ga11478991f7787effafc6c06c2dbacda1", null ],
+    [ "wdt_ctrl_t", "group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe", null ],
+    [ "wdt_cfg_t", "group___w_d_t___a_p_i.html#gac553068090c4f0ef78bf0e14765e2918", null ],
+    [ "wdt_api_t", "group___w_d_t___a_p_i.html#gabb8e8c372aa2796f6d12f84b385a15d8", null ],
+    [ "wdt_instance_t", "group___w_d_t___a_p_i.html#ga29573f604ccdc3437cd81ee6c83c28cf", null ],
+    [ "e_wdt_timeout", "group___w_d_t___a_p_i.html#gaf9b252858462711da22aa8de71178abf", [
+      [ "WDT_TIMEOUT_128", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa03952a0bb059b3ed8291d777d3ac36ff", null ],
+      [ "WDT_TIMEOUT_512", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfadf9f61c33547bd76c982a981e428b27d", null ],
+      [ "WDT_TIMEOUT_1024", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfaadc98a5e3f05b010d9a4d8ce9b3c5c8f", null ],
+      [ "WDT_TIMEOUT_2048", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa228d47dafe4a9026129b377155831621", null ],
+      [ "WDT_TIMEOUT_4096", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa43fb8078a97d4935af9a4c49a8e268d1", null ],
+      [ "WDT_TIMEOUT_8192", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfafb02fadb0bfdbf020583711d850670bf", null ],
+      [ "WDT_TIMEOUT_16384", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfacd016302c00b39880d3828d18467833e", null ],
+      [ "WDT_TIMEOUT_128", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa03952a0bb059b3ed8291d777d3ac36ff", null ],
+      [ "WDT_TIMEOUT_512", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfadf9f61c33547bd76c982a981e428b27d", null ],
+      [ "WDT_TIMEOUT_1024", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfaadc98a5e3f05b010d9a4d8ce9b3c5c8f", null ],
+      [ "WDT_TIMEOUT_2048", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa228d47dafe4a9026129b377155831621", null ],
+      [ "WDT_TIMEOUT_4096", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa43fb8078a97d4935af9a4c49a8e268d1", null ],
+      [ "WDT_TIMEOUT_8192", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfafb02fadb0bfdbf020583711d850670bf", null ],
+      [ "WDT_TIMEOUT_16384", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfacd016302c00b39880d3828d18467833e", null ],
+      [ "WDT_TIMEOUT_128", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa03952a0bb059b3ed8291d777d3ac36ff", null ],
+      [ "WDT_TIMEOUT_512", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfadf9f61c33547bd76c982a981e428b27d", null ],
+      [ "WDT_TIMEOUT_1024", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfaadc98a5e3f05b010d9a4d8ce9b3c5c8f", null ],
+      [ "WDT_TIMEOUT_2048", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa228d47dafe4a9026129b377155831621", null ],
+      [ "WDT_TIMEOUT_4096", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa43fb8078a97d4935af9a4c49a8e268d1", null ],
+      [ "WDT_TIMEOUT_8192", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfafb02fadb0bfdbf020583711d850670bf", null ],
+      [ "WDT_TIMEOUT_16384", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfacd016302c00b39880d3828d18467833e", null ],
+      [ "WDT_TIMEOUT_128", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa03952a0bb059b3ed8291d777d3ac36ff", null ],
+      [ "WDT_TIMEOUT_512", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfadf9f61c33547bd76c982a981e428b27d", null ],
+      [ "WDT_TIMEOUT_1024", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfaadc98a5e3f05b010d9a4d8ce9b3c5c8f", null ],
+      [ "WDT_TIMEOUT_2048", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa228d47dafe4a9026129b377155831621", null ],
+      [ "WDT_TIMEOUT_4096", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfa43fb8078a97d4935af9a4c49a8e268d1", null ],
+      [ "WDT_TIMEOUT_8192", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfafb02fadb0bfdbf020583711d850670bf", null ],
+      [ "WDT_TIMEOUT_16384", "group___w_d_t___a_p_i.html#ggaf9b252858462711da22aa8de71178abfacd016302c00b39880d3828d18467833e", null ]
+    ] ],
+    [ "e_wdt_clock_division", "group___w_d_t___a_p_i.html#gabd43d07b752b5b4cc460e4680f878490", [
+      [ "WDT_CLOCK_DIVISION_1", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adced8472c808262dd429d0151c3b2797", null ],
+      [ "WDT_CLOCK_DIVISION_4", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a676cc419b2a32f1d5bc621da6c27eed8", null ],
+      [ "WDT_CLOCK_DIVISION_16", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490ad8412b1a44d913b0ed2d8a00a7b7ebbd", null ],
+      [ "WDT_CLOCK_DIVISION_32", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a1387532a717e5c3e03489a1eb4319b3b", null ],
+      [ "WDT_CLOCK_DIVISION_64", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490aad499bbad13bd81c4246370b18470955", null ],
+      [ "WDT_CLOCK_DIVISION_128", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a0746eb0ddedfafa127e0e42b64136661", null ],
+      [ "WDT_CLOCK_DIVISION_256", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a85b86587793408cd7b12fc4eb18e93c0", null ],
+      [ "WDT_CLOCK_DIVISION_512", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adf7e020a0f0702f5c0bbb2cd5bdb4a67", null ],
+      [ "WDT_CLOCK_DIVISION_2048", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a723dd4048f03d861e42890fc8bd0913a", null ],
+      [ "WDT_CLOCK_DIVISION_8192", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a379cad22ab77f5b144788ae4fb82e7af", null ],
+      [ "WDT_CLOCK_DIVISION_1", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adced8472c808262dd429d0151c3b2797", null ],
+      [ "WDT_CLOCK_DIVISION_4", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a676cc419b2a32f1d5bc621da6c27eed8", null ],
+      [ "WDT_CLOCK_DIVISION_16", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490ad8412b1a44d913b0ed2d8a00a7b7ebbd", null ],
+      [ "WDT_CLOCK_DIVISION_32", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a1387532a717e5c3e03489a1eb4319b3b", null ],
+      [ "WDT_CLOCK_DIVISION_64", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490aad499bbad13bd81c4246370b18470955", null ],
+      [ "WDT_CLOCK_DIVISION_128", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a0746eb0ddedfafa127e0e42b64136661", null ],
+      [ "WDT_CLOCK_DIVISION_256", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a85b86587793408cd7b12fc4eb18e93c0", null ],
+      [ "WDT_CLOCK_DIVISION_512", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adf7e020a0f0702f5c0bbb2cd5bdb4a67", null ],
+      [ "WDT_CLOCK_DIVISION_2048", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a723dd4048f03d861e42890fc8bd0913a", null ],
+      [ "WDT_CLOCK_DIVISION_8192", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a379cad22ab77f5b144788ae4fb82e7af", null ],
+      [ "WDT_CLOCK_DIVISION_1", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adced8472c808262dd429d0151c3b2797", null ],
+      [ "WDT_CLOCK_DIVISION_4", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a676cc419b2a32f1d5bc621da6c27eed8", null ],
+      [ "WDT_CLOCK_DIVISION_16", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490ad8412b1a44d913b0ed2d8a00a7b7ebbd", null ],
+      [ "WDT_CLOCK_DIVISION_32", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a1387532a717e5c3e03489a1eb4319b3b", null ],
+      [ "WDT_CLOCK_DIVISION_64", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490aad499bbad13bd81c4246370b18470955", null ],
+      [ "WDT_CLOCK_DIVISION_128", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a0746eb0ddedfafa127e0e42b64136661", null ],
+      [ "WDT_CLOCK_DIVISION_256", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a85b86587793408cd7b12fc4eb18e93c0", null ],
+      [ "WDT_CLOCK_DIVISION_512", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adf7e020a0f0702f5c0bbb2cd5bdb4a67", null ],
+      [ "WDT_CLOCK_DIVISION_2048", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a723dd4048f03d861e42890fc8bd0913a", null ],
+      [ "WDT_CLOCK_DIVISION_8192", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a379cad22ab77f5b144788ae4fb82e7af", null ],
+      [ "WDT_CLOCK_DIVISION_1", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adced8472c808262dd429d0151c3b2797", null ],
+      [ "WDT_CLOCK_DIVISION_4", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a676cc419b2a32f1d5bc621da6c27eed8", null ],
+      [ "WDT_CLOCK_DIVISION_16", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490ad8412b1a44d913b0ed2d8a00a7b7ebbd", null ],
+      [ "WDT_CLOCK_DIVISION_32", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a1387532a717e5c3e03489a1eb4319b3b", null ],
+      [ "WDT_CLOCK_DIVISION_64", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490aad499bbad13bd81c4246370b18470955", null ],
+      [ "WDT_CLOCK_DIVISION_128", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a0746eb0ddedfafa127e0e42b64136661", null ],
+      [ "WDT_CLOCK_DIVISION_256", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a85b86587793408cd7b12fc4eb18e93c0", null ],
+      [ "WDT_CLOCK_DIVISION_512", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490adf7e020a0f0702f5c0bbb2cd5bdb4a67", null ],
+      [ "WDT_CLOCK_DIVISION_2048", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a723dd4048f03d861e42890fc8bd0913a", null ],
+      [ "WDT_CLOCK_DIVISION_8192", "group___w_d_t___a_p_i.html#ggabd43d07b752b5b4cc460e4680f878490a379cad22ab77f5b144788ae4fb82e7af", null ]
+    ] ],
+    [ "e_wdt_window_start", "group___w_d_t___a_p_i.html#ga120f4b30a278b444bc0d4c94e6ee5ee6", [
+      [ "WDT_WINDOW_START_25", "group___w_d_t___a_p_i.html#gga120f4b30a278b444bc0d4c94e6ee5ee6a54d48a740d3d733e9011271800984229", null ],
+      [ "WDT_WINDOW_START_50", "group___w_d_t___a_p_i.html#gga120f4b30a278b444bc0d4c94e6ee5ee6af678a5920dbf49ca5cc9b235fe2b50a6", null ],
+      [ "WDT_WINDOW_START_75", "group___w_d_t___a_p_i.html#gga120f4b30a278b444bc0d4c94e6ee5ee6ab268e222207739405538345ae67483c8", null ],
+      [ "WDT_WINDOW_START_100", "group___w_d_t___a_p_i.html#gga120f4b30a278b444bc0d4c94e6ee5ee6a8677bab323b9b04737bf003bc8c68703", null ]
+    ] ],
+    [ "e_wdt_window_end", "group___w_d_t___a_p_i.html#ga05db79166ebf49cd9853d836c7751468", [
+      [ "WDT_WINDOW_END_75", "group___w_d_t___a_p_i.html#gga05db79166ebf49cd9853d836c7751468a35cf30e3a9e6f2f3c76726a7acc753ec", null ],
+      [ "WDT_WINDOW_END_50", "group___w_d_t___a_p_i.html#gga05db79166ebf49cd9853d836c7751468ab9dbf43bd2759f8fbb331dfb86dcc576", null ],
+      [ "WDT_WINDOW_END_25", "group___w_d_t___a_p_i.html#gga05db79166ebf49cd9853d836c7751468a77562b1a64c2bf2e4385c3fad6f439c6", null ],
+      [ "WDT_WINDOW_END_0", "group___w_d_t___a_p_i.html#gga05db79166ebf49cd9853d836c7751468ad9fd7f9a41a89a9d67f0b8c37cbfdc12", null ]
+    ] ],
+    [ "e_wdt_reset_control", "group___w_d_t___a_p_i.html#ga8a1c2d79f12162048e69b171fe483ec8", [
+      [ "WDT_RESET_CONTROL_NMI", "group___w_d_t___a_p_i.html#gga8a1c2d79f12162048e69b171fe483ec8a9025ac51aeed3fac87e3733965b06215", null ],
+      [ "WDT_RESET_CONTROL_RESET", "group___w_d_t___a_p_i.html#gga8a1c2d79f12162048e69b171fe483ec8a71f32c409072999582d4e4afb789b096", null ]
+    ] ],
+    [ "e_wdt_stop_control", "group___w_d_t___a_p_i.html#gabde2e913de1859b31dccc0de6d8b80fd", [
+      [ "WDT_STOP_CONTROL_DISABLE", "group___w_d_t___a_p_i.html#ggabde2e913de1859b31dccc0de6d8b80fdac3a7223139a46596bf979e607c7c26f2", null ],
+      [ "WDT_STOP_CONTROL_ENABLE", "group___w_d_t___a_p_i.html#ggabde2e913de1859b31dccc0de6d8b80fda7dda22fd5a14857cc859222620b71368", null ]
+    ] ],
+    [ "e_wdt_status", "group___w_d_t___a_p_i.html#ga59936bc8695a0eb56100a1ceccfaf527", [
+      [ "WDT_STATUS_NO_ERROR", "group___w_d_t___a_p_i.html#gga59936bc8695a0eb56100a1ceccfaf527a0f1543f47bca7e987fe86ab04dd16e46", null ],
+      [ "WDT_STATUS_UNDERFLOW", "group___w_d_t___a_p_i.html#gga59936bc8695a0eb56100a1ceccfaf527a67430b92ca3930bb185d76449309004b", null ],
+      [ "WDT_STATUS_REFRESH_ERROR", "group___w_d_t___a_p_i.html#gga59936bc8695a0eb56100a1ceccfaf527a4b045e0cf22adf889286b3184bb212bf", null ],
+      [ "WDT_STATUS_UNDERFLOW_AND_REFRESH_ERROR", "group___w_d_t___a_p_i.html#gga59936bc8695a0eb56100a1ceccfaf527ae49ea1e31c6a71b8acf1617f144dfcad", null ],
+      [ "WDT_STATUS_OVERFLOW", "group___w_d_t___a_p_i.html#gga59936bc8695a0eb56100a1ceccfaf527ad930e4c90d18d3d5caebe11d602dd630", null ]
+    ] ]
+];

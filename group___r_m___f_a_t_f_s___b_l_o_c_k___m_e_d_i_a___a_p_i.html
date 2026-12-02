@@ -1,0 +1,581 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: FATFS Block Media Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
+  <div class="headertitle">
+<div class="title">FATFS Block Media Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___s_t_o_r_a_g_e___i_n_t_e_r_f_a_c_e_s.html">Storage</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for FATFS Block Media middleware. </p>
+<h1><a class="anchor" id="RM_FATFS_BLOCK_MEDIA_API_SUMMARY"></a>
+Summary</h1>
+<p>The FATFS Block Media interface provides APIs and definitions for FATFS middleware. The module bridges FatFS to the <a class="el" href="group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html">Block Media Interface</a>, allowing any block media device (SPI flash, eMMC, etc.) to be used as a FatFS storage backend. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__fatfs__block__media__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__callback__args">st_fatfs_block_media_callback_args</a></td></tr>
+<tr class="separator:structst__fatfs__block__media__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__fatfs__block__media__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__cfg">st_fatfs_block_media_cfg</a></td></tr>
+<tr class="separator:structst__fatfs__block__media__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__fatfs__block__media__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__api">st_fatfs_block_media_api</a></td></tr>
+<tr class="separator:structst__fatfs__block__media__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__fatfs__block__media__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__instance">st_fatfs_block_media_instance</a></td></tr>
+<tr class="separator:structst__fatfs__block__media__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gac21e0109b750f3df2353f33e4f82aa15"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gac21e0109b750f3df2353f33e4f82aa15">FATFS_BLOCK_MEDIA_MAX_VOLUMES</a></td></tr>
+<tr class="separator:gac21e0109b750f3df2353f33e4f82aa15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaba79633ccbf54b6df4a0eb5986863056"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__callback__args">st_fatfs_block_media_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaba79633ccbf54b6df4a0eb5986863056">fatfs_block_media_callback_args_t</a></td></tr>
+<tr class="separator:gaba79633ccbf54b6df4a0eb5986863056"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaec8eccad3d4073a8d3ef23ac1bbdf2b2"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__cfg">st_fatfs_block_media_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaec8eccad3d4073a8d3ef23ac1bbdf2b2">fatfs_block_media_cfg_t</a></td></tr>
+<tr class="separator:gaec8eccad3d4073a8d3ef23ac1bbdf2b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga734f8d7f322fdddccbfd735568651ee0"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a></td></tr>
+<tr class="separator:ga734f8d7f322fdddccbfd735568651ee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga50c0dc7bf0227ea3b151f00d4968a58a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__api">st_fatfs_block_media_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga50c0dc7bf0227ea3b151f00d4968a58a">fatfs_block_media_api_t</a></td></tr>
+<tr class="separator:ga50c0dc7bf0227ea3b151f00d4968a58a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4d4b73fc33589e7636e60fa46112b6a4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__instance">st_fatfs_block_media_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga4d4b73fc33589e7636e60fa46112b6a4">fatfs_block_media_instance_t</a></td></tr>
+<tr class="separator:ga4d4b73fc33589e7636e60fa46112b6a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__fatfs__block__media__callback__args" id="structst__fatfs__block__media__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__fatfs__block__media__callback__args">&#9670;&nbsp;</a></span>st_fatfs_block_media_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_fatfs_block_media_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>FatFS callback parameter definition </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a313469bb93e1cf365b1c529f871aedc1"></a><a class="el" href="group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga1626d43189b7844f48140c2811119601">block_media_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+The event can be used to identify what caused the callback. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9cf862301b2616a286b67f82828b18a0"></a>void const  *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Placeholder for user data. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__fatfs__block__media__cfg" id="structst__fatfs__block__media__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__fatfs__block__media__cfg">&#9670;&nbsp;</a></span>st_fatfs_block_media_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_fatfs_block_media_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>User configuration structure, used in open function </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:aacc8cdfacaca9d12c7710df37d79b253"><td class="memItemLeft" align="right" valign="top"><a id="aacc8cdfacaca9d12c7710df37d79b253"></a>
+<a class="el" href="group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga7751588e38b4d1979471791720c64a49">block_media_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#aacc8cdfacaca9d12c7710df37d79b253">p_lower_lvl_block_media</a></td></tr>
+<tr class="memdesc:aacc8cdfacaca9d12c7710df37d79b253"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to lower level block media instance. <br /></td></tr>
+<tr class="separator:aacc8cdfacaca9d12c7710df37d79b253"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed561971c0a4b9027b12c8daa97efe3f"><td class="memItemLeft" align="right" valign="top"><a id="aed561971c0a4b9027b12c8daa97efe3f"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#aed561971c0a4b9027b12c8daa97efe3f">drive_number</a></td></tr>
+<tr class="memdesc:aed561971c0a4b9027b12c8daa97efe3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Physical drive number (0-9) for FatFS volume mapping. <br /></td></tr>
+<tr class="separator:aed561971c0a4b9027b12c8daa97efe3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22de3000ac832f669a1104d42e515bac"><td class="memItemLeft" align="right" valign="top"><a id="a22de3000ac832f669a1104d42e515bac"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a22de3000ac832f669a1104d42e515bac">p_context</a></td></tr>
+<tr class="memdesc:a22de3000ac832f669a1104d42e515bac"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined context passed into callback function. <br /></td></tr>
+<tr class="separator:a22de3000ac832f669a1104d42e515bac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f904a0d115f7ff4facbae9995a9b4ab"><td class="memItemLeft" align="right" valign="top"><a id="a0f904a0d115f7ff4facbae9995a9b4ab"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a0f904a0d115f7ff4facbae9995a9b4ab">p_extend</a></td></tr>
+<tr class="memdesc:a0f904a0d115f7ff4facbae9995a9b4ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extension parameter for hardware specific settings. <br /></td></tr>
+<tr class="separator:a0f904a0d115f7ff4facbae9995a9b4ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af93b372f1c45e32f91998115bd3041e0"><td class="memItemLeft" align="right" valign="top"><a id="af93b372f1c45e32f91998115bd3041e0"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#af93b372f1c45e32f91998115bd3041e0">p_callback</a> )(<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaba79633ccbf54b6df4a0eb5986863056">fatfs_block_media_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:af93b372f1c45e32f91998115bd3041e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">User callback for block media events. <br /></td></tr>
+<tr class="separator:af93b372f1c45e32f91998115bd3041e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__fatfs__block__media__api" id="structst__fatfs__block__media__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__fatfs__block__media__api">&#9670;&nbsp;</a></span>st_fatfs_block_media_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_fatfs_block_media_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>FatFs interface API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:af71648f31e63c987c74cb85f2dde6f96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#af71648f31e63c987c74cb85f2dde6f96">open</a> )(<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaec8eccad3d4073a8d3ef23ac1bbdf2b2">fatfs_block_media_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:af71648f31e63c987c74cb85f2dde6f96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4182111096a501649b23b79c09ff0070"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a4182111096a501649b23b79c09ff0070">close</a> )(<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a4182111096a501649b23b79c09ff0070"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff9af78ec7b80bb6c43a7d94394739d5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#aff9af78ec7b80bb6c43a7d94394739d5">callbackSet</a> )(<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaba79633ccbf54b6df4a0eb5986863056">fatfs_block_media_callback_args_t</a> *), void const *const p_context, <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaba79633ccbf54b6df4a0eb5986863056">fatfs_block_media_callback_args_t</a> *p_callback_memory)</td></tr>
+<tr class="separator:aff9af78ec7b80bb6c43a7d94394739d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="af71648f31e63c987c74cb85f2dde6f96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af71648f31e63c987c74cb85f2dde6f96">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_fatfs_block_media_api::open) (<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaec8eccad3d4073a8d3ef23ac1bbdf2b2">fatfs_block_media_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open the module. Opens the underlying block media device and registers the drive in the FatFS disk I/O layer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. Must be declared by user. Elements set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. All elements of this structure must be set by user. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4182111096a501649b23b79c09ff0070"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4182111096a501649b23b79c09ff0070">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_fatfs_block_media_api::close) (<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the module. Closes the underlying block media device and unregisters the drive.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#af71648f31e63c987c74cb85f2dde6f96">fatfs_block_media_api_t::open</a> call. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aff9af78ec7b80bb6c43a7d94394739d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff9af78ec7b80bb6c43a7d94394739d5">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_fatfs_block_media_api::callbackSet) (<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaba79633ccbf54b6df4a0eb5986863056">fatfs_block_media_callback_args_t</a> *), void const *const p_context, <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaba79633ccbf54b6df4a0eb5986863056">fatfs_block_media_callback_args_t</a> *p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the callback and context. Can be called after <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#af71648f31e63c987c74cb85f2dde6f96">fatfs_block_media_api_t::open</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Pointer to new callback function. Pass NULL to disable callback. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to new user context passed to the callback. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback_memory</td><td>Pointer to callback memory for interrupt safety. Pass NULL if not needed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__fatfs__block__media__instance" id="structst__fatfs__block__media__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__fatfs__block__media__instance">&#9670;&nbsp;</a></span>st_fatfs_block_media_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_fatfs_block_media_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ab2282129410f885c341bf4fcc3aeee71"></a><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad5f9cc0086a0809dd1793f357299d99d"></a><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaec8eccad3d4073a8d3ef23ac1bbdf2b2">fatfs_block_media_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a57faa5bae4fef896dd5443c09f4dd47f"></a><a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga50c0dc7bf0227ea3b151f00d4968a58a">fatfs_block_media_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="gac21e0109b750f3df2353f33e4f82aa15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac21e0109b750f3df2353f33e4f82aa15">&#9670;&nbsp;</a></span>FATFS_BLOCK_MEDIA_MAX_VOLUMES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FATFS_BLOCK_MEDIA_MAX_VOLUMES</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum number of FatFS volumes (drives) supported </p>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gaba79633ccbf54b6df4a0eb5986863056"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba79633ccbf54b6df4a0eb5986863056">&#9670;&nbsp;</a></span>fatfs_block_media_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__callback__args">st_fatfs_block_media_callback_args</a>  <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaba79633ccbf54b6df4a0eb5986863056">fatfs_block_media_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>FatFS callback parameter definition </p>
+
+</div>
+</div>
+<a id="gaec8eccad3d4073a8d3ef23ac1bbdf2b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec8eccad3d4073a8d3ef23ac1bbdf2b2">&#9670;&nbsp;</a></span>fatfs_block_media_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__cfg">st_fatfs_block_media_cfg</a>  <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaec8eccad3d4073a8d3ef23ac1bbdf2b2">fatfs_block_media_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>User configuration structure, used in open function </p>
+
+</div>
+</div>
+<a id="ga734f8d7f322fdddccbfd735568651ee0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga734f8d7f322fdddccbfd735568651ee0">&#9670;&nbsp;</a></span>fatfs_block_media_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga734f8d7f322fdddccbfd735568651ee0">fatfs_block_media_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>FatFS API control block. Allocate an instance specific control block to pass into the FatFs API calls. </p>
+
+</div>
+</div>
+<a id="ga50c0dc7bf0227ea3b151f00d4968a58a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga50c0dc7bf0227ea3b151f00d4968a58a">&#9670;&nbsp;</a></span>fatfs_block_media_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__api">st_fatfs_block_media_api</a>  <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga50c0dc7bf0227ea3b151f00d4968a58a">fatfs_block_media_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>FatFs interface API. </p>
+
+</div>
+</div>
+<a id="ga4d4b73fc33589e7636e60fa46112b6a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d4b73fc33589e7636e60fa46112b6a4">&#9670;&nbsp;</a></span>fatfs_block_media_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structst__fatfs__block__media__instance">st_fatfs_block_media_instance</a>  <a class="el" href="group___r_m___f_a_t_f_s___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga4d4b73fc33589e7636e60fa46112b6a4">fatfs_block_media_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

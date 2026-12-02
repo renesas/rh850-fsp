@@ -1,0 +1,1668 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Clock Extension Peripheral Interface (r_cxpi)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_x_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Clock Extension Peripheral Interface (r_cxpi)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___m_o_d_u_l_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga728bca888475db0e3e279bccfea28fc9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___c_x_p_i___a_p_i.html#ga304483361cade0cc0bb3b829fd28445e">cxpi_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga728bca888475db0e3e279bccfea28fc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga916883a376b66474570278d21df0876f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga916883a376b66474570278d21df0876f">R_CXPI_Wake</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga916883a376b66474570278d21df0876f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacf1effe5e3105ad53b908a561e3231fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gacf1effe5e3105ad53b908a561e3231fe">R_CXPI_Sleep</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gacf1effe5e3105ad53b908a561e3231fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf12ab3a18b9f3f6d2ad0840df915c3ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl, const <a class="el" href="group___c_x_p_i___a_p_i.html#ga0ca00b9f48412fa749976b620e4172c5">cxpi_transfer_params_t</a> *const p_transfer_params)</td></tr>
+<tr class="separator:gaf12ab3a18b9f3f6d2ad0840df915c3ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga26a7ce0618c51f34778ab4b01e9815b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga26a7ce0618c51f34778ab4b01e9815b3">R_CXPI_Read</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl, const <a class="el" href="group___c_x_p_i___a_p_i.html#ga0ca00b9f48412fa749976b620e4172c5">cxpi_transfer_params_t</a> *const p_transfer_params)</td></tr>
+<tr class="separator:ga26a7ce0618c51f34778ab4b01e9815b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab340a533bd1c6559b246a821d0c8c2c5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gab340a533bd1c6559b246a821d0c8c2c5">R_CXPI_CommunicationAbort</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gab340a533bd1c6559b246a821d0c8c2c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacf43043c5ff9bb7e01f8be99a5e83819"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gacf43043c5ff9bb7e01f8be99a5e83819">R_CXPI_CallbackSet</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___c_x_p_i___a_p_i.html#ga2ea64d3f1ccebc8c97c27d2a26c92622">cxpi_callback_args_t</a> *p_args), void const *const p_context, <a class="el" href="group___c_x_p_i___a_p_i.html#ga2ea64d3f1ccebc8c97c27d2a26c92622">cxpi_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:gacf43043c5ff9bb7e01f8be99a5e83819"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga28af30de95a59e6d7d5544d7f80ae44b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga28af30de95a59e6d7d5544d7f80ae44b">R_CXPI_UpdateIDTable</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___c_x_p_i.html#ga663330147c7c59f09481c8dee2b3530f">cxpi_rxid_t</a> *p_id_table)</td></tr>
+<tr class="separator:ga28af30de95a59e6d7d5544d7f80ae44b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga28bc4b88fc30b4b5ee8c754baa0f367c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga28bc4b88fc30b4b5ee8c754baa0f367c">R_CXPI_RetransmissionCancel</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga28bc4b88fc30b4b5ee8c754baa0f367c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1f04949920956b08a690fc05cdb2bbb3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga1f04949920956b08a690fc05cdb2bbb3">R_CXPI_Close</a> (<a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga1f04949920956b08a690fc05cdb2bbb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the CXPI on RH850 U2x MCUs. This module implements the <a class="el" href="group___c_x_p_i___a_p_i.html">CXPI Interface</a>. </p>
+<h1><a class="anchor" id="r-cxpi-overview"></a>
+Overview</h1>
+<p>The Clock Extension Peripheral Interface (CXPI) module is a communication controller designed for in-vehicle networking, fully compliant with the JASO D015 standard. It supports both Master and Slave node configurations and offers flexibility through two distinct transfer modes: CXPI-PWM (internal encoding/decoding) and CXPI-NRZ (external encoding/decoding via a transceiver). The module facilitates robust data exchange using either Event Trigger or Polling access methods</p>
+<h2><a class="anchor" id="r-cxpi-features"></a>
+Features</h2>
+<p>The CXPI module supports the following features:</p>
+<ul>
+<li>Baud rate can be set up to 20 kbits/s</li>
+<li>Support 16 ID filtering function, automatic response ID</li>
+<li>Data buffer: 16 bytes for transmission/reception, 12 bytes for auto response</li>
+<li>Support Normal Frame (0-12 bytes), Long Frame (0-255 bytes), Sleep frame (8 bytes)</li>
+<li>Error detection with 8 bit CRC for Normal/Sleep Frame. 16 bit CRC for Long Frame</li>
+<li>Support Clock Transmission in CXPI-PWM Master Mode</li>
+<li>Support PTYPE Transmission in Polling Access Method in Master Mode</li>
+<li>Support PID Transmission, Frame Transmission, Automatic Response, Manual Response</li>
+<li>Retransmission when Arbitration Loss</li>
+<li>Support Interrupt for Transmission, Reception, Error Detect, Sleep transition</li>
+</ul>
+<h2><a class="anchor" id="r-cxpi-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="2">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-cxpi-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_cxpi</h2>
+The following build time configurations are defined in fsp_cfg/r_cxpi_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Connectivity &gt; CXPI Driver on r_cxpi</h2>
+This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; CXPI Driver on r_cxpi.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_cxpi0 </td><td>Module name </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel</td><td>Value must be an integer</td><td>0 </td><td>Select the CXPI channel </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Node</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Master</li>
+<li>
+Slave</li>
+</ul>
+</td><td>Master </td><td>Select CXPI node: Master/Slave </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+PWM encode/decode</li>
+<li>
+NRZ UART format</li>
+</ul>
+</td><td>PWM encode/decode </td><td>Select Transfer mode for CXPI </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Access Method</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Event Trigger</li>
+<li>
+Polling</li>
+</ul>
+</td><td>Event Trigger </td><td>Select Access Method for CXPI Master </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Baud  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Baud Rate</td><td>Value must be an integer between 5000 and 20000.</td><td>9600 </td><td>Enter the desired baud rate </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Max Error (%)</td><td>Must be a valid non-negative integer with a maximum configurable value of 100</td><td>5 </td><td>Maximum percent error allowed during baud calculation. This is used by the algorithm to determine whether or not to consider using less accurate alternative register settings.<br />
+<br />
+NOTE: The baud calculation does not show an error in the tool if this percent error was not achieved. The calculated percent error is recorded in a comment in the generated cxpi_baudrate_setting_t structure. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> PWM Mode  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Value 1 Width (%)</td><td>Value must be an integer between 11 and 39</td><td>25 </td><td>Logical value 1 low width setting </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Value 0 Width (%)</td><td>Value must be an integer between 17 and 94</td><td>75 </td><td>Logical value 0 low width setting </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Sampling Method</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Offset Sampling</li>
+<li>
+Absolute position sampling</li>
+</ul>
+</td><td>Offset Sampling </td><td>Sampling timing method setting for PWM mode </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Sampling Timing (%)</td><td>Value must be an integer between 0 and 100</td><td>50 </td><td>Sampling timing in CXPI PWM mode </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Surge Noise Filter</td><td>Value must be an integer between 0 and 511</td><td>0 </td><td>Eliminate the surge not exceeding the filter time. Surge noise filter time = Surge Noise Filter x PCLK </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Received ID  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID1</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID2</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID3</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID4</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID5</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID6</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID7</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID8</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID9</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID10</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID11</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID12</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID13</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID14</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID15</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Frame ID16</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x01 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Range ID1</td><td>Value must be an integer between 0x00 and 0x7F</td><td>0 </td><td>Received frame ID mask setting </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Range ID2</td><td>Value must be an integer between 0x00 and 0x7F</td><td>0 </td><td>Received frame ID mask setting </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Range ID3</td><td>Value must be an integer between 0x00 and 0x7F</td><td>0 </td><td>Received frame ID mask setting </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Range ID4</td><td>Value must be an integer between 0x00 and 0x7F</td><td>0 </td><td>Received frame ID mask setting </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Auto Response ID</td><td>Value must be an integer between 0x01 and 0x7F, and avoid Reserved Value: 0x00, 0x1F, 0x2F, 0x3F, 0x5F, 0x6F, 0x7F</td><td>0x02 </td><td>CXPI Received Frame ID </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Extra  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Extra &gt; Custom Retransmission  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Setting</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Setting 1</li>
+<li>
+Setting 2</li>
+</ul>
+</td><td>Disable </td><td>Select Retransmission setting </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Error 1</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+No Retransmission</li>
+<li>
+1 Round</li>
+<li>
+2 Rounds</li>
+<li>
+Unlimited</li>
+</ul>
+</td><td>2 Rounds </td><td>Set the number of retransmissions when an error is detected </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Error 2</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+No Retransmission</li>
+<li>
+1 Round</li>
+<li>
+2 Rounds</li>
+<li>
+Unlimited</li>
+</ul>
+</td><td>2 Rounds </td><td>Set the number of retransmissions when an error is detected </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Loss-of-Arbitration 1</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+No Retransmission</li>
+<li>
+1 Round</li>
+<li>
+2 Rounds</li>
+<li>
+Unlimited</li>
+</ul>
+</td><td>Unlimited </td><td>Loss-of-arbitration (LOA) retransmission count setting. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Loss-of-Arbitration 2</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+No Retransmission</li>
+<li>
+1 Round</li>
+<li>
+2 Rounds</li>
+<li>
+Unlimited</li>
+</ul>
+</td><td>Unlimited </td><td>Loss-of-arbitration (LOA) retransmission count setting. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Retransmission</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Unlimited</li>
+<li>
+Custom</li>
+</ul>
+</td><td>Unlimited </td><td>Retransmission setting </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inter-Byte Space 1</td><td>Value must be an integer.</td><td>2 </td><td>Set the CXPI nominal bit (Tbit) time for the interval between the PID frame and response frame transmission. IBS1 time= Inter-Byte Space 1 x nominal bit (Tbit) time. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inter-Byte Space 2</td><td>Value must be an integer.</td><td>2 </td><td>Set the CXPI nominal bit (Tbit) time for the interval between response frames. IBS2 time = Inter-Byte Space 2 x nominal bit (Tbit) time. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inter-Frame Setting</td><td>Value must be an integer between 17 and 30</td><td>20 </td><td>Set the CXPI nominal bit (Tbit) time for the invalid period between transmission and reception. IFS time = Inter-Frame Setting x nominal bit (Tbit) time. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Auto Response</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Automatic response enable </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Wakeup Transmission Dominant</td><td>Value must be an integer between 0 and 15</td><td>10 </td><td>The dominant level time of the wakeup pulse from a slave node is set by using the following equation: Wakeup pulse dominant level time = CXPI nominal bit (Tbit) time x Wakeup transmission dominant. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Wakeup Transmission Recessive</td><td>Value must be an integer between 0 and 255</td><td>50 </td><td>The recessive level time of the wakeup pulse from a slave node is set by using the following equation: Wakeup pulse recessive level interval = CXPI nominal bit (Tbit) time x Wakeup transmission recessive. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Sleep Transition Time</td><td>Value must be an integer between 25 and 50</td><td>30 </td><td>Set the time for transition to sleep mode in Slave node. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function can be provided. If this callback function is provided, it will be called from the interrupt service routine (ISR). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmit Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the transmit end interrupt priority </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Receive Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the receive interrupt priority </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Error Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the error interrupt priority </td></tr>
+<tr class="tree_none">
+<td>Interrupt Mask</td><td>Refer to the RH850 Configuration tool for available options.</td><td>CXPI_INT_MASK_NONE </td><td>CXPI Interrupt Mask </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-cxpi-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The CXPI peripheral module uses the CLK_HSB (on U2Ax) and CLKC_HSB_CXPI (on U2Cx) as its clock source, supports up to 80MHz.</p>
+<h2><a class="anchor" id="r-cxpi-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module uses TXD and RXD to communicate to external devices. Connect TXD and RXD to an on-board or external CXPI transceiver for CXPI bus communication. CXPI requires external interrupt pin (Connected to RXD) to detect wakeup pulse and PWM output in NRZ to supply clock for CXPI Transceiver</p>
+<h2><a class="anchor" id="r-cxpi-interrupt-configuration"></a>
+Interrupt Configuration</h2>
+<ul>
+<li>Transmission interrupt (TXI), successful reception interrupt (RXI), status interrupt (ERI) for the selected channel used must be enabled in the properties of the selected device for both master and slave mode operation.</li>
+</ul>
+<h1><a class="anchor" id="r-cxpi-usage_notes"></a>
+Usage Notes</h1>
+<h3>Slave Mode Transmission and Reception</h3>
+<p>In the Event Trigger access method, slave nodes can transmit a PID freely whenever the bus is in the IDLE state. If the Received PID matches any of the 16 ID filtering registers (which include 12 standard registers and 4 masking registers) or the Automatic Response PID register, a PID reception completion interrupt is generated. While the hardware handles automatic responses, manual response transmission is initiated by calling <a class="el" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write()</a></p>
+<p>In the "Polling" access method, a slave is prohibited from transmitting a PID by hardware protection until it receives a PTYPE field from the Master. The slave can only transmit its PID during the IBS (Inter-Byte Space) window immediately following PTYPE reception</p>
+<p>For mode transitions: • In NRZ Mode, software must manually transition the slave from Bus Sleep to Normal Mode by calling <a class="el" href="group___c_x_p_i.html#ga916883a376b66474570278d21df0876f">R_CXPI_Wake()</a>. • In PWM Mode, the hardware automatically transitions the IP to Normal Mode upon detecting 4 or 5 falling edges on the receive pin.</p>
+<p>Transfer ID, Frame Information, Data, Direction is configured as <a class="el" href="group___c_x_p_i___a_p_i.html#ga0ca00b9f48412fa749976b620e4172c5">cxpi_transfer_params_t</a> before calling <a class="el" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write()</a></p>
+<h3>Master Mode Transmission and Reception</h3>
+<p>The Master node can initiate a frame for an ID or a response transmission at any time the bus is in the IDLE state by calling <a class="el" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write()</a>. Interrupts are enabled in <a class="el" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open()</a>.</p>
+<p>In the "Polling" access method, the Master initiates communication by transmitting a PTYPE field. After PTYPE transmission, the Master enters a state of waiting for response data. If the PID received from a slave matches one of the 16 filtering registers or the Auto Response ID, a reception interrupt is generated. The Master then receives or transmits a response depending on the configured frame direction.</p>
+<p>For mode transitions: • In NRZ Mode, <a class="el" href="group___c_x_p_i.html#ga916883a376b66474570278d21df0876f">R_CXPI_Wake()</a> can be called to switch CXPI from Sleep Mode to Normal Mode. • In PWM Mode, the Master outputs the CXPI clock to wake up the bus. It transitions to Normal mode after detecting the looped-back clock signal 4 or 5 times.</p>
+<p>Transfer ID, Frame Information, Data, Direction is configured as <a class="el" href="group___c_x_p_i___a_p_i.html#ga0ca00b9f48412fa749976b620e4172c5">cxpi_transfer_params_t</a> before calling <a class="el" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write()</a></p>
+<h2>Timeouts/Errors</h2>
+<p>The application is responsible for managing timeouts in case <a class="el" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write()</a> or <a class="el" href="group___c_x_p_i.html#ga26a7ce0618c51f34778ab4b01e9815b3">R_CXPI_Read()</a> is called, but the data is not received in the expected time period. If a timeout occurs, <a class="el" href="group___c_x_p_i.html#gab340a533bd1c6559b246a821d0c8c2c5">R_CXPI_CommunicationAbort()</a> may be called to cancel a pending read.</p>
+<p>When an error occurs, reception is stopped and the user callback is called with the relevant error code.</p>
+<h2><a class="anchor" id="r-cxpi-limitations"></a>
+Limitations</h2>
+<ul>
+<li>DMA/DTC is not supported</li>
+<li>Loss of Arbitration does not trigger an interrupt and is only detected automatically when using retransmission</li>
+</ul>
+<h1><a class="anchor" id="r-cxpi-examples"></a>
+Examples</h1>
+<h3>Module Configuration Notes</h3>
+<p>This example uses the following CXPI configurations:</p>
+<p><b>CXPI Master Configuration:</b></p><ul>
+<li><b>General|Name</b>: g_cxpi_master</li>
+<li><b>General|Channel</b>: 0</li>
+<li><b>General|Node</b>: Master</li>
+<li><b>General|Transfer Mode</b>: PWM encode/decode</li>
+<li><b>General|Access Method</b>: Polling</li>
+<li><b>Baud|Baud Rate</b>: 19200</li>
+<li><b>Baud|Max Error (%)</b>: 5</li>
+<li><b>PWM Mode|Value 1 Width (%)</b>: 25</li>
+<li><b>PWM Mode|Value 0 Width (%)</b>: 75</li>
+<li><b>PWM Mode|Sampling Method</b>: Offset Sampling</li>
+<li><b>PWM Mode|Sampling Timing (%)</b>: 50</li>
+<li><b>PWM Mode|Surge Noise Filter</b>: 0</li>
+<li><b>Received ID|Frame ID1</b>: 0x13</li>
+<li><b>Extra</b>: Default configuration</li>
+<li><b>Interrupt Mask</b>: Default configuration</li>
+<li><b>Interrupts|Callback</b>: r_cxpi_master_callback</li>
+<li><b>Interrupts|Transmit Interrupt Priority</b>: Priority 12</li>
+<li><b>Interrupts|Receive Interrupt Priority</b>: Priority 12</li>
+<li><b>Interrupts|Error Interrupt Priority</b>: Priority 12</li>
+</ul>
+<p><b>CXPI Slave Configuration:</b></p><ul>
+<li><b>General|Name</b>: g_cxpi_slave</li>
+<li><b>General|Channel</b>: 1</li>
+<li><b>General|Node</b>: Slave</li>
+<li><b>General|Transfer Mode</b>: PWM encode/decode</li>
+<li><b>General|Access Method</b>: Polling</li>
+<li><b>Baud|Baud Rate</b>: 19200</li>
+<li><b>Baud|Max Error (%)</b>: 5</li>
+<li><b>PWM Mode|Value 1 Width (%)</b>: 25</li>
+<li><b>PWM Mode|Value 0 Width (%)</b>: 75</li>
+<li><b>PWM Mode|Sampling Method</b>: Offset Sampling</li>
+<li><b>PWM Mode|Sampling Timing (%)</b>: 50</li>
+<li><b>PWM Mode|Surge Noise Filter</b>: 0</li>
+<li><b>Received ID|Frame ID1</b>: 0x13</li>
+<li><b>Extra</b>: Default configuration</li>
+<li><b>Interrupt Mask</b>: Default configuration</li>
+<li><b>Interrupts|Callback</b>: r_cxpi_slave_callback</li>
+<li><b>Interrupts|Transmit Interrupt Priority</b>: Priority 12</li>
+<li><b>Interrupts|Receive Interrupt Priority</b>: Priority 12</li>
+<li><b>Interrupts|Error Interrupt Priority</b>: Priority 12</li>
+</ul>
+<h2>CXPI Normal Frame</h2>
+<p>The following demonstrates the transfer of a Normal Frame with a 12-byte payload. The Master initiates communication by transmitting a PID (ID field) to the Slave and subsequently transmits the response data. The Slave node receives the data payload into its received data registers and processes it accordingly</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> r_cxpi_master_response_normal_frame (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___c_x_p_i___a_p_i.html#structst__cxpi__transfer__params">cxpi_transfer_params_t</a> g_cxpi_master_params =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_x_p_i___a_p_i.html#af59704c6247547d53861190e178e983a">id</a>           = 0x13U,</div><div class="line">        .p_tx_buff    = g_master_tx_buff,</div><div class="line">        .p_rx_buff    = g_master_rx_buff,</div><div class="line">        .transfer_dir = <a class="code" href="group___c_x_p_i___a_p_i.html#gga320ddeb87edebc455cde8b4227c03769ae66f326a5229f58cbd7d338111d10eb7">CXPI_TRANSFER_PID_TX_RESPONSE_TX</a>,</div><div class="line">        .frame_inf    =</div><div class="line">        {</div><div class="line">            .frame_info_b.counter       = 0U,</div><div class="line">            .frame_info_b.sleep_enable  = 0U,</div><div class="line">            .frame_info_b.wakeup_enable = 0U,</div><div class="line">            .frame_info_b.dlc1          = 12U,</div><div class="line">            .frame_info_b.dlc2          = 0U,</div><div class="line">        },</div><div class="line">    };</div><div class="line"></div><div class="line">    <a class="code" href="group___c_x_p_i___a_p_i.html#structst__cxpi__transfer__params">cxpi_transfer_params_t</a> g_cxpi_slave_params =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_x_p_i___a_p_i.html#af59704c6247547d53861190e178e983a">id</a>           = 0x13U,</div><div class="line">        .p_tx_buff    = g_slave_tx_buff,</div><div class="line">        .p_rx_buff    = g_slave_rx_buff,</div><div class="line">        .transfer_dir = <a class="code" href="group___c_x_p_i___a_p_i.html#gga320ddeb87edebc455cde8b4227c03769a0079e4cea75dcbac2af4ccc0d245ab6d">CXPI_TRANSFER_PID_RX_RESPONSE_RX</a>,</div><div class="line">        .frame_inf    =</div><div class="line">        {</div><div class="line">            .frame_info_b.counter       = 0U,</div><div class="line">            .frame_info_b.sleep_enable  = 0U,</div><div class="line">            .frame_info_b.wakeup_enable = 0U,</div><div class="line">            .frame_info_b.dlc1          = 12U,</div><div class="line">            .frame_info_b.dlc2          = 0U,</div><div class="line">        },</div><div class="line">    };</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open the CXPI instance with initial configuration. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open</a>(&amp;g_cxpi_slave_ctrl, &amp;g_cxpi_slave_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Wake up Master and Slave */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga916883a376b66474570278d21df0876f">R_CXPI_Wake</a>(&amp;g_cxpi_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Master sends ID and response to Slave */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Wait for ID transmission complete */</span></div><div class="line">    uint32_t timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_id_tx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for ID reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_id_rx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Slave prepares to receive response from Master */</span></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga26a7ce0618c51f34778ab4b01e9815b3">R_CXPI_Read</a>(&amp;g_cxpi_slave_ctrl, &amp;g_cxpi_slave_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Wait for frame transmission/reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_tx_frame_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for frame transmission/reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_rx_frame_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Verify data integrity */</span></div><div class="line">    <span class="keywordflow">if</span> (0U != memcmp(g_cxpi_master_params.<a class="code" href="group___c_x_p_i___a_p_i.html#a1f0610db9dac6e1205e759371be5c8f3">p_tx_buff</a>, g_cxpi_slave_params.<a class="code" href="group___c_x_p_i___a_p_i.html#ad59b30d7f9927f85e3e772516a14dea9">p_rx_buff</a>, 12U))</div><div class="line">    {</div><div class="line">        assert(0U);</div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the driver  */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga1f04949920956b08a690fc05cdb2bbb3">R_CXPI_Close</a>(&amp;g_cxpi_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga1f04949920956b08a690fc05cdb2bbb3">R_CXPI_Close</a>(&amp;g_cxpi_slave_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>CXPI Long Frame</h2>
+<p>The following demonstrates the transfer of a Long Frame with a 255-byte payload. The Master initiates communication by sending a PID to the Slave. Upon an ID match, the Slave transmits a response (up to 255 bytes). The Master node receives the data payload, utilizing received data save request interrupts for every 8 bytes received</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> r_cxpi_slave_response_long_frame (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___c_x_p_i___a_p_i.html#structst__cxpi__transfer__params">cxpi_transfer_params_t</a> g_cxpi_master_params =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_x_p_i___a_p_i.html#af59704c6247547d53861190e178e983a">id</a>           = 0x13U,</div><div class="line">        .p_tx_buff    = g_master_tx_buff,</div><div class="line">        .p_rx_buff    = g_master_rx_buff,</div><div class="line">        .transfer_dir = <a class="code" href="group___c_x_p_i___a_p_i.html#gga320ddeb87edebc455cde8b4227c03769a54819d9cacd9d7f414187dbb8a42787d">CXPI_TRANSFER_PID_TX_RESPONSE_RX</a>,</div><div class="line">        .frame_inf    =</div><div class="line">        {</div><div class="line">            .frame_info_b.counter       = 0U,</div><div class="line">            .frame_info_b.sleep_enable  = 0U,</div><div class="line">            .frame_info_b.wakeup_enable = 0U,</div><div class="line">            .frame_info_b.dlc1          = 0xFU,</div><div class="line">            .frame_info_b.dlc2          = 255U,</div><div class="line">        },</div><div class="line">    };</div><div class="line"></div><div class="line">    <a class="code" href="group___c_x_p_i___a_p_i.html#structst__cxpi__transfer__params">cxpi_transfer_params_t</a> g_cxpi_slave_params =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_x_p_i___a_p_i.html#af59704c6247547d53861190e178e983a">id</a>           = 0x13U,</div><div class="line">        .p_tx_buff    = g_slave_tx_buff,</div><div class="line">        .p_rx_buff    = g_slave_rx_buff,</div><div class="line">        .transfer_dir = <a class="code" href="group___c_x_p_i___a_p_i.html#gga320ddeb87edebc455cde8b4227c03769adbc876e519e983db61a038ed78d8294a">CXPI_TRANSFER_PID_RX_RESPONSE_TX</a>,</div><div class="line">        .frame_inf    =</div><div class="line">        {</div><div class="line">            .frame_info_b.counter       = 0U,</div><div class="line">            .frame_info_b.sleep_enable  = 0U,</div><div class="line">            .frame_info_b.wakeup_enable = 0U,</div><div class="line">            .frame_info_b.dlc1          = 0xFU,</div><div class="line">            .frame_info_b.dlc2          = 255U,</div><div class="line">        },</div><div class="line">    };</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open the CXPI instance with initial configuration. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open</a>(&amp;g_cxpi_slave_ctrl, &amp;g_cxpi_slave_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Wake up Master and Slave */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga916883a376b66474570278d21df0876f">R_CXPI_Wake</a>(&amp;g_cxpi_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Master sends ID to Slave */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Wait for ID transmission complete */</span></div><div class="line">    uint32_t timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_id_tx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for ID reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_id_rx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Slave sends a response frame to Master */</span></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write</a>(&amp;g_cxpi_slave_ctrl, &amp;g_cxpi_slave_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Master prepares to receive response from Slave */</span></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga26a7ce0618c51f34778ab4b01e9815b3">R_CXPI_Read</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    uint16_t cnt_event = g_cxpi_master_params.<a class="code" href="group___c_x_p_i___a_p_i.html#a2e8821a5ea611e615b9d73f46db4f0f6">frame_inf</a>.frame_info_b.dlc2 / 8U;</div><div class="line"></div><div class="line">    <span class="comment">/* Wait the number of request events complete */</span></div><div class="line">    <span class="keywordflow">while</span> (cnt_event)</div><div class="line">    {</div><div class="line">        timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_request_txdata_flag, CXPI_TIMEOUT_US);</div><div class="line">        assert(timeout);</div><div class="line"></div><div class="line">        timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_request_rxdata_flag, CXPI_TIMEOUT_US);</div><div class="line">        assert(timeout);</div><div class="line">        cnt_event--;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for frame transmission complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_tx_frame_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for frame reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_rx_frame_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Verify the read data */</span></div><div class="line">    <span class="keywordflow">if</span> (0U != memcmp(g_cxpi_slave_params.<a class="code" href="group___c_x_p_i___a_p_i.html#a1f0610db9dac6e1205e759371be5c8f3">p_tx_buff</a>, g_cxpi_master_params.<a class="code" href="group___c_x_p_i___a_p_i.html#ad59b30d7f9927f85e3e772516a14dea9">p_rx_buff</a>, 255u))</div><div class="line">    {</div><div class="line">        assert(0);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Close the driver  */</span></div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga1f04949920956b08a690fc05cdb2bbb3">R_CXPI_Close</a>(&amp;g_cxpi_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga1f04949920956b08a690fc05cdb2bbb3">R_CXPI_Close</a>(&amp;g_cxpi_slave_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>CXPI PTYPE</h2>
+<p>The following demonstrates the PTYPE transmission within the Polling Access Method. The Master transmits a PTYPE field to grant the Slave permission to communicate. Immediately following the PTYPE reception, the Slave transmits its PID and the corresponding response data to the Master within the required Inter-Byte Space (IBS). The Master node then receives and processes the frame.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> r_cxpi_ptype_slave_response (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___c_x_p_i___a_p_i.html#structst__cxpi__transfer__params">cxpi_transfer_params_t</a> g_cxpi_master_params =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_x_p_i___a_p_i.html#af59704c6247547d53861190e178e983a">id</a>           = 0x13U,</div><div class="line">        .p_tx_buff    = g_master_tx_buff,</div><div class="line">        .p_rx_buff    = g_master_rx_buff,</div><div class="line">        .transfer_dir = <a class="code" href="group___c_x_p_i___a_p_i.html#gga320ddeb87edebc455cde8b4227c03769a557dfbf7766e09144706354f4b69eb8d">CXPI_TRANSFER_TX_PTYPE</a>,</div><div class="line">        .frame_inf    =</div><div class="line">        {</div><div class="line">            .frame_info_b.counter       = 0U,</div><div class="line">            .frame_info_b.sleep_enable  = 0U,</div><div class="line">            .frame_info_b.wakeup_enable = 0U,</div><div class="line">            .frame_info_b.dlc1          = 12U,</div><div class="line">            .frame_info_b.dlc2          = 0U,</div><div class="line">        },</div><div class="line">    };</div><div class="line">    <a class="code" href="group___c_x_p_i___a_p_i.html#structst__cxpi__transfer__params">cxpi_transfer_params_t</a> g_cxpi_slave_params =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_x_p_i___a_p_i.html#af59704c6247547d53861190e178e983a">id</a>           = 0x13U,</div><div class="line">        .p_tx_buff    = g_slave_tx_buff,</div><div class="line">        .p_rx_buff    = g_slave_rx_buff,</div><div class="line">        .transfer_dir = <a class="code" href="group___c_x_p_i___a_p_i.html#gga320ddeb87edebc455cde8b4227c03769ae66f326a5229f58cbd7d338111d10eb7">CXPI_TRANSFER_PID_TX_RESPONSE_TX</a>,</div><div class="line">        .frame_inf    =</div><div class="line">        {</div><div class="line">            .frame_info_b.counter       = 0U,</div><div class="line">            .frame_info_b.sleep_enable  = 0U,</div><div class="line">            .frame_info_b.wakeup_enable = 0U,</div><div class="line">            .frame_info_b.dlc1          = 12U,</div><div class="line">            .frame_info_b.dlc2          = 0U,</div><div class="line">        },</div><div class="line">    };</div><div class="line"></div><div class="line">    <span class="comment">/* Open the CXPI instance with initial configuration. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga728bca888475db0e3e279bccfea28fc9">R_CXPI_Open</a>(&amp;g_cxpi_slave_ctrl, &amp;g_cxpi_slave_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wake up Master and Slave */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga916883a376b66474570278d21df0876f">R_CXPI_Wake</a>(&amp;g_cxpi_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Master sends PTYPE to Slave*/</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for PTYPE transmission complete */</span></div><div class="line">    uint32_t timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_ptype_tx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for PTYPE reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_ptype_rx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Slave sends a PID &amp; response frame to Master */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#gaf12ab3a18b9f3f6d2ad0840df915c3ee">R_CXPI_Write</a>(&amp;g_cxpi_slave_ctrl, &amp;g_cxpi_slave_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for ID transmission complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_id_tx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for ID reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_id_rx_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Master prepares to receive response from Slave */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga26a7ce0618c51f34778ab4b01e9815b3">R_CXPI_Read</a>(&amp;g_cxpi_master_ctrl, &amp;g_cxpi_master_params);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for frame transmission complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_slave_tx_frame_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait for frame reception complete */</span></div><div class="line">    timeout = r_cxpi_wait_for_flag(&amp;g_cxpi_master_rx_frame_flag, CXPI_TIMEOUT_US);</div><div class="line">    assert(timeout);</div><div class="line"></div><div class="line">    <span class="comment">/* Verify data integrity */</span></div><div class="line">    <span class="keywordflow">if</span> (0U != memcmp(g_cxpi_slave_params.<a class="code" href="group___c_x_p_i___a_p_i.html#a1f0610db9dac6e1205e759371be5c8f3">p_tx_buff</a>, g_cxpi_master_params.<a class="code" href="group___c_x_p_i___a_p_i.html#ad59b30d7f9927f85e3e772516a14dea9">p_rx_buff</a>, 12U))</div><div class="line">    {</div><div class="line">        assert(0U);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Close the driver  */</span></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga1f04949920956b08a690fc05cdb2bbb3">R_CXPI_Close</a>(&amp;g_cxpi_master_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___c_x_p_i.html#ga1f04949920956b08a690fc05cdb2bbb3">R_CXPI_Close</a>(&amp;g_cxpi_slave_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:unionu__cxpi__baud__setting"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#unionu__cxpi__baud__setting">u_cxpi_baud_setting</a></td></tr>
+<tr class="separator:unionu__cxpi__baud__setting"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:unionu__cxpi__inter__frame"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#unionu__cxpi__inter__frame">u_cxpi_inter_frame</a></td></tr>
+<tr class="separator:unionu__cxpi__inter__frame"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cxpi__retx__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#structst__cxpi__retx__cfg">st_cxpi_retx_cfg</a></td></tr>
+<tr class="separator:structst__cxpi__retx__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cxpi__pwm__value"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#structst__cxpi__pwm__value">st_cxpi_pwm_value</a></td></tr>
+<tr class="separator:structst__cxpi__pwm__value"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cxpi__state"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#structst__cxpi__state">st_cxpi_state</a></td></tr>
+<tr class="separator:structst__cxpi__state"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cxpi__rxid"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#structst__cxpi__rxid">st_cxpi_rxid</a></td></tr>
+<tr class="separator:structst__cxpi__rxid"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cxpi__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#structst__cxpi__extended__cfg">st_cxpi_extended_cfg</a></td></tr>
+<tr class="separator:structst__cxpi__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__cxpi__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#structst__cxpi__instance__ctrl">st_cxpi_instance_ctrl</a></td></tr>
+<tr class="separator:structst__cxpi__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga56df2bca55de28259e3d13ce9ede66a1"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_x_p_i.html#gaccb4ccd4b2fde2107667a85a66a4a3fb">e_cxpi_error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga56df2bca55de28259e3d13ce9ede66a1">cxpi_error_t</a></td></tr>
+<tr class="separator:ga56df2bca55de28259e3d13ce9ede66a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4572e230358397502caa806aef362285"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_x_p_i.html#ga2838757a31066618ad2cca281aa9d7e8">e_cxpi_int_mask</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga4572e230358397502caa806aef362285">cxpi_int_mask_t</a></td></tr>
+<tr class="separator:ga4572e230358397502caa806aef362285"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4d629643ce5f0e2f6ba49fb8f927fd6e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_x_p_i.html#ga2311c5570b3dad8505c9aa38f45173f2">e_cxpi_auto_res</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga4d629643ce5f0e2f6ba49fb8f927fd6e">cxpi_auto_res_t</a></td></tr>
+<tr class="separator:ga4d629643ce5f0e2f6ba49fb8f927fd6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae11ce36547610bb5beac386bb41a18f8"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_x_p_i.html#ga269a981e0495204967bf889949b8df30">e_cxpi_retransmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gae11ce36547610bb5beac386bb41a18f8">cxpi_retransmission_t</a></td></tr>
+<tr class="separator:gae11ce36547610bb5beac386bb41a18f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga08c05b05af93e51c0a02da7a4b871e55"><td class="memItemLeft" align="right" valign="top">typedef union <a class="el" href="group___c_x_p_i.html#unionu__cxpi__baud__setting">u_cxpi_baud_setting</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga08c05b05af93e51c0a02da7a4b871e55">cxpi_baudrate_setting_t</a></td></tr>
+<tr class="separator:ga08c05b05af93e51c0a02da7a4b871e55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacdc87b06d8176f206fe3e3c147cbe6fb"><td class="memItemLeft" align="right" valign="top">typedef union <a class="el" href="group___c_x_p_i.html#unionu__cxpi__inter__frame">u_cxpi_inter_frame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gacdc87b06d8176f206fe3e3c147cbe6fb">cxpi_inter_frame_t</a></td></tr>
+<tr class="separator:gacdc87b06d8176f206fe3e3c147cbe6fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa87eaaead8843e9c8671e1a58e25e4fd"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__retx__cfg">st_cxpi_retx_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gaa87eaaead8843e9c8671e1a58e25e4fd">cxpi_retx_cfg_t</a></td></tr>
+<tr class="separator:gaa87eaaead8843e9c8671e1a58e25e4fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac3bf495d42d9f0f4117e1854b8da90a3"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__pwm__value">st_cxpi_pwm_value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gac3bf495d42d9f0f4117e1854b8da90a3">cxpi_pwm_value_t</a></td></tr>
+<tr class="separator:gac3bf495d42d9f0f4117e1854b8da90a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga04eb1c76928c810bbbd3bbe3db5fbe6d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__state">st_cxpi_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga04eb1c76928c810bbbd3bbe3db5fbe6d">cxpi_state_t</a></td></tr>
+<tr class="separator:ga04eb1c76928c810bbbd3bbe3db5fbe6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga663330147c7c59f09481c8dee2b3530f"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__rxid">st_cxpi_rxid</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga663330147c7c59f09481c8dee2b3530f">cxpi_rxid_t</a></td></tr>
+<tr class="separator:ga663330147c7c59f09481c8dee2b3530f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga004bfe51ba649e10384ae7c6c7276abb"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__extended__cfg">st_cxpi_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga004bfe51ba649e10384ae7c6c7276abb">cxpi_extended_cfg_t</a></td></tr>
+<tr class="separator:ga004bfe51ba649e10384ae7c6c7276abb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga411bb37282ca4eb0725b8a43cc3b0c9c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__instance__ctrl">st_cxpi_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga411bb37282ca4eb0725b8a43cc3b0c9c">cxpi_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga411bb37282ca4eb0725b8a43cc3b0c9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaccb4ccd4b2fde2107667a85a66a4a3fb"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#gaccb4ccd4b2fde2107667a85a66a4a3fb">e_cxpi_error</a> </td></tr>
+<tr class="separator:gaccb4ccd4b2fde2107667a85a66a4a3fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2838757a31066618ad2cca281aa9d7e8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga2838757a31066618ad2cca281aa9d7e8">e_cxpi_int_mask</a> </td></tr>
+<tr class="separator:ga2838757a31066618ad2cca281aa9d7e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2311c5570b3dad8505c9aa38f45173f2"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga2311c5570b3dad8505c9aa38f45173f2">e_cxpi_auto_res</a> </td></tr>
+<tr class="separator:ga2311c5570b3dad8505c9aa38f45173f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga269a981e0495204967bf889949b8df30"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#ga269a981e0495204967bf889949b8df30">e_cxpi_retransmission</a> </td></tr>
+<tr class="separator:ga269a981e0495204967bf889949b8df30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="unionu__cxpi__baud__setting" id="unionu__cxpi__baud__setting"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#unionu__cxpi__baud__setting">&#9670;&nbsp;</a></span>u_cxpi_baud_setting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">union u_cxpi_baud_setting</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Register settings for achieving a desired baud rate. </p>
+</div>
+</div>
+</div>
+<a name="unionu__cxpi__inter__frame" id="unionu__cxpi__inter__frame"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#unionu__cxpi__inter__frame">&#9670;&nbsp;</a></span>u_cxpi_inter_frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">union u_cxpi_inter_frame</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CXPI Inter-Frame Setting </p>
+</div>
+</div>
+</div>
+<a name="structst__cxpi__retx__cfg" id="structst__cxpi__retx__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cxpi__retx__cfg">&#9670;&nbsp;</a></span>st_cxpi_retx_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cxpi_retx_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CXPI Retransmission Setting </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a1f05956330e41c9b877631141e685ade"></a>uint32_t</td>
+<td class="fieldname">
+custom_retransmission</td>
+<td class="fielddoc">
+Retransmission setting: Unlimited = 0 or Customize = 1. </td></tr>
+<tr><td class="fieldtype">
+<a id="a997dc69ec9c06eca1f52778bbd120168"></a><a class="el" href="group___c_x_p_i.html#gae11ce36547610bb5beac386bb41a18f8">cxpi_retransmission_t</a></td>
+<td class="fieldname">
+retransmission_set</td>
+<td class="fielddoc">
+Retransmission setting flag : No retransmission = 0 or setting 1 = 1 or setting 2 = 2. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0a8d001c733990f6a793f86b4d93ab2b"></a>union <a class="el" href="group___c_x_p_i.html#unionst__cxpi__retx__cfg_8retransmission__count__u">st_cxpi_retx_cfg</a></td>
+<td class="fieldname">
+retransmission_count_u</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__cxpi__pwm__value" id="structst__cxpi__pwm__value"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cxpi__pwm__value">&#9670;&nbsp;</a></span>st_cxpi_pwm_value</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cxpi_pwm_value</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Logical value width setting for PWM mode. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ad35d025ee492e4322dcd7ffaf5c15c53"></a>uint32_t</td>
+<td class="fieldname">
+logic_value_1</td>
+<td class="fielddoc">
+Logical value 1 low width setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a10017ad476d3ff8ba98fc3520204b051"></a>uint32_t</td>
+<td class="fieldname">
+logic_value_0</td>
+<td class="fielddoc">
+Logical value 0 low width setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a51a8155413624ac4bd78503596da2106"></a>union <a class="el" href="group___c_x_p_i.html#unionst__cxpi__pwm__value_8sampling__u">st_cxpi_pwm_value</a></td>
+<td class="fieldname">
+sampling_u</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a32c52c42e744778ffef3d3d703897bd9"></a>uint32_t</td>
+<td class="fieldname">
+noise_filter</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__cxpi__state" id="structst__cxpi__state"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cxpi__state">&#9670;&nbsp;</a></span>st_cxpi_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cxpi_state</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CXPI Wakeup and Sleep setting </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a614e1d834295fdeca0978397930236b1"></a>union <a class="el" href="group___c_x_p_i.html#unionst__cxpi__state_8wakeup__pulse__u">st_cxpi_state</a></td>
+<td class="fieldname">
+wakeup_pulse_u</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ab40451a699fdf42bfe347fb799ec4f35"></a>uint32_t</td>
+<td class="fieldname">
+sleep_transition_time</td>
+<td class="fielddoc">
+Sleep transition time setting. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__cxpi__rxid" id="structst__cxpi__rxid"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cxpi__rxid">&#9670;&nbsp;</a></span>st_cxpi_rxid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cxpi_rxid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CXPI Receive ID setting </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a8ed37fcd7a9e3adbb7a21e79b5ee7975"></a>uint8_t</td>
+<td class="fieldname">
+id[16]</td>
+<td class="fielddoc">
+Frame id setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9b1796ec86e187b0b46e9390de8139e1"></a>uint8_t</td>
+<td class="fieldname">
+id_range[4]</td>
+<td class="fielddoc">
+Set ID range for id[0...3]. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab5f75e39c3544c66b4eb3810c1548ca2"></a>uint8_t</td>
+<td class="fieldname">
+auto_id</td>
+<td class="fielddoc">
+Auto Response Frame id setting. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__cxpi__extended__cfg" id="structst__cxpi__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cxpi__extended__cfg">&#9670;&nbsp;</a></span>st_cxpi_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cxpi_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CXPI extended configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="abdb1db5bf23c771aed92bb650ae116d5"></a><a class="el" href="group___c_x_p_i.html#ga4d629643ce5f0e2f6ba49fb8f927fd6e">cxpi_auto_res_t</a></td>
+<td class="fieldname">
+auto_response</td>
+<td class="fielddoc">
+Automatic response enable. </td></tr>
+<tr><td class="fieldtype">
+<a id="a686b1ea3470b25fcab8a4e4e5c310d9d"></a><a class="el" href="group___c_x_p_i.html#ga08c05b05af93e51c0a02da7a4b871e55">cxpi_baudrate_setting_t</a> *</td>
+<td class="fieldname">
+p_baudrate_cfg</td>
+<td class="fielddoc">
+Baudrate setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a5571f874d88d5d2ba88234a58d95b3b1"></a><a class="el" href="group___c_x_p_i.html#gacdc87b06d8176f206fe3e3c147cbe6fb">cxpi_inter_frame_t</a></td>
+<td class="fieldname">
+inter_frame_cfg</td>
+<td class="fielddoc">
+Inter-frame setting (IFS) </td></tr>
+<tr><td class="fieldtype">
+<a id="af8a427c1ffd10693a8051ef215f8b496"></a><a class="el" href="group___c_x_p_i.html#gac3bf495d42d9f0f4117e1854b8da90a3">cxpi_pwm_value_t</a> *</td>
+<td class="fieldname">
+p_pwm_value</td>
+<td class="fielddoc">
+Setting Logic Width in PWM mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa49b051eeeae4e2a9fb2b34de75680d8"></a>uint16_t</td>
+<td class="fieldname">
+int_mask</td>
+<td class="fielddoc">
+Interrupt mask. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9a14074d7d5126cfb1933883b22b0e52"></a><a class="el" href="group___c_x_p_i.html#ga04eb1c76928c810bbbd3bbe3db5fbe6d">cxpi_state_t</a></td>
+<td class="fieldname">
+state_cfg</td>
+<td class="fielddoc">
+Wakeup and Sleep setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a56e32817f9ec1ba52ca2a2942b5a5a46"></a><a class="el" href="group___c_x_p_i.html#gaa87eaaead8843e9c8671e1a58e25e4fd">cxpi_retx_cfg_t</a></td>
+<td class="fieldname">
+retransmission_cfg</td>
+<td class="fielddoc">
+Retransmission Setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a48457e0d9d5d77962e2fadf499293ddb"></a><a class="el" href="group___c_x_p_i.html#ga663330147c7c59f09481c8dee2b3530f">cxpi_rxid_t</a> *</td>
+<td class="fieldname">
+p_id_list</td>
+<td class="fielddoc">
+Receive ID setting. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__cxpi__instance__ctrl" id="structst__cxpi__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__cxpi__instance__ctrl">&#9670;&nbsp;</a></span>st_cxpi_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_cxpi_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CXPI Instance Control Block. DO NOT INITIALIZE. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a5d32609ee4c11e38cf756572c1250264"><td class="memItemLeft" align="right" valign="top"><a id="a5d32609ee4c11e38cf756572c1250264"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a5d32609ee4c11e38cf756572c1250264">open</a></td></tr>
+<tr class="memdesc:a5d32609ee4c11e38cf756572c1250264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to determine if the channel is configured. <br /></td></tr>
+<tr class="separator:a5d32609ee4c11e38cf756572c1250264"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a488e3ebee29492356d7609396acda566"><td class="memItemLeft" align="right" valign="top"><a id="a488e3ebee29492356d7609396acda566"></a>
+<a class="el" href="group___c_x_p_i___a_p_i.html#ga304483361cade0cc0bb3b829fd28445e">cxpi_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a488e3ebee29492356d7609396acda566">p_cfg</a></td></tr>
+<tr class="memdesc:a488e3ebee29492356d7609396acda566"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the configuration block. <br /></td></tr>
+<tr class="separator:a488e3ebee29492356d7609396acda566"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ab9a4fb93888abed6cb071d81569d83"><td class="memItemLeft" align="right" valign="top"><a id="a8ab9a4fb93888abed6cb071d81569d83"></a>
+R_CXP10_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a8ab9a4fb93888abed6cb071d81569d83">p_reg</a></td></tr>
+<tr class="memdesc:a8ab9a4fb93888abed6cb071d81569d83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base register for this channel. <br /></td></tr>
+<tr class="separator:a8ab9a4fb93888abed6cb071d81569d83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd3d511b9acf2919e1c95f06d9abec23"><td class="memItemLeft" align="right" valign="top"><a id="afd3d511b9acf2919e1c95f06d9abec23"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#afd3d511b9acf2919e1c95f06d9abec23">p_callback</a> )(<a class="el" href="group___c_x_p_i___a_p_i.html#ga2ea64d3f1ccebc8c97c27d2a26c92622">cxpi_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:afd3d511b9acf2919e1c95f06d9abec23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback. <br /></td></tr>
+<tr class="separator:afd3d511b9acf2919e1c95f06d9abec23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a913b89f6f621925fb79e87faecf9d6"><td class="memItemLeft" align="right" valign="top"><a id="a6a913b89f6f621925fb79e87faecf9d6"></a>
+<a class="el" href="group___c_x_p_i___a_p_i.html#ga2ea64d3f1ccebc8c97c27d2a26c92622">cxpi_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a6a913b89f6f621925fb79e87faecf9d6">p_callback_memory</a></td></tr>
+<tr class="memdesc:a6a913b89f6f621925fb79e87faecf9d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to optional working memory. <br /></td></tr>
+<tr class="separator:a6a913b89f6f621925fb79e87faecf9d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52c036db7b0f4c1a5d30373a08ac1c2b"><td class="memItemLeft" align="right" valign="top"><a id="a52c036db7b0f4c1a5d30373a08ac1c2b"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a52c036db7b0f4c1a5d30373a08ac1c2b">p_context</a></td></tr>
+<tr class="memdesc:a52c036db7b0f4c1a5d30373a08ac1c2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context to be passed into callback function. <br /></td></tr>
+<tr class="separator:a52c036db7b0f4c1a5d30373a08ac1c2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1714833642508a1a1a73021f68682a30"><td class="memItemLeft" align="right" valign="top"><a id="a1714833642508a1a1a73021f68682a30"></a>
+<a class="el" href="group___c_x_p_i___a_p_i.html#ga25494d75a4a7627811ddd5d41158c3ab">cxpi_event_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a1714833642508a1a1a73021f68682a30">event</a></td></tr>
+<tr class="memdesc:a1714833642508a1a1a73021f68682a30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to distinguish between start frame and information frame transmission completion events. <br /></td></tr>
+<tr class="separator:a1714833642508a1a1a73021f68682a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31f72b8657113f188c0841891f0143a3"><td class="memItemLeft" align="right" valign="top"><a id="a31f72b8657113f188c0841891f0143a3"></a>
+<a class="el" href="group___c_x_p_i.html#ga56df2bca55de28259e3d13ce9ede66a1">cxpi_error_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a31f72b8657113f188c0841891f0143a3">error</a></td></tr>
+<tr class="memdesc:a31f72b8657113f188c0841891f0143a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store the last error code. <br /></td></tr>
+<tr class="separator:a31f72b8657113f188c0841891f0143a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dfdb7a50cd32e14e229c3ab2a264584"><td class="memItemLeft" align="right" valign="top"><a id="a0dfdb7a50cd32e14e229c3ab2a264584"></a>
+<a class="el" href="group___c_x_p_i___a_p_i.html#ga21b2d9a6c18900a4163b7e9401c05481">cxpi_frame_info_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a0dfdb7a50cd32e14e229c3ab2a264584">frame_inf</a></td></tr>
+<tr class="memdesc:a0dfdb7a50cd32e14e229c3ab2a264584"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store frame information. <br /></td></tr>
+<tr class="separator:a0dfdb7a50cd32e14e229c3ab2a264584"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3c27fa428391bef19996d78ce8d4714"><td class="memItemLeft" align="right" valign="top"><a id="af3c27fa428391bef19996d78ce8d4714"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#af3c27fa428391bef19996d78ce8d4714">last_pid</a></td></tr>
+<tr class="memdesc:af3c27fa428391bef19996d78ce8d4714"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store PID of last frame. <br /></td></tr>
+<tr class="separator:af3c27fa428391bef19996d78ce8d4714"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa80d7f420bd51a7f44cfc912c30d977e"><td class="memItemLeft" align="right" valign="top"><a id="aa80d7f420bd51a7f44cfc912c30d977e"></a>
+uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#aa80d7f420bd51a7f44cfc912c30d977e">p_tx_buff</a></td></tr>
+<tr class="memdesc:aa80d7f420bd51a7f44cfc912c30d977e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Information frame buffer pointer (used for transmission) <br /></td></tr>
+<tr class="separator:aa80d7f420bd51a7f44cfc912c30d977e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8fad684a245684fc22225005a293714"><td class="memItemLeft" align="right" valign="top"><a id="aa8fad684a245684fc22225005a293714"></a>
+uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#aa8fad684a245684fc22225005a293714">p_rx_buff</a></td></tr>
+<tr class="memdesc:aa8fad684a245684fc22225005a293714"><td class="mdescLeft">&#160;</td><td class="mdescRight">Information frame buffer pointer (used for reception) <br /></td></tr>
+<tr class="separator:aa8fad684a245684fc22225005a293714"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af22c8ce89e0f0a8bffd1ab696576550f"><td class="memItemLeft" align="right" valign="top"><a id="af22c8ce89e0f0a8bffd1ab696576550f"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#af22c8ce89e0f0a8bffd1ab696576550f">remain</a></td></tr>
+<tr class="memdesc:af22c8ce89e0f0a8bffd1ab696576550f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Track number of remaining transmission bytes. <br /></td></tr>
+<tr class="separator:af22c8ce89e0f0a8bffd1ab696576550f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af992fe7fd279f6ae526c0b04278c44d7"><td class="memItemLeft" align="right" valign="top"><a id="af992fe7fd279f6ae526c0b04278c44d7"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#af992fe7fd279f6ae526c0b04278c44d7">long_frame_cnt</a></td></tr>
+<tr class="memdesc:af992fe7fd279f6ae526c0b04278c44d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Track Odd or Even Transmission in Long Frame Transmission. <br /></td></tr>
+<tr class="separator:af992fe7fd279f6ae526c0b04278c44d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75841a6d7dbd133561625ac38fd52c51"><td class="memItemLeft" align="right" valign="top"><a id="a75841a6d7dbd133561625ac38fd52c51"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a75841a6d7dbd133561625ac38fd52c51">rx_isr_cnt</a></td></tr>
+<tr class="memdesc:a75841a6d7dbd133561625ac38fd52c51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Track the First Reception to store Data remain. <br /></td></tr>
+<tr class="separator:a75841a6d7dbd133561625ac38fd52c51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14cfa73ee2e0bb8005c7b6c82a672b42"><td class="memItemLeft" align="right" valign="top"><a id="a14cfa73ee2e0bb8005c7b6c82a672b42"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_x_p_i.html#a14cfa73ee2e0bb8005c7b6c82a672b42">crc</a></td></tr>
+<tr class="memdesc:a14cfa73ee2e0bb8005c7b6c82a672b42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the last transfer crc1 and crc2. <br /></td></tr>
+<tr class="separator:a14cfa73ee2e0bb8005c7b6c82a672b42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga56df2bca55de28259e3d13ce9ede66a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga56df2bca55de28259e3d13ce9ede66a1">&#9670;&nbsp;</a></span>cxpi_error_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_x_p_i.html#gaccb4ccd4b2fde2107667a85a66a4a3fb">e_cxpi_error</a>  <a class="el" href="group___c_x_p_i.html#ga56df2bca55de28259e3d13ce9ede66a1">cxpi_error_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Error codes </p>
+
+</div>
+</div>
+<a id="ga4572e230358397502caa806aef362285"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4572e230358397502caa806aef362285">&#9670;&nbsp;</a></span>cxpi_int_mask_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_x_p_i.html#ga2838757a31066618ad2cca281aa9d7e8">e_cxpi_int_mask</a>  <a class="el" href="group___c_x_p_i.html#ga4572e230358397502caa806aef362285">cxpi_int_mask_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Interrupt Mask </p>
+
+</div>
+</div>
+<a id="ga4d629643ce5f0e2f6ba49fb8f927fd6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d629643ce5f0e2f6ba49fb8f927fd6e">&#9670;&nbsp;</a></span>cxpi_auto_res_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_x_p_i.html#ga2311c5570b3dad8505c9aa38f45173f2">e_cxpi_auto_res</a>  <a class="el" href="group___c_x_p_i.html#ga4d629643ce5f0e2f6ba49fb8f927fd6e">cxpi_auto_res_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Automatic Response </p>
+
+</div>
+</div>
+<a id="gae11ce36547610bb5beac386bb41a18f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae11ce36547610bb5beac386bb41a18f8">&#9670;&nbsp;</a></span>cxpi_retransmission_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_x_p_i.html#ga269a981e0495204967bf889949b8df30">e_cxpi_retransmission</a>  <a class="el" href="group___c_x_p_i.html#gae11ce36547610bb5beac386bb41a18f8">cxpi_retransmission_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Select Retransmission setting </p>
+
+</div>
+</div>
+<a id="ga08c05b05af93e51c0a02da7a4b871e55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga08c05b05af93e51c0a02da7a4b871e55">&#9670;&nbsp;</a></span>cxpi_baudrate_setting_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef union <a class="el" href="group___c_x_p_i.html#unionu__cxpi__baud__setting">u_cxpi_baud_setting</a>  <a class="el" href="group___c_x_p_i.html#ga08c05b05af93e51c0a02da7a4b871e55">cxpi_baudrate_setting_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Register settings for achieving a desired baud rate. </p>
+
+</div>
+</div>
+<a id="gacdc87b06d8176f206fe3e3c147cbe6fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacdc87b06d8176f206fe3e3c147cbe6fb">&#9670;&nbsp;</a></span>cxpi_inter_frame_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef union <a class="el" href="group___c_x_p_i.html#unionu__cxpi__inter__frame">u_cxpi_inter_frame</a>  <a class="el" href="group___c_x_p_i.html#gacdc87b06d8176f206fe3e3c147cbe6fb">cxpi_inter_frame_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Inter-Frame Setting </p>
+
+</div>
+</div>
+<a id="gaa87eaaead8843e9c8671e1a58e25e4fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa87eaaead8843e9c8671e1a58e25e4fd">&#9670;&nbsp;</a></span>cxpi_retx_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__retx__cfg">st_cxpi_retx_cfg</a>  <a class="el" href="group___c_x_p_i.html#gaa87eaaead8843e9c8671e1a58e25e4fd">cxpi_retx_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Retransmission Setting </p>
+
+</div>
+</div>
+<a id="gac3bf495d42d9f0f4117e1854b8da90a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac3bf495d42d9f0f4117e1854b8da90a3">&#9670;&nbsp;</a></span>cxpi_pwm_value_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__pwm__value">st_cxpi_pwm_value</a>  <a class="el" href="group___c_x_p_i.html#gac3bf495d42d9f0f4117e1854b8da90a3">cxpi_pwm_value_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Logical value width setting for PWM mode. </p>
+
+</div>
+</div>
+<a id="ga04eb1c76928c810bbbd3bbe3db5fbe6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga04eb1c76928c810bbbd3bbe3db5fbe6d">&#9670;&nbsp;</a></span>cxpi_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__state">st_cxpi_state</a>  <a class="el" href="group___c_x_p_i.html#ga04eb1c76928c810bbbd3bbe3db5fbe6d">cxpi_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Wakeup and Sleep setting </p>
+
+</div>
+</div>
+<a id="ga663330147c7c59f09481c8dee2b3530f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga663330147c7c59f09481c8dee2b3530f">&#9670;&nbsp;</a></span>cxpi_rxid_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__rxid">st_cxpi_rxid</a>  <a class="el" href="group___c_x_p_i.html#ga663330147c7c59f09481c8dee2b3530f">cxpi_rxid_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Receive ID setting </p>
+
+</div>
+</div>
+<a id="ga004bfe51ba649e10384ae7c6c7276abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga004bfe51ba649e10384ae7c6c7276abb">&#9670;&nbsp;</a></span>cxpi_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__extended__cfg">st_cxpi_extended_cfg</a>  <a class="el" href="group___c_x_p_i.html#ga004bfe51ba649e10384ae7c6c7276abb">cxpi_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI extended configuration </p>
+
+</div>
+</div>
+<a id="ga411bb37282ca4eb0725b8a43cc3b0c9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga411bb37282ca4eb0725b8a43cc3b0c9c">&#9670;&nbsp;</a></span>cxpi_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_x_p_i.html#structst__cxpi__instance__ctrl">st_cxpi_instance_ctrl</a>  <a class="el" href="group___c_x_p_i.html#ga411bb37282ca4eb0725b8a43cc3b0c9c">cxpi_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Instance Control Block. DO NOT INITIALIZE. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaccb4ccd4b2fde2107667a85a66a4a3fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaccb4ccd4b2fde2107667a85a66a4a3fb">&#9670;&nbsp;</a></span>e_cxpi_error</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_x_p_i.html#gaccb4ccd4b2fde2107667a85a66a4a3fb">e_cxpi_error</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Error codes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fbab9ca23a6c76847ace491799f0f36ed69"></a>CXPI_ERROR_NONE&#160;</td><td class="fielddoc"><p>No error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fbaa195295347415b8e78f253374dcf361b"></a>CXPI_ERROR_BIT&#160;</td><td class="fielddoc"><p>Bit error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fba94b36a7d9ba918cf4a180bfb42f18f1f"></a>CXPI_ERROR_CRC&#160;</td><td class="fielddoc"><p>CRC Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fba2aea2f6dde678c7e28407d3e8a30ad79"></a>CXPI_ERROR_PARITY&#160;</td><td class="fielddoc"><p>Parity Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fba484302540005c8340cd30dd7e817ffc9"></a>CXPI_ERROR_DATA_LENGTH&#160;</td><td class="fielddoc"><p>Data Length Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fbadfd9b81ee28b30e168469518055ecb46"></a>CXPI_ERROR_OVERRUN&#160;</td><td class="fielddoc"><p>Overrun Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fba3c3286bd0512d42d691316a62562f4bb"></a>CXPI_ERROR_FRAMING&#160;</td><td class="fielddoc"><p>Framing Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fbafcaddbc125f03644616ba744d6c2e2a0"></a>CXPI_ERROR_STATE&#160;</td><td class="fielddoc"><p>State Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fba9930a15863f07e2feb349067ac4fa6a8"></a>CXPI_ERROR_FATAL&#160;</td><td class="fielddoc"><p>Fatal Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaccb4ccd4b2fde2107667a85a66a4a3fbac5dd4b8d69a43f33b2a7c148e14ec838"></a>CXPI_ERROR_FAILURE_MANAGEMENT&#160;</td><td class="fielddoc"><p>Failure Management Error. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2838757a31066618ad2cca281aa9d7e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2838757a31066618ad2cca281aa9d7e8">&#9670;&nbsp;</a></span>e_cxpi_int_mask</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_x_p_i.html#ga2838757a31066618ad2cca281aa9d7e8">e_cxpi_int_mask</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Interrupt Mask </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a18d8f60297285b21a0eec13aaf0a21c2"></a>CXPI_INT_MASK_NONE&#160;</td><td class="fielddoc"><p>No interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8adccf2e93c7bc75a13e813c26dee97c2c"></a>CXPI_INT_MASK_PID_TX&#160;</td><td class="fielddoc"><p>PID transmission completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8ad22f3e1bcebffb3f2f36de676412fd2a"></a>CXPI_INT_MASK_FRAME_TX&#160;</td><td class="fielddoc"><p>Frame transmission completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a19c5fa6900798c7aeb16619641e250b7"></a>CXPI_INT_MASK_PTYPE_TX&#160;</td><td class="fielddoc"><p>PTYPE transmission completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a6f8a4a83901fe0222a2de38bcbff99ce"></a>CXPI_INT_MASK_REQUEST_TXDATA&#160;</td><td class="fielddoc"><p>Transmission data setting request interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a3f4bbe387bb3e29bc8a57a5444989120"></a>CXPI_INT_MASK_PID_RX&#160;</td><td class="fielddoc"><p>PID reception completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a73a7cedced215332d5e588cc820b6c79"></a>CXPI_INT_MASK_FRAME_RX&#160;</td><td class="fielddoc"><p>Frame reception completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a3337fbaa6d896eeda77fe43e95bf15d2"></a>CXPI_INT_MASK_PTYPE_RX&#160;</td><td class="fielddoc"><p>PTYPE reception completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a0fa23c6770de553adf2481ced3203d6c"></a>CXPI_INT_MASK_REQUEST_RXDATA&#160;</td><td class="fielddoc"><p>Received data save request interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a0ffbbe5d7d01397d6a659a812635e302"></a>CXPI_INT_MASK_PTYPE_VALID&#160;</td><td class="fielddoc"><p>PTYPE valid period completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8a932a0e7c71f6cfd33f33198d1f7f9743"></a>CXPI_INT_MASK_SLEEP_TRANSITION&#160;</td><td class="fielddoc"><p>Sleep transition completion interrupt mask. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2838757a31066618ad2cca281aa9d7e8aa1fabb9000753eb71d0e060027170d90"></a>CXPI_INT_MASK_ERROR_DETECT&#160;</td><td class="fielddoc"><p>Error detection interrupt mask. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2311c5570b3dad8505c9aa38f45173f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2311c5570b3dad8505c9aa38f45173f2">&#9670;&nbsp;</a></span>e_cxpi_auto_res</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_x_p_i.html#ga2311c5570b3dad8505c9aa38f45173f2">e_cxpi_auto_res</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Automatic Response </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2311c5570b3dad8505c9aa38f45173f2a93ceb870e86f30272ed61878bc4b8db8"></a>CXPI_AUTO_RES_DISABLE&#160;</td><td class="fielddoc"><p>Disables automatic response. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2311c5570b3dad8505c9aa38f45173f2a217bb1d3397a22f3331d6733aa8dd35c"></a>CXPI_AUTO_RES_ENABLE&#160;</td><td class="fielddoc"><p>Enables automatic response. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga269a981e0495204967bf889949b8df30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga269a981e0495204967bf889949b8df30">&#9670;&nbsp;</a></span>e_cxpi_retransmission</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_x_p_i.html#ga269a981e0495204967bf889949b8df30">e_cxpi_retransmission</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CXPI Select Retransmission setting </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga269a981e0495204967bf889949b8df30a2207f5a744ee87bff2b04325a9cb9ac5"></a>CXPI_RETRANSMISSION_DISABLE&#160;</td><td class="fielddoc"><p>No Retransmission. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga269a981e0495204967bf889949b8df30ac84d1095af45ec9e203519fb759299aa"></a>CXPI_RETRANSMISSION_SETTING_1&#160;</td><td class="fielddoc"><p>Use Retransmission setting 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga269a981e0495204967bf889949b8df30a0288446a0df56a207c2358312e30e4f0"></a>CXPI_RETRANSMISSION_SETTING_2&#160;</td><td class="fielddoc"><p>Use Retransmission setting 2. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga728bca888475db0e3e279bccfea28fc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga728bca888475db0e3e279bccfea28fc9">&#9670;&nbsp;</a></span>R_CXPI_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga304483361cade0cc0bb3b829fd28445e">cxpi_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configures the CXPI driver channel based on the input configuration.</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#a2fc0a990289b58ebdea876fa6db65a80">cxpi_api_t::open</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel opened successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block or configuration structure is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_CHANNEL</td><td>The requested channel does not exist on this MCU </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Control block has already been opened or channel is being used by another instance. Call close() then open() to reconfigure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga916883a376b66474570278d21df0876f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga916883a376b66474570278d21df0876f">&#9670;&nbsp;</a></span>R_CXPI_Wake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_Wake </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Switch CXPI to wake up state.</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#a74cdc7d97f0e70ef6b1259e7ab13241e">cxpi_api_t::wake</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>CXPI woke up successfully and switched into normal mode. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block is NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>CXPI is not in Sleep mode to wakeup </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacf1effe5e3105ad53b908a561e3231fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf1effe5e3105ad53b908a561e3231fe">&#9670;&nbsp;</a></span>R_CXPI_Sleep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_Sleep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Turn CXPI Master to Sleep Mode and stop Clock</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#a253edd6ea1f7edf449e21ee0d66dff37">cxpi_api_t::sleep</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>CXPI switched into Sleep mode successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block is NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>Current Device is not Master or Normal Mode </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf12ab3a18b9f3f6d2ad0840df915c3ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf12ab3a18b9f3f6d2ad0840df915c3ee">&#9670;&nbsp;</a></span>R_CXPI_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___c_x_p_i___a_p_i.html#ga0ca00b9f48412fa749976b620e4172c5">cxpi_transfer_params_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_transfer_params</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Begins CXPI frame transmission/reception.</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#ad1ddca3ca3b2b8c71217a35dbca3ae34">cxpi_api_t::write</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Start writing frame successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block, transfer param or transmit buffer is NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_ENABLED</td><td>Auto Response is not enabled </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>CXPI is not in normal mode, or Master Polling when transmit PTYPE </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transmission is currently in progress. Call R_CXPI_CommunicationAbort to cancel it if desired, or wait for the current transfer operation to complete before starting a new one. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga26a7ce0618c51f34778ab4b01e9815b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga26a7ce0618c51f34778ab4b01e9815b3">&#9670;&nbsp;</a></span>R_CXPI_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___c_x_p_i___a_p_i.html#ga0ca00b9f48412fa749976b620e4172c5">cxpi_transfer_params_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_transfer_params</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Prepare buffer for CXPI frame reception.</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#a383768a770caced8f44287a56ced8f16">cxpi_api_t::read</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Buffer prepared successfully for reception </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block, transfer param or receive buffer is NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>CXPI is not in normal mode </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A reception is currently in progress. Call R_CXPI_CommunicationAbort to cancel it if desired, or wait for the current communicate operation to complete before starting a new one </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab340a533bd1c6559b246a821d0c8c2c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab340a533bd1c6559b246a821d0c8c2c5">&#9670;&nbsp;</a></span>R_CXPI_CommunicationAbort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_CommunicationAbort </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Cancels in progress information frame read or write, or start frame read or write. Reception may continue for one more frame when this function is called</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#a4638d85d8a802af23eb45dfc6af121b4">cxpi_api_t::communicationAbort</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data transfer aborted successfully or no transfer was in progress. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacf43043c5ff9bb7e01f8be99a5e83819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf43043c5ff9bb7e01f8be99a5e83819">&#9670;&nbsp;</a></span>R_CXPI_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___c_x_p_i___a_p_i.html#ga2ea64d3f1ccebc8c97c27d2a26c92622">cxpi_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga2ea64d3f1ccebc8c97c27d2a26c92622">cxpi_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure.</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#a2659467b13e7ec0efb26cde85f84e4a4">cxpi_api_t::callbackSet</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block or callback is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga28af30de95a59e6d7d5544d7f80ae44b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga28af30de95a59e6d7d5544d7f80ae44b">&#9670;&nbsp;</a></span>R_CXPI_UpdateIDTable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_UpdateIDTable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i.html#ga663330147c7c59f09481c8dee2b3530f">cxpi_rxid_t</a> *&#160;</td>
+          <td class="paramname"><em>p_id_table</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Update Received ID Table</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>PID Table is updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block is NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga28bc4b88fc30b4b5ee8c754baa0f367c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga28bc4b88fc30b4b5ee8c754baa0f367c">&#9670;&nbsp;</a></span>R_CXPI_RetransmissionCancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_RetransmissionCancel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Cancel retransmission</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Retransmission cancelled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block is NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>Retransmission is not set </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes </dd></dl>
+
+</div>
+</div>
+<a id="ga1f04949920956b08a690fc05cdb2bbb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1f04949920956b08a690fc05cdb2bbb3">&#9670;&nbsp;</a></span>R_CXPI_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CXPI_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_x_p_i___a_p_i.html#ga519c091fd4b2b928df432546fc775ec6">cxpi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the CXPI driver.</p>
+<p>Implements <a class="el" href="group___c_x_p_i___a_p_i.html#aa127230220b194904c8dfc8aaa3940cc">cxpi_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to CXPI control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

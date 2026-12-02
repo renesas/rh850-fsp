@@ -1,0 +1,1731 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP I/O access</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___i_o___u2_b10.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP I/O access<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850.html">BSP MCU</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850_u2_b_x.html">BSP U2BX MCU</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850_u2_b10.html">BSP MCU U2B10</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This module provides basic read/write access to port pins. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga04bc8db8998deafc7c60969102249462"><td class="memItemLeft" align="right" valign="top"><a id="ga04bc8db8998deafc7c60969102249462"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga04bc8db8998deafc7c60969102249462">R_BSP_JPORT</a></td></tr>
+<tr class="memdesc:ga04bc8db8998deafc7c60969102249462"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base address of JPORT instance. <br /></td></tr>
+<tr class="separator:ga04bc8db8998deafc7c60969102249462"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7ab8c0242ef40b479c94acf78db77422"><td class="memItemLeft" align="right" valign="top"><a id="ga7ab8c0242ef40b479c94acf78db77422"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga7ab8c0242ef40b479c94acf78db77422">R_BSP_APORT</a></td></tr>
+<tr class="memdesc:ga7ab8c0242ef40b479c94acf78db77422"><td class="mdescLeft">&#160;</td><td class="mdescRight">APORT instance not available (NULL) <br /></td></tr>
+<tr class="separator:ga7ab8c0242ef40b479c94acf78db77422"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6330703a608815edfc57bbd70720c8b8"><td class="memItemLeft" align="right" valign="top"><a id="ga6330703a608815edfc57bbd70720c8b8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga6330703a608815edfc57bbd70720c8b8">BSP_PACKAGE_PINS_BGA468</a></td></tr>
+<tr class="memdesc:ga6330703a608815edfc57bbd70720c8b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Package pin count: BGA468. <br /></td></tr>
+<tr class="separator:ga6330703a608815edfc57bbd70720c8b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadfc734df8d6847631f7c4ee124d336aa"><td class="memItemLeft" align="right" valign="top"><a id="gadfc734df8d6847631f7c4ee124d336aa"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gadfc734df8d6847631f7c4ee124d336aa">BSP_PACKAGE_PINS_BGA373</a></td></tr>
+<tr class="memdesc:gadfc734df8d6847631f7c4ee124d336aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Package pin count: BGA373. <br /></td></tr>
+<tr class="separator:gadfc734df8d6847631f7c4ee124d336aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab1748373a88ebb895d68ef05faf2d1da"><td class="memItemLeft" align="right" valign="top"><a id="gab1748373a88ebb895d68ef05faf2d1da"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gab1748373a88ebb895d68ef05faf2d1da">BSP_PACKAGE_PINS_BGA292</a></td></tr>
+<tr class="memdesc:gab1748373a88ebb895d68ef05faf2d1da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Package pin count: BGA292. <br /></td></tr>
+<tr class="separator:gab1748373a88ebb895d68ef05faf2d1da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga06de50a96c98e627f78fb09d9c6799de"><td class="memItemLeft" align="right" valign="top"><a id="ga06de50a96c98e627f78fb09d9c6799de"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga06de50a96c98e627f78fb09d9c6799de">BSP_IO_PORT_P00_PWE</a></td></tr>
+<tr class="memdesc:ga06de50a96c98e627f78fb09d9c6799de"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P00. <br /></td></tr>
+<tr class="separator:ga06de50a96c98e627f78fb09d9c6799de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaaaeb4aee568e052602d48fbdf7975fc"><td class="memItemLeft" align="right" valign="top"><a id="gaaaaeb4aee568e052602d48fbdf7975fc"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gaaaaeb4aee568e052602d48fbdf7975fc">BSP_IO_PORT_P01_PWE</a></td></tr>
+<tr class="memdesc:gaaaaeb4aee568e052602d48fbdf7975fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P01. <br /></td></tr>
+<tr class="separator:gaaaaeb4aee568e052602d48fbdf7975fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5c6cda6c73bb980c12ec85fc7701eb65"><td class="memItemLeft" align="right" valign="top"><a id="ga5c6cda6c73bb980c12ec85fc7701eb65"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga5c6cda6c73bb980c12ec85fc7701eb65">BSP_IO_PORT_P02_PWE</a></td></tr>
+<tr class="memdesc:ga5c6cda6c73bb980c12ec85fc7701eb65"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P02. <br /></td></tr>
+<tr class="separator:ga5c6cda6c73bb980c12ec85fc7701eb65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae455aefe9fae36507a15f994622c09b8"><td class="memItemLeft" align="right" valign="top"><a id="gae455aefe9fae36507a15f994622c09b8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gae455aefe9fae36507a15f994622c09b8">BSP_IO_PORT_P10_PWE</a></td></tr>
+<tr class="memdesc:gae455aefe9fae36507a15f994622c09b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P10. <br /></td></tr>
+<tr class="separator:gae455aefe9fae36507a15f994622c09b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga15b10804369583c40e908175893bd13c"><td class="memItemLeft" align="right" valign="top"><a id="ga15b10804369583c40e908175893bd13c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga15b10804369583c40e908175893bd13c">BSP_IO_PORT_P11_PWE</a></td></tr>
+<tr class="memdesc:ga15b10804369583c40e908175893bd13c"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P11. <br /></td></tr>
+<tr class="separator:ga15b10804369583c40e908175893bd13c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0f379c7e5fa22a58ce25775618c2a3a9"><td class="memItemLeft" align="right" valign="top"><a id="ga0f379c7e5fa22a58ce25775618c2a3a9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga0f379c7e5fa22a58ce25775618c2a3a9">BSP_IO_PORT_P12_PWE</a></td></tr>
+<tr class="memdesc:ga0f379c7e5fa22a58ce25775618c2a3a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P12. <br /></td></tr>
+<tr class="separator:ga0f379c7e5fa22a58ce25775618c2a3a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga032cc89f71123dce5ddc6904220dc6b1"><td class="memItemLeft" align="right" valign="top"><a id="ga032cc89f71123dce5ddc6904220dc6b1"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga032cc89f71123dce5ddc6904220dc6b1">BSP_IO_PORT_P13_PWE</a></td></tr>
+<tr class="memdesc:ga032cc89f71123dce5ddc6904220dc6b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P13. <br /></td></tr>
+<tr class="separator:ga032cc89f71123dce5ddc6904220dc6b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1adc785e5ffcd97f6fe3f6a24dc944d7"><td class="memItemLeft" align="right" valign="top"><a id="ga1adc785e5ffcd97f6fe3f6a24dc944d7"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga1adc785e5ffcd97f6fe3f6a24dc944d7">BSP_IO_PORT_P14_PWE</a></td></tr>
+<tr class="memdesc:ga1adc785e5ffcd97f6fe3f6a24dc944d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P14. <br /></td></tr>
+<tr class="separator:ga1adc785e5ffcd97f6fe3f6a24dc944d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga33bc58d317658231158b26d11db34b4b"><td class="memItemLeft" align="right" valign="top"><a id="ga33bc58d317658231158b26d11db34b4b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga33bc58d317658231158b26d11db34b4b">BSP_IO_PORT_P15_PWE</a></td></tr>
+<tr class="memdesc:ga33bc58d317658231158b26d11db34b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P15. <br /></td></tr>
+<tr class="separator:ga33bc58d317658231158b26d11db34b4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga49e565ba18f620b173e5fd5273340cfb"><td class="memItemLeft" align="right" valign="top"><a id="ga49e565ba18f620b173e5fd5273340cfb"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga49e565ba18f620b173e5fd5273340cfb">BSP_IO_PORT_P20_PWE</a></td></tr>
+<tr class="memdesc:ga49e565ba18f620b173e5fd5273340cfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P20. <br /></td></tr>
+<tr class="separator:ga49e565ba18f620b173e5fd5273340cfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9a6641c548d5c020f5d6e4d102d68f4c"><td class="memItemLeft" align="right" valign="top"><a id="ga9a6641c548d5c020f5d6e4d102d68f4c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga9a6641c548d5c020f5d6e4d102d68f4c">BSP_IO_PORT_P21_PWE</a></td></tr>
+<tr class="memdesc:ga9a6641c548d5c020f5d6e4d102d68f4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P21. <br /></td></tr>
+<tr class="separator:ga9a6641c548d5c020f5d6e4d102d68f4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6d95e17b5d47ec6e183eea13fad696a0"><td class="memItemLeft" align="right" valign="top"><a id="ga6d95e17b5d47ec6e183eea13fad696a0"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga6d95e17b5d47ec6e183eea13fad696a0">BSP_IO_PORT_P22_PWE</a></td></tr>
+<tr class="memdesc:ga6d95e17b5d47ec6e183eea13fad696a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P22. <br /></td></tr>
+<tr class="separator:ga6d95e17b5d47ec6e183eea13fad696a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf33e3541276b3ca0abf1833a9ddb5d1e"><td class="memItemLeft" align="right" valign="top"><a id="gaf33e3541276b3ca0abf1833a9ddb5d1e"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gaf33e3541276b3ca0abf1833a9ddb5d1e">BSP_IO_PORT_P23_PWE</a></td></tr>
+<tr class="memdesc:gaf33e3541276b3ca0abf1833a9ddb5d1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P23. <br /></td></tr>
+<tr class="separator:gaf33e3541276b3ca0abf1833a9ddb5d1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8a8b4f3f7c7b901a4cd34dd7f6e5f7bc"><td class="memItemLeft" align="right" valign="top"><a id="ga8a8b4f3f7c7b901a4cd34dd7f6e5f7bc"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga8a8b4f3f7c7b901a4cd34dd7f6e5f7bc">BSP_IO_PORT_P24_PWE</a></td></tr>
+<tr class="memdesc:ga8a8b4f3f7c7b901a4cd34dd7f6e5f7bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P24. <br /></td></tr>
+<tr class="separator:ga8a8b4f3f7c7b901a4cd34dd7f6e5f7bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6dcd5affdcc1a3875189869004976f26"><td class="memItemLeft" align="right" valign="top"><a id="ga6dcd5affdcc1a3875189869004976f26"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga6dcd5affdcc1a3875189869004976f26">BSP_IO_PORT_P25_PWE</a></td></tr>
+<tr class="memdesc:ga6dcd5affdcc1a3875189869004976f26"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P25. <br /></td></tr>
+<tr class="separator:ga6dcd5affdcc1a3875189869004976f26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3b647da75885ff832089ad16edb6c482"><td class="memItemLeft" align="right" valign="top"><a id="ga3b647da75885ff832089ad16edb6c482"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga3b647da75885ff832089ad16edb6c482">BSP_IO_PORT_P27_PWE</a></td></tr>
+<tr class="memdesc:ga3b647da75885ff832089ad16edb6c482"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P27. <br /></td></tr>
+<tr class="separator:ga3b647da75885ff832089ad16edb6c482"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9ea418410d0699e2ff28ef9f8520131e"><td class="memItemLeft" align="right" valign="top"><a id="ga9ea418410d0699e2ff28ef9f8520131e"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga9ea418410d0699e2ff28ef9f8520131e">BSP_IO_PORT_P30_PWE</a></td></tr>
+<tr class="memdesc:ga9ea418410d0699e2ff28ef9f8520131e"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P30. <br /></td></tr>
+<tr class="separator:ga9ea418410d0699e2ff28ef9f8520131e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9a4605e5abffa4e169b0006eb7f8e6c8"><td class="memItemLeft" align="right" valign="top"><a id="ga9a4605e5abffa4e169b0006eb7f8e6c8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga9a4605e5abffa4e169b0006eb7f8e6c8">BSP_IO_PORT_P31_PWE</a></td></tr>
+<tr class="memdesc:ga9a4605e5abffa4e169b0006eb7f8e6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P31. <br /></td></tr>
+<tr class="separator:ga9a4605e5abffa4e169b0006eb7f8e6c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa53f5611c7cebe1a7c54bb0b4692a7b7"><td class="memItemLeft" align="right" valign="top"><a id="gaa53f5611c7cebe1a7c54bb0b4692a7b7"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gaa53f5611c7cebe1a7c54bb0b4692a7b7">BSP_IO_PORT_P32_PWE</a></td></tr>
+<tr class="memdesc:gaa53f5611c7cebe1a7c54bb0b4692a7b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P32. <br /></td></tr>
+<tr class="separator:gaa53f5611c7cebe1a7c54bb0b4692a7b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga126ad5c3db4b865b878a6272c6b9276f"><td class="memItemLeft" align="right" valign="top"><a id="ga126ad5c3db4b865b878a6272c6b9276f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga126ad5c3db4b865b878a6272c6b9276f">BSP_IO_PORT_P33_PWE</a></td></tr>
+<tr class="memdesc:ga126ad5c3db4b865b878a6272c6b9276f"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P33. <br /></td></tr>
+<tr class="separator:ga126ad5c3db4b865b878a6272c6b9276f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae2600fb7e62a55bdc0ca9aa53ec754ad"><td class="memItemLeft" align="right" valign="top"><a id="gae2600fb7e62a55bdc0ca9aa53ec754ad"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gae2600fb7e62a55bdc0ca9aa53ec754ad">BSP_IO_PORT_P34_PWE</a></td></tr>
+<tr class="memdesc:gae2600fb7e62a55bdc0ca9aa53ec754ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P34. <br /></td></tr>
+<tr class="separator:gae2600fb7e62a55bdc0ca9aa53ec754ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6ff9abc81ecf9c704176d20bc046b2d9"><td class="memItemLeft" align="right" valign="top"><a id="ga6ff9abc81ecf9c704176d20bc046b2d9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga6ff9abc81ecf9c704176d20bc046b2d9">BSP_IO_PORT_JP00_PWE</a></td></tr>
+<tr class="memdesc:ga6ff9abc81ecf9c704176d20bc046b2d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for JP00. <br /></td></tr>
+<tr class="separator:ga6ff9abc81ecf9c704176d20bc046b2d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9b24be6be8263698757a0641248ebe07"><td class="memItemLeft" align="right" valign="top"><a id="ga9b24be6be8263698757a0641248ebe07"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga9b24be6be8263698757a0641248ebe07">BSP_IO_PORT_P40_PWE</a></td></tr>
+<tr class="memdesc:ga9b24be6be8263698757a0641248ebe07"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P40. <br /></td></tr>
+<tr class="separator:ga9b24be6be8263698757a0641248ebe07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8f0f66674c86f55e6edcbc22c09ca5e8"><td class="memItemLeft" align="right" valign="top"><a id="ga8f0f66674c86f55e6edcbc22c09ca5e8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga8f0f66674c86f55e6edcbc22c09ca5e8">BSP_IO_PORT_P37_PWE</a></td></tr>
+<tr class="memdesc:ga8f0f66674c86f55e6edcbc22c09ca5e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P37. <br /></td></tr>
+<tr class="separator:ga8f0f66674c86f55e6edcbc22c09ca5e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga31c8cbceeae7b66b056321afcf267c00"><td class="memItemLeft" align="right" valign="top"><a id="ga31c8cbceeae7b66b056321afcf267c00"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga31c8cbceeae7b66b056321afcf267c00">BSP_IO_PORT_P38_PWE</a></td></tr>
+<tr class="memdesc:ga31c8cbceeae7b66b056321afcf267c00"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P38. <br /></td></tr>
+<tr class="separator:ga31c8cbceeae7b66b056321afcf267c00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga910297d9ffb29ffa4a4a9fb13d599bd5"><td class="memItemLeft" align="right" valign="top"><a id="ga910297d9ffb29ffa4a4a9fb13d599bd5"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga910297d9ffb29ffa4a4a9fb13d599bd5">BSP_IO_PORT_P39_PWE</a></td></tr>
+<tr class="memdesc:ga910297d9ffb29ffa4a4a9fb13d599bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P39. <br /></td></tr>
+<tr class="separator:ga910297d9ffb29ffa4a4a9fb13d599bd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga64a99c6e5334f58fc74500c9ada37851"><td class="memItemLeft" align="right" valign="top"><a id="ga64a99c6e5334f58fc74500c9ada37851"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga64a99c6e5334f58fc74500c9ada37851">BSP_IO_PORT_P41_PWE</a></td></tr>
+<tr class="memdesc:ga64a99c6e5334f58fc74500c9ada37851"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P41. <br /></td></tr>
+<tr class="separator:ga64a99c6e5334f58fc74500c9ada37851"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga679e931c3e50b008d3593bcdae49c69f"><td class="memItemLeft" align="right" valign="top"><a id="ga679e931c3e50b008d3593bcdae49c69f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga679e931c3e50b008d3593bcdae49c69f">BSP_IO_PORT_P42_PWE</a></td></tr>
+<tr class="memdesc:ga679e931c3e50b008d3593bcdae49c69f"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P42. <br /></td></tr>
+<tr class="separator:ga679e931c3e50b008d3593bcdae49c69f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gade173ce6ce00cced1f6fdb573bc1dd8f"><td class="memItemLeft" align="right" valign="top"><a id="gade173ce6ce00cced1f6fdb573bc1dd8f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gade173ce6ce00cced1f6fdb573bc1dd8f">BSP_IO_PORT_P43_PWE</a></td></tr>
+<tr class="memdesc:gade173ce6ce00cced1f6fdb573bc1dd8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P43. <br /></td></tr>
+<tr class="separator:gade173ce6ce00cced1f6fdb573bc1dd8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf6a8641664299d47e41547579c439ec9"><td class="memItemLeft" align="right" valign="top"><a id="gaf6a8641664299d47e41547579c439ec9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gaf6a8641664299d47e41547579c439ec9">BSP_IO_PORT_P44_PWE</a></td></tr>
+<tr class="memdesc:gaf6a8641664299d47e41547579c439ec9"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P44. <br /></td></tr>
+<tr class="separator:gaf6a8641664299d47e41547579c439ec9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga18a1895c269b1a7c666ed1947034970e"><td class="memItemLeft" align="right" valign="top"><a id="ga18a1895c269b1a7c666ed1947034970e"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga18a1895c269b1a7c666ed1947034970e">BSP_IO_PORT_P45_PWE</a></td></tr>
+<tr class="memdesc:ga18a1895c269b1a7c666ed1947034970e"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P45. <br /></td></tr>
+<tr class="separator:ga18a1895c269b1a7c666ed1947034970e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga45af2063f5178e4fd11f41e31379f46c"><td class="memItemLeft" align="right" valign="top"><a id="ga45af2063f5178e4fd11f41e31379f46c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga45af2063f5178e4fd11f41e31379f46c">BSP_IO_PORT_P46_PWE</a></td></tr>
+<tr class="memdesc:ga45af2063f5178e4fd11f41e31379f46c"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P46. <br /></td></tr>
+<tr class="separator:ga45af2063f5178e4fd11f41e31379f46c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga06d613d2466556d7900efcd31ad72075"><td class="memItemLeft" align="right" valign="top"><a id="ga06d613d2466556d7900efcd31ad72075"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga06d613d2466556d7900efcd31ad72075">BSP_IO_PORT_P47_PWE</a></td></tr>
+<tr class="memdesc:ga06d613d2466556d7900efcd31ad72075"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P47. <br /></td></tr>
+<tr class="separator:ga06d613d2466556d7900efcd31ad72075"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga08a8872e743b9d904fa379a94a4d4ba0"><td class="memItemLeft" align="right" valign="top"><a id="ga08a8872e743b9d904fa379a94a4d4ba0"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga08a8872e743b9d904fa379a94a4d4ba0">BSP_IO_PORT_P48_PWE</a></td></tr>
+<tr class="memdesc:ga08a8872e743b9d904fa379a94a4d4ba0"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P48. <br /></td></tr>
+<tr class="separator:ga08a8872e743b9d904fa379a94a4d4ba0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga72daa8ee42173194688131ab2933e678"><td class="memItemLeft" align="right" valign="top"><a id="ga72daa8ee42173194688131ab2933e678"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga72daa8ee42173194688131ab2933e678">BSP_IO_PORT_P49_PWE</a></td></tr>
+<tr class="memdesc:ga72daa8ee42173194688131ab2933e678"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P49. <br /></td></tr>
+<tr class="separator:ga72daa8ee42173194688131ab2933e678"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3e3ef7c52ce7ccb005b62eacb9a2175a"><td class="memItemLeft" align="right" valign="top"><a id="ga3e3ef7c52ce7ccb005b62eacb9a2175a"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga3e3ef7c52ce7ccb005b62eacb9a2175a">BSP_IO_PORT_P50_PWE</a></td></tr>
+<tr class="memdesc:ga3e3ef7c52ce7ccb005b62eacb9a2175a"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P50. <br /></td></tr>
+<tr class="separator:ga3e3ef7c52ce7ccb005b62eacb9a2175a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf0f99cceeadf2fa485ea4f6b568de5a7"><td class="memItemLeft" align="right" valign="top"><a id="gaf0f99cceeadf2fa485ea4f6b568de5a7"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gaf0f99cceeadf2fa485ea4f6b568de5a7">BSP_IO_PORT_P51_PWE</a></td></tr>
+<tr class="memdesc:gaf0f99cceeadf2fa485ea4f6b568de5a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P51. <br /></td></tr>
+<tr class="separator:gaf0f99cceeadf2fa485ea4f6b568de5a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad9ccfd8d403bae6b5b6023b24428a6b3"><td class="memItemLeft" align="right" valign="top"><a id="gad9ccfd8d403bae6b5b6023b24428a6b3"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gad9ccfd8d403bae6b5b6023b24428a6b3">BSP_IO_PORT_P52_PWE</a></td></tr>
+<tr class="memdesc:gad9ccfd8d403bae6b5b6023b24428a6b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P52. <br /></td></tr>
+<tr class="separator:gad9ccfd8d403bae6b5b6023b24428a6b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2a308c56cfae604d981bffe7b9a7f4cb"><td class="memItemLeft" align="right" valign="top"><a id="ga2a308c56cfae604d981bffe7b9a7f4cb"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga2a308c56cfae604d981bffe7b9a7f4cb">BSP_IO_PORT_P53_PWE</a></td></tr>
+<tr class="memdesc:ga2a308c56cfae604d981bffe7b9a7f4cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P53. <br /></td></tr>
+<tr class="separator:ga2a308c56cfae604d981bffe7b9a7f4cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaed4c169030cbce1c1d4e97212be1b5a5"><td class="memItemLeft" align="right" valign="top"><a id="gaed4c169030cbce1c1d4e97212be1b5a5"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gaed4c169030cbce1c1d4e97212be1b5a5">BSP_IO_PORT_P54_PWE</a></td></tr>
+<tr class="memdesc:gaed4c169030cbce1c1d4e97212be1b5a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P54. <br /></td></tr>
+<tr class="separator:gaed4c169030cbce1c1d4e97212be1b5a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga36c16e99572ad0fe8f57741ce7018445"><td class="memItemLeft" align="right" valign="top"><a id="ga36c16e99572ad0fe8f57741ce7018445"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga36c16e99572ad0fe8f57741ce7018445">BSP_IO_PORT_P55_PWE</a></td></tr>
+<tr class="memdesc:ga36c16e99572ad0fe8f57741ce7018445"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P55. <br /></td></tr>
+<tr class="separator:ga36c16e99572ad0fe8f57741ce7018445"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacadeab3adcf8e59ef67f30ecdd70c4b8"><td class="memItemLeft" align="right" valign="top"><a id="gacadeab3adcf8e59ef67f30ecdd70c4b8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gacadeab3adcf8e59ef67f30ecdd70c4b8">BSP_IO_PORT_P56_PWE</a></td></tr>
+<tr class="memdesc:gacadeab3adcf8e59ef67f30ecdd70c4b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value for P56. <br /></td></tr>
+<tr class="separator:gacadeab3adcf8e59ef67f30ecdd70c4b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga87d09bd8ea44412394aaaf1542c00115"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___b_s_p___i_o___u2_b10.html#gad7e56cbecf62f35bdc0e9c6dca025c73">e_bsp_io_port_u2b10</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#ga87d09bd8ea44412394aaaf1542c00115">bsp_io_port_t</a></td></tr>
+<tr class="separator:ga87d09bd8ea44412394aaaf1542c00115"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaa655124f0d6ddae1fa0e16858831607"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___b_s_p___i_o___u2_b10.html#gac651a037f558ee7271004564c69f4bb4">e_bsp_io_port_pin_u2b10</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gaaa655124f0d6ddae1fa0e16858831607">bsp_io_port_pin_t</a></td></tr>
+<tr class="separator:gaaa655124f0d6ddae1fa0e16858831607"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gad7e56cbecf62f35bdc0e9c6dca025c73"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gad7e56cbecf62f35bdc0e9c6dca025c73">e_bsp_io_port_u2b10</a> </td></tr>
+<tr class="separator:gad7e56cbecf62f35bdc0e9c6dca025c73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac651a037f558ee7271004564c69f4bb4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_o___u2_b10.html#gac651a037f558ee7271004564c69f4bb4">e_bsp_io_port_pin_u2b10</a> </td></tr>
+<tr class="separator:gac651a037f558ee7271004564c69f4bb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga87d09bd8ea44412394aaaf1542c00115"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga87d09bd8ea44412394aaaf1542c00115">&#9670;&nbsp;</a></span>bsp_io_port_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___b_s_p___i_o___u2_b10.html#gad7e56cbecf62f35bdc0e9c6dca025c73">e_bsp_io_port_u2b10</a>  <a class="el" href="group___b_s_p___i_o___u2_b6.html#ga5b8ac7ccd1860f7fb2236ac01df8eee1">bsp_io_port_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Superset list of all possible IO ports. </p>
+
+</div>
+</div>
+<a id="gaaa655124f0d6ddae1fa0e16858831607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaa655124f0d6ddae1fa0e16858831607">&#9670;&nbsp;</a></span>bsp_io_port_pin_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___b_s_p___i_o___u2_b10.html#gac651a037f558ee7271004564c69f4bb4">e_bsp_io_port_pin_u2b10</a>  <a class="el" href="group___b_s_p___i_o___u2_b6.html#ga6e7327a19930f065124d02f4ab8f8e74">bsp_io_port_pin_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Superset list of all possible IO port pins. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gad7e56cbecf62f35bdc0e9c6dca025c73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7e56cbecf62f35bdc0e9c6dca025c73">&#9670;&nbsp;</a></span>e_bsp_io_port_u2b10</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___b_s_p___i_o___u2_b10.html#gad7e56cbecf62f35bdc0e9c6dca025c73">e_bsp_io_port_u2b10</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Superset list of all possible IO ports. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a7682983f9e57df1f461e9f846bbab87e"></a>BSP_IO_PORT_P00&#160;</td><td class="fielddoc"><p>IO port P00. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a96a8c39cd011fb67628662b5f4d227e5"></a>BSP_IO_PORT_P01&#160;</td><td class="fielddoc"><p>IO port P01. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a68307d7b7ff9179b7281698b476e48df"></a>BSP_IO_PORT_P02&#160;</td><td class="fielddoc"><p>IO port P02. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a83cd07df603d521134da1043d9deb7cb"></a>BSP_IO_PORT_P10&#160;</td><td class="fielddoc"><p>IO port P10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a28d7ed081cc294b38ef71e25d8c9c5af"></a>BSP_IO_PORT_P11&#160;</td><td class="fielddoc"><p>IO port P11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a433d3c7bcbbf2fe880319dcee1469200"></a>BSP_IO_PORT_P12&#160;</td><td class="fielddoc"><p>IO port P12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a549c7c8df717de52c6bd6bc34e0a1f7d"></a>BSP_IO_PORT_P13&#160;</td><td class="fielddoc"><p>IO port P13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a468d2922f6fa2270066a1f3f7caf9dea"></a>BSP_IO_PORT_P14&#160;</td><td class="fielddoc"><p>IO port P14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a045a67c1c5f443a4753f248a8f5290c8"></a>BSP_IO_PORT_P15&#160;</td><td class="fielddoc"><p>IO port P15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a6f2525c0f596e8eea862edb4c61d3128"></a>BSP_IO_PORT_P20&#160;</td><td class="fielddoc"><p>IO port P20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a82273d2e00fbc6bf72f7d0edb17f0063"></a>BSP_IO_PORT_P21&#160;</td><td class="fielddoc"><p>IO port P21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73aee2e4c1faecb92667cea228dd3d0c77f"></a>BSP_IO_PORT_P22&#160;</td><td class="fielddoc"><p>IO port P22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73aa7e6f3a8e0bae4e90e782d8917a571c5"></a>BSP_IO_PORT_P23&#160;</td><td class="fielddoc"><p>IO port P23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a328a3909899c2e83f74fda535bcba251"></a>BSP_IO_PORT_P24&#160;</td><td class="fielddoc"><p>IO port P24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73ac845320cc412c538914834052ee7f90d"></a>BSP_IO_PORT_P25&#160;</td><td class="fielddoc"><p>IO port P25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73afa28d2630df4b6acc204ce49530b2c44"></a>BSP_IO_PORT_P30&#160;</td><td class="fielddoc"><p>IO port P30. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73ad3789835d830c673ad12f6da2d3bf1c9"></a>BSP_IO_PORT_P31&#160;</td><td class="fielddoc"><p>IO port P31. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a3ae355d594d76fe4c5200de556f9c91e"></a>BSP_IO_PORT_P32&#160;</td><td class="fielddoc"><p>IO port P32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a40e20dee709ae9719f324abe6004db18"></a>BSP_IO_PORT_P33&#160;</td><td class="fielddoc"><p>IO port P33. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73aa06da4d86b55849f076b245812acf8f8"></a>BSP_IO_PORT_P34&#160;</td><td class="fielddoc"><p>IO port P34. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a337b654a79025a3a8f4a5516c6fcb372"></a>BSP_IO_PORT_P27&#160;</td><td class="fielddoc"><p>IO port P27. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73af2c5724c8131c25fad16f7d0180df8dd"></a>BSP_IO_PORT_JP00&#160;</td><td class="fielddoc"><p>IO port JP00. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a7b8f28a96d06b8fc75eefedd5775dd91"></a>BSP_IO_PORT_P40&#160;</td><td class="fielddoc"><p>IO port P40. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a4b3ff36b60853e5f6fdc8330e6a7fffc"></a>BSP_IO_PORT_P37&#160;</td><td class="fielddoc"><p>IO port P37. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a62352052b85f58873f476a039ba7c559"></a>BSP_IO_PORT_P38&#160;</td><td class="fielddoc"><p>IO port P38. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a40b1bad4197a654af589228c0d7fbc4e"></a>BSP_IO_PORT_P39&#160;</td><td class="fielddoc"><p>IO port P39. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73aa39277b4ef5fe62102d583df406f3c00"></a>BSP_IO_PORT_P41&#160;</td><td class="fielddoc"><p>IO port P41. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a66dcb97fa0b33c469161bcf180dca854"></a>BSP_IO_PORT_P42&#160;</td><td class="fielddoc"><p>IO port P42. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a7931f061652f0289d19332a651981246"></a>BSP_IO_PORT_P43&#160;</td><td class="fielddoc"><p>IO port P43. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73af4a62c0313ee7eeec9f3bad120f03dfb"></a>BSP_IO_PORT_P44&#160;</td><td class="fielddoc"><p>IO port P44. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73adc19685de78761a71a61d999e07f5b17"></a>BSP_IO_PORT_P45&#160;</td><td class="fielddoc"><p>IO port P45. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a1dd53ad37fe02c39502b898da1a4a0d4"></a>BSP_IO_PORT_P46&#160;</td><td class="fielddoc"><p>IO port P46. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73ad9dbca5eb79a2086af965401ab5f0e8d"></a>BSP_IO_PORT_P47&#160;</td><td class="fielddoc"><p>IO port P47. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a16d0377749dd5578f2c57418cd750814"></a>BSP_IO_PORT_P48&#160;</td><td class="fielddoc"><p>IO port P48. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73ad5a158e9e17e587aec46e3a17dafc52a"></a>BSP_IO_PORT_P49&#160;</td><td class="fielddoc"><p>IO port P49. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73acef5e92e71c6b191039e7372384f49f8"></a>BSP_IO_PORT_P50&#160;</td><td class="fielddoc"><p>IO port P50. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73afe6ba368d0c8f87602617b97677f9bee"></a>BSP_IO_PORT_P51&#160;</td><td class="fielddoc"><p>IO port P51. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a9f366435c43bd9ec9127de7dce1b15b3"></a>BSP_IO_PORT_P52&#160;</td><td class="fielddoc"><p>IO port P52. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a42eac3fa3ae50007ca71638165d0da18"></a>BSP_IO_PORT_P53&#160;</td><td class="fielddoc"><p>IO port P53. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a734e4b9bd4b7d27f1e756baa5bb61d9b"></a>BSP_IO_PORT_P54&#160;</td><td class="fielddoc"><p>IO port P54. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a9cd73f5736dd2ea5a552517503c73c7f"></a>BSP_IO_PORT_P55&#160;</td><td class="fielddoc"><p>IO port P55. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7e56cbecf62f35bdc0e9c6dca025c73a5c9a46993071e92ff3581ef20ba14684"></a>BSP_IO_PORT_P56&#160;</td><td class="fielddoc"><p>IO port P56. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac651a037f558ee7271004564c69f4bb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac651a037f558ee7271004564c69f4bb4">&#9670;&nbsp;</a></span>e_bsp_io_port_pin_u2b10</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___b_s_p___i_o___u2_b10.html#gac651a037f558ee7271004564c69f4bb4">e_bsp_io_port_pin_u2b10</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Superset list of all possible IO port pins. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aba65e8028b76cd8532fe6b0c671dcb53"></a>BSP_IO_PORT_P00_PIN_0&#160;</td><td class="fielddoc"><p>IO port P00 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7c9561651d9ace03ff9fde093ed3418f"></a>BSP_IO_PORT_P00_PIN_1&#160;</td><td class="fielddoc"><p>IO port P00 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae3ab6b93e662ffe38a215e749cb4786e"></a>BSP_IO_PORT_P00_PIN_2&#160;</td><td class="fielddoc"><p>IO port P00 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad607c8f71c6f216542a617ff7aa9bc8f"></a>BSP_IO_PORT_P00_PIN_3&#160;</td><td class="fielddoc"><p>IO port P00 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad5fe94dc108756ec711b1adc1003a4d9"></a>BSP_IO_PORT_P00_PIN_4&#160;</td><td class="fielddoc"><p>IO port P00 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a258f710e164fec0c66f67d1893305d4f"></a>BSP_IO_PORT_P00_PIN_5&#160;</td><td class="fielddoc"><p>IO port P00 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac1efcee04bdfc09b95583782c04ddb7c"></a>BSP_IO_PORT_P00_PIN_6&#160;</td><td class="fielddoc"><p>IO port P00 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a941260ce1673e7ed7c12f203ee0957cd"></a>BSP_IO_PORT_P00_PIN_7&#160;</td><td class="fielddoc"><p>IO port P00 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa0ab45478cb15198289aafa05cfa4997"></a>BSP_IO_PORT_P00_PIN_8&#160;</td><td class="fielddoc"><p>IO port P00 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6bb6851ddf099342a3a1cf2092b28119"></a>BSP_IO_PORT_P00_PIN_9&#160;</td><td class="fielddoc"><p>IO port P00 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acfd59b1d4aa7129f463d1a14c6ae0f78"></a>BSP_IO_PORT_P00_PIN_10&#160;</td><td class="fielddoc"><p>IO port P00 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae9cf1c5c9b2fb33fb913e2923599d82e"></a>BSP_IO_PORT_P00_PIN_11&#160;</td><td class="fielddoc"><p>IO port P00 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a99270f38446d43be1bd3f0b4e1c1119c"></a>BSP_IO_PORT_P01_PIN_3&#160;</td><td class="fielddoc"><p>IO port P01 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a95cc8c3221ed12d20c053f4c27184c53"></a>BSP_IO_PORT_P01_PIN_4&#160;</td><td class="fielddoc"><p>IO port P01 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae1f44945d30c45d3a2e0df325291a4df"></a>BSP_IO_PORT_P01_PIN_5&#160;</td><td class="fielddoc"><p>IO port P01 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae7e052856d246505472fa76498bba006"></a>BSP_IO_PORT_P01_PIN_6&#160;</td><td class="fielddoc"><p>IO port P01 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab6f455deb875f227b5145619c3cb2dd9"></a>BSP_IO_PORT_P01_PIN_7&#160;</td><td class="fielddoc"><p>IO port P01 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a05e5e5ecf655118f3f1d0128715c7746"></a>BSP_IO_PORT_P01_PIN_8&#160;</td><td class="fielddoc"><p>IO port P01 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7eb4edc053cd38f43c166c134c2dd670"></a>BSP_IO_PORT_P01_PIN_9&#160;</td><td class="fielddoc"><p>IO port P01 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a60ac252827dd1f0ca427be8fc5c0e925"></a>BSP_IO_PORT_P01_PIN_10&#160;</td><td class="fielddoc"><p>IO port P01 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac1e5b3cf6e23f155e2a5ef5be1024e92"></a>BSP_IO_PORT_P01_PIN_11&#160;</td><td class="fielddoc"><p>IO port P01 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8404df2400ed590d924318ae81937fe4"></a>BSP_IO_PORT_P01_PIN_12&#160;</td><td class="fielddoc"><p>IO port P01 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a01ea062150c4fdbf8d3b48d55b3fc0e1"></a>BSP_IO_PORT_P01_PIN_13&#160;</td><td class="fielddoc"><p>IO port P01 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a530d418ee1d69be9ab3e29900e41dd4d"></a>BSP_IO_PORT_P01_PIN_14&#160;</td><td class="fielddoc"><p>IO port P01 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a51da0b0a1b4099435eafba3dd7096ec1"></a>BSP_IO_PORT_P01_PIN_15&#160;</td><td class="fielddoc"><p>IO port P01 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4adefef8722b592bed94f806e87c2c7214"></a>BSP_IO_PORT_P02_PIN_0&#160;</td><td class="fielddoc"><p>IO port P02 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6c14192d2c3d96124e09d3e65f6dea02"></a>BSP_IO_PORT_P02_PIN_1&#160;</td><td class="fielddoc"><p>IO port P02 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3266556e619a8496ddde0e243a1c6326"></a>BSP_IO_PORT_P02_PIN_2&#160;</td><td class="fielddoc"><p>IO port P02 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aec5b086582408a5a14384f295a6673d0"></a>BSP_IO_PORT_P02_PIN_3&#160;</td><td class="fielddoc"><p>IO port P02 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a666c828fc42780837e02fcb80405dd57"></a>BSP_IO_PORT_P02_PIN_4&#160;</td><td class="fielddoc"><p>IO port P02 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5261b2ac9dfe16d35cf8ef15b3599015"></a>BSP_IO_PORT_P02_PIN_5&#160;</td><td class="fielddoc"><p>IO port P02 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9515138776b76e3355c60d7eae8e1f12"></a>BSP_IO_PORT_P02_PIN_6&#160;</td><td class="fielddoc"><p>IO port P02 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aaf9f60084dd9ba831122ccc1572dd82a"></a>BSP_IO_PORT_P02_PIN_7&#160;</td><td class="fielddoc"><p>IO port P02 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afa68dcd0b1ad5d2eeaa1ae2934669b1c"></a>BSP_IO_PORT_P02_PIN_8&#160;</td><td class="fielddoc"><p>IO port P02 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a893ae9717e17c1fda09f6cde79e4b746"></a>BSP_IO_PORT_P02_PIN_9&#160;</td><td class="fielddoc"><p>IO port P02 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a558b9841006fc0978429fb83df056c81"></a>BSP_IO_PORT_P02_PIN_10&#160;</td><td class="fielddoc"><p>IO port P02 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acb2d78c02bd22fb8ff465092e8d07a79"></a>BSP_IO_PORT_P02_PIN_11&#160;</td><td class="fielddoc"><p>IO port P02 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a085d4fcc065973f4691547fb61665076"></a>BSP_IO_PORT_P10_PIN_0&#160;</td><td class="fielddoc"><p>IO port P10 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a617057a2f176b42bf36fbcf7f6efb7d3"></a>BSP_IO_PORT_P10_PIN_1&#160;</td><td class="fielddoc"><p>IO port P10 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0d67987f6689498ff49c35cddd1ed657"></a>BSP_IO_PORT_P10_PIN_2&#160;</td><td class="fielddoc"><p>IO port P10 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6690c2afebb50432477da83ba19d0aa7"></a>BSP_IO_PORT_P10_PIN_3&#160;</td><td class="fielddoc"><p>IO port P10 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8d45898f10e0431ab4d582ce6a60080e"></a>BSP_IO_PORT_P10_PIN_4&#160;</td><td class="fielddoc"><p>IO port P10 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acf4a37a0e6d49a8fed8fa1422f4b1f54"></a>BSP_IO_PORT_P10_PIN_5&#160;</td><td class="fielddoc"><p>IO port P10 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5bdaac76703dd72433c76400e7f24844"></a>BSP_IO_PORT_P10_PIN_6&#160;</td><td class="fielddoc"><p>IO port P10 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab70ab02be0285876562685573a115e94"></a>BSP_IO_PORT_P10_PIN_7&#160;</td><td class="fielddoc"><p>IO port P10 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a18e7b20463a091327df993cb1a9cee2d"></a>BSP_IO_PORT_P10_PIN_8&#160;</td><td class="fielddoc"><p>IO port P10 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a952ddc0d1e05864afee6a8febaa0281c"></a>BSP_IO_PORT_P10_PIN_9&#160;</td><td class="fielddoc"><p>IO port P10 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aad5c95996e97d3489281295cdfe1af86"></a>BSP_IO_PORT_P10_PIN_10&#160;</td><td class="fielddoc"><p>IO port P10 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1d9c607f0f4e11f9ea16e25bb6026147"></a>BSP_IO_PORT_P10_PIN_11&#160;</td><td class="fielddoc"><p>IO port P10 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa11de56beb696b578d74c2345d1d26ff"></a>BSP_IO_PORT_P10_PIN_12&#160;</td><td class="fielddoc"><p>IO port P10 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a96900ec40cb8083a19ee94b6083c0f26"></a>BSP_IO_PORT_P10_PIN_13&#160;</td><td class="fielddoc"><p>IO port P10 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1c3d32af85e75bd70b5c58cb1d2d00bb"></a>BSP_IO_PORT_P10_PIN_14&#160;</td><td class="fielddoc"><p>IO port P10 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a308f59644a740e4df5e91c803d6508b3"></a>BSP_IO_PORT_P11_PIN_0&#160;</td><td class="fielddoc"><p>IO port P11 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac38f3f032f01d99dc0aa36f40240e6d9"></a>BSP_IO_PORT_P11_PIN_1&#160;</td><td class="fielddoc"><p>IO port P11 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa4d637136757981c8bb9d526d5ea1c42"></a>BSP_IO_PORT_P11_PIN_2&#160;</td><td class="fielddoc"><p>IO port P11 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aac6e3c0346bf435a5a4b2b7f30397fe6"></a>BSP_IO_PORT_P11_PIN_3&#160;</td><td class="fielddoc"><p>IO port P11 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afa03392d2dd6d2a65d1d5d7d66fcdd54"></a>BSP_IO_PORT_P11_PIN_4&#160;</td><td class="fielddoc"><p>IO port P11 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7b5b0671a0d437fa28190f986151c1ee"></a>BSP_IO_PORT_P11_PIN_5&#160;</td><td class="fielddoc"><p>IO port P11 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a41db23313b1e5684ba4812485dfbca84"></a>BSP_IO_PORT_P11_PIN_6&#160;</td><td class="fielddoc"><p>IO port P11 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a99a83549dced22283791df44d34a001d"></a>BSP_IO_PORT_P11_PIN_7&#160;</td><td class="fielddoc"><p>IO port P11 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a802c8373bbd491111c76f7e86dab360e"></a>BSP_IO_PORT_P11_PIN_8&#160;</td><td class="fielddoc"><p>IO port P11 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa68646011fe3b01ed4cd1afd572cb05c"></a>BSP_IO_PORT_P11_PIN_9&#160;</td><td class="fielddoc"><p>IO port P11 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a82f43db3e267be4a50405249b24f674d"></a>BSP_IO_PORT_P11_PIN_10&#160;</td><td class="fielddoc"><p>IO port P11 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a50d231cc017dbacbab44844da38f9ff3"></a>BSP_IO_PORT_P12_PIN_0&#160;</td><td class="fielddoc"><p>IO port P12 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0dd9b900d2f78c6297213b3c14ec9f9f"></a>BSP_IO_PORT_P12_PIN_1&#160;</td><td class="fielddoc"><p>IO port P12 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a71f11a9ef4f49a2bc224962ea5311a50"></a>BSP_IO_PORT_P12_PIN_2&#160;</td><td class="fielddoc"><p>IO port P12 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8206f9002551b15fed2fec10560bcb49"></a>BSP_IO_PORT_P12_PIN_3&#160;</td><td class="fielddoc"><p>IO port P12 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a31088c44fc9e3939a62f52354d178170"></a>BSP_IO_PORT_P12_PIN_4&#160;</td><td class="fielddoc"><p>IO port P12 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6baddd7d84eb8285459961e96e6ce136"></a>BSP_IO_PORT_P12_PIN_5&#160;</td><td class="fielddoc"><p>IO port P12 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2bc4f2f9bdddeccae001280c2405e5b0"></a>BSP_IO_PORT_P12_PIN_6&#160;</td><td class="fielddoc"><p>IO port P12 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac7ea802c98845a4cbdabdb297bd26d1d"></a>BSP_IO_PORT_P12_PIN_7&#160;</td><td class="fielddoc"><p>IO port P12 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acdda5a8a48b07ef844b3af648e7203e2"></a>BSP_IO_PORT_P12_PIN_8&#160;</td><td class="fielddoc"><p>IO port P12 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5c44aab9c28287d2c3240e1f484afb06"></a>BSP_IO_PORT_P12_PIN_9&#160;</td><td class="fielddoc"><p>IO port P12 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa0c2e135b80ffe42aa104a3bad852926"></a>BSP_IO_PORT_P13_PIN_0&#160;</td><td class="fielddoc"><p>IO port P13 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab80fc8c12146d676651360e6cc2db925"></a>BSP_IO_PORT_P13_PIN_1&#160;</td><td class="fielddoc"><p>IO port P13 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a62637c2e8003742e408134fc01fc5002"></a>BSP_IO_PORT_P13_PIN_2&#160;</td><td class="fielddoc"><p>IO port P13 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a068131647ab19d53d527d49f239640c8"></a>BSP_IO_PORT_P13_PIN_3&#160;</td><td class="fielddoc"><p>IO port P13 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a07904ae596275056338f3a5c1391c3fd"></a>BSP_IO_PORT_P13_PIN_8&#160;</td><td class="fielddoc"><p>IO port P13 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4abf8fcb1b23ed920d5ca1f080b4aca541"></a>BSP_IO_PORT_P13_PIN_9&#160;</td><td class="fielddoc"><p>IO port P13 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac36d64dd01b2d46a36579930ffc8b283"></a>BSP_IO_PORT_P13_PIN_10&#160;</td><td class="fielddoc"><p>IO port P13 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad26930af6056bec4c746f836306ec8a3"></a>BSP_IO_PORT_P13_PIN_11&#160;</td><td class="fielddoc"><p>IO port P13 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af75838a9278ec64287c35be46d9e4c25"></a>BSP_IO_PORT_P13_PIN_12&#160;</td><td class="fielddoc"><p>IO port P13 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a360daa4ba2825635b397aaca67ae6df6"></a>BSP_IO_PORT_P13_PIN_13&#160;</td><td class="fielddoc"><p>IO port P13 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9930be562914d210439dde1d76bc6ed8"></a>BSP_IO_PORT_P13_PIN_14&#160;</td><td class="fielddoc"><p>IO port P13 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9d971eed8a2c8e4be4b559d6e6316ece"></a>BSP_IO_PORT_P14_PIN_0&#160;</td><td class="fielddoc"><p>IO port P14 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9e854584ef1d6616e00527cc5aa79641"></a>BSP_IO_PORT_P14_PIN_1&#160;</td><td class="fielddoc"><p>IO port P14 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0a491653e6518e180404e4068c546cd6"></a>BSP_IO_PORT_P14_PIN_2&#160;</td><td class="fielddoc"><p>IO port P14 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3b0b5d83bcba4e56e8890aa6fe870636"></a>BSP_IO_PORT_P14_PIN_3&#160;</td><td class="fielddoc"><p>IO port P14 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4b9ea650e4b411b4060f2d20a6abe1c8"></a>BSP_IO_PORT_P14_PIN_4&#160;</td><td class="fielddoc"><p>IO port P14 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1359ab5078996945ea2de560ab3c441d"></a>BSP_IO_PORT_P14_PIN_5&#160;</td><td class="fielddoc"><p>IO port P14 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab0e0686fd11d2d34a7d6e68eadd00d09"></a>BSP_IO_PORT_P14_PIN_6&#160;</td><td class="fielddoc"><p>IO port P14 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a866befbf1e00aa5fb007f61e7d1b0f96"></a>BSP_IO_PORT_P14_PIN_7&#160;</td><td class="fielddoc"><p>IO port P14 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af4cb07f4096c009f7e8978596b2fbdbe"></a>BSP_IO_PORT_P14_PIN_8&#160;</td><td class="fielddoc"><p>IO port P14 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3aee34c8bb50b5d2b49d1c5d0f97bfb0"></a>BSP_IO_PORT_P14_PIN_9&#160;</td><td class="fielddoc"><p>IO port P14 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a611c391c7ebc51c525e3ac547057babb"></a>BSP_IO_PORT_P14_PIN_10&#160;</td><td class="fielddoc"><p>IO port P14 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4ccd5aeb9d96f64456e5193677c81db7"></a>BSP_IO_PORT_P14_PIN_11&#160;</td><td class="fielddoc"><p>IO port P14 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af64ecaeca7c17436c1eb9da4edd8838b"></a>BSP_IO_PORT_P14_PIN_12&#160;</td><td class="fielddoc"><p>IO port P14 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a67d206258051e6b66193c7e4175e70c6"></a>BSP_IO_PORT_P15_PIN_0&#160;</td><td class="fielddoc"><p>IO port P15 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad8f43bd1bb064b2acdd4deb738acaf0a"></a>BSP_IO_PORT_P15_PIN_1&#160;</td><td class="fielddoc"><p>IO port P15 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad1b482c8c8636e4bea60e07499fb6a64"></a>BSP_IO_PORT_P15_PIN_2&#160;</td><td class="fielddoc"><p>IO port P15 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af902c241be40b25964c5d80441c70684"></a>BSP_IO_PORT_P15_PIN_3&#160;</td><td class="fielddoc"><p>IO port P15 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae11674b608adeebc0e8b8a12512cf1ee"></a>BSP_IO_PORT_P15_PIN_4&#160;</td><td class="fielddoc"><p>IO port P15 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a970dcdc62ee5cde46744bd49fb8cd34c"></a>BSP_IO_PORT_P15_PIN_5&#160;</td><td class="fielddoc"><p>IO port P15 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa6961a77bf6569d45629b39605aa8ae5"></a>BSP_IO_PORT_P15_PIN_6&#160;</td><td class="fielddoc"><p>IO port P15 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afe3bdf0397991977ef297313a8ae8e70"></a>BSP_IO_PORT_P15_PIN_7&#160;</td><td class="fielddoc"><p>IO port P15 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a41348f9295e68051ba09dfc73f2f699e"></a>BSP_IO_PORT_P15_PIN_8&#160;</td><td class="fielddoc"><p>IO port P15 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7aa81652e40ef7d2a7140836ed88287a"></a>BSP_IO_PORT_P15_PIN_9&#160;</td><td class="fielddoc"><p>IO port P15 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad1f1038cfd6a79f55bfde21b4404495a"></a>BSP_IO_PORT_P15_PIN_10&#160;</td><td class="fielddoc"><p>IO port P15 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3ef34e6ff3bf6946a6f98795bf1c6dd4"></a>BSP_IO_PORT_P15_PIN_11&#160;</td><td class="fielddoc"><p>IO port P15 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa772560b7366bdc855b86abca3673232"></a>BSP_IO_PORT_P15_PIN_12&#160;</td><td class="fielddoc"><p>IO port P15 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4abb7b0edce399105230650607f47343d0"></a>BSP_IO_PORT_P20_PIN_0&#160;</td><td class="fielddoc"><p>IO port P20 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a45712fd0a484edce12b2332d5b0d14a8"></a>BSP_IO_PORT_P20_PIN_1&#160;</td><td class="fielddoc"><p>IO port P20 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aae7728efd501434d7d8b92fb340abc4a"></a>BSP_IO_PORT_P20_PIN_2&#160;</td><td class="fielddoc"><p>IO port P20 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae616fb3a3035982fa11ad8801e2d5825"></a>BSP_IO_PORT_P20_PIN_3&#160;</td><td class="fielddoc"><p>IO port P20 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aab1fece9046371aa6f8c169ca1ea7da1"></a>BSP_IO_PORT_P20_PIN_4&#160;</td><td class="fielddoc"><p>IO port P20 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a50afb056df3d273b58c666e74701ae3c"></a>BSP_IO_PORT_P20_PIN_5&#160;</td><td class="fielddoc"><p>IO port P20 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7b92e382ce49d6adb7febefdcc32e0ed"></a>BSP_IO_PORT_P20_PIN_6&#160;</td><td class="fielddoc"><p>IO port P20 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae58b9e387dad73fb5f4acacbae490b01"></a>BSP_IO_PORT_P20_PIN_7&#160;</td><td class="fielddoc"><p>IO port P20 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8f960cfa9fd838dd7c8b7a8b7fe9d992"></a>BSP_IO_PORT_P21_PIN_2&#160;</td><td class="fielddoc"><p>IO port P21 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad25237c651b182c1a0645790f68c4c4e"></a>BSP_IO_PORT_P21_PIN_3&#160;</td><td class="fielddoc"><p>IO port P21 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae50d181b6fb9839343411f7408ff4442"></a>BSP_IO_PORT_P21_PIN_4&#160;</td><td class="fielddoc"><p>IO port P21 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0df7262e1f72579bba1983d086ef3506"></a>BSP_IO_PORT_P21_PIN_5&#160;</td><td class="fielddoc"><p>IO port P21 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4c27c15bbd44c503f7195ccc82c6f9fb"></a>BSP_IO_PORT_P22_PIN_0&#160;</td><td class="fielddoc"><p>IO port P22 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2362872003e0ac64d58db0d0848caa59"></a>BSP_IO_PORT_P22_PIN_1&#160;</td><td class="fielddoc"><p>IO port P22 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac1229d5620b2183624c14b99409cdc55"></a>BSP_IO_PORT_P22_PIN_2&#160;</td><td class="fielddoc"><p>IO port P22 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3e872d644f413f4558c2323227e35774"></a>BSP_IO_PORT_P22_PIN_3&#160;</td><td class="fielddoc"><p>IO port P22 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0633640b0e08983c341a6c217b1c7e46"></a>BSP_IO_PORT_P22_PIN_4&#160;</td><td class="fielddoc"><p>IO port P22 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab922295fb3871752af728799f19fe083"></a>BSP_IO_PORT_P22_PIN_5&#160;</td><td class="fielddoc"><p>IO port P22 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a083f632f619ee9188e75fad5208f5f21"></a>BSP_IO_PORT_P22_PIN_6&#160;</td><td class="fielddoc"><p>IO port P22 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac2928a2347ef3328caacc77e99c6c4a6"></a>BSP_IO_PORT_P22_PIN_7&#160;</td><td class="fielddoc"><p>IO port P22 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afcf9e76e1b5a1af2a7a6a093e44b26b6"></a>BSP_IO_PORT_P22_PIN_8&#160;</td><td class="fielddoc"><p>IO port P22 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a07c65eb00fae5420ff7aa03ade701faa"></a>BSP_IO_PORT_P22_PIN_9&#160;</td><td class="fielddoc"><p>IO port P22 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0029bcc8044e4f29417d2afd95508f37"></a>BSP_IO_PORT_P22_PIN_10&#160;</td><td class="fielddoc"><p>IO port P22 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2cff6d75917ec43f0d142fe8807f5646"></a>BSP_IO_PORT_P22_PIN_11&#160;</td><td class="fielddoc"><p>IO port P22 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af5230c14a005cbd0ffb2c325d00a2eed"></a>BSP_IO_PORT_P22_PIN_12&#160;</td><td class="fielddoc"><p>IO port P22 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a43fa2f53ae3d21029362d8d526bc6e2d"></a>BSP_IO_PORT_P22_PIN_13&#160;</td><td class="fielddoc"><p>IO port P22 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0695f2758e9d7a61dd543a48de9e66f2"></a>BSP_IO_PORT_P23_PIN_0&#160;</td><td class="fielddoc"><p>IO port P23 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8bc9cbc0ca66075a09d3a432ac491725"></a>BSP_IO_PORT_P23_PIN_1&#160;</td><td class="fielddoc"><p>IO port P23 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae9fdfbda2b254b275d7a700a6d9c9b91"></a>BSP_IO_PORT_P23_PIN_2&#160;</td><td class="fielddoc"><p>IO port P23 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af376dee7dd984a95369a81e7a12ea883"></a>BSP_IO_PORT_P23_PIN_3&#160;</td><td class="fielddoc"><p>IO port P23 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5d6286f5605606ee89e4d570d3a8b5ef"></a>BSP_IO_PORT_P23_PIN_4&#160;</td><td class="fielddoc"><p>IO port P23 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a15f8a69b2b89d4838fb0dd9ed781873a"></a>BSP_IO_PORT_P23_PIN_5&#160;</td><td class="fielddoc"><p>IO port P23 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae0568ca3124ebd9955250c3fc63ef613"></a>BSP_IO_PORT_P23_PIN_6&#160;</td><td class="fielddoc"><p>IO port P23 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3cdf010bd090ae914aad7488d7c61ee3"></a>BSP_IO_PORT_P23_PIN_7&#160;</td><td class="fielddoc"><p>IO port P23 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a625dcc7cccfce60994da2d8b0717f98c"></a>BSP_IO_PORT_P23_PIN_8&#160;</td><td class="fielddoc"><p>IO port P23 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afc10ccff5479691ed769d3c441138a9e"></a>BSP_IO_PORT_P23_PIN_9&#160;</td><td class="fielddoc"><p>IO port P23 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a06ab786c2c3bef11c7e185860564931b"></a>BSP_IO_PORT_P23_PIN_10&#160;</td><td class="fielddoc"><p>IO port P23 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8aa672ebb14e83eadcfc027168a3c3f0"></a>BSP_IO_PORT_P23_PIN_11&#160;</td><td class="fielddoc"><p>IO port P23 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aebe473df85ca74da7ef5c045b108dee5"></a>BSP_IO_PORT_P24_PIN_0&#160;</td><td class="fielddoc"><p>IO port P24 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afb4ea15efe297b1bc1e9b2357a0957a8"></a>BSP_IO_PORT_P24_PIN_1&#160;</td><td class="fielddoc"><p>IO port P24 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aebda31b1c6fea9359026bcd98c41c197"></a>BSP_IO_PORT_P24_PIN_2&#160;</td><td class="fielddoc"><p>IO port P24 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a50b6565524ab06cddac2d80c32018475"></a>BSP_IO_PORT_P24_PIN_3&#160;</td><td class="fielddoc"><p>IO port P24 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a745f05d7f0d57bf6039d888f9799b420"></a>BSP_IO_PORT_P24_PIN_4&#160;</td><td class="fielddoc"><p>IO port P24 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa33ac1152422525fd1f58fb6eed8c2f4"></a>BSP_IO_PORT_P24_PIN_5&#160;</td><td class="fielddoc"><p>IO port P24 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8dcab67c95697f26b97072020fbc7dd8"></a>BSP_IO_PORT_P24_PIN_6&#160;</td><td class="fielddoc"><p>IO port P24 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac1523cc3cdbfd92b4156366bceba1f80"></a>BSP_IO_PORT_P24_PIN_7&#160;</td><td class="fielddoc"><p>IO port P24 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a92fe79249c5aa91c3b0c3a8c098d5b91"></a>BSP_IO_PORT_P24_PIN_8&#160;</td><td class="fielddoc"><p>IO port P24 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a68cc96def8cf3269aa372ce05afc2f19"></a>BSP_IO_PORT_P24_PIN_9&#160;</td><td class="fielddoc"><p>IO port P24 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a75673990a9a8615358b32fdfa9f50b45"></a>BSP_IO_PORT_P24_PIN_10&#160;</td><td class="fielddoc"><p>IO port P24 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a145678106c5870991b2db68e6c9c9637"></a>BSP_IO_PORT_P24_PIN_11&#160;</td><td class="fielddoc"><p>IO port P24 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4330cd754c068fcd9b2cde7fa69143e4"></a>BSP_IO_PORT_P24_PIN_12&#160;</td><td class="fielddoc"><p>IO port P24 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad767799f7bade9692bb4f33719d00f07"></a>BSP_IO_PORT_P25_PIN_0&#160;</td><td class="fielddoc"><p>IO port P25 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af3f21f3d32a86c4beba2870b6ef553aa"></a>BSP_IO_PORT_P25_PIN_1&#160;</td><td class="fielddoc"><p>IO port P25 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af8323d9a213c78d6c9bd38f4292c0598"></a>BSP_IO_PORT_P25_PIN_2&#160;</td><td class="fielddoc"><p>IO port P25 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1f3bd1bd43392b897002996731920d88"></a>BSP_IO_PORT_P25_PIN_3&#160;</td><td class="fielddoc"><p>IO port P25 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a86794d1daf8a7fd019bff3b492ce4f83"></a>BSP_IO_PORT_P25_PIN_4&#160;</td><td class="fielddoc"><p>IO port P25 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6dca9736ded65fc3a974a51612913b5e"></a>BSP_IO_PORT_P25_PIN_5&#160;</td><td class="fielddoc"><p>IO port P25 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa61507952282a82cb8d0a30cf17636ce"></a>BSP_IO_PORT_P25_PIN_6&#160;</td><td class="fielddoc"><p>IO port P25 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aafbb0a75084137b074036041defdec97"></a>BSP_IO_PORT_P25_PIN_7&#160;</td><td class="fielddoc"><p>IO port P25 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4a413ed23893444eb2153f138277b00c"></a>BSP_IO_PORT_P25_PIN_8&#160;</td><td class="fielddoc"><p>IO port P25 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8d81e75b2a34fc47290b83c49f086d1d"></a>BSP_IO_PORT_P25_PIN_9&#160;</td><td class="fielddoc"><p>IO port P25 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a14c4caa4f16d91bc762dc9de494d4f5b"></a>BSP_IO_PORT_P25_PIN_10&#160;</td><td class="fielddoc"><p>IO port P25 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac541e7955a8277a0138b64270fdb8931"></a>BSP_IO_PORT_P25_PIN_11&#160;</td><td class="fielddoc"><p>IO port P25 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a62cb72196700f3a3ea4135de398cc6f8"></a>BSP_IO_PORT_P25_PIN_12&#160;</td><td class="fielddoc"><p>IO port P25 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afaab2b33854f690bc4cebe2d8fd18892"></a>BSP_IO_PORT_P25_PIN_13&#160;</td><td class="fielddoc"><p>IO port P25 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1f8feacee13a6eab76f07d10755afc9a"></a>BSP_IO_PORT_P25_PIN_14&#160;</td><td class="fielddoc"><p>IO port P25 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2e9d8f765c6b4009478cc71facbb1a0d"></a>BSP_IO_PORT_P25_PIN_15&#160;</td><td class="fielddoc"><p>IO port P25 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aabc3414860173542880855fd5ee6755d"></a>BSP_IO_PORT_P30_PIN_0&#160;</td><td class="fielddoc"><p>IO port P30 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8a884822ae2743fdb61b0f6af3ec2672"></a>BSP_IO_PORT_P30_PIN_1&#160;</td><td class="fielddoc"><p>IO port P30 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa50417881f8e96f07f2c462b71c2fb66"></a>BSP_IO_PORT_P30_PIN_2&#160;</td><td class="fielddoc"><p>IO port P30 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a289e36ad38f3aea86a631e5b762a9968"></a>BSP_IO_PORT_P30_PIN_3&#160;</td><td class="fielddoc"><p>IO port P30 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a903743ccb4cd0aecc58074795180b863"></a>BSP_IO_PORT_P30_PIN_4&#160;</td><td class="fielddoc"><p>IO port P30 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab524dad651b293358f306b5670372ae4"></a>BSP_IO_PORT_P30_PIN_5&#160;</td><td class="fielddoc"><p>IO port P30 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a75266643e9deeabff2bffb270ffe92db"></a>BSP_IO_PORT_P30_PIN_6&#160;</td><td class="fielddoc"><p>IO port P30 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3adecbdf656ac1116e4519076653413a"></a>BSP_IO_PORT_P30_PIN_7&#160;</td><td class="fielddoc"><p>IO port P30 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a57a16603b1d30ab36a278666be2a738f"></a>BSP_IO_PORT_P30_PIN_8&#160;</td><td class="fielddoc"><p>IO port P30 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a637fdb961a80b0618fcd43448b5a9882"></a>BSP_IO_PORT_P30_PIN_9&#160;</td><td class="fielddoc"><p>IO port P30 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a89e5529e009711a56290c41abf589534"></a>BSP_IO_PORT_P30_PIN_10&#160;</td><td class="fielddoc"><p>IO port P30 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae1095bbdb85edcb37b994a63261f073b"></a>BSP_IO_PORT_P30_PIN_11&#160;</td><td class="fielddoc"><p>IO port P30 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afb9692fc485a4c5aa3ec462226067cf8"></a>BSP_IO_PORT_P30_PIN_12&#160;</td><td class="fielddoc"><p>IO port P30 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9e212675bba07a6481fc824b5189eb1e"></a>BSP_IO_PORT_P31_PIN_0&#160;</td><td class="fielddoc"><p>IO port P31 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4adfc87b957feb3835fa51bf94c4b10187"></a>BSP_IO_PORT_P31_PIN_1&#160;</td><td class="fielddoc"><p>IO port P31 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0b1ff4dd2ae5ae03f88859a45021f07d"></a>BSP_IO_PORT_P31_PIN_2&#160;</td><td class="fielddoc"><p>IO port P31 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2e1e118dba164dd219499c77d97d7a8e"></a>BSP_IO_PORT_P31_PIN_3&#160;</td><td class="fielddoc"><p>IO port P31 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a95ca9ddea192b0e07dd2fc7ba9c76fc8"></a>BSP_IO_PORT_P31_PIN_4&#160;</td><td class="fielddoc"><p>IO port P31 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac7cf2ad09958cdd8f421918732c5d276"></a>BSP_IO_PORT_P31_PIN_5&#160;</td><td class="fielddoc"><p>IO port P31 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af7e897b538bd997f7878e192370c1a59"></a>BSP_IO_PORT_P31_PIN_6&#160;</td><td class="fielddoc"><p>IO port P31 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa2c12ce87859d3fba7704b62d272abf8"></a>BSP_IO_PORT_P31_PIN_7&#160;</td><td class="fielddoc"><p>IO port P31 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af60277a1ccd635909e2667aa6c2a14a6"></a>BSP_IO_PORT_P31_PIN_8&#160;</td><td class="fielddoc"><p>IO port P31 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a022029eed46bd59b21a5ec1b46818844"></a>BSP_IO_PORT_P31_PIN_9&#160;</td><td class="fielddoc"><p>IO port P31 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acd81fa74a935c83b979192e1b41cd095"></a>BSP_IO_PORT_P31_PIN_10&#160;</td><td class="fielddoc"><p>IO port P31 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4abc14c8970c7bb87b29181531680c60e7"></a>BSP_IO_PORT_P31_PIN_11&#160;</td><td class="fielddoc"><p>IO port P31 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a15cd86dc1b9660eda0c863a553c10bb5"></a>BSP_IO_PORT_P31_PIN_12&#160;</td><td class="fielddoc"><p>IO port P31 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae5253f4dd5d57f07bfe829b9c324a8f9"></a>BSP_IO_PORT_P31_PIN_13&#160;</td><td class="fielddoc"><p>IO port P31 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac6bf94d1017643b7dc842bcad259fe69"></a>BSP_IO_PORT_P31_PIN_14&#160;</td><td class="fielddoc"><p>IO port P31 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a10b9e81ca86a3124b38bd75114f73c40"></a>BSP_IO_PORT_P31_PIN_15&#160;</td><td class="fielddoc"><p>IO port P31 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aeadef02f4d081759d653fc9313a8bc3b"></a>BSP_IO_PORT_P32_PIN_0&#160;</td><td class="fielddoc"><p>IO port P32 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a70ffd69b946f495a6a7611563111f460"></a>BSP_IO_PORT_P32_PIN_1&#160;</td><td class="fielddoc"><p>IO port P32 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5da65f748a52942341d52ec6579299a5"></a>BSP_IO_PORT_P32_PIN_2&#160;</td><td class="fielddoc"><p>IO port P32 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aefcf182b9c7fa4fd2523a24052b74d16"></a>BSP_IO_PORT_P32_PIN_3&#160;</td><td class="fielddoc"><p>IO port P32 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a52f07ee66f7f0a6b9df189ccbe735c33"></a>BSP_IO_PORT_P32_PIN_4&#160;</td><td class="fielddoc"><p>IO port P32 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aaea334d6076d0f9ed81176a97f6cf8de"></a>BSP_IO_PORT_P32_PIN_5&#160;</td><td class="fielddoc"><p>IO port P32 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4add489f05d33076f774f12b08c48dd0eb"></a>BSP_IO_PORT_P32_PIN_6&#160;</td><td class="fielddoc"><p>IO port P32 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acd07f72da03f5787df76cea959f8f648"></a>BSP_IO_PORT_P33_PIN_0&#160;</td><td class="fielddoc"><p>IO port P33 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afc52e793b242c4c7ab1389dfd47ad3c3"></a>BSP_IO_PORT_P33_PIN_1&#160;</td><td class="fielddoc"><p>IO port P33 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae077c6b537194c3c27f3c13a063e7d5a"></a>BSP_IO_PORT_P33_PIN_2&#160;</td><td class="fielddoc"><p>IO port P33 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa8b70c931125ac116e86823da910a021"></a>BSP_IO_PORT_P33_PIN_3&#160;</td><td class="fielddoc"><p>IO port P33 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af51b64128d85e3d1cd201296ca565196"></a>BSP_IO_PORT_P33_PIN_4&#160;</td><td class="fielddoc"><p>IO port P33 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a24d9dd3999b7f738abfedc83d1463504"></a>BSP_IO_PORT_P33_PIN_5&#160;</td><td class="fielddoc"><p>IO port P33 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af5757a8a20fd9b7ee174c0365806aab2"></a>BSP_IO_PORT_P33_PIN_6&#160;</td><td class="fielddoc"><p>IO port P33 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8dfa3e560d218dc36d3fc010cb7d9ee4"></a>BSP_IO_PORT_P33_PIN_7&#160;</td><td class="fielddoc"><p>IO port P33 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac2de51286810556406a3a30e861a79e7"></a>BSP_IO_PORT_P33_PIN_8&#160;</td><td class="fielddoc"><p>IO port P33 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af66671be6c3e8dcde095ffe04a461178"></a>BSP_IO_PORT_P33_PIN_9&#160;</td><td class="fielddoc"><p>IO port P33 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2f59f670a4e23159090615773bd5563e"></a>BSP_IO_PORT_P33_PIN_10&#160;</td><td class="fielddoc"><p>IO port P33 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab4fa5a7d56c44a590054696fe6761b98"></a>BSP_IO_PORT_P33_PIN_11&#160;</td><td class="fielddoc"><p>IO port P33 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ade87beb4988ee190796bcd033aa754af"></a>BSP_IO_PORT_P33_PIN_12&#160;</td><td class="fielddoc"><p>IO port P33 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4abbf01d6ef11bfe4fb9fa57eeeb492e13"></a>BSP_IO_PORT_P33_PIN_13&#160;</td><td class="fielddoc"><p>IO port P33 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5885a6a0704016c655dc6f639b73a45e"></a>BSP_IO_PORT_P34_PIN_0&#160;</td><td class="fielddoc"><p>IO port P34 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0b6ec11e86843d5562ad4b6b558daa16"></a>BSP_IO_PORT_P34_PIN_1&#160;</td><td class="fielddoc"><p>IO port P34 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac890efff807d690aa1d2872ec7c0125e"></a>BSP_IO_PORT_P34_PIN_2&#160;</td><td class="fielddoc"><p>IO port P34 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2a5d018af28e9792d9e5ca213eb02034"></a>BSP_IO_PORT_P34_PIN_3&#160;</td><td class="fielddoc"><p>IO port P34 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4a71d7252601c8fbba8364cb8a475dd0"></a>BSP_IO_PORT_P34_PIN_4&#160;</td><td class="fielddoc"><p>IO port P34 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0cd967ca0db4b6190cf06440a4032527"></a>BSP_IO_PORT_P27_PIN_0&#160;</td><td class="fielddoc"><p>IO port P27 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2dddd6bfd5678b00b20d91fb111760cd"></a>BSP_IO_PORT_JP00_PIN_0&#160;</td><td class="fielddoc"><p>IO port JP00 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af0c37fee5b6b26ed873c8a0dfdd6fff5"></a>BSP_IO_PORT_JP00_PIN_1&#160;</td><td class="fielddoc"><p>IO port JP00 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac72504879541583395b979a94856d459"></a>BSP_IO_PORT_JP00_PIN_2&#160;</td><td class="fielddoc"><p>IO port JP00 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1d5b83e2926a8d136648cd4a4cb690f7"></a>BSP_IO_PORT_JP00_PIN_3&#160;</td><td class="fielddoc"><p>IO port JP00 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a987f783d66c81929f45a5262d04bd4e0"></a>BSP_IO_PORT_JP00_PIN_5&#160;</td><td class="fielddoc"><p>IO port JP00 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8f91e12d39cd8dbd418d5767ac26ee1d"></a>BSP_IO_PORT_P40_PIN_0&#160;</td><td class="fielddoc"><p>IO port P40 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3f6ccae7886259276d64897d266cade1"></a>BSP_IO_PORT_P40_PIN_1&#160;</td><td class="fielddoc"><p>IO port P40 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a89c8e748a0aa3e130883b6a956563c22"></a>BSP_IO_PORT_P40_PIN_2&#160;</td><td class="fielddoc"><p>IO port P40 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6ef53e1d4b4cf3d0411a6bd96debe425"></a>BSP_IO_PORT_P40_PIN_3&#160;</td><td class="fielddoc"><p>IO port P40 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a59bc04b8231d17969c9b73460fb23898"></a>BSP_IO_PORT_P40_PIN_8&#160;</td><td class="fielddoc"><p>IO port P40 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a57178997dd3199b46df443c707b246a0"></a>BSP_IO_PORT_P40_PIN_9&#160;</td><td class="fielddoc"><p>IO port P40 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a06b406ec56ef47f49fe33816e6f3b4f8"></a>BSP_IO_PORT_P40_PIN_10&#160;</td><td class="fielddoc"><p>IO port P40 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a53d40e402150f613b6f35398aa2a1c0a"></a>BSP_IO_PORT_P40_PIN_11&#160;</td><td class="fielddoc"><p>IO port P40 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6981c4c80c583d5afdee1b0411b21cb5"></a>BSP_IO_PORT_P40_PIN_12&#160;</td><td class="fielddoc"><p>IO port P40 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad1466ff5f54512c3d772ca63454e64f9"></a>BSP_IO_PORT_P40_PIN_13&#160;</td><td class="fielddoc"><p>IO port P40 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a319816dc96d6d513234a2f5e3e2e8b1d"></a>BSP_IO_PORT_P40_PIN_14&#160;</td><td class="fielddoc"><p>IO port P40 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac2c0fbdb49067c868f35c04b5ff9f759"></a>BSP_IO_PORT_P40_PIN_15&#160;</td><td class="fielddoc"><p>IO port P40 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0312fcf82ce61ea625d6b31c495d5cf7"></a>BSP_IO_PORT_P40_PIN_4&#160;</td><td class="fielddoc"><p>IO port P40 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afb1ebe46ea5bab3edb558f1277da05dc"></a>BSP_IO_PORT_P40_PIN_5&#160;</td><td class="fielddoc"><p>IO port P40 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7ce4cebaf648e1b2db1803bbce1b7d65"></a>BSP_IO_PORT_P40_PIN_6&#160;</td><td class="fielddoc"><p>IO port P40 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a104ccd55333cad9be6387e667ffcb2d6"></a>BSP_IO_PORT_P40_PIN_7&#160;</td><td class="fielddoc"><p>IO port P40 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6c214b05fd89bf1cd9c23c63e51073ad"></a>BSP_IO_PORT_P37_PIN_0&#160;</td><td class="fielddoc"><p>IO port P37 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4693c762629d27908fb00d7e70da116b"></a>BSP_IO_PORT_P37_PIN_1&#160;</td><td class="fielddoc"><p>IO port P37 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a46ce57f3ae39624b7ea07669353ba44a"></a>BSP_IO_PORT_P37_PIN_2&#160;</td><td class="fielddoc"><p>IO port P37 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a68091c70857f3ee81b39d6f2680f36ff"></a>BSP_IO_PORT_P37_PIN_3&#160;</td><td class="fielddoc"><p>IO port P37 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a53afcb418994d9e6e72d6495770d147f"></a>BSP_IO_PORT_P37_PIN_4&#160;</td><td class="fielddoc"><p>IO port P37 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aef772ff04943d3210626af492f5376ab"></a>BSP_IO_PORT_P37_PIN_5&#160;</td><td class="fielddoc"><p>IO port P37 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a64e1dbaa391e62e5d886c9d8262fe0d1"></a>BSP_IO_PORT_P37_PIN_6&#160;</td><td class="fielddoc"><p>IO port P37 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a40b9e9b850da1cd88db9bbaf5aa2dc86"></a>BSP_IO_PORT_P37_PIN_7&#160;</td><td class="fielddoc"><p>IO port P37 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1295b44ef5681735894855f307951dd5"></a>BSP_IO_PORT_P37_PIN_8&#160;</td><td class="fielddoc"><p>IO port P37 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aba0507d565f082ea04da5b0178c74af9"></a>BSP_IO_PORT_P37_PIN_9&#160;</td><td class="fielddoc"><p>IO port P37 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a277b560c95d57b589ac74081cb4e724c"></a>BSP_IO_PORT_P37_PIN_10&#160;</td><td class="fielddoc"><p>IO port P37 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a08f32949bef7d3df840bef8276754649"></a>BSP_IO_PORT_P37_PIN_11&#160;</td><td class="fielddoc"><p>IO port P37 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8167eadd2dd0f5da71313c3fc60ee2a3"></a>BSP_IO_PORT_P37_PIN_12&#160;</td><td class="fielddoc"><p>IO port P37 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa22189d8deb67da2743accfc39e5e0d5"></a>BSP_IO_PORT_P37_PIN_13&#160;</td><td class="fielddoc"><p>IO port P37 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4adc7b3b8f85152a4b611e8b74934fc023"></a>BSP_IO_PORT_P37_PIN_14&#160;</td><td class="fielddoc"><p>IO port P37 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a325137f0da80a1a32c79b54099051533"></a>BSP_IO_PORT_P37_PIN_15&#160;</td><td class="fielddoc"><p>IO port P37 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a34d24d072ffd857c4af9b2d72c6a890d"></a>BSP_IO_PORT_P38_PIN_0&#160;</td><td class="fielddoc"><p>IO port P38 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5333da159cea787645c170fbd22de71a"></a>BSP_IO_PORT_P38_PIN_1&#160;</td><td class="fielddoc"><p>IO port P38 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af7e1c0fb5cf5d7ab54197d95422a945a"></a>BSP_IO_PORT_P38_PIN_2&#160;</td><td class="fielddoc"><p>IO port P38 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a881d6cb096a321463dd6f25aa7404041"></a>BSP_IO_PORT_P38_PIN_3&#160;</td><td class="fielddoc"><p>IO port P38 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a14bcaf3a10537907364205fe3b03e455"></a>BSP_IO_PORT_P38_PIN_4&#160;</td><td class="fielddoc"><p>IO port P38 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a33fa413e8ba85928b530f5eeda1d054d"></a>BSP_IO_PORT_P38_PIN_5&#160;</td><td class="fielddoc"><p>IO port P38 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a93e758c4ff4cc4638b045b64a7136e30"></a>BSP_IO_PORT_P38_PIN_6&#160;</td><td class="fielddoc"><p>IO port P38 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a32267e297c53d823d99815b5857e1339"></a>BSP_IO_PORT_P38_PIN_7&#160;</td><td class="fielddoc"><p>IO port P38 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aaace0ead2f6af9843815800c7f18a62a"></a>BSP_IO_PORT_P38_PIN_8&#160;</td><td class="fielddoc"><p>IO port P38 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad836f513c383a8af7488ec1cb3c9b1eb"></a>BSP_IO_PORT_P38_PIN_9&#160;</td><td class="fielddoc"><p>IO port P38 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae38105dfd929fea474cfb7ecd60bd093"></a>BSP_IO_PORT_P38_PIN_10&#160;</td><td class="fielddoc"><p>IO port P38 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6fad905ef4d1268c24a32ba2f3803cc5"></a>BSP_IO_PORT_P38_PIN_11&#160;</td><td class="fielddoc"><p>IO port P38 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa10f9c9b9c261943e881e6f08cbdff86"></a>BSP_IO_PORT_P38_PIN_12&#160;</td><td class="fielddoc"><p>IO port P38 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2ab57eacf465c4556db3eb79d3552cb1"></a>BSP_IO_PORT_P38_PIN_13&#160;</td><td class="fielddoc"><p>IO port P38 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a89e975a70f3a2c6d4db46c20b544f2b1"></a>BSP_IO_PORT_P38_PIN_14&#160;</td><td class="fielddoc"><p>IO port P38 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4fd83c3353ca7a6a844fdee98b888472"></a>BSP_IO_PORT_P38_PIN_15&#160;</td><td class="fielddoc"><p>IO port P38 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad74793e88d1b48770f6ca2f9df25e773"></a>BSP_IO_PORT_P39_PIN_0&#160;</td><td class="fielddoc"><p>IO port P39 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a36f431fec7da2dc875d6cb9cf5f1b567"></a>BSP_IO_PORT_P39_PIN_1&#160;</td><td class="fielddoc"><p>IO port P39 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6fc08532bc90e67d9c6262fc7c8cb4e0"></a>BSP_IO_PORT_P39_PIN_2&#160;</td><td class="fielddoc"><p>IO port P39 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5206e12416e33f68808c77f791780f83"></a>BSP_IO_PORT_P39_PIN_3&#160;</td><td class="fielddoc"><p>IO port P39 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aaa13eb776fb7db613df75e738fdbea12"></a>BSP_IO_PORT_P39_PIN_4&#160;</td><td class="fielddoc"><p>IO port P39 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a44b27ecc31843e9aa79156cbbf9988d5"></a>BSP_IO_PORT_P39_PIN_5&#160;</td><td class="fielddoc"><p>IO port P39 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a73033ebb570c694da40371ba249b7d38"></a>BSP_IO_PORT_P39_PIN_6&#160;</td><td class="fielddoc"><p>IO port P39 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a766395488c062db995d5057bc17319c9"></a>BSP_IO_PORT_P39_PIN_7&#160;</td><td class="fielddoc"><p>IO port P39 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aae5d44907bafad739683aa58ab652af6"></a>BSP_IO_PORT_P39_PIN_8&#160;</td><td class="fielddoc"><p>IO port P39 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a042e340cee46d676fb914a7e4131d821"></a>BSP_IO_PORT_P39_PIN_9&#160;</td><td class="fielddoc"><p>IO port P39 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9c890f8d3b37758b549e75d23576cfad"></a>BSP_IO_PORT_P39_PIN_10&#160;</td><td class="fielddoc"><p>IO port P39 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab5925b3f2b5fb08ab51064347a472648"></a>BSP_IO_PORT_P39_PIN_11&#160;</td><td class="fielddoc"><p>IO port P39 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af4714e2cd0f754822e79adfb9a696b2a"></a>BSP_IO_PORT_P39_PIN_12&#160;</td><td class="fielddoc"><p>IO port P39 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0aebea7d7623448f46600ecfebefb65b"></a>BSP_IO_PORT_P39_PIN_13&#160;</td><td class="fielddoc"><p>IO port P39 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab15aec914df1c09276b8980af761bfe9"></a>BSP_IO_PORT_P39_PIN_14&#160;</td><td class="fielddoc"><p>IO port P39 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af7bb423b8bfe46b00891ac9bf234a086"></a>BSP_IO_PORT_P39_PIN_15&#160;</td><td class="fielddoc"><p>IO port P39 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a36e7cce00c15feaf817e9622a2714b4f"></a>BSP_IO_PORT_P41_PIN_0&#160;</td><td class="fielddoc"><p>IO port P41 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0d7380d6806a86f8876588efadb57309"></a>BSP_IO_PORT_P41_PIN_1&#160;</td><td class="fielddoc"><p>IO port P41 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac34ce42572b881012b18a59972348e58"></a>BSP_IO_PORT_P41_PIN_2&#160;</td><td class="fielddoc"><p>IO port P41 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af3dbd2896b6144baaa658e8ab89f69df"></a>BSP_IO_PORT_P41_PIN_3&#160;</td><td class="fielddoc"><p>IO port P41 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab90d9575ad3eb40ef7f5d1bd490d4c85"></a>BSP_IO_PORT_P41_PIN_4&#160;</td><td class="fielddoc"><p>IO port P41 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aff0ea668ec6b655a3cefd381ccdb2513"></a>BSP_IO_PORT_P41_PIN_5&#160;</td><td class="fielddoc"><p>IO port P41 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a646ac0826497a2371f4f49a55c594564"></a>BSP_IO_PORT_P41_PIN_6&#160;</td><td class="fielddoc"><p>IO port P41 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a30147c26164c48ca06645a338f1f818f"></a>BSP_IO_PORT_P41_PIN_7&#160;</td><td class="fielddoc"><p>IO port P41 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3bbe787ea405fab3a5240f8ff0bfe9f8"></a>BSP_IO_PORT_P41_PIN_8&#160;</td><td class="fielddoc"><p>IO port P41 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8a0186e51a8a48559e00e2def5914c39"></a>BSP_IO_PORT_P41_PIN_9&#160;</td><td class="fielddoc"><p>IO port P41 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af0bb0b655b7cfaa763b4dc94206ecd5f"></a>BSP_IO_PORT_P41_PIN_10&#160;</td><td class="fielddoc"><p>IO port P41 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab2ee2a76ceb686851dda5f618ccc551b"></a>BSP_IO_PORT_P41_PIN_11&#160;</td><td class="fielddoc"><p>IO port P41 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a16488a510339998ab2affa35daeee97e"></a>BSP_IO_PORT_P41_PIN_12&#160;</td><td class="fielddoc"><p>IO port P41 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac300d2ab7d531dbcb6248a1aac1be808"></a>BSP_IO_PORT_P41_PIN_13&#160;</td><td class="fielddoc"><p>IO port P41 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab8a95fa1539a942b9f1f4910c9b80cc1"></a>BSP_IO_PORT_P41_PIN_14&#160;</td><td class="fielddoc"><p>IO port P41 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7f0e0f146b1f5c65adc634cfcf7bd650"></a>BSP_IO_PORT_P41_PIN_15&#160;</td><td class="fielddoc"><p>IO port P41 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a00b64fcaa39f2e5bf3e5f645056adfe9"></a>BSP_IO_PORT_P42_PIN_0&#160;</td><td class="fielddoc"><p>IO port P42 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af04daa254955a2aea85b403b781744ea"></a>BSP_IO_PORT_P42_PIN_1&#160;</td><td class="fielddoc"><p>IO port P42 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ade09c673f1fb9850448547e85128319d"></a>BSP_IO_PORT_P42_PIN_2&#160;</td><td class="fielddoc"><p>IO port P42 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6687efa8960d6707926221b34d784cda"></a>BSP_IO_PORT_P42_PIN_3&#160;</td><td class="fielddoc"><p>IO port P42 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8de162b6961f2f4a2c00c9f2c2bb48f2"></a>BSP_IO_PORT_P42_PIN_4&#160;</td><td class="fielddoc"><p>IO port P42 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8474b41776af1d1a626b06750be7368d"></a>BSP_IO_PORT_P42_PIN_5&#160;</td><td class="fielddoc"><p>IO port P42 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4add21414e02f1bd238593f4f0c6a46d2d"></a>BSP_IO_PORT_P42_PIN_6&#160;</td><td class="fielddoc"><p>IO port P42 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a629ff6b5e5152e804b5b8f0dab3c903e"></a>BSP_IO_PORT_P42_PIN_7&#160;</td><td class="fielddoc"><p>IO port P42 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9397390b73338b92134508de2ca3abe6"></a>BSP_IO_PORT_P42_PIN_8&#160;</td><td class="fielddoc"><p>IO port P42 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acdf8ba7ad2cbd729853e6d792d5d0537"></a>BSP_IO_PORT_P42_PIN_9&#160;</td><td class="fielddoc"><p>IO port P42 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a40b60238e01728055f6c0543094f8efb"></a>BSP_IO_PORT_P42_PIN_10&#160;</td><td class="fielddoc"><p>IO port P42 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a25f7d93fa904de3ff888d05b791c7d63"></a>BSP_IO_PORT_P42_PIN_11&#160;</td><td class="fielddoc"><p>IO port P42 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7343e89fcd2123cf93924e5f6280160b"></a>BSP_IO_PORT_P42_PIN_12&#160;</td><td class="fielddoc"><p>IO port P42 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ade7df0139f41b166d54d437e2a4b996f"></a>BSP_IO_PORT_P42_PIN_13&#160;</td><td class="fielddoc"><p>IO port P42 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0284eaa619e66995092d107650c1affc"></a>BSP_IO_PORT_P42_PIN_14&#160;</td><td class="fielddoc"><p>IO port P42 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae13f8d6a35165f47da36d91ddeed391c"></a>BSP_IO_PORT_P42_PIN_15&#160;</td><td class="fielddoc"><p>IO port P42 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7afb2dfa829197baac341af72bef0362"></a>BSP_IO_PORT_P43_PIN_0&#160;</td><td class="fielddoc"><p>IO port P43 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8b4c8e0bed90d1ccccb0653609738be3"></a>BSP_IO_PORT_P43_PIN_1&#160;</td><td class="fielddoc"><p>IO port P43 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3a6373fd76dca2d97d24a94da7a44ab3"></a>BSP_IO_PORT_P43_PIN_2&#160;</td><td class="fielddoc"><p>IO port P43 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4d596cb6aa6e97951e2106b8fa5cb731"></a>BSP_IO_PORT_P43_PIN_3&#160;</td><td class="fielddoc"><p>IO port P43 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a744277f91be3a2d0849cb4a3cc6ab96c"></a>BSP_IO_PORT_P43_PIN_4&#160;</td><td class="fielddoc"><p>IO port P43 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5e7df0e538a5b4e6146b8841955f71f3"></a>BSP_IO_PORT_P43_PIN_5&#160;</td><td class="fielddoc"><p>IO port P43 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9c6129a8156d4e1dd85bfdcb13a92029"></a>BSP_IO_PORT_P43_PIN_6&#160;</td><td class="fielddoc"><p>IO port P43 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa7974db09c052c7018cbdf9451fb5145"></a>BSP_IO_PORT_P43_PIN_7&#160;</td><td class="fielddoc"><p>IO port P43 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7183b57e7c86744b27a661c5994aac05"></a>BSP_IO_PORT_P43_PIN_8&#160;</td><td class="fielddoc"><p>IO port P43 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aaebb0bb977f432693082c6a28e6f64a6"></a>BSP_IO_PORT_P43_PIN_9&#160;</td><td class="fielddoc"><p>IO port P43 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa3d8c2baf2bbad440db6646961a9d8ef"></a>BSP_IO_PORT_P43_PIN_10&#160;</td><td class="fielddoc"><p>IO port P43 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3d7f7d1033ea495a46440d7afc631959"></a>BSP_IO_PORT_P43_PIN_11&#160;</td><td class="fielddoc"><p>IO port P43 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2648c47c04992e161e0203ff73668964"></a>BSP_IO_PORT_P43_PIN_12&#160;</td><td class="fielddoc"><p>IO port P43 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad39270006a1febaf64da768a12efd664"></a>BSP_IO_PORT_P43_PIN_13&#160;</td><td class="fielddoc"><p>IO port P43 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acc0ea80fd67d616af1cd450c14e2bc2a"></a>BSP_IO_PORT_P43_PIN_14&#160;</td><td class="fielddoc"><p>IO port P43 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1595c82476ef811a8b3f20cf406eb205"></a>BSP_IO_PORT_P43_PIN_15&#160;</td><td class="fielddoc"><p>IO port P43 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab6ce47e81d0e1e322f87ba9d828d2b52"></a>BSP_IO_PORT_P44_PIN_0&#160;</td><td class="fielddoc"><p>IO port P44 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a23e2af9fe7befe6e448dc32a527bbe91"></a>BSP_IO_PORT_P44_PIN_1&#160;</td><td class="fielddoc"><p>IO port P44 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a327b80923437e4a90c32de2f5faa5f31"></a>BSP_IO_PORT_P44_PIN_2&#160;</td><td class="fielddoc"><p>IO port P44 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4affc234a3c261057c48c53b4838d07284"></a>BSP_IO_PORT_P44_PIN_3&#160;</td><td class="fielddoc"><p>IO port P44 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1d404dc4a77aacfbc82d0f669e6ab1c5"></a>BSP_IO_PORT_P44_PIN_4&#160;</td><td class="fielddoc"><p>IO port P44 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a71876d85c7ef92ab11d4a527d62e491c"></a>BSP_IO_PORT_P44_PIN_5&#160;</td><td class="fielddoc"><p>IO port P44 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a48b53d56020892da4d0a4fb8b8194be8"></a>BSP_IO_PORT_P44_PIN_6&#160;</td><td class="fielddoc"><p>IO port P44 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae8cab74e5c0ede85070783d73c539ca8"></a>BSP_IO_PORT_P44_PIN_7&#160;</td><td class="fielddoc"><p>IO port P44 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a76b1d6254e281cf2de0f3e2cdf56e704"></a>BSP_IO_PORT_P44_PIN_8&#160;</td><td class="fielddoc"><p>IO port P44 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad0558675ce5fe319e4b85d2ac623bf2b"></a>BSP_IO_PORT_P44_PIN_9&#160;</td><td class="fielddoc"><p>IO port P44 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a435819be7311be10d28aa64ba20ec02c"></a>BSP_IO_PORT_P44_PIN_10&#160;</td><td class="fielddoc"><p>IO port P44 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab274d0cc15ce9173b820b5dbf41dacc7"></a>BSP_IO_PORT_P44_PIN_11&#160;</td><td class="fielddoc"><p>IO port P44 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab53294489fe29862f75d85ec5c908a43"></a>BSP_IO_PORT_P44_PIN_12&#160;</td><td class="fielddoc"><p>IO port P44 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aaf6a4fd5fe42597dc1bc5f82000c1f43"></a>BSP_IO_PORT_P44_PIN_13&#160;</td><td class="fielddoc"><p>IO port P44 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa792adbcc4987e933249fef7b9d6b586"></a>BSP_IO_PORT_P44_PIN_14&#160;</td><td class="fielddoc"><p>IO port P44 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a424fbe92d4b95a6b31c8d1d4589a77eb"></a>BSP_IO_PORT_P44_PIN_15&#160;</td><td class="fielddoc"><p>IO port P44 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad66db3d223f847e30b7934a6476bd757"></a>BSP_IO_PORT_P45_PIN_0&#160;</td><td class="fielddoc"><p>IO port P45 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9f0efe9ac51c7519100d0ba14f6d1485"></a>BSP_IO_PORT_P45_PIN_1&#160;</td><td class="fielddoc"><p>IO port P45 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a48b950ca75da86b136b49dde87564215"></a>BSP_IO_PORT_P45_PIN_2&#160;</td><td class="fielddoc"><p>IO port P45 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aad02e8047dc76257b533e93bb47dbc62"></a>BSP_IO_PORT_P45_PIN_3&#160;</td><td class="fielddoc"><p>IO port P45 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a377e962b6a664476a03e22c8d9d4ef75"></a>BSP_IO_PORT_P45_PIN_4&#160;</td><td class="fielddoc"><p>IO port P45 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1feef565063aac31fbcd1ae2f33f5720"></a>BSP_IO_PORT_P45_PIN_5&#160;</td><td class="fielddoc"><p>IO port P45 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a747e6d29809c9d99f40d3c923eb0ab1a"></a>BSP_IO_PORT_P45_PIN_6&#160;</td><td class="fielddoc"><p>IO port P45 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a34f86ebef7b66fd90804dc4152c17e98"></a>BSP_IO_PORT_P45_PIN_7&#160;</td><td class="fielddoc"><p>IO port P45 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a63606b2d77a6f72128f02c6cdbed1e46"></a>BSP_IO_PORT_P45_PIN_8&#160;</td><td class="fielddoc"><p>IO port P45 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a55a0b226b8b93f8e4745752c4f068efb"></a>BSP_IO_PORT_P45_PIN_9&#160;</td><td class="fielddoc"><p>IO port P45 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a648bc015dd822fa157de7e85ecdf3b55"></a>BSP_IO_PORT_P45_PIN_10&#160;</td><td class="fielddoc"><p>IO port P45 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8386693d153d7a69189e5ae5ed2ab4a6"></a>BSP_IO_PORT_P45_PIN_11&#160;</td><td class="fielddoc"><p>IO port P45 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae0ab8c3a871370867e56f228e7d72b7a"></a>BSP_IO_PORT_P45_PIN_12&#160;</td><td class="fielddoc"><p>IO port P45 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af28f502820e704aa8289d5eb9b677251"></a>BSP_IO_PORT_P45_PIN_13&#160;</td><td class="fielddoc"><p>IO port P45 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac10d11274bbe02f780bfd82c6d51d46f"></a>BSP_IO_PORT_P45_PIN_14&#160;</td><td class="fielddoc"><p>IO port P45 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad5aa8aaab61cf5ee1587d46f3e21e353"></a>BSP_IO_PORT_P45_PIN_15&#160;</td><td class="fielddoc"><p>IO port P45 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3e902921e565c99143ca1e869b8c3227"></a>BSP_IO_PORT_P46_PIN_0&#160;</td><td class="fielddoc"><p>IO port P46 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1f66f14be1085964b179b4089410c57b"></a>BSP_IO_PORT_P46_PIN_1&#160;</td><td class="fielddoc"><p>IO port P46 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad7f86538292497f7a29d3e15be220e23"></a>BSP_IO_PORT_P46_PIN_2&#160;</td><td class="fielddoc"><p>IO port P46 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a37de12033ca04e6837bbdea8461fd616"></a>BSP_IO_PORT_P46_PIN_3&#160;</td><td class="fielddoc"><p>IO port P46 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a079b19e5bfef17f390b7c82d355b4582"></a>BSP_IO_PORT_P46_PIN_4&#160;</td><td class="fielddoc"><p>IO port P46 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad29d911bc6e63d4fa033a7b74c409310"></a>BSP_IO_PORT_P46_PIN_5&#160;</td><td class="fielddoc"><p>IO port P46 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9438e1641456b0718faf85fb0bc58f6d"></a>BSP_IO_PORT_P46_PIN_6&#160;</td><td class="fielddoc"><p>IO port P46 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4abd2bb37854d83672cdd8edc19e0644ad"></a>BSP_IO_PORT_P46_PIN_7&#160;</td><td class="fielddoc"><p>IO port P46 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a630c278be523da2e698bd02d477a8ab8"></a>BSP_IO_PORT_P46_PIN_8&#160;</td><td class="fielddoc"><p>IO port P46 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a27d6a2e0c7be1979ae9379c048a0519f"></a>BSP_IO_PORT_P46_PIN_9&#160;</td><td class="fielddoc"><p>IO port P46 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6f7d224696111b73acb7fd5de6c66ae4"></a>BSP_IO_PORT_P46_PIN_10&#160;</td><td class="fielddoc"><p>IO port P46 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2ca6ce068b29ed702e0e05446a24a9df"></a>BSP_IO_PORT_P46_PIN_11&#160;</td><td class="fielddoc"><p>IO port P46 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a352725411d2a23a125416d020688714d"></a>BSP_IO_PORT_P46_PIN_12&#160;</td><td class="fielddoc"><p>IO port P46 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4abdc7fd1ab3866e8c80ae4a9253ece17d"></a>BSP_IO_PORT_P46_PIN_13&#160;</td><td class="fielddoc"><p>IO port P46 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac2b8026892f10c9594474db1ba006d7d"></a>BSP_IO_PORT_P46_PIN_14&#160;</td><td class="fielddoc"><p>IO port P46 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a608ae698755dcbdaf5075d1761a007b9"></a>BSP_IO_PORT_P46_PIN_15&#160;</td><td class="fielddoc"><p>IO port P46 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a868fddf0faa6eb525ee2e1448c403a83"></a>BSP_IO_PORT_P47_PIN_0&#160;</td><td class="fielddoc"><p>IO port P47 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8fc428c937924b6dad7de5e350fc4b49"></a>BSP_IO_PORT_P47_PIN_1&#160;</td><td class="fielddoc"><p>IO port P47 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1b09e66510f2190ad47ae2928cb37873"></a>BSP_IO_PORT_P47_PIN_2&#160;</td><td class="fielddoc"><p>IO port P47 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae9544117118ad1912bbaccf1f7789057"></a>BSP_IO_PORT_P47_PIN_3&#160;</td><td class="fielddoc"><p>IO port P47 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2de40cf13f653fc05ec95060aa58f5e4"></a>BSP_IO_PORT_P47_PIN_4&#160;</td><td class="fielddoc"><p>IO port P47 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac929dda0e1481c5328f2d8704765b2c1"></a>BSP_IO_PORT_P47_PIN_5&#160;</td><td class="fielddoc"><p>IO port P47 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0d4bbfbecf0d3a768a7f7686d6150e47"></a>BSP_IO_PORT_P47_PIN_6&#160;</td><td class="fielddoc"><p>IO port P47 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a535f813ec54c68270016401cd13e3de2"></a>BSP_IO_PORT_P47_PIN_7&#160;</td><td class="fielddoc"><p>IO port P47 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1f85eda6d5761008a60e180076e8007d"></a>BSP_IO_PORT_P47_PIN_8&#160;</td><td class="fielddoc"><p>IO port P47 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0fbfbe29cf1851bdc19d801f3e4e3b5b"></a>BSP_IO_PORT_P47_PIN_9&#160;</td><td class="fielddoc"><p>IO port P47 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2c4ed8d3e4d323d1c0f0e93d18c7cf9d"></a>BSP_IO_PORT_P47_PIN_10&#160;</td><td class="fielddoc"><p>IO port P47 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8f81e205a197f07aae88071aefa37530"></a>BSP_IO_PORT_P47_PIN_11&#160;</td><td class="fielddoc"><p>IO port P47 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2ea933137bc2d2d2d146e0657176e7a4"></a>BSP_IO_PORT_P47_PIN_12&#160;</td><td class="fielddoc"><p>IO port P47 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9933e8ed9a854882ab7773226efc996c"></a>BSP_IO_PORT_P47_PIN_13&#160;</td><td class="fielddoc"><p>IO port P47 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6c3e5da3b9fb219b491425e459cf2dbd"></a>BSP_IO_PORT_P47_PIN_14&#160;</td><td class="fielddoc"><p>IO port P47 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afbff5352a1a44dcc467b4a36db983e6c"></a>BSP_IO_PORT_P47_PIN_15&#160;</td><td class="fielddoc"><p>IO port P47 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab05b701d0cc61c05b13df8ceee8509c8"></a>BSP_IO_PORT_P48_PIN_0&#160;</td><td class="fielddoc"><p>IO port P48 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4adeecfb10366c1c101ff93ae5244b82b6"></a>BSP_IO_PORT_P48_PIN_1&#160;</td><td class="fielddoc"><p>IO port P48 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a93d8879a297f30aa5f8452698e5ad5a7"></a>BSP_IO_PORT_P48_PIN_2&#160;</td><td class="fielddoc"><p>IO port P48 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aed92f36961c94245ce95fc261c87dddd"></a>BSP_IO_PORT_P48_PIN_3&#160;</td><td class="fielddoc"><p>IO port P48 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4eeee1cb2eb87026fd69eedb00be7f4c"></a>BSP_IO_PORT_P48_PIN_4&#160;</td><td class="fielddoc"><p>IO port P48 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aedab3696b58fe96a8c04286784da0ebc"></a>BSP_IO_PORT_P48_PIN_5&#160;</td><td class="fielddoc"><p>IO port P48 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9adb930e6db4dc93e2ee20693c144699"></a>BSP_IO_PORT_P48_PIN_6&#160;</td><td class="fielddoc"><p>IO port P48 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af608abdc7e131e8d9bc94016f9dac05a"></a>BSP_IO_PORT_P48_PIN_7&#160;</td><td class="fielddoc"><p>IO port P48 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acf245d308a5114ed1a6b2f97a79f460e"></a>BSP_IO_PORT_P48_PIN_8&#160;</td><td class="fielddoc"><p>IO port P48 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8b4165a9b27f58425b68e2e3d893adac"></a>BSP_IO_PORT_P48_PIN_9&#160;</td><td class="fielddoc"><p>IO port P48 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a02232b81a6beb95582af73f0c443fad0"></a>BSP_IO_PORT_P48_PIN_10&#160;</td><td class="fielddoc"><p>IO port P48 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1c6fe68ac597b158b76639eed1aed2ab"></a>BSP_IO_PORT_P48_PIN_11&#160;</td><td class="fielddoc"><p>IO port P48 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6d750513ab6238645adbd3dea4840647"></a>BSP_IO_PORT_P48_PIN_12&#160;</td><td class="fielddoc"><p>IO port P48 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a03623a2b3307e3a0983dab48b93b7105"></a>BSP_IO_PORT_P48_PIN_13&#160;</td><td class="fielddoc"><p>IO port P48 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af722de9b8f7437733449efd5083bb7c5"></a>BSP_IO_PORT_P48_PIN_14&#160;</td><td class="fielddoc"><p>IO port P48 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8a97b51c7fc3e3e1406cbae2a33a8ea1"></a>BSP_IO_PORT_P48_PIN_15&#160;</td><td class="fielddoc"><p>IO port P48 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4993a4e48bfe935c427f3ac120971b79"></a>BSP_IO_PORT_P49_PIN_0&#160;</td><td class="fielddoc"><p>IO port P49 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a97feddb77de5fa5f2a21f7a2bae029da"></a>BSP_IO_PORT_P49_PIN_1&#160;</td><td class="fielddoc"><p>IO port P49 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa3ee4be03ee5198d5ab51fec324576f9"></a>BSP_IO_PORT_P49_PIN_2&#160;</td><td class="fielddoc"><p>IO port P49 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a6592b0e07c91059ad8bff24027e1d982"></a>BSP_IO_PORT_P49_PIN_3&#160;</td><td class="fielddoc"><p>IO port P49 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4adf2c90a4da77a63ffd682cc1ceddc2f6"></a>BSP_IO_PORT_P49_PIN_4&#160;</td><td class="fielddoc"><p>IO port P49 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a04de6c5f6ef2a70ef1d100e301390731"></a>BSP_IO_PORT_P49_PIN_5&#160;</td><td class="fielddoc"><p>IO port P49 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afd8183acb6580e575a85fb0464408326"></a>BSP_IO_PORT_P49_PIN_6&#160;</td><td class="fielddoc"><p>IO port P49 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a925497c830c0f43c7ec277713febfb4b"></a>BSP_IO_PORT_P49_PIN_7&#160;</td><td class="fielddoc"><p>IO port P49 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9eb3ca1ac5618398efc14ab4b3fbe217"></a>BSP_IO_PORT_P49_PIN_8&#160;</td><td class="fielddoc"><p>IO port P49 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac49ff1ed253ba668c87082197174eacc"></a>BSP_IO_PORT_P49_PIN_9&#160;</td><td class="fielddoc"><p>IO port P49 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a34402d86e589a10f7cc57862e8e383f3"></a>BSP_IO_PORT_P49_PIN_10&#160;</td><td class="fielddoc"><p>IO port P49 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3a713b5d64422875aa169b58456e967d"></a>BSP_IO_PORT_P49_PIN_11&#160;</td><td class="fielddoc"><p>IO port P49 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7db50e089b8a5177c532315bb38944a7"></a>BSP_IO_PORT_P49_PIN_12&#160;</td><td class="fielddoc"><p>IO port P49 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af58cf95664ff25eac3c2f789fc8e53e3"></a>BSP_IO_PORT_P49_PIN_13&#160;</td><td class="fielddoc"><p>IO port P49 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9decff839d1ba65b94c9637eec221168"></a>BSP_IO_PORT_P49_PIN_14&#160;</td><td class="fielddoc"><p>IO port P49 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a92d79783d7b8dcaa93d31a95be96368d"></a>BSP_IO_PORT_P49_PIN_15&#160;</td><td class="fielddoc"><p>IO port P49 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae71b65fcb8af38ee5b56495dd95fe453"></a>BSP_IO_PORT_P50_PIN_0&#160;</td><td class="fielddoc"><p>IO port P50 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2e5c301f2bcd222baa52e23538909598"></a>BSP_IO_PORT_P50_PIN_1&#160;</td><td class="fielddoc"><p>IO port P50 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a039609b1a0b83b44e307644e955a14a0"></a>BSP_IO_PORT_P50_PIN_2&#160;</td><td class="fielddoc"><p>IO port P50 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4283e3c46d0b471a23e534f666f734b0"></a>BSP_IO_PORT_P50_PIN_3&#160;</td><td class="fielddoc"><p>IO port P50 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a74bf2c75f5d9ea07e1115a64188a4a50"></a>BSP_IO_PORT_P50_PIN_4&#160;</td><td class="fielddoc"><p>IO port P50 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4addd93215ad949bfe25507c2edd9db999"></a>BSP_IO_PORT_P50_PIN_5&#160;</td><td class="fielddoc"><p>IO port P50 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a39a5e18ba5d6980d284a1b30115afe3e"></a>BSP_IO_PORT_P50_PIN_6&#160;</td><td class="fielddoc"><p>IO port P50 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a825f306e08377c3aed29df31507cac7a"></a>BSP_IO_PORT_P50_PIN_7&#160;</td><td class="fielddoc"><p>IO port P50 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad5114494d9192146fbda6eaa8f88a62f"></a>BSP_IO_PORT_P50_PIN_8&#160;</td><td class="fielddoc"><p>IO port P50 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a786fc0d69b07b3537eedf217da790eb4"></a>BSP_IO_PORT_P50_PIN_9&#160;</td><td class="fielddoc"><p>IO port P50 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acefc1c04c855a22b4db835f3aac259a8"></a>BSP_IO_PORT_P50_PIN_10&#160;</td><td class="fielddoc"><p>IO port P50 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a84bac1a4966c0df508eb896e56c08eb5"></a>BSP_IO_PORT_P50_PIN_11&#160;</td><td class="fielddoc"><p>IO port P50 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a00d8aee0a42b1398ea2230a263080f6c"></a>BSP_IO_PORT_P50_PIN_12&#160;</td><td class="fielddoc"><p>IO port P50 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa0d55e44f05c6750298839f3dce7b8ea"></a>BSP_IO_PORT_P50_PIN_13&#160;</td><td class="fielddoc"><p>IO port P50 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a410a4260dc5fea6fc7acbc041781e2b3"></a>BSP_IO_PORT_P50_PIN_14&#160;</td><td class="fielddoc"><p>IO port P50 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af7f0d3d3e8c2b778e44b46cb3ba6b786"></a>BSP_IO_PORT_P50_PIN_15&#160;</td><td class="fielddoc"><p>IO port P50 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8283889a1201f92f7e9bca2a4c3f29b1"></a>BSP_IO_PORT_P51_PIN_0&#160;</td><td class="fielddoc"><p>IO port P51 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0bff29c4610fbeda6a677375ad4bb7f5"></a>BSP_IO_PORT_P51_PIN_1&#160;</td><td class="fielddoc"><p>IO port P51 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac601b78191ad9b3a2858b32e1bddcbe1"></a>BSP_IO_PORT_P51_PIN_2&#160;</td><td class="fielddoc"><p>IO port P51 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aebcfdf6518186bf8109aee57a746ca3a"></a>BSP_IO_PORT_P51_PIN_3&#160;</td><td class="fielddoc"><p>IO port P51 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af0bdebfea2c4dc65d60863030cb0ff8a"></a>BSP_IO_PORT_P51_PIN_4&#160;</td><td class="fielddoc"><p>IO port P51 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac14223bfb40b09606f8497b0148a906c"></a>BSP_IO_PORT_P51_PIN_5&#160;</td><td class="fielddoc"><p>IO port P51 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab4942e65153a8d34849cde70bdee6518"></a>BSP_IO_PORT_P51_PIN_6&#160;</td><td class="fielddoc"><p>IO port P51 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2acd3393371bd41e0c3faaf035ad9e73"></a>BSP_IO_PORT_P51_PIN_7&#160;</td><td class="fielddoc"><p>IO port P51 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a071204126e1c3400152e25e69f9d5844"></a>BSP_IO_PORT_P51_PIN_8&#160;</td><td class="fielddoc"><p>IO port P51 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2e4ba513f41f0ced17a42ab0ce36a73e"></a>BSP_IO_PORT_P51_PIN_9&#160;</td><td class="fielddoc"><p>IO port P51 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0c1128c6141481298a1cbd7486ed96a4"></a>BSP_IO_PORT_P51_PIN_10&#160;</td><td class="fielddoc"><p>IO port P51 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a65c8f511f5a13fdc7915ff038cb8e36a"></a>BSP_IO_PORT_P51_PIN_11&#160;</td><td class="fielddoc"><p>IO port P51 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a24c0a1661ca798a67add740a4e2d7d29"></a>BSP_IO_PORT_P51_PIN_12&#160;</td><td class="fielddoc"><p>IO port P51 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a895b7877ea0329ef83c327fdd22fe72c"></a>BSP_IO_PORT_P51_PIN_13&#160;</td><td class="fielddoc"><p>IO port P51 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a70c3169ccdae9e283d4fddf14d4301b5"></a>BSP_IO_PORT_P51_PIN_14&#160;</td><td class="fielddoc"><p>IO port P51 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5e59f3f87c71a792a29b51a203e2c86b"></a>BSP_IO_PORT_P51_PIN_15&#160;</td><td class="fielddoc"><p>IO port P51 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a112ccb350b4253ba9d0a45c99a3bcb3b"></a>BSP_IO_PORT_P52_PIN_0&#160;</td><td class="fielddoc"><p>IO port P52 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af518685b25a0234c97e271885f5366cb"></a>BSP_IO_PORT_P52_PIN_1&#160;</td><td class="fielddoc"><p>IO port P52 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a74414f75aac0c4371e070e34455a04c1"></a>BSP_IO_PORT_P52_PIN_2&#160;</td><td class="fielddoc"><p>IO port P52 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afb5aa21f97436e96b5569a252d6ef985"></a>BSP_IO_PORT_P52_PIN_3&#160;</td><td class="fielddoc"><p>IO port P52 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ab1bffb15eab264c6bb81a92af447784e"></a>BSP_IO_PORT_P52_PIN_4&#160;</td><td class="fielddoc"><p>IO port P52 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae50be1b456b77f6e14cba32adbb32965"></a>BSP_IO_PORT_P52_PIN_5&#160;</td><td class="fielddoc"><p>IO port P52 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a11b8c36a54d5046eefc3a1fd9eab84ba"></a>BSP_IO_PORT_P52_PIN_6&#160;</td><td class="fielddoc"><p>IO port P52 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a43e4c80501583a4987a87f741a5ec17a"></a>BSP_IO_PORT_P52_PIN_7&#160;</td><td class="fielddoc"><p>IO port P52 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2b15da2d40a6013d84a0da8a612718af"></a>BSP_IO_PORT_P52_PIN_8&#160;</td><td class="fielddoc"><p>IO port P52 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2958cd50b6e400d6ec99a022bf6d1d5f"></a>BSP_IO_PORT_P52_PIN_9&#160;</td><td class="fielddoc"><p>IO port P52 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa1086e0c45e612dec1d61ec7e9750759"></a>BSP_IO_PORT_P52_PIN_10&#160;</td><td class="fielddoc"><p>IO port P52 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a89e09c1b0264ab5d87cb1327aa970072"></a>BSP_IO_PORT_P52_PIN_11&#160;</td><td class="fielddoc"><p>IO port P52 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ad398a25709aa579a33290b275734984d"></a>BSP_IO_PORT_P52_PIN_12&#160;</td><td class="fielddoc"><p>IO port P52 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afd925661954b607814cb27e415dd9b96"></a>BSP_IO_PORT_P52_PIN_13&#160;</td><td class="fielddoc"><p>IO port P52 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7b1f774c6a4acdcd5c6f7e7838be7779"></a>BSP_IO_PORT_P52_PIN_14&#160;</td><td class="fielddoc"><p>IO port P52 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a72c00f2d567ec538b19a699edcf09b0e"></a>BSP_IO_PORT_P52_PIN_15&#160;</td><td class="fielddoc"><p>IO port P52 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7d566f7d009670634a4ece44cb2fe255"></a>BSP_IO_PORT_P53_PIN_0&#160;</td><td class="fielddoc"><p>IO port P53 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4abe8131983fdc48b7c343a2de372a1885"></a>BSP_IO_PORT_P53_PIN_1&#160;</td><td class="fielddoc"><p>IO port P53 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9793ac281763f7756aafbd3041e22e20"></a>BSP_IO_PORT_P53_PIN_2&#160;</td><td class="fielddoc"><p>IO port P53 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a479750e6e21951c05d59d7b44234bb4e"></a>BSP_IO_PORT_P53_PIN_3&#160;</td><td class="fielddoc"><p>IO port P53 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3568d157a26e702298ae6f880215c505"></a>BSP_IO_PORT_P53_PIN_4&#160;</td><td class="fielddoc"><p>IO port P53 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac534a9487bdf59d108ee33fcd1da9c50"></a>BSP_IO_PORT_P53_PIN_5&#160;</td><td class="fielddoc"><p>IO port P53 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae1ab5e5259312bd26fb5459f4c4b845f"></a>BSP_IO_PORT_P53_PIN_6&#160;</td><td class="fielddoc"><p>IO port P53 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a7111b6a4baf06dcc003bba9eb5ae4c4a"></a>BSP_IO_PORT_P53_PIN_7&#160;</td><td class="fielddoc"><p>IO port P53 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a78535bc76246dcae94bfc89abd0d3848"></a>BSP_IO_PORT_P53_PIN_8&#160;</td><td class="fielddoc"><p>IO port P53 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af3a96b66195131f3f57548f985bb1cca"></a>BSP_IO_PORT_P53_PIN_9&#160;</td><td class="fielddoc"><p>IO port P53 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae64cba0c9d5026addd94a200616852d7"></a>BSP_IO_PORT_P53_PIN_10&#160;</td><td class="fielddoc"><p>IO port P53 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac685379ddf2feff288468d608bda2f24"></a>BSP_IO_PORT_P53_PIN_11&#160;</td><td class="fielddoc"><p>IO port P53 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a41b7f892e1fc5c11b7eb1963fc25de3f"></a>BSP_IO_PORT_P53_PIN_12&#160;</td><td class="fielddoc"><p>IO port P53 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8d817fd7b34461fd3babe13405e29960"></a>BSP_IO_PORT_P53_PIN_13&#160;</td><td class="fielddoc"><p>IO port P53 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ada33771d020eede567c463f335fb2a2c"></a>BSP_IO_PORT_P53_PIN_14&#160;</td><td class="fielddoc"><p>IO port P53 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ae5a73297b78fac45c5fbee6316d95c57"></a>BSP_IO_PORT_P53_PIN_15&#160;</td><td class="fielddoc"><p>IO port P53 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1bad99cc0b620acd92be11c46ebbc843"></a>BSP_IO_PORT_P54_PIN_0&#160;</td><td class="fielddoc"><p>IO port P54 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8f0ed1a34d142a3abf3967593365a289"></a>BSP_IO_PORT_P54_PIN_1&#160;</td><td class="fielddoc"><p>IO port P54 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a51f3815e0930442c3d06c716a0d49124"></a>BSP_IO_PORT_P54_PIN_2&#160;</td><td class="fielddoc"><p>IO port P54 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac933d42600303508c731003cf6cd3cb4"></a>BSP_IO_PORT_P54_PIN_3&#160;</td><td class="fielddoc"><p>IO port P54 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8274444f3a63318c1c5eaa680195149e"></a>BSP_IO_PORT_P54_PIN_4&#160;</td><td class="fielddoc"><p>IO port P54 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a512ebbbafc0f7a6d10af9fecc1f07c4a"></a>BSP_IO_PORT_P54_PIN_5&#160;</td><td class="fielddoc"><p>IO port P54 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a3f53ff8fe347f57b090256ddae662861"></a>BSP_IO_PORT_P54_PIN_6&#160;</td><td class="fielddoc"><p>IO port P54 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a19ffc645550975a6fdea1ec41049fadc"></a>BSP_IO_PORT_P54_PIN_7&#160;</td><td class="fielddoc"><p>IO port P54 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9260b58b25bfc79167828cbdf0633044"></a>BSP_IO_PORT_P54_PIN_8&#160;</td><td class="fielddoc"><p>IO port P54 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5270eb0746397c53f98050930f725264"></a>BSP_IO_PORT_P54_PIN_9&#160;</td><td class="fielddoc"><p>IO port P54 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af7952099bd1cae24226e70e062b348f3"></a>BSP_IO_PORT_P54_PIN_10&#160;</td><td class="fielddoc"><p>IO port P54 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa1ad96d7b30bcdbc09e75b6919d667f6"></a>BSP_IO_PORT_P54_PIN_11&#160;</td><td class="fielddoc"><p>IO port P54 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8422a9d220661bfccf5ae6f4ebb8fe23"></a>BSP_IO_PORT_P54_PIN_12&#160;</td><td class="fielddoc"><p>IO port P54 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4af4fcdd5c9a1e709f8b458990c77dd75e"></a>BSP_IO_PORT_P54_PIN_13&#160;</td><td class="fielddoc"><p>IO port P54 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a92ceae24296649f2db4b8741df387e76"></a>BSP_IO_PORT_P54_PIN_14&#160;</td><td class="fielddoc"><p>IO port P54 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a020f3f289e4ceec66d2a1a9a3edf09c9"></a>BSP_IO_PORT_P54_PIN_15&#160;</td><td class="fielddoc"><p>IO port P54 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a5955efdfa9f4cd268d8566f4d214041c"></a>BSP_IO_PORT_P55_PIN_0&#160;</td><td class="fielddoc"><p>IO port P55 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4fdbfa0366999a1b326e488e578939fe"></a>BSP_IO_PORT_P55_PIN_1&#160;</td><td class="fielddoc"><p>IO port P55 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a326c11c7e4bd09c8886554ade1366e61"></a>BSP_IO_PORT_P55_PIN_2&#160;</td><td class="fielddoc"><p>IO port P55 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a17d067dcdca57e8753a7c7c4c9aa8830"></a>BSP_IO_PORT_P55_PIN_3&#160;</td><td class="fielddoc"><p>IO port P55 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a27ef604a51fde6cb2dff6b590c05fcf8"></a>BSP_IO_PORT_P55_PIN_4&#160;</td><td class="fielddoc"><p>IO port P55 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a46e23640d423e1626d0a5ce43f8e6947"></a>BSP_IO_PORT_P55_PIN_5&#160;</td><td class="fielddoc"><p>IO port P55 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a52a1f23c79062e7af1212a32d57ff1fb"></a>BSP_IO_PORT_P55_PIN_6&#160;</td><td class="fielddoc"><p>IO port P55 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a63dbd14761cdd4a9e1de822c5e125d19"></a>BSP_IO_PORT_P55_PIN_7&#160;</td><td class="fielddoc"><p>IO port P55 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afb2f93f15dc19c2a071d56d9c19871b7"></a>BSP_IO_PORT_P55_PIN_8&#160;</td><td class="fielddoc"><p>IO port P55 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a52c8e1c07012167b461e99b9e0f4cd3c"></a>BSP_IO_PORT_P55_PIN_9&#160;</td><td class="fielddoc"><p>IO port P55 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aa5f24fc6f36feee848f42e5aedcc374a"></a>BSP_IO_PORT_P55_PIN_10&#160;</td><td class="fielddoc"><p>IO port P55 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afd4007a19fc0e829b498d3a4c66adb95"></a>BSP_IO_PORT_P55_PIN_11&#160;</td><td class="fielddoc"><p>IO port P55 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0d305125e526b9fbe62c1c41263aaf41"></a>BSP_IO_PORT_P55_PIN_12&#160;</td><td class="fielddoc"><p>IO port P55 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2ccd1cddbb9a140b63cdd241752d8937"></a>BSP_IO_PORT_P55_PIN_13&#160;</td><td class="fielddoc"><p>IO port P55 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a632f1faab4c5edc46a4ab37616e43eb0"></a>BSP_IO_PORT_P55_PIN_14&#160;</td><td class="fielddoc"><p>IO port P55 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a9ed068f29e5a25aa823c7b4060b4a3b1"></a>BSP_IO_PORT_P55_PIN_15&#160;</td><td class="fielddoc"><p>IO port P55 pin 15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8580bb5405fb2a8ec8ef64735e77a1a6"></a>BSP_IO_PORT_P56_PIN_0&#160;</td><td class="fielddoc"><p>IO port P56 pin 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a1d2f65e7fb1fc9ce9a618fb415367d38"></a>BSP_IO_PORT_P56_PIN_1&#160;</td><td class="fielddoc"><p>IO port P56 pin 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4acf6624dd3d8577f69aa8b96303d5b0cc"></a>BSP_IO_PORT_P56_PIN_2&#160;</td><td class="fielddoc"><p>IO port P56 pin 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a8b212f34c41000ed5ec0684e9d339704"></a>BSP_IO_PORT_P56_PIN_3&#160;</td><td class="fielddoc"><p>IO port P56 pin 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a77b09b985f7b6ae8608e9affa371406b"></a>BSP_IO_PORT_P56_PIN_4&#160;</td><td class="fielddoc"><p>IO port P56 pin 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a0a4868964a7cd8b3c6e953700bb0e66f"></a>BSP_IO_PORT_P56_PIN_5&#160;</td><td class="fielddoc"><p>IO port P56 pin 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a946e5d70cc786fe1f4b5c214963b0498"></a>BSP_IO_PORT_P56_PIN_6&#160;</td><td class="fielddoc"><p>IO port P56 pin 6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4adb38fbe6010b3ada1fd6a0c235f38cff"></a>BSP_IO_PORT_P56_PIN_7&#160;</td><td class="fielddoc"><p>IO port P56 pin 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4ac0d048cd210990ae0fbb871c2e23938b"></a>BSP_IO_PORT_P56_PIN_8&#160;</td><td class="fielddoc"><p>IO port P56 pin 8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4afe5c02f61956e57e1a48f6ddfde0db34"></a>BSP_IO_PORT_P56_PIN_9&#160;</td><td class="fielddoc"><p>IO port P56 pin 9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4acacc0e548ca4272d3d02c64efe9d19"></a>BSP_IO_PORT_P56_PIN_10&#160;</td><td class="fielddoc"><p>IO port P56 pin 10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a2bc622304389e5a834641ac28d71c314"></a>BSP_IO_PORT_P56_PIN_11&#160;</td><td class="fielddoc"><p>IO port P56 pin 11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a451cb621b034b9ff9bbe7f3619c8f943"></a>BSP_IO_PORT_P56_PIN_12&#160;</td><td class="fielddoc"><p>IO port P56 pin 12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4aed84b9e7eeac97077223feef32ed6349"></a>BSP_IO_PORT_P56_PIN_13&#160;</td><td class="fielddoc"><p>IO port P56 pin 13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a608816bf30fb6f0ce3680125229a7896"></a>BSP_IO_PORT_P56_PIN_14&#160;</td><td class="fielddoc"><p>IO port P56 pin 14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac651a037f558ee7271004564c69f4bb4a4dff42c7ce8d0aae28d61b4e0c15ed25"></a>BSP_IO_PORT_P56_PIN_15&#160;</td><td class="fielddoc"><p>IO port P56 pin 15. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

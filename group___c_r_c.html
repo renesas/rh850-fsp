@@ -1,0 +1,1134 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: CRC (r_crc)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_r_c.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">CRC (r_crc)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_n_i_t_o_r_i_n_g___m_o_d_u_l_e_s.html">Monitoring</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gae4cc2bba5d6aeaadd9f4d43948fca5ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gae4cc2bba5d6aeaadd9f4d43948fca5ac">R_CRC_Open</a> (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#gac6ebdd849f575b63b0095da14b8823d4">crc_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gae4cc2bba5d6aeaadd9f4d43948fca5ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab1ba556ab77f9f3d32ed5a448ebc7f9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gab1ba556ab77f9f3d32ed5a448ebc7f9c">R_CRC_Close</a> (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gab1ba556ab77f9f3d32ed5a448ebc7f9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad19ebff7153542be55e574a52372c5e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate</a> (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#gaac881c5f28b2e21d314bfe9ef4891fcc">crc_input_t</a> *const p_crc_input, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga868f06db6016a07d52cdd1deec3a5cd6">crc_result_t</a> *p_calculatedValue)</td></tr>
+<tr class="separator:gad19ebff7153542be55e574a52372c5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf1d998cb51e3b89d4f147c89acab4340"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gaf1d998cb51e3b89d4f147c89acab4340">R_CRC_CalculatedValueGet</a> (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga868f06db6016a07d52cdd1deec3a5cd6">crc_result_t</a> *p_calculatedValue)</td></tr>
+<tr class="separator:gaf1d998cb51e3b89d4f147c89acab4340"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga606b389497fa4cba30b0d8f9a658331f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga606b389497fa4cba30b0d8f9a658331f">R_CRC_SnoopEnable</a> (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, uint32_t crc_seed)</td></tr>
+<tr class="separator:ga606b389497fa4cba30b0d8f9a658331f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5bda4df2557aeaaf312b23fb31568f20"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga5bda4df2557aeaaf312b23fb31568f20">R_CRC_SnoopDisable</a> (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga5bda4df2557aeaaf312b23fb31568f20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the CRC peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___c_r_c___a_p_i.html">CRC Interface</a>. </p>
+<h1><a class="anchor" id="r-crc-overview"></a>
+Overview</h1>
+<p>The CRC module provides an API to calculate 8, 16, 32, 64-bit CRC values on a block of data in memory using industry-standard polynomials.</p>
+<h2><a class="anchor" id="r-crc-features"></a>
+Features</h2>
+<p>The KCRC module has the following features:</p><ul>
+<li>CRC module supports the following 8, 15 and 16 bit CRC polynomials which operates on 8-bit data in parallel<ul>
+<li>1021(H): X^16+X^12+X^5+1 (16-bit CRC-CCITT)</li>
+<li>90D9(H): X^16 + X^15 + X^12 + X^7 + X^6 + X^4 + X^3 + 1 (16-bit Baicheva00)</li>
+<li>4599(H): X^15 + X^14 + X^10 + X^8 + X^7 + X^4 + X^3 + 1 (15-bit CRC15CAN)</li>
+<li>8005(H): X^16 + X^15 + X^2 + 1 (16-bit ARC)</li>
+<li>001D(H): X^8 + X^4 + X^3 + X^2 + 1 (8-bit)</li>
+<li>002F(H): X^8 + X^5 + X^3 + X^2 + X + 1 (8-bit 0x2F CRC)</li>
+</ul>
+</li>
+<li>CRC module supports the following 32 bit CRC polynomials which operates on 32-bit data in parallel<ul>
+<li>F4ACFB13(H): X^32 + X^31 + X^30 + X^29 + X^28 + X^26 + X^23 + X^21 + X^19 + X^18 + X^15 + X^14 + X^13 + X^12 + X^11 + X^9 + X^8 + X^4 + X +1 (32-bit CRC32P4)</li>
+<li>04C1 1DB7(H): X^32 + X^26 + X^23 + X^22 + X^16 + X^12 + X^11 + X^10 + X^8 + X^7 + X^5 + X^4 + X^2 + X + 1 (32-bit Ethernet CRC)</li>
+<li>EDB88320(H): X^32 + X^31 + X^30 + X^29 + X^27 + X^26 + X^24 + X^23 + X^21 + X^20 + X^19 + X^15 + X^9 + X^8 + X^5 + 1 (32-bit CRC32 Reversed Polynomial)</li>
+<li>1EDC 6F41(H): X^32 + X^28 + X^27 + X^26 + X^25 + X^23 + X^22 + X^20 + X^19 + X^18 + X^14 + X^13 + X^11 + X^10 + X^9 + X^8 + X^6 + 1 (32-bit CRC32C (Castagnoli))</li>
+</ul>
+</li>
+<li>CRC module supports the following 64 bit CRC polynomials which operates on 64-bit data in parallel<ul>
+<li>42F0E1EB A9EA3693(H): X^64 + X^62 + X^57 + X^55 + X^54 + X^53 + X^52 + X^47 + X^46 + X^45 + X^40 + X^39 + X^38 + X^37 + X^35 + X^33 + X^32 + X^31 + X^29 + X^27 + X^24 + X^23 + X^22 + X^21 + X^19 + X^17 + X^13 + X^12 + X^10 + X^9 + X^7 + X^4 + X + 1 (64-bit CRC64ECMA)</li>
+</ul>
+</li>
+<li>Selectable input data size. (8/16/32-bit)</li>
+<li>Supported Reflection of Input data.</li>
+<li>Supported Reflection of Output data.</li>
+<li>Supported Reflection of Polynomial. <a class="anchor" id="um_crc_crc_16_bit_polynomial"></a><a class="anchor" id="um_crc_crc_8_bit_polynomial"></a><a class="anchor" id="um_crc_retrieve_crc_value"></a><a class="anchor" id="um_crc_crc_32_bit_polynomial"></a><a class="anchor" id="um_crc_crc_64_bit_polynomial"></a><a class="anchor" id="um_crc_crc_bit_order"></a> </li>
+</ul>
+<h2><a class="anchor" id="r-crc-limitations"></a>
+Limitations</h2>
+<ul>
+<li>The CRC calculation mode is fixed when <a class="el" href="group___c_r_c.html#gae4cc2bba5d6aeaadd9f4d43948fca5ac">R_CRC_Open()</a> is called and cannot be changed without reopening the driver.</li>
+<li>For 16-bit input mode, the buffer must be 2-byte aligned and the input size must be a multiple of 2 bytes.</li>
+<li>For 32-bit input mode, the buffer must be 4-byte aligned and the input size must be a multiple of 4 bytes.</li>
+<li>The crc_seed member of crc_input_t is not used by this driver.</li>
+<li>CRC snoop functions are not supported on U2x devices and return FSP_ERR_UNSUPPORTED.</li>
+</ul>
+<h2><a class="anchor" id="r-crc-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-crc-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_crc</h2>
+The following build time configurations are defined in fsp_cfg/r_crc_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Monitoring &gt; CRC Driver on r_crc</h2>
+This module can be added to the Stacks tab via New Stack &gt; Monitoring &gt; CRC Driver on r_crc.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_crc0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Hardware unit</td><td>MCU Specific Options</td><td></td><td>Select the CRC hardware unit. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">CRC Polynomial</td><td>Refer to the RH850 Configuration tool for available options.</td><td>Ethernet CRC 32-bits </td><td>Select the CRC polynomial. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Input data size</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+8-BITS</li>
+<li>
+16-BITS</li>
+<li>
+32-BITS</li>
+</ul>
+</td><td>32-BITS </td><td>Select the CRC Input data size. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Calculation Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+One Shot</li>
+<li>
+Continuous</li>
+</ul>
+</td><td>One Shot </td><td>Setting the calculation mode. One-shot mode starts a new CRC calculation, whereas Continuous mode continues from the previous CRC result. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Custom Configuration  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Bit Order</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+MSB</li>
+<li>
+LSB</li>
+</ul>
+</td><td>MSB </td><td>Select the CRC bit order. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Polynomial Lower</td><td>Must be a valid integer between 0 and 4294967295.</td><td>0x0000002F </td><td>Sets the lower 32 bits of the CRC polynomial (POLY0). This setting is available only when the CRC Polynomial option is Custom. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Polynomial Upper</td><td>Must be a valid integer between 0 and 4294967295.</td><td>0x00000000 </td><td>Sets the upper 32 bits of the CRC polynomial (POLY1). This setting is available only when the CRC Polynomial option is Custom. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">XOR Mask Lower</td><td>Must be a valid integer between 0 and 4294967295.</td><td>0x000000FF </td><td>Set the lower 32 bits of the CRC XOR mask (XOR0). This setting is available only when the CRC Polynomial option is Custom. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">XOR Mask Upper</td><td>Must be a valid integer between 0 and 4294967295.</td><td>0x00000000 </td><td>Set the upper 32 bits of the CRC XOR mask (XOR1). This setting is available only when the CRC Polynomial option is Custom. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Data Output Lower</td><td>Must be a valid integer between 0 and 4294967295.</td><td>0x000000FF </td><td>Sets the lower 32 bits of the CRC data output (DOUT0). This setting is available only when the CRC Polynomial option is Custom. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Data Output Upper</td><td>Must be a valid integer between 0 and 4294967295.</td><td>0x00000000 </td><td>Sets the upper 32 bits of the CRC data output (DOUT1). This setting is available only when the CRC Polynomial option is Custom. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Input mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+NORMAL</li>
+<li>
+REFLECT</li>
+</ul>
+</td><td>NORMAL </td><td>Select the CRC input mode. This setting is available only when the CRC Polynomial option is Custom. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Output mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+NORMAL</li>
+<li>
+REFLECT</li>
+</ul>
+</td><td>NORMAL </td><td>Select the CRC output mode. This setting is available only when the CRC Polynomial option is Custom </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Polynomial size</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+8-BITS</li>
+<li>
+15-BITS</li>
+<li>
+16-BITS</li>
+<li>
+32-BITS</li>
+<li>
+64-BITS</li>
+</ul>
+</td><td>8-BITS </td><td>Select the CRC polynomial size. This setting is available only when the CRC Polynomial option is Custom </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-crc-clock-configuration"></a>
+Clock Configuration</h2>
+<p>There is no clock configuration for the CRC module.</p>
+<h2><a class="anchor" id="r-crc-pin-configuration"></a>
+Pin Configuration</h2>
+<p>There is no pin configuration for the CRC module.</p>
+<h1><a class="anchor" id="r-crc-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="r-crc-calculation-modes"></a>
+Calculation Modes</h2>
+<p>CRC supports two calculation modes: One-shot and Continuous. The calculation mode is selected in the FSP Configurator (General &gt; Calculation Mode). The selected mode is fixed when <a class="el" href="group___c_r_c.html#gae4cc2bba5d6aeaadd9f4d43948fca5ac">R_CRC_Open()</a> is called.</p><ul>
+<li>In One-shot mode, the CRC value is initialized to the configured initial value at the start of every calculation. Each calculation is independent and produces a CRC result based only on the data provided in that calculation. <pre class="fragment">  R_CRC_Open()
+          |
+          v
+  R_CRC_Calculate(Buffer A)
+          |
+          +--&gt; Initial CRC Value
+          +--&gt; Calculate CRC over Buffer A
+          |
+          v
+  R_CRC_CalculatedValueGet()
+
+  R_CRC_Calculate(Buffer B)
+          |
+          +--&gt; Initial CRC Value
+          +--&gt; Calculate CRC over Buffer B
+          |
+          v
+  R_CRC_CalculatedValueGet()
+</pre></li>
+<li>In Continuous mode, the CRC value is initialized when <a class="el" href="group___c_r_c.html#gae4cc2bba5d6aeaadd9f4d43948fca5ac">R_CRC_Open()</a> is called. Subsequent calls to <a class="el" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate()</a> continue the CRC calculation from the current result without initialization, allowing multiple input buffers to be processed as a single continuous data stream. The value returned by <a class="el" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate()</a> represents the current accumulated CRC after processing the supplied buffer and may be used as an intermediate result. The final CRC value for the complete data stream should be obtained using <a class="el" href="group___c_r_c.html#gaf1d998cb51e3b89d4f147c89acab4340">R_CRC_CalculatedValueGet()</a>. Once the CRC result is retrieved using <a class="el" href="group___c_r_c.html#gaf1d998cb51e3b89d4f147c89acab4340">R_CRC_CalculatedValueGet()</a>, the CRC value is initialized to its initial value. <pre class="fragment">      R_CRC_Open()
+              |
+              +--&gt; Initial CRC Value
+              |
+              v
+      R_CRC_Calculate(Buffer A)
+              |
+              v
+      R_CRC_Calculate(Buffer B)
+              |
+              v
+      R_CRC_Calculate(Buffer C)
+              |
+              +--&gt; CRC calculated over
+                  Buffer A + Buffer B + Buffer C
+              |
+              v
+      R_CRC_CalculatedValueGet()
+              |
+              +--&gt; Return CRC result
+              +--&gt; Initial CRC Value
+</pre></li>
+</ul>
+<h1><a class="anchor" id="r-crc-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>The following examples demonstrate CRC16-CCITT calculation on the target device U2x using the following parameters:</p>
+<ul>
+<li>Polynomial: CRC16-CCITT (0x1021)</li>
+<li>Initial Value: 0xFFFF</li>
+<li>XOR Value: 0x0000</li>
+<li>Input Data Bytes: 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39</li>
+</ul>
+<p>For both examples, the expected CRC result is <code>0x29B1</code>.</p>
+<h3>One-shot Mode Example</h3>
+<p>This example calculates the CRC value for the complete input buffer in a single call to <code><a class="el" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate()</a></code>.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define CRC_EXPECTED_ONESHOT_RESULT    (0x29B1U)</span></div><div class="line"><span class="keywordtype">void</span> crc_example_oneshot_mode ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err;</div><div class="line"></div><div class="line">    <span class="comment">/*Input data testing */</span></div><div class="line">    <a class="code" href="group___c_r_c___a_p_i.html#structst__crc__input__t">crc_input_t</a> example_input =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_r_c___a_p_i.html#a44a74421eb53acfdb45c5b7454fd24a3">p_input_buffer</a> = g_data_8bit,</div><div class="line">        .num_bytes      = <span class="keyword">sizeof</span>(g_data_8bit),</div><div class="line">        .crc_seed       = 0,</div><div class="line">    };</div><div class="line"></div><div class="line">    <span class="comment">/* Open CRC module with 16 bits polynomial */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gae4cc2bba5d6aeaadd9f4d43948fca5ac">R_CRC_Open</a>(&amp;g_crc0_ctrl, &amp;g_crc0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Calculate and expectation of crc_calculated_value value: 0x29B1 */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate</a>(&amp;g_crc0_ctrl, &amp;example_input, &amp;crc_calculated_value);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Retrieve the current CRC result. */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gaf1d998cb51e3b89d4f147c89acab4340">R_CRC_CalculatedValueGet</a>(&amp;g_crc0_ctrl, &amp;crc_calculated_value);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Compare the calculated CRC value against the expected result (0x29B1). */</span></div><div class="line">    <span class="keywordflow">if</span> (CRC_EXPECTED_ONESHOT_RESULT != crc_calculated_value)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Error handling */</span></div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Close CRC*/</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gab1ba556ab77f9f3d32ed5a448ebc7f9c">R_CRC_Close</a>(&amp;g_crc0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h3>Continuous Mode Example</h3>
+<p>This example calculates the CRC value across multiple input buffers using Continuous mode. Each call to <code><a class="el" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate()</a></code> updates and returns the current running CRC value. The final CRC value for the complete data stream is retrieved using <code><a class="el" href="group___c_r_c.html#gaf1d998cb51e3b89d4f147c89acab4340">R_CRC_CalculatedValueGet()</a></code>.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define CRC_EXPECTED_CONTINUOUS_RESULT    (0x29B1U)</span></div><div class="line"><span class="keywordtype">void</span> crc_example_continuous_mode ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err;</div><div class="line"></div><div class="line">    <span class="comment">/*Input data testing */</span></div><div class="line">    <a class="code" href="group___c_r_c___a_p_i.html#structst__crc__input__t">crc_input_t</a> example_input_part1 =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_r_c___a_p_i.html#a44a74421eb53acfdb45c5b7454fd24a3">p_input_buffer</a> = &amp;g_data_8bit[0],</div><div class="line">        .num_bytes      = 4,</div><div class="line">        .crc_seed       = 0,</div><div class="line">    };</div><div class="line"></div><div class="line">    <a class="code" href="group___c_r_c___a_p_i.html#structst__crc__input__t">crc_input_t</a> example_input_part2 =</div><div class="line">    {</div><div class="line">        .<a class="code" href="group___c_r_c___a_p_i.html#a44a74421eb53acfdb45c5b7454fd24a3">p_input_buffer</a> = &amp;g_data_8bit[4],</div><div class="line">        .num_bytes      = <span class="keyword">sizeof</span>(g_data_8bit) - 4,</div><div class="line">        .crc_seed       = 0,</div><div class="line">    };</div><div class="line"></div><div class="line">    <span class="comment">/* Open CRC module in Continuous calculation mode. */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gae4cc2bba5d6aeaadd9f4d43948fca5ac">R_CRC_Open</a>(&amp;g_crc1_ctrl, &amp;g_crc1_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Process the first portion of the input data.</span></div><div class="line"><span class="comment">     * The returned value is the current running CRC. */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate</a>(&amp;g_crc1_ctrl, &amp;example_input_part1, &amp;crc_calculated_value);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Continue the CRC calculation using the next input buffer.</span></div><div class="line"><span class="comment">     * The returned value is the updated running CRC. */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate</a>(&amp;g_crc1_ctrl, &amp;example_input_part2, &amp;crc_calculated_value);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Retrieve the final CRC value for the complete data stream. */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gaf1d998cb51e3b89d4f147c89acab4340">R_CRC_CalculatedValueGet</a>(&amp;g_crc1_ctrl, &amp;crc_calculated_value);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Compare the calculated CRC value against the expected result. */</span></div><div class="line">    <span class="keywordflow">if</span> (CRC_EXPECTED_CONTINUOUS_RESULT != crc_calculated_value)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Error handling */</span></div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Close the CRC module. */</span></div><div class="line">    err = <a class="code" href="group___c_r_c.html#gab1ba556ab77f9f3d32ed5a448ebc7f9c">R_CRC_Close</a>(&amp;g_crc1_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structe__crc__ctl__reg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#structe__crc__ctl__reg">e_crc_ctl_reg</a></td></tr>
+<tr class="separator:structe__crc__ctl__reg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__crc__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#structst__crc__extended__cfg">st_crc_extended_cfg</a></td></tr>
+<tr class="separator:structst__crc__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__crc__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#structst__crc__instance__ctrl">st_crc_instance_ctrl</a></td></tr>
+<tr class="separator:structst__crc__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga96c30e089ede43c1c412d8967e1be621"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c.html#gaf4901ea1420076af2c8ef4196bb5e5ac">e_crc_output_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga96c30e089ede43c1c412d8967e1be621">crc_output_mode_t</a></td></tr>
+<tr class="separator:ga96c30e089ede43c1c412d8967e1be621"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf4b2957dcc626af469e0bc6c608c138e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c.html#ga741f354a78a392e19b050acd7b57466e">e_crc_input_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gaf4b2957dcc626af469e0bc6c608c138e">crc_input_mode_t</a></td></tr>
+<tr class="separator:gaf4b2957dcc626af469e0bc6c608c138e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1bd1542df11bd84539298128bf57e7ac"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c.html#gae3aaaf3e341bee10dab611db7f27b51b">e_crc_input_data_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga1bd1542df11bd84539298128bf57e7ac">crc_input_data_size_t</a></td></tr>
+<tr class="separator:ga1bd1542df11bd84539298128bf57e7ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga505af0bb8f3bc46fe28f3d06e4aee133"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c.html#ga1f4c0b1e83e6cb2910a95946a125b14f">e_crc_polynomial_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga505af0bb8f3bc46fe28f3d06e4aee133">crc_polynomial_size_t</a></td></tr>
+<tr class="separator:ga505af0bb8f3bc46fe28f3d06e4aee133"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3d20d2943bb5f619b784235b14907cd8"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c.html#ga1955cf55fab479e6cb92012f717e64c0">e_crc_calculation_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga3d20d2943bb5f619b784235b14907cd8">crc_calculation_mode_t</a></td></tr>
+<tr class="separator:ga3d20d2943bb5f619b784235b14907cd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa76eda7bc0fffcc03f94b9e7e08b3924"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_r_c.html#structe__crc__ctl__reg">e_crc_ctl_reg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gaa76eda7bc0fffcc03f94b9e7e08b3924">crc_ctl_reg_t</a></td></tr>
+<tr class="separator:gaa76eda7bc0fffcc03f94b9e7e08b3924"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga34ea70217d2ae45490053327a7f792b1"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_r_c.html#structst__crc__extended__cfg">st_crc_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga34ea70217d2ae45490053327a7f792b1">crc_extended_cfg_t</a></td></tr>
+<tr class="separator:ga34ea70217d2ae45490053327a7f792b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0dad090d1885e29a3ed1a9484f5f48fa"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_r_c.html#structst__crc__instance__ctrl">st_crc_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga0dad090d1885e29a3ed1a9484f5f48fa">crc_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga0dad090d1885e29a3ed1a9484f5f48fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaf4901ea1420076af2c8ef4196bb5e5ac"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gaf4901ea1420076af2c8ef4196bb5e5ac">e_crc_output_mode</a> </td></tr>
+<tr class="separator:gaf4901ea1420076af2c8ef4196bb5e5ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga741f354a78a392e19b050acd7b57466e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga741f354a78a392e19b050acd7b57466e">e_crc_input_mode</a> </td></tr>
+<tr class="separator:ga741f354a78a392e19b050acd7b57466e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae3aaaf3e341bee10dab611db7f27b51b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#gae3aaaf3e341bee10dab611db7f27b51b">e_crc_input_data_size</a> </td></tr>
+<tr class="separator:gae3aaaf3e341bee10dab611db7f27b51b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1f4c0b1e83e6cb2910a95946a125b14f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga1f4c0b1e83e6cb2910a95946a125b14f">e_crc_polynomial_size</a> </td></tr>
+<tr class="separator:ga1f4c0b1e83e6cb2910a95946a125b14f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1955cf55fab479e6cb92012f717e64c0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c.html#ga1955cf55fab479e6cb92012f717e64c0">e_crc_calculation_mode</a> </td></tr>
+<tr class="separator:ga1955cf55fab479e6cb92012f717e64c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structe__crc__ctl__reg" id="structe__crc__ctl__reg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structe__crc__ctl__reg">&#9670;&nbsp;</a></span>e_crc_ctl_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct e_crc_ctl_reg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CRC Control register </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ad63142930f949c5934883bb5921707de"></a><a class="el" href="group___c_r_c.html#gaf4b2957dcc626af469e0bc6c608c138e">crc_input_mode_t</a></td>
+<td class="fieldname">
+input_mode</td>
+<td class="fielddoc">
+CRC Polynomial Switching input CMD1. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa4dabbc704bca88af61133781d7ffb57"></a><a class="el" href="group___c_r_c.html#ga96c30e089ede43c1c412d8967e1be621">crc_output_mode_t</a></td>
+<td class="fieldname">
+output_mode</td>
+<td class="fielddoc">
+CRC Polynomial Switching output CMD0. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7e959d5a25d7775440477ee9c055c126"></a><a class="el" href="group___c_r_c.html#ga505af0bb8f3bc46fe28f3d06e4aee133">crc_polynomial_size_t</a></td>
+<td class="fieldname">
+poly_size</td>
+<td class="fielddoc">
+CRC Polynomial Switching size PSIZE. </td></tr>
+<tr><td class="fieldtype">
+<a id="af14cdff9d52aa4c1c35a2a1c011f52fb"></a><a class="el" href="group___c_r_c.html#ga1bd1542df11bd84539298128bf57e7ac">crc_input_data_size_t</a></td>
+<td class="fieldname">
+input_data_size</td>
+<td class="fielddoc">
+CRC Polynomial Switching size DW. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__crc__extended__cfg" id="structst__crc__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__crc__extended__cfg">&#9670;&nbsp;</a></span>st_crc_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_crc_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CRC extended configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a98facc499bc6cf3fa0402154c7760cc4"></a>const <a class="el" href="group___c_r_c.html#gaa76eda7bc0fffcc03f94b9e7e08b3924">crc_ctl_reg_t</a> *</td>
+<td class="fieldname">
+control_reg</td>
+<td class="fielddoc">
+CRC Control register. </td></tr>
+<tr><td class="fieldtype">
+<a id="a02d9501efe4eae09d0a6a4084067d082"></a>uint32_t</td>
+<td class="fieldname">
+poly0</td>
+<td class="fielddoc">
+CRC Generating Polynomial Switching Lower. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3dd3007c28ceb696176376d9b37ce99c"></a>uint32_t</td>
+<td class="fieldname">
+poly1</td>
+<td class="fielddoc">
+CRC Generating Polynomial Switching Upper. </td></tr>
+<tr><td class="fieldtype">
+<a id="a945158fef91cfc16e061262767dac531"></a>uint32_t</td>
+<td class="fieldname">
+xor0</td>
+<td class="fielddoc">
+CRC XOR mask register (Lower) </td></tr>
+<tr><td class="fieldtype">
+<a id="a30189b56d6ac40cae74b054eb2690f8b"></a>uint32_t</td>
+<td class="fieldname">
+xor1</td>
+<td class="fielddoc">
+CRC XOR mask register (Upper) </td></tr>
+<tr><td class="fieldtype">
+<a id="a1c27415dfb33cfa55ddd8e5d2df28870"></a>uint32_t</td>
+<td class="fieldname">
+dout0</td>
+<td class="fielddoc">
+CRC initial (seed) value, lower 32 bits. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2863f27787cfef2d233e3838946d7132"></a>uint32_t</td>
+<td class="fieldname">
+dout1</td>
+<td class="fielddoc">
+CRC initial (seed) value, upper 32 bits. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad83649b894fd6fe2239f06ee0c26e0f3"></a><a class="el" href="group___c_r_c.html#ga3d20d2943bb5f619b784235b14907cd8">crc_calculation_mode_t</a></td>
+<td class="fieldname">
+calculation_mode</td>
+<td class="fielddoc">
+Selects one-shot or continuous CRC calculation mode. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__crc__instance__ctrl" id="structst__crc__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__crc__instance__ctrl">&#9670;&nbsp;</a></span>st_crc_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_crc_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Driver instance control structure. </p>
+</div>
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga96c30e089ede43c1c412d8967e1be621"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga96c30e089ede43c1c412d8967e1be621">&#9670;&nbsp;</a></span>crc_output_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c.html#gaf4901ea1420076af2c8ef4196bb5e5ac">e_crc_output_mode</a>  <a class="el" href="group___c_r_c.html#ga96c30e089ede43c1c412d8967e1be621">crc_output_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specifies the CRC calculate mode 0 (for output) CMD0 </p>
+
+</div>
+</div>
+<a id="gaf4b2957dcc626af469e0bc6c608c138e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4b2957dcc626af469e0bc6c608c138e">&#9670;&nbsp;</a></span>crc_input_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c.html#ga741f354a78a392e19b050acd7b57466e">e_crc_input_mode</a>  <a class="el" href="group___c_r_c.html#gaf4b2957dcc626af469e0bc6c608c138e">crc_input_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specifies the CRC calculate mode 1 (for input) CMD1 </p>
+
+</div>
+</div>
+<a id="ga1bd1542df11bd84539298128bf57e7ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1bd1542df11bd84539298128bf57e7ac">&#9670;&nbsp;</a></span>crc_input_data_size_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c.html#gae3aaaf3e341bee10dab611db7f27b51b">e_crc_input_data_size</a>  <a class="el" href="group___c_r_c.html#ga1bd1542df11bd84539298128bf57e7ac">crc_input_data_size_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specified the CRC input data size select </p>
+
+</div>
+</div>
+<a id="ga505af0bb8f3bc46fe28f3d06e4aee133"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga505af0bb8f3bc46fe28f3d06e4aee133">&#9670;&nbsp;</a></span>crc_polynomial_size_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c.html#ga1f4c0b1e83e6cb2910a95946a125b14f">e_crc_polynomial_size</a>  <a class="el" href="group___c_r_c.html#ga505af0bb8f3bc46fe28f3d06e4aee133">crc_polynomial_size_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specified the CRC polynomials size select </p>
+
+</div>
+</div>
+<a id="ga3d20d2943bb5f619b784235b14907cd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3d20d2943bb5f619b784235b14907cd8">&#9670;&nbsp;</a></span>crc_calculation_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c.html#ga1955cf55fab479e6cb92012f717e64c0">e_crc_calculation_mode</a>  <a class="el" href="group___c_r_c.html#ga3d20d2943bb5f619b784235b14907cd8">crc_calculation_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specifies the CRC calculation mode </p>
+
+</div>
+</div>
+<a id="gaa76eda7bc0fffcc03f94b9e7e08b3924"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa76eda7bc0fffcc03f94b9e7e08b3924">&#9670;&nbsp;</a></span>crc_ctl_reg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_r_c.html#structe__crc__ctl__reg">e_crc_ctl_reg</a>  <a class="el" href="group___c_r_c.html#gaa76eda7bc0fffcc03f94b9e7e08b3924">crc_ctl_reg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC Control register </p>
+
+</div>
+</div>
+<a id="ga34ea70217d2ae45490053327a7f792b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga34ea70217d2ae45490053327a7f792b1">&#9670;&nbsp;</a></span>crc_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_r_c.html#structst__crc__extended__cfg">st_crc_extended_cfg</a>  <a class="el" href="group___c_r_c.html#ga34ea70217d2ae45490053327a7f792b1">crc_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC extended configuration </p>
+
+</div>
+</div>
+<a id="ga0dad090d1885e29a3ed1a9484f5f48fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0dad090d1885e29a3ed1a9484f5f48fa">&#9670;&nbsp;</a></span>crc_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_r_c.html#structst__crc__instance__ctrl">st_crc_instance_ctrl</a>  <a class="el" href="group___c_r_c.html#ga0dad090d1885e29a3ed1a9484f5f48fa">crc_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Driver instance control structure. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaf4901ea1420076af2c8ef4196bb5e5ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4901ea1420076af2c8ef4196bb5e5ac">&#9670;&nbsp;</a></span>e_crc_output_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c.html#gaf4901ea1420076af2c8ef4196bb5e5ac">e_crc_output_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specifies the CRC calculate mode 0 (for output) CMD0 </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf4901ea1420076af2c8ef4196bb5e5aca6b64c758c8ff85dd17c4785776c26ee4"></a>CRC_OUTPUT_MODE_NORMAL&#160;</td><td class="fielddoc"><p>0: Mode N (N = Normal) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf4901ea1420076af2c8ef4196bb5e5aca45c46791594a47b3e340b9b27eedbe5c"></a>CRC_OUTPUT_MODE_REFLECT&#160;</td><td class="fielddoc"><p>1: Mode R (R = Reflect) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga741f354a78a392e19b050acd7b57466e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga741f354a78a392e19b050acd7b57466e">&#9670;&nbsp;</a></span>e_crc_input_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c.html#ga741f354a78a392e19b050acd7b57466e">e_crc_input_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specifies the CRC calculate mode 1 (for input) CMD1 </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga741f354a78a392e19b050acd7b57466eab1432b5a75bcd695aee6e393a9636dde"></a>CRC_INPUT_MODE_NORMAL&#160;</td><td class="fielddoc"><p>0: Mode N (N = Normal) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga741f354a78a392e19b050acd7b57466ea2ac749f5a3f08c6f8be0c6876ac19dfb"></a>CRC_INPUT_MODE_REFLECT&#160;</td><td class="fielddoc"><p>1: Mode R (R = Reflect) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae3aaaf3e341bee10dab611db7f27b51b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae3aaaf3e341bee10dab611db7f27b51b">&#9670;&nbsp;</a></span>e_crc_input_data_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c.html#gae3aaaf3e341bee10dab611db7f27b51b">e_crc_input_data_size</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specified the CRC input data size select </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae3aaaf3e341bee10dab611db7f27b51ba971db4f182946de7210565340f121325"></a>CRC_INPUT_DATA_SIZE_32_BITS&#160;</td><td class="fielddoc"><p>000: 32-bits mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae3aaaf3e341bee10dab611db7f27b51ba4105576ea3ce399f9a8ece1023c99083"></a>CRC_INPUT_DATA_SIZE_16_BITS&#160;</td><td class="fielddoc"><p>001: 16-bits mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae3aaaf3e341bee10dab611db7f27b51ba751c44d4101a7648cf8a0166f8fb3a63"></a>CRC_INPUT_DATA_SIZE_8_BITS&#160;</td><td class="fielddoc"><p>011: 8-bits mode </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga1f4c0b1e83e6cb2910a95946a125b14f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1f4c0b1e83e6cb2910a95946a125b14f">&#9670;&nbsp;</a></span>e_crc_polynomial_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c.html#ga1f4c0b1e83e6cb2910a95946a125b14f">e_crc_polynomial_size</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specified the CRC polynomials size select </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1f4c0b1e83e6cb2910a95946a125b14fa88c9cb2e4aa51bc82f83e044771cb8f8"></a>CRC_POLYNOMIAL_SIZE_8_BITS&#160;</td><td class="fielddoc"><p>0x07: 8-bits </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1f4c0b1e83e6cb2910a95946a125b14fa4e9562a4fd1c82183db0af2d2f95c71a"></a>CRC_POLYNOMIAL_SIZE_15_BITS&#160;</td><td class="fielddoc"><p>0x0E: 15-bits </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1f4c0b1e83e6cb2910a95946a125b14fa2d2287bcdbc0fc4b4e413a6c601283d5"></a>CRC_POLYNOMIAL_SIZE_16_BITS&#160;</td><td class="fielddoc"><p>0x0F: 16-bits </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1f4c0b1e83e6cb2910a95946a125b14fa9a9e5452a909c63485f4ba89d7117220"></a>CRC_POLYNOMIAL_SIZE_17_BITS&#160;</td><td class="fielddoc"><p>0x10: 17-bits </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1f4c0b1e83e6cb2910a95946a125b14fa22fc373928f725036eb64b288742669e"></a>CRC_POLYNOMIAL_SIZE_21_BITS&#160;</td><td class="fielddoc"><p>0x14: 21-bits </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1f4c0b1e83e6cb2910a95946a125b14fad6be63cccdcff62e50eb7c1f581fc122"></a>CRC_POLYNOMIAL_SIZE_32_BITS&#160;</td><td class="fielddoc"><p>0x1F: 32-bits </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1f4c0b1e83e6cb2910a95946a125b14fa7a23c2fe14bad43e6ffe626d3901c5f5"></a>CRC_POLYNOMIAL_SIZE_64_BITS&#160;</td><td class="fielddoc"><p>0x3F: 64-bits </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga1955cf55fab479e6cb92012f717e64c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1955cf55fab479e6cb92012f717e64c0">&#9670;&nbsp;</a></span>e_crc_calculation_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c.html#ga1955cf55fab479e6cb92012f717e64c0">e_crc_calculation_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specifies the CRC calculation mode </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1955cf55fab479e6cb92012f717e64c0af87ab88b9e2568d10ca7d9a5acac5c00"></a>CRC_CALCULATION_MODE_ONE_SHOT&#160;</td><td class="fielddoc"><p>One-shot mode starts a new CRC calculation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1955cf55fab479e6cb92012f717e64c0afe47840c6d411fc27e893822b08b66cc"></a>CRC_CALCULATION_MODE_CONTINUOUS&#160;</td><td class="fielddoc"><p>Continuous mode continues from the previous CRC result. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gae4cc2bba5d6aeaadd9f4d43948fca5ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae4cc2bba5d6aeaadd9f4d43948fca5ac">&#9670;&nbsp;</a></span>R_CRC_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CRC_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#gac6ebdd849f575b63b0095da14b8823d4">crc_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open the CRC driver module.</p>
+<p>Implements <a class="el" href="group___c_r_c___a_p_i.html#a640da4e952bf724fb958eead03ed8ba5">crc_api_t::open</a></p>
+<p>Open the CRC driver module and initialize the driver control block according to the passed-in configuration structure.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Configuration was successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl, p_cfg, or p_cfg-&gt;p_extend is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module already open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab1ba556ab77f9f3d32ed5a448ebc7f9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab1ba556ab77f9f3d32ed5a448ebc7f9c">&#9670;&nbsp;</a></span>R_CRC_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CRC_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the CRC module driver.</p>
+<p>Implements <a class="el" href="group___c_r_c___a_p_i.html#a23d69ac088d26a8b9169ede97dce2d41">crc_api_t::close</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Configuration was successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The driver is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad19ebff7153542be55e574a52372c5e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad19ebff7153542be55e574a52372c5e4">&#9670;&nbsp;</a></span>R_CRC_Calculate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CRC_Calculate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#gaac881c5f28b2e21d314bfe9ef4891fcc">crc_input_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_crc_input</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga868f06db6016a07d52cdd1deec3a5cd6">crc_result_t</a> *&#160;</td>
+          <td class="paramname"><em>p_calculatedValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Perform a CRC calculation on a block of 8-bit, 16-bit, 32-bit, 64-bits (for 64-bit polynomial) data.</p>
+<p>Implements <a class="el" href="group___c_r_c___a_p_i.html#a2fdfb4fbcfde4c08245be0470707094d">crc_api_t::calculate</a></p>
+<p>This function performs a CRC calculation on an array of 8-bit, 16-bit, 32-bit, 64-bits (for 64-bit polynomial) values and returns an 8-bit, 16-bit, 32-bit, 64-bits (for 64-bit polynomial) calculated value.</p>
+<p>In One-shot mode, the CRC calculation is initialized for each call to this function, and the returned value represents the CRC result for the supplied input data buffer.</p>
+<p>In Continuous mode, the CRC calculation continues from the current CRC state established by previous calls to <a class="el" href="group___c_r_c.html#gad19ebff7153542be55e574a52372c5e4">R_CRC_Calculate()</a>. The value returned through p_calculatedValue represents the current running (intermediate) CRC value after processing the supplied input data buffer.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Calculation successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Either p_ctrl, p_crc_input, p_input_buffer, or p_calculatedValue is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>p_crc_input-&gt;num_bytes is zero. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The driver is not opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_SIZE</td><td>Provided input data size is invalid for the configured CRC input width. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ADDRESS</td><td>Provided input buffer address is not aligned for the configured CRC input data width. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf1d998cb51e3b89d4f147c89acab4340"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf1d998cb51e3b89d4f147c89acab4340">&#9670;&nbsp;</a></span>R_CRC_CalculatedValueGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CRC_CalculatedValueGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga868f06db6016a07d52cdd1deec3a5cd6">crc_result_t</a> *&#160;</td>
+          <td class="paramname"><em>p_calculatedValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return the current calculated value.</p>
+<p>Implements <a class="el" href="group___c_r_c___a_p_i.html#aa62d10859c978235d4c4d681b4b751c7">crc_api_t::crcResultGet</a></p>
+<p>CRC calculation operates on a running value. This function returns the current calculated value.</p>
+<p>In One-shot mode, this function returns the current CRC value without reinitializing the CRC engine.</p>
+<p>In Continuous mode, this function returns the current CRC value and reinitializes the CRC engine to the configured initial value. This allows a new continuous CRC calculation sequence to begin.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Return of calculated value successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Either p_ctrl or p_calculatedValue is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The driver is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga606b389497fa4cba30b0d8f9a658331f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga606b389497fa4cba30b0d8f9a658331f">&#9670;&nbsp;</a></span>R_CRC_SnoopEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CRC_SnoopEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>crc_seed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___c_r_c___a_p_i.html#ae844ce308fd1cbfeee85b7ff601c3a5e">crc_api_t::snoopEnable</a> not supported on the U2x.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5bda4df2557aeaaf312b23fb31568f20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5bda4df2557aeaaf312b23fb31568f20">&#9670;&nbsp;</a></span>R_CRC_SnoopDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_CRC_SnoopDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___c_r_c___a_p_i.html#ab916e094a7ceb350c37eb4ba6e3d486e">crc_api_t::snoopDisable</a> not supported on the U2x.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

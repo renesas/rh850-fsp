@@ -1,0 +1,1344 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: SPI Flash Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___s_p_i___f_l_a_s_h___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">SPI Flash Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___s_t_o_r_a_g_e___i_n_t_e_r_f_a_c_e_s.html">Storage</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for accessing external SPI flash devices. </p>
+<h1><a class="anchor" id="SPI_FLASH_API_SUMMARY"></a>
+Summary</h1>
+<p>The SPI flash API provides an interface that configures, writes, and erases sectors in SPI flash devices. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__spi__flash__erase__command"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__erase__command">st_spi_flash_erase_command</a></td></tr>
+<tr class="separator:structst__spi__flash__erase__command"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__spi__flash__direct__transfer"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__direct__transfer">st_spi_flash_direct_transfer</a></td></tr>
+<tr class="separator:structst__spi__flash__direct__transfer"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__spi__flash__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__cfg">st_spi_flash_cfg</a></td></tr>
+<tr class="separator:structst__spi__flash__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__spi__flash__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__status">st_spi_flash_status</a></td></tr>
+<tr class="separator:structst__spi__flash__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__spi__flash__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__api">st_spi_flash_api</a></td></tr>
+<tr class="separator:structst__spi__flash__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__spi__flash__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__instance">st_spi_flash_instance</a></td></tr>
+<tr class="separator:structst__spi__flash__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga93689c812860035209cf685921426f99"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga41f3a8ba55fcb51562aabf47448a7384">e_spi_flash_read_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga93689c812860035209cf685921426f99">spi_flash_read_mode_t</a></td></tr>
+<tr class="separator:ga93689c812860035209cf685921426f99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0f19667528026271c1a8fe37b225945c"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gab6bfe7554f3df58f0fbe95b173196bac">e_spi_flash_protocol</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f19667528026271c1a8fe37b225945c">spi_flash_protocol_t</a></td></tr>
+<tr class="separator:ga0f19667528026271c1a8fe37b225945c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab5a7743c08bc48a0ba3c426aa7ada7b3"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga085f267c55f3d3fc978be1ad30984fb3">e_spi_flash_address_bytes</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gab5a7743c08bc48a0ba3c426aa7ada7b3">spi_flash_address_bytes_t</a></td></tr>
+<tr class="separator:gab5a7743c08bc48a0ba3c426aa7ada7b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1d6ab557d83121e2107bfb51a02b21a9"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga97bdb50af94087200b1d28f14b44bbfc">e_spi_flash_data_lines</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga1d6ab557d83121e2107bfb51a02b21a9">spi_flash_data_lines_t</a></td></tr>
+<tr class="separator:ga1d6ab557d83121e2107bfb51a02b21a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7cec764dcee60c01a1831c10b8e9cf26"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gac1ec49b0f9ed7edd0a8269a9e9b77aff">e_spi_flash_dummy_clocks</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga7cec764dcee60c01a1831c10b8e9cf26">spi_flash_dummy_clocks_t</a></td></tr>
+<tr class="separator:ga7cec764dcee60c01a1831c10b8e9cf26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga183a0f69dc997e1e040ee9443538e8e0"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga543f56ce0c1159f415dc1366555f015e">e_spi_flash_direct_transfer_dir_option</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga183a0f69dc997e1e040ee9443538e8e0">spi_flash_direct_transfer_dir_t</a></td></tr>
+<tr class="separator:ga183a0f69dc997e1e040ee9443538e8e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga167fb35cc26db08f7a7bc8d1bfb52328"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__erase__command">st_spi_flash_erase_command</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga167fb35cc26db08f7a7bc8d1bfb52328">spi_flash_erase_command_t</a></td></tr>
+<tr class="separator:ga167fb35cc26db08f7a7bc8d1bfb52328"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae640d12f698c983cce230c4c2386d835"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__direct__transfer">st_spi_flash_direct_transfer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gae640d12f698c983cce230c4c2386d835">spi_flash_direct_transfer_t</a></td></tr>
+<tr class="separator:gae640d12f698c983cce230c4c2386d835"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3c1de133091b2f182f28a1b946dcaa46"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__cfg">st_spi_flash_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c1de133091b2f182f28a1b946dcaa46">spi_flash_cfg_t</a></td></tr>
+<tr class="separator:ga3c1de133091b2f182f28a1b946dcaa46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0f14c8b55d2948c30b99ab157e16488f"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a></td></tr>
+<tr class="separator:ga0f14c8b55d2948c30b99ab157e16488f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8de20066571d2aa846f0c30570b05bc3"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__status">st_spi_flash_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga8de20066571d2aa846f0c30570b05bc3">spi_flash_status_t</a></td></tr>
+<tr class="separator:ga8de20066571d2aa846f0c30570b05bc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3c6a0a022f3c12a7fc231511344e96f2"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__api">st_spi_flash_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c6a0a022f3c12a7fc231511344e96f2">spi_flash_api_t</a></td></tr>
+<tr class="separator:ga3c6a0a022f3c12a7fc231511344e96f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4458ace6c6eb3140b3ed2e2af6ae8c46"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__instance">st_spi_flash_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga4458ace6c6eb3140b3ed2e2af6ae8c46">spi_flash_instance_t</a></td></tr>
+<tr class="separator:ga4458ace6c6eb3140b3ed2e2af6ae8c46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga41f3a8ba55fcb51562aabf47448a7384"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga41f3a8ba55fcb51562aabf47448a7384">e_spi_flash_read_mode</a> </td></tr>
+<tr class="separator:ga41f3a8ba55fcb51562aabf47448a7384"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab6bfe7554f3df58f0fbe95b173196bac"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gab6bfe7554f3df58f0fbe95b173196bac">e_spi_flash_protocol</a> </td></tr>
+<tr class="separator:gab6bfe7554f3df58f0fbe95b173196bac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga085f267c55f3d3fc978be1ad30984fb3"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga085f267c55f3d3fc978be1ad30984fb3">e_spi_flash_address_bytes</a> </td></tr>
+<tr class="separator:ga085f267c55f3d3fc978be1ad30984fb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga97bdb50af94087200b1d28f14b44bbfc"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga97bdb50af94087200b1d28f14b44bbfc">e_spi_flash_data_lines</a> </td></tr>
+<tr class="separator:ga97bdb50af94087200b1d28f14b44bbfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac1ec49b0f9ed7edd0a8269a9e9b77aff"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gac1ec49b0f9ed7edd0a8269a9e9b77aff">e_spi_flash_dummy_clocks</a> </td></tr>
+<tr class="separator:gac1ec49b0f9ed7edd0a8269a9e9b77aff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga543f56ce0c1159f415dc1366555f015e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga543f56ce0c1159f415dc1366555f015e">e_spi_flash_direct_transfer_dir_option</a> </td></tr>
+<tr class="separator:ga543f56ce0c1159f415dc1366555f015e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__spi__flash__erase__command" id="structst__spi__flash__erase__command"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__spi__flash__erase__command">&#9670;&nbsp;</a></span>st_spi_flash_erase_command</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_spi_flash_erase_command</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Structure to define an erase command and associated erase size. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a7ef4b2f7d180feb33ce2ae9104b4ad3f"></a>uint16_t</td>
+<td class="fieldname">
+command</td>
+<td class="fielddoc">
+Erase command. </td></tr>
+<tr><td class="fieldtype">
+<a id="a66df27640a07e2cc1813f0de0eb24f21"></a>uint32_t</td>
+<td class="fieldname">
+size</td>
+<td class="fielddoc">
+Size of erase for associated command, set to SPI_FLASH_ERASE_SIZE_CHIP_ERASE for chip erase. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__spi__flash__direct__transfer" id="structst__spi__flash__direct__transfer"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__spi__flash__direct__transfer">&#9670;&nbsp;</a></span>st_spi_flash_direct_transfer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_spi_flash_direct_transfer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Structure to define a direct transfer. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a93ab882123617e5be3dc97635243628c"></a>union <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#unionst__spi__flash__direct__transfer_8data__transfer">st_spi_flash_direct_transfer</a></td>
+<td class="fieldname">
+data_transfer</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aeb28c877c119abb83aa422a048b19ebe"></a>uint32_t</td>
+<td class="fieldname">
+address</td>
+<td class="fielddoc">
+Starting address. </td></tr>
+<tr><td class="fieldtype">
+<a id="a00dbbe55ed9ef942e2fd1f7078c87fe6"></a>uint16_t</td>
+<td class="fieldname">
+command</td>
+<td class="fielddoc">
+Transfer command. </td></tr>
+<tr><td class="fieldtype">
+<a id="a18a6177c5f01388b1c6b69d76fc08301"></a>uint8_t</td>
+<td class="fieldname">
+dummy_cycles</td>
+<td class="fielddoc">
+Number of dummy cycles. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9fe371bd9cf90b2b8b71f1b28f83b91e"></a>uint8_t</td>
+<td class="fieldname">
+command_length</td>
+<td class="fielddoc">
+Command length. </td></tr>
+<tr><td class="fieldtype">
+<a id="aee477b25d61ef29816a56f1a7cff0eb5"></a>uint8_t</td>
+<td class="fieldname">
+address_length</td>
+<td class="fielddoc">
+Address length. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae7ea1d36c8903b79aaee4b6e5bd278da"></a>uint8_t</td>
+<td class="fieldname">
+data_length</td>
+<td class="fielddoc">
+Data length. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__spi__flash__cfg" id="structst__spi__flash__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__spi__flash__cfg">&#9670;&nbsp;</a></span>st_spi_flash_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_spi_flash_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>User configuration structure used by the open function </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a11deba4e921e69e0d9c2e417251b6549"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f19667528026271c1a8fe37b225945c">spi_flash_protocol_t</a></td>
+<td class="fieldname">
+spi_protocol</td>
+<td class="fielddoc">
+Initial SPI protocol. SPI protocol can be changed in <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ae952cb4220959ed6096b68788a4d864b">spi_flash_api_t::spiProtocolSet</a>. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae7ed0e457c02b55119d334ac48639d28"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga93689c812860035209cf685921426f99">spi_flash_read_mode_t</a></td>
+<td class="fieldname">
+read_mode</td>
+<td class="fielddoc">
+Read mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="adbb7d5f09a3d19150f191f5c8418fe9d"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gab5a7743c08bc48a0ba3c426aa7ada7b3">spi_flash_address_bytes_t</a></td>
+<td class="fieldname">
+address_bytes</td>
+<td class="fielddoc">
+Number of bytes used to represent the address. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3ea0a607005453bdc3f36943d7c26854"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga7cec764dcee60c01a1831c10b8e9cf26">spi_flash_dummy_clocks_t</a></td>
+<td class="fieldname">
+dummy_clocks</td>
+<td class="fielddoc">
+Number of dummy clocks to use for fast read operations. </td></tr>
+<tr><td class="fieldtype">
+<a id="a91c6021e2ebad69cf36eb58de21f3998"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga1d6ab557d83121e2107bfb51a02b21a9">spi_flash_data_lines_t</a></td>
+<td class="fieldname">
+page_program_address_lines</td>
+<td class="fielddoc">
+<p>Number of lines used to send address for page program command. This should either be 1 or match the number of lines used in the selected read mode. </p>
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a91a62bed13345bb0bde05067c6cf8579"></a>uint8_t</td>
+<td class="fieldname">
+write_status_bit</td>
+<td class="fielddoc">
+Which bit determines write status. </td></tr>
+<tr><td class="fieldtype">
+<a id="a22e31f58ec38e4f8873f2794183fce2c"></a>uint8_t</td>
+<td class="fieldname">
+write_enable_bit</td>
+<td class="fielddoc">
+Which bit determines write status. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab03ff85c0ad7bb4d7f1ff1579926d22b"></a>uint32_t</td>
+<td class="fieldname">
+page_size_bytes</td>
+<td class="fielddoc">
+Page size in bytes (maximum number of bytes for page program). Used to specify single continuous write size (bytes) in case of OSPI RAM. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab2dafbb919fa07e9434814f2b039f173"></a>uint8_t</td>
+<td class="fieldname">
+page_program_command</td>
+<td class="fielddoc">
+Page program command. </td></tr>
+<tr><td class="fieldtype">
+<a id="afe468c0e18bca41ce96bb57e679132d8"></a>uint8_t</td>
+<td class="fieldname">
+write_enable_command</td>
+<td class="fielddoc">
+Command to enable write or erase, typically 0x06. </td></tr>
+<tr><td class="fieldtype">
+<a id="a79bbb824a5beac6d39844225bc61069a"></a>uint8_t</td>
+<td class="fieldname">
+status_command</td>
+<td class="fielddoc">
+Command to read the write status. </td></tr>
+<tr><td class="fieldtype">
+<a id="a16f6829117dd9d0dc4f0223c0f66b99d"></a>uint8_t</td>
+<td class="fieldname">
+read_command</td>
+<td class="fielddoc">
+Read command - OSPI SPI mode only. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8b866e9d263d034b6757cfdadd4e9d9e"></a>uint8_t</td>
+<td class="fieldname">
+xip_enter_command</td>
+<td class="fielddoc">
+Command to enter XIP mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4171f4d924107a6e8aaa6479ea1a4f9f"></a>uint8_t</td>
+<td class="fieldname">
+xip_exit_command</td>
+<td class="fielddoc">
+Command to exit XIP mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9ea9ee91f3c9fa4af1e1b6214e32dbfe"></a>uint8_t</td>
+<td class="fieldname">
+erase_command_list_length</td>
+<td class="fielddoc">
+Length of erase command list. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad34dfdc145eace24820d69866d843b2e"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga167fb35cc26db08f7a7bc8d1bfb52328">spi_flash_erase_command_t</a> const  *</td>
+<td class="fieldname">
+p_erase_command_list</td>
+<td class="fielddoc">
+List of all erase commands and associated sizes. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3d9ecbfe6be6dcc349f540745daed221"></a>void const  *</td>
+<td class="fieldname">
+p_extend</td>
+<td class="fielddoc">
+Pointer to implementation specific extended configurations. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__spi__flash__status" id="structst__spi__flash__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__spi__flash__status">&#9670;&nbsp;</a></span>st_spi_flash_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_spi_flash_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Status. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a72c706528f768d4ef4f5906699957c06"></a>bool</td>
+<td class="fieldname">
+write_in_progress</td>
+<td class="fielddoc">
+<p>Whether or not a write is in progress. This is determined by reading the <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#a91a62bed13345bb0bde05067c6cf8579">spi_flash_cfg_t::write_status_bit</a> from the <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#a79bbb824a5beac6d39844225bc61069a">spi_flash_cfg_t::status_command</a>. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__spi__flash__api" id="structst__spi__flash__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__spi__flash__api">&#9670;&nbsp;</a></span>st_spi_flash_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_spi_flash_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SPI flash implementations follow this API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a100909016c5d2f6e096cef24ae844fbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#a100909016c5d2f6e096cef24ae844fbc">open</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c1de133091b2f182f28a1b946dcaa46">spi_flash_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a100909016c5d2f6e096cef24ae844fbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3fc157e2541ac62c66beab24f0d4107"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#af3fc157e2541ac62c66beab24f0d4107">directWrite</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t const *const p_src, uint32_t const bytes, bool const read_after_write)</td></tr>
+<tr class="separator:af3fc157e2541ac62c66beab24f0d4107"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abaed602908f29d9e85128aa10b9c51d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#abaed602908f29d9e85128aa10b9c51d3">directRead</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td></tr>
+<tr class="separator:abaed602908f29d9e85128aa10b9c51d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a771f31569c6b5f3a4f22f6de5f3eb7d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#a771f31569c6b5f3a4f22f6de5f3eb7d0">directTransfer</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gae640d12f698c983cce230c4c2386d835">spi_flash_direct_transfer_t</a> *const p_transfer, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga183a0f69dc997e1e040ee9443538e8e0">spi_flash_direct_transfer_dir_t</a> direction)</td></tr>
+<tr class="separator:a771f31569c6b5f3a4f22f6de5f3eb7d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae952cb4220959ed6096b68788a4d864b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ae952cb4220959ed6096b68788a4d864b">spiProtocolSet</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f19667528026271c1a8fe37b225945c">spi_flash_protocol_t</a> spi_protocol)</td></tr>
+<tr class="separator:ae952cb4220959ed6096b68788a4d864b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad631c4d6a9586dbcae629a524edc4773"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ad631c4d6a9586dbcae629a524edc4773">write</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t const *const p_src, uint8_t *const p_dest, uint32_t byte_count)</td></tr>
+<tr class="separator:ad631c4d6a9586dbcae629a524edc4773"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1361852ab86ed293cae4ae0b9f4b4cc4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#a1361852ab86ed293cae4ae0b9f4b4cc4">erase</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t *const p_device_address, uint32_t byte_count)</td></tr>
+<tr class="separator:a1361852ab86ed293cae4ae0b9f4b4cc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aada75d2713440bea9856cd1c2a29958d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#aada75d2713440bea9856cd1c2a29958d">statusGet</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga8de20066571d2aa846f0c30570b05bc3">spi_flash_status_t</a> *const p_status)</td></tr>
+<tr class="separator:aada75d2713440bea9856cd1c2a29958d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac30f85727bc74881b26482b617c78c8a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ac30f85727bc74881b26482b617c78c8a">xipEnter</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ac30f85727bc74881b26482b617c78c8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab96ca987a20a0685d7bf95a1b898043"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#aab96ca987a20a0685d7bf95a1b898043">xipExit</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:aab96ca987a20a0685d7bf95a1b898043"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acab2b8be08a4f049259fc9ee3288a34a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#acab2b8be08a4f049259fc9ee3288a34a">bankSet</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint32_t bank)</td></tr>
+<tr class="separator:acab2b8be08a4f049259fc9ee3288a34a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a423c094aa81027ea341550d4c143f216"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#a423c094aa81027ea341550d4c143f216">autoCalibrate</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a423c094aa81027ea341550d4c143f216"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2644ec011c19d441e22dbc4326bb9ef7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#a2644ec011c19d441e22dbc4326bb9ef7">close</a> )(<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a2644ec011c19d441e22dbc4326bb9ef7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a100909016c5d2f6e096cef24ae844fbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a100909016c5d2f6e096cef24ae844fbc">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::open) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c1de133091b2f182f28a1b946dcaa46">spi_flash_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open the SPI flash driver module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to a configuration structure </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af3fc157e2541ac62c66beab24f0d4107"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3fc157e2541ac62c66beab24f0d4107">&#9670;&nbsp;</a></span>directWrite</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::directWrite) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t const *const p_src, uint32_t const bytes, bool const read_after_write)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write raw data to the SPI flash.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_src</td><td>Pointer to raw data to write, must include any required command/address </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Number of bytes to write </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">read_after_write</td><td>If true, the slave select remains asserted and the peripheral does not return to direct communications mode. If false, the slave select is deasserted and memory mapped access is possible after this function returns if the device is not busy. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abaed602908f29d9e85128aa10b9c51d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaed602908f29d9e85128aa10b9c51d3">&#9670;&nbsp;</a></span>directRead</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::directRead) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read raw data from the SPI flash. Must follow a call to <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#af3fc157e2541ac62c66beab24f0d4107">spi_flash_api_t::directWrite</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_dest</td><td>Pointer to read raw data into </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Number of bytes to read </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a771f31569c6b5f3a4f22f6de5f3eb7d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a771f31569c6b5f3a4f22f6de5f3eb7d0">&#9670;&nbsp;</a></span>directTransfer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::directTransfer) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gae640d12f698c983cce230c4c2386d835">spi_flash_direct_transfer_t</a> *const p_transfer, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga183a0f69dc997e1e040ee9443538e8e0">spi_flash_direct_transfer_dir_t</a> direction)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Direct Read/Write raw data to the SPI flash.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_data</td><td>Pointer to command, address and data values and lengths </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td>Direct Read/Write </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae952cb4220959ed6096b68788a4d864b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae952cb4220959ed6096b68788a4d864b">&#9670;&nbsp;</a></span>spiProtocolSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::spiProtocolSet) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f19667528026271c1a8fe37b225945c">spi_flash_protocol_t</a> spi_protocol)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Change the SPI protocol in the driver. The application must change the SPI protocol on the device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">spi_protocol</td><td>Desired SPI protocol </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad631c4d6a9586dbcae629a524edc4773"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad631c4d6a9586dbcae629a524edc4773">&#9670;&nbsp;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::write) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t const *const p_src, uint8_t *const p_dest, uint32_t byte_count)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Program a page of data to the flash.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_src</td><td>The memory address of the data to write to the flash device </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_dest</td><td>The location in the flash device address space to write the data to </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">byte_count</td><td>The number of bytes to write </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1361852ab86ed293cae4ae0b9f4b4cc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1361852ab86ed293cae4ae0b9f4b4cc4">&#9670;&nbsp;</a></span>erase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::erase) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint8_t *const p_device_address, uint32_t byte_count)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Erase a certain number of bytes of the flash.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_device_address</td><td>The location in the flash device address space to start the erase from </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">byte_count</td><td>The number of bytes to erase. Set to SPI_FLASH_ERASE_SIZE_CHIP_ERASE to erase entire chip. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aada75d2713440bea9856cd1c2a29958d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aada75d2713440bea9856cd1c2a29958d">&#9670;&nbsp;</a></span>statusGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::statusGet) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga8de20066571d2aa846f0c30570b05bc3">spi_flash_status_t</a> *const p_status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the write or erase status of the flash.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Current status of the SPI flash device stored here. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac30f85727bc74881b26482b617c78c8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac30f85727bc74881b26482b617c78c8a">&#9670;&nbsp;</a></span>xipEnter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::xipEnter) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enter XIP mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aab96ca987a20a0685d7bf95a1b898043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab96ca987a20a0685d7bf95a1b898043">&#9670;&nbsp;</a></span>xipExit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::xipExit) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Exit XIP mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acab2b8be08a4f049259fc9ee3288a34a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acab2b8be08a4f049259fc9ee3288a34a">&#9670;&nbsp;</a></span>bankSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::bankSet) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl, uint32_t bank)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the bank to access. See implementation for details.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bank</td><td>The bank number </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a423c094aa81027ea341550d4c143f216"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a423c094aa81027ea341550d4c143f216">&#9670;&nbsp;</a></span>autoCalibrate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::autoCalibrate) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>AutoCalibrate the SPI flash driver module. Expected to be used when auto-calibrating OSPI RAM device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2644ec011c19d441e22dbc4326bb9ef7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2644ec011c19d441e22dbc4326bb9ef7">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_spi_flash_api::close) (<a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the SPI flash driver module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to a driver handle </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__spi__flash__instance" id="structst__spi__flash__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__spi__flash__instance">&#9670;&nbsp;</a></span>st_spi_flash_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_spi_flash_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a392b7aa998a7f2714e75826795ccb6a6"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a386daa7c30d4e221bcca22c4ad436986"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c1de133091b2f182f28a1b946dcaa46">spi_flash_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2b8f5a76effe30fde642c0cbb481c30c"></a><a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c6a0a022f3c12a7fc231511344e96f2">spi_flash_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga93689c812860035209cf685921426f99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga93689c812860035209cf685921426f99">&#9670;&nbsp;</a></span>spi_flash_read_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga41f3a8ba55fcb51562aabf47448a7384">e_spi_flash_read_mode</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga93689c812860035209cf685921426f99">spi_flash_read_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read mode. </p>
+
+</div>
+</div>
+<a id="ga0f19667528026271c1a8fe37b225945c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0f19667528026271c1a8fe37b225945c">&#9670;&nbsp;</a></span>spi_flash_protocol_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gab6bfe7554f3df58f0fbe95b173196bac">e_spi_flash_protocol</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f19667528026271c1a8fe37b225945c">spi_flash_protocol_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SPI protocol. </p>
+
+</div>
+</div>
+<a id="gab5a7743c08bc48a0ba3c426aa7ada7b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab5a7743c08bc48a0ba3c426aa7ada7b3">&#9670;&nbsp;</a></span>spi_flash_address_bytes_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga085f267c55f3d3fc978be1ad30984fb3">e_spi_flash_address_bytes</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gab5a7743c08bc48a0ba3c426aa7ada7b3">spi_flash_address_bytes_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of bytes in the address. </p>
+
+</div>
+</div>
+<a id="ga1d6ab557d83121e2107bfb51a02b21a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1d6ab557d83121e2107bfb51a02b21a9">&#9670;&nbsp;</a></span>spi_flash_data_lines_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga97bdb50af94087200b1d28f14b44bbfc">e_spi_flash_data_lines</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga1d6ab557d83121e2107bfb51a02b21a9">spi_flash_data_lines_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of data lines used. </p>
+
+</div>
+</div>
+<a id="ga7cec764dcee60c01a1831c10b8e9cf26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7cec764dcee60c01a1831c10b8e9cf26">&#9670;&nbsp;</a></span>spi_flash_dummy_clocks_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gac1ec49b0f9ed7edd0a8269a9e9b77aff">e_spi_flash_dummy_clocks</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga7cec764dcee60c01a1831c10b8e9cf26">spi_flash_dummy_clocks_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of dummy cycles for fast read operations. </p>
+
+</div>
+</div>
+<a id="ga183a0f69dc997e1e040ee9443538e8e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga183a0f69dc997e1e040ee9443538e8e0">&#9670;&nbsp;</a></span>spi_flash_direct_transfer_dir_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga543f56ce0c1159f415dc1366555f015e">e_spi_flash_direct_transfer_dir_option</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga183a0f69dc997e1e040ee9443538e8e0">spi_flash_direct_transfer_dir_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Direct Read and Write direction </p>
+
+</div>
+</div>
+<a id="ga167fb35cc26db08f7a7bc8d1bfb52328"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga167fb35cc26db08f7a7bc8d1bfb52328">&#9670;&nbsp;</a></span>spi_flash_erase_command_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__erase__command">st_spi_flash_erase_command</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga167fb35cc26db08f7a7bc8d1bfb52328">spi_flash_erase_command_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Structure to define an erase command and associated erase size. </p>
+
+</div>
+</div>
+<a id="gae640d12f698c983cce230c4c2386d835"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae640d12f698c983cce230c4c2386d835">&#9670;&nbsp;</a></span>spi_flash_direct_transfer_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__direct__transfer">st_spi_flash_direct_transfer</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gae640d12f698c983cce230c4c2386d835">spi_flash_direct_transfer_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Structure to define a direct transfer. </p>
+
+</div>
+</div>
+<a id="ga3c1de133091b2f182f28a1b946dcaa46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3c1de133091b2f182f28a1b946dcaa46">&#9670;&nbsp;</a></span>spi_flash_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__cfg">st_spi_flash_cfg</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c1de133091b2f182f28a1b946dcaa46">spi_flash_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>User configuration structure used by the open function </p>
+
+</div>
+</div>
+<a id="ga0f14c8b55d2948c30b99ab157e16488f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0f14c8b55d2948c30b99ab157e16488f">&#9670;&nbsp;</a></span>spi_flash_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f">spi_flash_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SPI flash control block. Allocate an instance specific control block to pass into the SPI flash API calls. </p>
+
+</div>
+</div>
+<a id="ga8de20066571d2aa846f0c30570b05bc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8de20066571d2aa846f0c30570b05bc3">&#9670;&nbsp;</a></span>spi_flash_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__status">st_spi_flash_status</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga8de20066571d2aa846f0c30570b05bc3">spi_flash_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Status. </p>
+
+</div>
+</div>
+<a id="ga3c6a0a022f3c12a7fc231511344e96f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3c6a0a022f3c12a7fc231511344e96f2">&#9670;&nbsp;</a></span>spi_flash_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__api">st_spi_flash_api</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga3c6a0a022f3c12a7fc231511344e96f2">spi_flash_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SPI flash implementations follow this API. </p>
+
+</div>
+</div>
+<a id="ga4458ace6c6eb3140b3ed2e2af6ae8c46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4458ace6c6eb3140b3ed2e2af6ae8c46">&#9670;&nbsp;</a></span>spi_flash_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#structst__spi__flash__instance">st_spi_flash_instance</a>  <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga4458ace6c6eb3140b3ed2e2af6ae8c46">spi_flash_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga41f3a8ba55fcb51562aabf47448a7384"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga41f3a8ba55fcb51562aabf47448a7384">&#9670;&nbsp;</a></span>e_spi_flash_read_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga41f3a8ba55fcb51562aabf47448a7384">e_spi_flash_read_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read mode. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga41f3a8ba55fcb51562aabf47448a7384a912b5c3ede07dc88c2241c7abb92fb52"></a>SPI_FLASH_READ_MODE_STANDARD&#160;</td><td class="fielddoc"><p>Standard Read Mode (no dummy cycles) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga41f3a8ba55fcb51562aabf47448a7384afb88c529acf619eb6e3d0ffb752f8386"></a>SPI_FLASH_READ_MODE_FAST_READ&#160;</td><td class="fielddoc"><p>Fast Read Mode (dummy cycles between address and data) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga41f3a8ba55fcb51562aabf47448a7384aa0d4e30b32b497827cf2924036320193"></a>SPI_FLASH_READ_MODE_FAST_READ_DUAL_OUTPUT&#160;</td><td class="fielddoc"><p>Fast Read Dual Output Mode (data on 2 lines) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga41f3a8ba55fcb51562aabf47448a7384af6d14d59f1598cf51a11f1629bf2be6c"></a>SPI_FLASH_READ_MODE_FAST_READ_DUAL_IO&#160;</td><td class="fielddoc"><p>Fast Read Dual I/O Mode (address and data on 2 lines) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga41f3a8ba55fcb51562aabf47448a7384abbf688966c22416d5835ad02cc322187"></a>SPI_FLASH_READ_MODE_FAST_READ_QUAD_OUTPUT&#160;</td><td class="fielddoc"><p>Fast Read Quad Output Mode (data on 4 lines) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga41f3a8ba55fcb51562aabf47448a7384adba367ad1ab093f75047ed401e8c7cd1"></a>SPI_FLASH_READ_MODE_FAST_READ_QUAD_IO&#160;</td><td class="fielddoc"><p>Fast Read Quad I/O Mode (address and data on 4 lines) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gab6bfe7554f3df58f0fbe95b173196bac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6bfe7554f3df58f0fbe95b173196bac">&#9670;&nbsp;</a></span>e_spi_flash_protocol</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gab6bfe7554f3df58f0fbe95b173196bac">e_spi_flash_protocol</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SPI protocol. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196baca1b7d1595891e2e14a3dc9e718b5188c3"></a>SPI_FLASH_PROTOCOL_EXTENDED_SPI&#160;</td><td class="fielddoc"><p>Extended SPI mode (commands on 1 line) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196bacabf7718fe53c0e4daa1dcad6f4d6d215e"></a>SPI_FLASH_PROTOCOL_QPI&#160;</td><td class="fielddoc"><p>QPI mode (commands on 4 lines). Note that the application must ensure the device is in QPI mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196bacaa8b956dd00ae8afcb2e4497fb1b9ab58"></a>SPI_FLASH_PROTOCOL_SOPI&#160;</td><td class="fielddoc"><p>SOPI mode (command and data on 8 lines). Note that the application must ensure the device is in SOPI mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196bacafd83f451b4164b209b240ebb0f4bb158"></a>SPI_FLASH_PROTOCOL_DOPI&#160;</td><td class="fielddoc"><p>DOPI mode (command and data on 8 lines, dual data rate). Note that the application must ensure the device is in DOPI mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196baca3066069aa9be28b050e57faa29cf5be5"></a>SPI_FLASH_PROTOCOL_1S_1S_1S&#160;</td><td class="fielddoc"><p>1S-1S-1S protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196baca54c52d62f8a1e16099da8ab9a203a1be"></a>SPI_FLASH_PROTOCOL_4S_4D_4D&#160;</td><td class="fielddoc"><p>4S-4D-4D protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196bacacf8fc61585bd2209fc3953d8d2eb4606"></a>SPI_FLASH_PROTOCOL_8D_8D_8D&#160;</td><td class="fielddoc"><p>8D-8D-8D protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196baca94f860f2241dbf3cc97e0303b13b892e"></a>SPI_FLASH_PROTOCOL_8D_8D_8S&#160;</td><td class="fielddoc"><p>8D-8D-8S protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196baca6d421df12293ebbae4fa97b4cf152081"></a>SPI_FLASH_PROTOCOL_1S_2S_2S&#160;</td><td class="fielddoc"><p>1S-2S-2S protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196baca668b4a0330a7e2de10b77f25fbea4567"></a>SPI_FLASH_PROTOCOL_2S_2S_2S&#160;</td><td class="fielddoc"><p>2S-2S-2S protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196bacabf265362fd4fcc206394da6071c33b7a"></a>SPI_FLASH_PROTOCOL_1S_1S_4S&#160;</td><td class="fielddoc"><p>1S-1S-4S protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196bacacd8ffe88180ff5b8288dee7739e581a8"></a>SPI_FLASH_PROTOCOL_1S_4S_4S&#160;</td><td class="fielddoc"><p>1S-4S-4S protocol mode </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab6bfe7554f3df58f0fbe95b173196baca21ac68039ffa6d214173ada7fe558a05"></a>SPI_FLASH_PROTOCOL_4S_4S_4S&#160;</td><td class="fielddoc"><p>4S-4S-4S protocol mode </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga085f267c55f3d3fc978be1ad30984fb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga085f267c55f3d3fc978be1ad30984fb3">&#9670;&nbsp;</a></span>e_spi_flash_address_bytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga085f267c55f3d3fc978be1ad30984fb3">e_spi_flash_address_bytes</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of bytes in the address. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga085f267c55f3d3fc978be1ad30984fb3a78dc24be75474314260c6d65be82baec"></a>SPI_FLASH_ADDRESS_BYTES_1&#160;</td><td class="fielddoc"><p>1-byte address phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga085f267c55f3d3fc978be1ad30984fb3acfcc090d510ab014e1e7e0c5cac43be8"></a>SPI_FLASH_ADDRESS_BYTES_2&#160;</td><td class="fielddoc"><p>2-byte address phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga085f267c55f3d3fc978be1ad30984fb3ab4c7c4e57259098044562889ba84709f"></a>SPI_FLASH_ADDRESS_BYTES_3&#160;</td><td class="fielddoc"><p>3-byte address phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga085f267c55f3d3fc978be1ad30984fb3a186abc2724fdf1c4fac86d0d83cb5303"></a>SPI_FLASH_ADDRESS_BYTES_4&#160;</td><td class="fielddoc"><p>4-byte address phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga085f267c55f3d3fc978be1ad30984fb3aed752a37fe0a5f0b6dfb6781d67319bb"></a>SPI_FLASH_ADDRESS_BYTES_4_4BYTE_READ_CODE&#160;</td><td class="fielddoc"><p>4 address bytes using standard 4-byte command set. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga97bdb50af94087200b1d28f14b44bbfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga97bdb50af94087200b1d28f14b44bbfc">&#9670;&nbsp;</a></span>e_spi_flash_data_lines</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga97bdb50af94087200b1d28f14b44bbfc">e_spi_flash_data_lines</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of data lines used. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga97bdb50af94087200b1d28f14b44bbfca724520599856ece833bddc89d146d68e"></a>SPI_FLASH_DATA_LINES_1&#160;</td><td class="fielddoc"><p>1 data line </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga97bdb50af94087200b1d28f14b44bbfcadd8eaf5b2c9b3749d5425cc8596aa564"></a>SPI_FLASH_DATA_LINES_2&#160;</td><td class="fielddoc"><p>2 data lines </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga97bdb50af94087200b1d28f14b44bbfca78b1e4dfcdf7632ea626d7c1d74dd317"></a>SPI_FLASH_DATA_LINES_4&#160;</td><td class="fielddoc"><p>4 data lines </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac1ec49b0f9ed7edd0a8269a9e9b77aff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac1ec49b0f9ed7edd0a8269a9e9b77aff">&#9670;&nbsp;</a></span>e_spi_flash_dummy_clocks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#gac1ec49b0f9ed7edd0a8269a9e9b77aff">e_spi_flash_dummy_clocks</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of dummy cycles for fast read operations. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affaed09e7b9b5d0d7b7be12e3677eba59a1"></a>SPI_FLASH_DUMMY_CLOCKS_0&#160;</td><td class="fielddoc"><p>0 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affafac1c75f76f2f0a4027b1544fecb48b4"></a>SPI_FLASH_DUMMY_CLOCKS_1&#160;</td><td class="fielddoc"><p>1 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affab4dcd627f0f4766d0e7fbf76a2160a98"></a>SPI_FLASH_DUMMY_CLOCKS_2&#160;</td><td class="fielddoc"><p>2 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affaca19d746031e96849279c7f9c9365f73"></a>SPI_FLASH_DUMMY_CLOCKS_3&#160;</td><td class="fielddoc"><p>3 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa95bef5ad77102b394b5ca8bd38bb73be"></a>SPI_FLASH_DUMMY_CLOCKS_4&#160;</td><td class="fielddoc"><p>4 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa5a76c99649b40742470d90e7b0c8c474"></a>SPI_FLASH_DUMMY_CLOCKS_5&#160;</td><td class="fielddoc"><p>5 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa801c037b43cbd06e07774303a64b0e7e"></a>SPI_FLASH_DUMMY_CLOCKS_6&#160;</td><td class="fielddoc"><p>6 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa941cef4707042e59f64a679053c9d097"></a>SPI_FLASH_DUMMY_CLOCKS_7&#160;</td><td class="fielddoc"><p>7 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa59162e7f319c830647330780799e12d4"></a>SPI_FLASH_DUMMY_CLOCKS_8&#160;</td><td class="fielddoc"><p>8 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa85dec8f02ca9a503cc9d554131c51f92"></a>SPI_FLASH_DUMMY_CLOCKS_9&#160;</td><td class="fielddoc"><p>9 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affab7bb5a56f34654e4d07779b33ed62c4e"></a>SPI_FLASH_DUMMY_CLOCKS_10&#160;</td><td class="fielddoc"><p>10 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa1db4bf767cc8df4e417a13151bf2ef91"></a>SPI_FLASH_DUMMY_CLOCKS_11&#160;</td><td class="fielddoc"><p>11 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affac6f24dbd14abddeb713c6d3b349a2586"></a>SPI_FLASH_DUMMY_CLOCKS_12&#160;</td><td class="fielddoc"><p>12 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa94649b553a8dfb3df7d2dfcf5964c099"></a>SPI_FLASH_DUMMY_CLOCKS_13&#160;</td><td class="fielddoc"><p>13 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affad706a5a9ba8b806ffeb13adc5979823b"></a>SPI_FLASH_DUMMY_CLOCKS_14&#160;</td><td class="fielddoc"><p>14 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa5c661aa719d0f2846d0a4a3bea4e3f37"></a>SPI_FLASH_DUMMY_CLOCKS_15&#160;</td><td class="fielddoc"><p>15 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affab4afe95b4c411fbe7b17252fce3e9776"></a>SPI_FLASH_DUMMY_CLOCKS_16&#160;</td><td class="fielddoc"><p>16 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa34ec51de93041c3710730907347e29ce"></a>SPI_FLASH_DUMMY_CLOCKS_17&#160;</td><td class="fielddoc"><p>17 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affaccd9eab44effb89164d68dc55c73e10f"></a>SPI_FLASH_DUMMY_CLOCKS_18&#160;</td><td class="fielddoc"><p>18 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa32e0c7ab537261464e48be07bda963f0"></a>SPI_FLASH_DUMMY_CLOCKS_19&#160;</td><td class="fielddoc"><p>19 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa3490679f14cbe6dca290459020f75c71"></a>SPI_FLASH_DUMMY_CLOCKS_20&#160;</td><td class="fielddoc"><p>20 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affad65e7e0db08823212d8aca1feaae5279"></a>SPI_FLASH_DUMMY_CLOCKS_21&#160;</td><td class="fielddoc"><p>21 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa245eb3e209ead164289e776f8a1c3db5"></a>SPI_FLASH_DUMMY_CLOCKS_22&#160;</td><td class="fielddoc"><p>22 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa27f73312dc3edb2114956dd060693c96"></a>SPI_FLASH_DUMMY_CLOCKS_23&#160;</td><td class="fielddoc"><p>23 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affabaf62da3a1a577e312e0b0be000770cc"></a>SPI_FLASH_DUMMY_CLOCKS_24&#160;</td><td class="fielddoc"><p>24 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa36b30b484ac7ba6d951f42664c17bccc"></a>SPI_FLASH_DUMMY_CLOCKS_25&#160;</td><td class="fielddoc"><p>25 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa6cf608f95e25bdbde4af0fd0caa0844e"></a>SPI_FLASH_DUMMY_CLOCKS_26&#160;</td><td class="fielddoc"><p>26 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affabf7dd140ea6e3b47246e8dd6c2b812bc"></a>SPI_FLASH_DUMMY_CLOCKS_27&#160;</td><td class="fielddoc"><p>27 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affacf3e6ceb051173c3017ce7c715c96c77"></a>SPI_FLASH_DUMMY_CLOCKS_28&#160;</td><td class="fielddoc"><p>28 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa76793d9f869335cb3f6c46c30539d6a9"></a>SPI_FLASH_DUMMY_CLOCKS_29&#160;</td><td class="fielddoc"><p>29 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affa047f2b71267ffaee5a6912d58854302b"></a>SPI_FLASH_DUMMY_CLOCKS_30&#160;</td><td class="fielddoc"><p>30 dummy clocks </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac1ec49b0f9ed7edd0a8269a9e9b77affafaa464bb01a99230e64495288b7592c1"></a>SPI_FLASH_DUMMY_CLOCKS_31&#160;</td><td class="fielddoc"><p>31 dummy clocks </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga543f56ce0c1159f415dc1366555f015e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga543f56ce0c1159f415dc1366555f015e">&#9670;&nbsp;</a></span>e_spi_flash_direct_transfer_dir_option</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_p_i___f_l_a_s_h___a_p_i.html#ga543f56ce0c1159f415dc1366555f015e">e_spi_flash_direct_transfer_dir_option</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Direct Read and Write direction </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

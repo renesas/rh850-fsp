@@ -1,0 +1,939 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: GTM AXI Master Module (r_gtm_axim)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___g_t_m___a_x_i_m.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">GTM AXI Master Module (r_gtm_axim)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___t_i_m_e_r_s___m_o_d_u_l_e_s.html">Timers</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gadf3a03d1595ee6602badcbd29c8e9cac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#gadf3a03d1595ee6602badcbd29c8e9cac">R_GTM_AXIM_Open</a> (<a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const p_ctrl, <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#ga87183ef727ac8f828cecff34c8fa360a">gtm_axim_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gadf3a03d1595ee6602badcbd29c8e9cac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab443d78b8c831b705651fa15fb0c064f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#gab443d78b8c831b705651fa15fb0c064f">R_GTM_AXIM_Close</a> (<a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gab443d78b8c831b705651fa15fb0c064f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4c367af45996dfab57ab7faf81f4d90d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#ga4c367af45996dfab57ab7faf81f4d90d">R_GTM_AXIM_SlotAllocate</a> (<a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const p_ctrl, uint8_t *const p_slot_id)</td></tr>
+<tr class="separator:ga4c367af45996dfab57ab7faf81f4d90d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad3d137d60770ad94cad4b18d7b7b611c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#gad3d137d60770ad94cad4b18d7b7b611c">R_GTM_AXIM_SlotRelease</a> (<a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const p_ctrl, uint8_t const slot_id)</td></tr>
+<tr class="separator:gad3d137d60770ad94cad4b18d7b7b611c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae3c1788945cf259a03071ad65a2bed05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#gae3c1788945cf259a03071ad65a2bed05">R_GTM_AXIM_Read</a> (<a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const p_ctrl, uint8_t const slot_id, uint32_t const axi_source_addr, gtm_axim_transaction_info_t const *const p_info)</td></tr>
+<tr class="separator:gae3c1788945cf259a03071ad65a2bed05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac68c2b020933e27eb9945e3e6b76a79d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#gac68c2b020933e27eb9945e3e6b76a79d">R_GTM_AXIM_Write</a> (<a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const p_ctrl, uint8_t const slot_id, uint32_t const axi_dest_addr, uint32_t const data, gtm_axim_transaction_info_t const *const p_info)</td></tr>
+<tr class="separator:gac68c2b020933e27eb9945e3e6b76a79d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6c72c3070f0e79f0498ba839ac6f0ef2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#ga6c72c3070f0e79f0498ba839ac6f0ef2">R_GTM_AXIM_StatusGet</a> (<a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const p_ctrl, uint8_t const slot_id, <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#ga58edd3dc5fde721e9f146e232f7f8df4">gtm_axim_status_t</a> *const p_status)</td></tr>
+<tr class="separator:ga6c72c3070f0e79f0498ba839ac6f0ef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the AXI Master Module (AXIM) - Sub-module of the Generic Timer Module (GTM) peripherals on RH850 U2x MCUs. This module implements the <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html">GTM_AXIM Interface</a>. </p>
+<h1><a class="anchor" id="r-gtm-axim-overview"></a>
+Overview</h1>
+<p>The AXI Master (AXIM) submodule acts as an independent bridge between the GTM-IP and the MCU's system memory (such as Local RAM, Global RAM) or other peripherals via the AMBA AXI bus. It allows the GTM to initiate read and write memory transactions autonomously, offloading the main CPU. The module utilizes a dynamic hardware slot allocation mechanism to manage multiple concurrent data streams.</p>
+<h2><a class="anchor" id="r-gtm-axim-features"></a>
+Features</h2>
+<p>The GTM AXIM driver provides the following capabilities:</p><ul>
+<li>Hardware-assisted dynamic slot allocation and release.</li>
+<li>Non-blocking Read and Write AXI transactions.</li>
+<li>Configurable data payload sizes (8-bit, 16-bit, and 32-bit).</li>
+<li>Support for customizable AXI ID assignment for transaction tracking.</li>
+<li>Transaction status monitoring and bus error detection (e.g., SLVERR, DECERR).</li>
+<li>Automatic address increment for continuous memory streaming.</li>
+</ul>
+<h2><a class="anchor" id="r-gtm-axim-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-gtm-axim-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_gtm_axim</h2>
+The following build time configurations are defined in fsp_cfg/r_gtm_axim_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Timers &gt; Timer Driver on r_gtm_axim</h2>
+This module can be added to the Stacks tab via New Stack &gt; Timers &gt; Timer Driver on r_gtm_axim.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_gtm_axim0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Unit</td><td>MCU Specific Options</td><td></td><td>Specify the hardware unit. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Slot Priority</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Priority 0</li>
+<li>
+Priority 1</li>
+<li>
+Priority 2</li>
+<li>
+Priority 3</li>
+</ul>
+</td><td>Priority 0 </td><td>Priority used for slot arbitration. Lowest priority is 0, highest priority is 3. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Data Size</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+1 Byte</li>
+<li>
+2 Bytes</li>
+<li>
+4 Bytes</li>
+</ul>
+</td><td>1 Byte </td><td>Size of the data to be transferred. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Auto Increment Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Auto increment disabled. Address remains the same for each beat.<br />
+If enabled, address is incremented by the increment step after each beat. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Increment Step</td><td>Increment step must be from 0 to 15 (4 Bit) and Auto Increment Mode must be enabled.</td><td>0 </td><td>Increment step for the AXI master. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Write Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Non Posted</li>
+<li>
+Posted</li>
+</ul>
+</td><td>Non Posted </td><td>AXI Write Type (Posted / Non-posted) </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-gtm-axim-modes"></a>
+Operation Modes</h1>
+<p>The AXIM driver supports various transaction modes depending on the application's requirement for speed versus safety:</p>
+<ul>
+<li><b>Read Mode:</b> Fetches data from a specified system memory address into the GTM internal data registers.</li>
+<li><b>Non-posted Write Mode:</b> Safely transmits data to the system memory and strictly waits for the AXI Slave (e.g., RAM/Flash) to acknowledge the successful completion of the write operation.</li>
+<li><b>Posted Write Mode:</b> A high-throughput "fire-and-forget" mode where data is pushed to the AXI bus without waiting for the Slave's acknowledgment.</li>
+</ul>
+<h1><a class="anchor" id="r-gtm-axim-usage_notes"></a>
+Usage Notes</h1>
+<h3>Hardware Trigger Sequence</h3>
+<p>For any AXI transaction, the hardware requires strict register write ordering. The address register (<code>AXIM_SLOT_ADDR_LOW</code>) acts as the transaction trigger and <b>must</b> be written last. The driver APIs inherently handle this critical sequence.</p>
+<h3>Debugger Side Effects (Heisenbug)</h3>
+<p>The AXIM hardware uses a <b>Read-to-Trigger</b> mechanism for slot allocation. Reading the <code>AXIM_REQUEST</code> register instructs the hardware to allocate a slot. <b>Warning:</b> When using hardware debuggers (such as e2 studio), keeping the I/O Registers view open or adding AXIM hardware pointers to the Watch/Expressions window can cause the debugger to implicitly read the memory. This will unintentionally allocate slots or clear hardware flags, leading to unexpected application behavior. It is highly recommended to disable the I/O Register view for AXIM during debugging.</p>
+<h1><a class="anchor" id="r-gtm-axim-examples"></a>
+Examples</h1>
+<h2>GTM_AXIM AXIM Example</h2>
+<p>This is a basic example of minimal use of the GTM_AXIM feature in an application. It demonstrates opening the module, allocating a slot, writing data to Local RAM, reading it back, verifying the payload, and releasing the resources.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/***********************************************************************************************************************</span></div><div class="line"><span class="comment"> * Example for AXIM Module</span></div><div class="line"><span class="comment"> **********************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> gtm_axim_read_transaction_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>         err = FSP_SUCCESS;</div><div class="line">    <a class="code" href="group___g_t_m___a_x_i_m___a_p_i.html#structst__gtm__axim__status">gtm_axim_status_t</a> g_gtm_axim0_status_axim;</div><div class="line"></div><div class="line">    <span class="keyword">volatile</span> uint32_t g_test_ram_dest = 123U;</div><div class="line">    uint8_t           slot_id         = 0;</div><div class="line">    uint32_t          axi_source_addr = (uint32_t) &amp;g_test_ram_dest;</div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the GTM module. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m.html#ga329fac4f1af8dee4e45200fd0ce5a9a5">R_GTM_Open</a>(&amp;g_timer0_ctrl_gtm, &amp;g_timer0_cfg_gtm);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the AXIM module. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#gadf3a03d1595ee6602badcbd29c8e9cac">R_GTM_AXIM_Open</a>(&amp;g_gtm_axim0_ctrl_axim, &amp;g_gtm_axim0_cfg_axim);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Allocates a free AXIM slot dynamically. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#ga4c367af45996dfab57ab7faf81f4d90d">R_GTM_AXIM_SlotAllocate</a>(&amp;g_gtm_axim0_ctrl_axim, &amp;slot_id);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Initiates an AXI Read transaction. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#gae3c1788945cf259a03071ad65a2bed05">R_GTM_AXIM_Read</a>(&amp;g_gtm_axim0_ctrl_axim, slot_id, axi_source_addr, &amp;g_gtm_axim0_transaction_info_axim);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Gets the current status of a specific AXIM slot. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#ga6c72c3070f0e79f0498ba839ac6f0ef2">R_GTM_AXIM_StatusGet</a>(&amp;g_gtm_axim0_ctrl_axim, slot_id, &amp;g_gtm_axim0_status_axim);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(g_test_ram_dest == g_gtm_axim0_status_axim.<a class="code" href="group___g_t_m___a_x_i_m___a_p_i.html#a59ddc227f2935a4c565fe11907ea2706">read_data</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(<a class="code" href="group___g_t_m___a_x_i_m___a_p_i.html#gga82d92da5ea1fd0aad7cb47077b376dcdaeae66243abd64b667ac70924705be40d">GTM_AXIM_READY_FINISHED</a> == g_gtm_axim0_status_axim.<a class="code" href="group___g_t_m___a_x_i_m___a_p_i.html#a499a6efdab4db109af8ec6a3dfcba338">ready</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(<a class="code" href="group___g_t_m___a_x_i_m___a_p_i.html#gga065236863097ae7580701c875559821eace75ab860a3c7f4d02788ab95e2aa49e">GTM_AXIM_RESP_OK</a> == g_gtm_axim0_status_axim.<a class="code" href="group___g_t_m___a_x_i_m___a_p_i.html#a0f02c5206cf7e08cc4f96e849dc7b599">response</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Releases a previously allocated AXIM slot back to the hardware. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#gad3d137d60770ad94cad4b18d7b7b611c">R_GTM_AXIM_SlotRelease</a>(&amp;g_gtm_axim0_ctrl_axim, slot_id);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Closes the GTM AXIM module and releases all occupied slots. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#gab443d78b8c831b705651fa15fb0c064f">R_GTM_AXIM_Close</a>(&amp;g_gtm_axim0_ctrl_axim);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Reset the whole module registers and status. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m.html#ga406683b70b461dec28c6a707eab2993d">R_GTM_Reset</a>(&amp;g_timer0_ctrl_gtm);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* De-Init the module. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m.html#ga95721f8cb1f66dd8556d03b94abc40ed">R_GTM_Close</a>(&amp;g_timer0_ctrl_gtm);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <div class="fragment"><div class="line"></div><div class="line"><span class="comment">/***********************************************************************************************************************</span></div><div class="line"><span class="comment"> * Example for AXIM Module</span></div><div class="line"><span class="comment"> **********************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> gtm_axim_write_transaction_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>         err             = FSP_SUCCESS;</div><div class="line">    uint8_t           slot_id         = 0;</div><div class="line">    <span class="keyword">volatile</span> uint32_t g_test_ram_dest = 0U;</div><div class="line">    uint32_t          axi_dest_addr   = (uint32_t) &amp;g_test_ram_dest;</div><div class="line">    uint32_t          test_data       = 0xDEADBEEF;</div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the GTM module. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m.html#ga329fac4f1af8dee4e45200fd0ce5a9a5">R_GTM_Open</a>(&amp;g_timer0_ctrl_gtm, &amp;g_timer0_cfg_gtm);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the AXIM module. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#gadf3a03d1595ee6602badcbd29c8e9cac">R_GTM_AXIM_Open</a>(&amp;g_gtm_axim0_ctrl_axim, &amp;g_gtm_axim0_cfg_axim);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Allocates a free AXIM slot dynamically. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#ga4c367af45996dfab57ab7faf81f4d90d">R_GTM_AXIM_SlotAllocate</a>(&amp;g_gtm_axim0_ctrl_axim, &amp;slot_id);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Initiates an AXI Write transaction. */</span></div><div class="line">    err =</div><div class="line">        <a class="code" href="group___g_t_m___a_x_i_m.html#gac68c2b020933e27eb9945e3e6b76a79d">R_GTM_AXIM_Write</a>(&amp;g_gtm_axim0_ctrl_axim, slot_id, axi_dest_addr, test_data, &amp;g_gtm_axim0_transaction_info_axim);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay</a>(1, <a class="code" href="group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913">BSP_DELAY_UNITS_MILLISECONDS</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(test_data == g_test_ram_dest);</div><div class="line"></div><div class="line">    <span class="comment">/* Releases a previously allocated AXIM slot back to the hardware. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#gad3d137d60770ad94cad4b18d7b7b611c">R_GTM_AXIM_SlotRelease</a>(&amp;g_gtm_axim0_ctrl_axim, slot_id);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Closes the GTM AXIM module and releases all occupied slots. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m___a_x_i_m.html#gab443d78b8c831b705651fa15fb0c064f">R_GTM_AXIM_Close</a>(&amp;g_gtm_axim0_ctrl_axim);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Reset the whole module registers and status. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m.html#ga406683b70b461dec28c6a707eab2993d">R_GTM_Reset</a>(&amp;g_timer0_ctrl_gtm);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* De-Init the module. */</span></div><div class="line">    err = <a class="code" href="group___g_t_m.html#ga95721f8cb1f66dd8556d03b94abc40ed">R_GTM_Close</a>(&amp;g_timer0_ctrl_gtm);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__gtm__axim__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#structst__gtm__axim__instance__ctrl">st_gtm_axim_instance_ctrl</a></td></tr>
+<tr class="separator:structst__gtm__axim__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__gtm__axim__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#structst__gtm__axim__extended__cfg">st_gtm_axim_extended_cfg</a></td></tr>
+<tr class="separator:structst__gtm__axim__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga448a9f6707296d89f61fd5d6cf207eac"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___g_t_m___a_x_i_m.html#ga88524b8f2f5467dfe6b5c59a8eae6e01">e_gtm_axim_write_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#ga448a9f6707296d89f61fd5d6cf207eac">gtm_axim_write_type_t</a></td></tr>
+<tr class="separator:ga448a9f6707296d89f61fd5d6cf207eac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1ce4085b6edc156f6dfe4b62abbbe1ef"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___g_t_m___a_x_i_m.html#gaac7315e04976c94cbd1065fe30efac84">e_gtm_axim_indication</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#ga1ce4085b6edc156f6dfe4b62abbbe1ef">gtm_axim_indication_t</a></td></tr>
+<tr class="separator:ga1ce4085b6edc156f6dfe4b62abbbe1ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga65fa56db5500cb6514f4c746850c2707"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___g_t_m___a_x_i_m.html#structst__gtm__axim__instance__ctrl">st_gtm_axim_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#ga65fa56db5500cb6514f4c746850c2707">gtm_axim_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga65fa56db5500cb6514f4c746850c2707"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf7106aa06ab27a317f08ce73972d3bd4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___g_t_m___a_x_i_m.html#structst__gtm__axim__extended__cfg">st_gtm_axim_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#gaf7106aa06ab27a317f08ce73972d3bd4">gtm_axim_extended_cfg_t</a></td></tr>
+<tr class="separator:gaf7106aa06ab27a317f08ce73972d3bd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga88524b8f2f5467dfe6b5c59a8eae6e01"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#ga88524b8f2f5467dfe6b5c59a8eae6e01">e_gtm_axim_write_type</a> </td></tr>
+<tr class="separator:ga88524b8f2f5467dfe6b5c59a8eae6e01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaac7315e04976c94cbd1065fe30efac84"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___g_t_m___a_x_i_m.html#gaac7315e04976c94cbd1065fe30efac84">e_gtm_axim_indication</a> </td></tr>
+<tr class="separator:gaac7315e04976c94cbd1065fe30efac84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__gtm__axim__instance__ctrl" id="structst__gtm__axim__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__gtm__axim__instance__ctrl">&#9670;&nbsp;</a></span>st_gtm_axim_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_gtm_axim_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#a655b318880a627bb4e9c61499f55c94a">gtm_axim_api_t::open</a> is called. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a4a229e4240fc6d2b1a2e0a4ced452377"></a>uint32_t</td>
+<td class="fieldname">
+open</td>
+<td class="fielddoc">
+Whether or not channel is open. </td></tr>
+<tr><td class="fieldtype">
+<a id="a13df44529b5e17bca88e9d1ddeb52e0b"></a>const <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#ga87183ef727ac8f828cecff34c8fa360a">gtm_axim_cfg_t</a> *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to initial configurations. </td></tr>
+<tr><td class="fieldtype">
+<a id="a295bfa9d4701919930e3608613822529"></a>R_GTM0_AXIM_Type *</td>
+<td class="fieldname">
+p_axim_reg</td>
+<td class="fielddoc">
+Base register for AXIM module. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab78caff3f998544590b9018ef760f620"></a>volatile R_GTM0_AXIM_CLS_Type *</td>
+<td class="fieldname">
+p_axim_cls</td>
+<td class="fielddoc">
+Cached pointer to AXIM CLS register block for the configured unit. </td></tr>
+<tr><td class="fieldtype">
+<a id="aac06a8c13239a3c2e6ada0fa6144a5d2"></a>volatile <br class="typebreak" />
+R_GTM0_AXIM_CLS_SLOT_Type *</td>
+<td class="fieldname">
+p_axim_slot_cls</td>
+<td class="fielddoc">
+Cached pointer to mapped AXIM Slot register block for the configured channel. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__gtm__axim__extended__cfg" id="structst__gtm__axim__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__gtm__axim__extended__cfg">&#9670;&nbsp;</a></span>st_gtm_axim_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_gtm_axim_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Optional AXIM extension data structure. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a715fc84bd8da264021a2cc306923205f"></a><a class="el" href="group___g_t_m___a_x_i_m.html#ga448a9f6707296d89f61fd5d6cf207eac">gtm_axim_write_type_t</a></td>
+<td class="fieldname">
+write_type</td>
+<td class="fielddoc">
+Whether to use posted or non-posted writes for this AXIM instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga448a9f6707296d89f61fd5d6cf207eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga448a9f6707296d89f61fd5d6cf207eac">&#9670;&nbsp;</a></span>gtm_axim_write_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___g_t_m___a_x_i_m.html#ga88524b8f2f5467dfe6b5c59a8eae6e01">e_gtm_axim_write_type</a>  <a class="el" href="group___g_t_m___a_x_i_m.html#ga448a9f6707296d89f61fd5d6cf207eac">gtm_axim_write_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>AXI Write Type (Posted / Non-posted) </p>
+
+</div>
+</div>
+<a id="ga1ce4085b6edc156f6dfe4b62abbbe1ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1ce4085b6edc156f6dfe4b62abbbe1ef">&#9670;&nbsp;</a></span>gtm_axim_indication_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___g_t_m___a_x_i_m.html#gaac7315e04976c94cbd1065fe30efac84">e_gtm_axim_indication</a>  <a class="el" href="group___g_t_m___a_x_i_m.html#ga1ce4085b6edc156f6dfe4b62abbbe1ef">gtm_axim_indication_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>AXI Read Write indication </p>
+
+</div>
+</div>
+<a id="ga65fa56db5500cb6514f4c746850c2707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga65fa56db5500cb6514f4c746850c2707">&#9670;&nbsp;</a></span>gtm_axim_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___g_t_m___a_x_i_m.html#structst__gtm__axim__instance__ctrl">st_gtm_axim_instance_ctrl</a>  <a class="el" href="group___g_t_m___a_x_i_m.html#ga65fa56db5500cb6514f4c746850c2707">gtm_axim_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#a655b318880a627bb4e9c61499f55c94a">gtm_axim_api_t::open</a> is called. </p>
+
+</div>
+</div>
+<a id="gaf7106aa06ab27a317f08ce73972d3bd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf7106aa06ab27a317f08ce73972d3bd4">&#9670;&nbsp;</a></span>gtm_axim_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___g_t_m___a_x_i_m.html#structst__gtm__axim__extended__cfg">st_gtm_axim_extended_cfg</a>  <a class="el" href="group___g_t_m___a_x_i_m.html#gaf7106aa06ab27a317f08ce73972d3bd4">gtm_axim_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional AXIM extension data structure. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga88524b8f2f5467dfe6b5c59a8eae6e01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga88524b8f2f5467dfe6b5c59a8eae6e01">&#9670;&nbsp;</a></span>e_gtm_axim_write_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___g_t_m___a_x_i_m.html#ga88524b8f2f5467dfe6b5c59a8eae6e01">e_gtm_axim_write_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>AXI Write Type (Posted / Non-posted) </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga88524b8f2f5467dfe6b5c59a8eae6e01a42ab3b0fd2d7a2d452e3dd77e5492fd4"></a>GTM_AXIM_WRITE_NON_POSTED&#160;</td><td class="fielddoc"><p>Safe, waits for acknowledgment. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga88524b8f2f5467dfe6b5c59a8eae6e01a5b211a534c508cdabbe0f3008f0e3d1c"></a>GTM_AXIM_WRITE_POSTED&#160;</td><td class="fielddoc"><p>Fast, does not wait for acknowledgment. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaac7315e04976c94cbd1065fe30efac84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaac7315e04976c94cbd1065fe30efac84">&#9670;&nbsp;</a></span>e_gtm_axim_indication</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___g_t_m___a_x_i_m.html#gaac7315e04976c94cbd1065fe30efac84">e_gtm_axim_indication</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>AXI Read Write indication </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaac7315e04976c94cbd1065fe30efac84a81b6ad9a8ff507c7ca1df4eec27188ba"></a>GTM_AXIM_INDICATION_WRITE&#160;</td><td class="fielddoc"><p>AXI write transaction. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaac7315e04976c94cbd1065fe30efac84a43d54bc2c7638a6b8c0000b368f81a92"></a>GTM_AXIM_INDICATION_READ&#160;</td><td class="fielddoc"><p>AXI read transaction. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gadf3a03d1595ee6602badcbd29c8e9cac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadf3a03d1595ee6602badcbd29c8e9cac">&#9670;&nbsp;</a></span>R_GTM_AXIM_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_GTM_AXIM_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#ga87183ef727ac8f828cecff34c8fa360a">gtm_axim_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initializes the GTM AXIM module. Implements <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#a655b318880a627bb4e9c61499f55c94a">gtm_axim_api_t::open</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Initialization successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_api_ctrl or p_cfg is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_HW_LOCKED</td><td>No free slots available. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab443d78b8c831b705651fa15fb0c064f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab443d78b8c831b705651fa15fb0c064f">&#9670;&nbsp;</a></span>R_GTM_AXIM_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_GTM_AXIM_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Closes the GTM AXIM module and releases all occupied slots. Implements <a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#abb66143b6f74f7262a582c2a8ad8ef4b">gtm_axim_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Close successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not currently open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4c367af45996dfab57ab7faf81f4d90d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4c367af45996dfab57ab7faf81f4d90d">&#9670;&nbsp;</a></span>R_GTM_AXIM_SlotAllocate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_GTM_AXIM_SlotAllocate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_slot_id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Allocates a free AXIM slot dynamically.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_slot_id</td><td>Pointer to a variable where the allocated Slot ID will be stored.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Slot successfully allocated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl or p_slot_id is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not currently open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_OUT_OF_MEMORY</td><td>No free slots are currently available. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad3d137d60770ad94cad4b18d7b7b611c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad3d137d60770ad94cad4b18d7b7b611c">&#9670;&nbsp;</a></span>R_GTM_AXIM_SlotRelease()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_GTM_AXIM_SlotRelease </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const&#160;</td>
+          <td class="paramname"><em>slot_id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Releases a previously allocated AXIM slot back to the hardware.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">slot_id</td><td>The ID of the slot to be released.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Slot successfully released. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL, or slot_id is out of bounds. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not currently open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Slot is already free. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae3c1788945cf259a03071ad65a2bed05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae3c1788945cf259a03071ad65a2bed05">&#9670;&nbsp;</a></span>R_GTM_AXIM_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_GTM_AXIM_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const&#160;</td>
+          <td class="paramname"><em>slot_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>axi_source_addr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">gtm_axim_transaction_info_t const *const&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initiates an AXI Read transaction to fetch data from system memory into GTM. </p><dl class="section note"><dt>Note</dt><dd>This is a non-blocking function. Call <a class="el" href="group___g_t_m___a_x_i_m.html#ga6c72c3070f0e79f0498ba839ac6f0ef2">R_GTM_AXIM_StatusGet()</a> to wait for data.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">slot_id</td><td>The ID of the allocated slot. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">axi_source_addr</td><td>The 32-bit source address on the U2x system bus. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_info</td><td>Pointer to transaction configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transaction successfully queued. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointers or invalid arguments. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Slot is currently free (unallocated). </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Slot is currently busy. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac68c2b020933e27eb9945e3e6b76a79d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac68c2b020933e27eb9945e3e6b76a79d">&#9670;&nbsp;</a></span>R_GTM_AXIM_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_GTM_AXIM_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const&#160;</td>
+          <td class="paramname"><em>slot_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>axi_dest_addr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">gtm_axim_transaction_info_t const *const&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initiates an AXI Write transaction to send data from GTM to system memory or peripherals.</p><ul>
+<li><dl class="section note"><dt>Note</dt><dd>This is a non-blocking function. For non-posted writes, call <a class="el" href="group___g_t_m___a_x_i_m.html#ga6c72c3070f0e79f0498ba839ac6f0ef2">R_GTM_AXIM_StatusGet()</a> to verify when the transaction is completely finished and acknowledged by the slave.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the AXIM control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">slot_id</td><td>The ID of the allocated slot (e.g., 0 to 3). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">axi_dest_addr</td><td>The 32-bit destination address on the U2x system bus. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>The up to 32-bit data payload to be written. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_info</td><td>Pointer to transaction configuration (size, priority, write type, etc.).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transaction successfully triggered. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointers provided or arguments out of bounds. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not currently open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Slot is currently free (unallocated). </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Slot is currently busy. </td></tr>
+  </table>
+  </dd>
+</dl>
+</li>
+</ul>
+
+</div>
+</div>
+<a id="ga6c72c3070f0e79f0498ba839ac6f0ef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c72c3070f0e79f0498ba839ac6f0ef2">&#9670;&nbsp;</a></span>R_GTM_AXIM_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_GTM_AXIM_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#gad9d86b80ad5f0327e06c13f037425ff0">gtm_axim_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const&#160;</td>
+          <td class="paramname"><em>slot_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___g_t_m___a_x_i_m___a_p_i.html#ga58edd3dc5fde721e9f146e232f7f8df4">gtm_axim_status_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gets the current status of a specific AXIM slot.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">slot_id</td><td>The ID of the slot to check. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Pointer to the status structure to be filled.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Status successfully retrieved. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl or p_status is NULL, or slot_id is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not currently open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

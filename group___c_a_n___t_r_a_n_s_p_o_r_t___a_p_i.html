@@ -1,0 +1,1402 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: CAN Transport Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">CAN Transport Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___i_n_t_e_r_f_a_c_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for CAN transport middleware. </p>
+<h1><a class="anchor" id="CAN_TRANSPORT_INTERFACE_SUMMARY"></a>
+Summary</h1>
+<p>The CAN Transport driver provides common APIs for CAN Transport middlewares. CAN Transport interface supports following features:</p><ul>
+<li>Configuring and managing CAN transport connections.</li>
+<li>Handling segmented frame transmission and reception.</li>
+<li>Supporting callback functions with event code returns. </li>
+</ul>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__can__transport__driver__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__driver__cfg">st_can_transport_driver_cfg</a></td></tr>
+<tr class="separator:structst__can__transport__driver__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__transport__connection__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__connection__cfg">st_can_transport_connection_cfg</a></td></tr>
+<tr class="separator:structst__can__transport__connection__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__transport__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__cfg">st_can_transport_cfg</a></td></tr>
+<tr class="separator:structst__can__transport__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__transport__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__api">st_can_transport_api</a></td></tr>
+<tr class="separator:structst__can__transport__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__can__transport__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__instance">st_can_transport_instance</a></td></tr>
+<tr class="separator:structst__can__transport__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga66db533282a4183a2b53b1d5b5b0b49c"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a></td></tr>
+<tr class="separator:ga66db533282a4183a2b53b1d5b5b0b49c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2bce37e8137ff4c27d93d412806aff04"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga040d00d14dc8edaa8ea8a0187f161743">e_can_transport_connection_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga2bce37e8137ff4c27d93d412806aff04">can_transport_connection_status_t</a></td></tr>
+<tr class="separator:ga2bce37e8137ff4c27d93d412806aff04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0c78ac33ad033854cb1676c284aa888d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga2d05c7b37fe5918193e106776d7590f3">e_can_transport_comm_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga0c78ac33ad033854cb1676c284aa888d">can_transport_comm_type_t</a></td></tr>
+<tr class="separator:ga0c78ac33ad033854cb1676c284aa888d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf2b65530ffc8f8646f35bc4aa80f5569"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gac3537e2503e472aecc15359be4f453a1">e_can_transport_direction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaf2b65530ffc8f8646f35bc4aa80f5569">can_transport_direction_t</a></td></tr>
+<tr class="separator:gaf2b65530ffc8f8646f35bc4aa80f5569"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac53017857260cacdab1e937834663349"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga30e32f9363ba52db1d2fec4db5b570dd">e_can_transport_addr_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gac53017857260cacdab1e937834663349">can_transport_addr_mode_t</a></td></tr>
+<tr class="separator:gac53017857260cacdab1e937834663349"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaeed49a3dc3d2293fec5505e34d2fe48f"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaec477d686ae2fa04b81c166ccca27f28">e_can_transport_extend_can_id</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaeed49a3dc3d2293fec5505e34d2fe48f">can_transport_extend_can_id_t</a></td></tr>
+<tr class="separator:gaeed49a3dc3d2293fec5505e34d2fe48f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1176fe9e445a8fc1535dc939279dcdfe"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7b936f5929c0814b8c311a5c6a1bdd68">e_can_transport_accept_functional</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga1176fe9e445a8fc1535dc939279dcdfe">can_transport_accept_functional_t</a></td></tr>
+<tr class="separator:ga1176fe9e445a8fc1535dc939279dcdfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6c5b2f49bf51797337b65f5380681a38"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaf9cdee4fa937b87651615a0def84efb7">e_can_transport_reject_unexpected_id</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga6c5b2f49bf51797337b65f5380681a38">can_transport_reject_unexpected_id_t</a></td></tr>
+<tr class="separator:ga6c5b2f49bf51797337b65f5380681a38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9721554352f0bb689be4cda3e2434577"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gad5eae9141669c4ce2bc4914544cd2cd5">e_can_transport_timeout_unit</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga9721554352f0bb689be4cda3e2434577">can_transport_timeout_unit_t</a></td></tr>
+<tr class="separator:ga9721554352f0bb689be4cda3e2434577"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga307faf05ee2b7a673beaf0765882616b"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga5a17948b6708cdec771c5cf9451f7050">e_can_transport_rx_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga307faf05ee2b7a673beaf0765882616b">can_transport_rx_mode_t</a></td></tr>
+<tr class="separator:ga307faf05ee2b7a673beaf0765882616b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga35816b8a20f56339ebc9e8d212009819"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga8e0844e70698ee19437b2db42b51ddf0">e_can_transport_buffer_overwrite</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga35816b8a20f56339ebc9e8d212009819">can_transport_buffer_overwrite_t</a></td></tr>
+<tr class="separator:ga35816b8a20f56339ebc9e8d212009819"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga34571950f56fd4031e83dbc1bd1c15c6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga722ec684ad2a140b5007cdb0a85ca022">e_can_transport_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga34571950f56fd4031e83dbc1bd1c15c6">can_transport_event_t</a></td></tr>
+<tr class="separator:ga34571950f56fd4031e83dbc1bd1c15c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga09821bdd1f6538c2ae16437ced6ec347"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gae72ef86b4a67b32f706fa0d964eecdd4">e_can_transport_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga09821bdd1f6538c2ae16437ced6ec347">can_transport_err_t</a></td></tr>
+<tr class="separator:ga09821bdd1f6538c2ae16437ced6ec347"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa9d5baa851500b2d11845415d75ab0a2"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gacebe62345f64d8a235512c5d67aad9f5">e_can_transport_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaa9d5baa851500b2d11845415d75ab0a2">can_transport_mode_t</a></td></tr>
+<tr class="separator:gaa9d5baa851500b2d11845415d75ab0a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga176bb2b514a8bd3e525b47801f2b1615"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__driver__cfg">st_can_transport_driver_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga176bb2b514a8bd3e525b47801f2b1615">can_transport_driver_cfg_t</a></td></tr>
+<tr class="separator:ga176bb2b514a8bd3e525b47801f2b1615"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga51f037dfe40212b7417d4ad12f2d4c74"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__connection__cfg">st_can_transport_connection_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga51f037dfe40212b7417d4ad12f2d4c74">can_transport_connection_cfg_t</a></td></tr>
+<tr class="separator:ga51f037dfe40212b7417d4ad12f2d4c74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7d357412ff8616ba8966c57a738cd446"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__cfg">st_can_transport_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a></td></tr>
+<tr class="separator:ga7d357412ff8616ba8966c57a738cd446"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga334baef0bc5af791c4faaa20d8831f2e"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__api">st_can_transport_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga334baef0bc5af791c4faaa20d8831f2e">can_transport_api_t</a></td></tr>
+<tr class="separator:ga334baef0bc5af791c4faaa20d8831f2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga609a32e5463553c71586779ca5eb4609"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__instance">st_can_transport_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga609a32e5463553c71586779ca5eb4609">can_transport_instance_t</a></td></tr>
+<tr class="separator:ga609a32e5463553c71586779ca5eb4609"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga040d00d14dc8edaa8ea8a0187f161743"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga040d00d14dc8edaa8ea8a0187f161743">e_can_transport_connection_status</a> </td></tr>
+<tr class="separator:ga040d00d14dc8edaa8ea8a0187f161743"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2d05c7b37fe5918193e106776d7590f3"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga2d05c7b37fe5918193e106776d7590f3">e_can_transport_comm_type</a> </td></tr>
+<tr class="separator:ga2d05c7b37fe5918193e106776d7590f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac3537e2503e472aecc15359be4f453a1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gac3537e2503e472aecc15359be4f453a1">e_can_transport_direction</a> </td></tr>
+<tr class="separator:gac3537e2503e472aecc15359be4f453a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga30e32f9363ba52db1d2fec4db5b570dd"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga30e32f9363ba52db1d2fec4db5b570dd">e_can_transport_addr_mode</a> </td></tr>
+<tr class="separator:ga30e32f9363ba52db1d2fec4db5b570dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaec477d686ae2fa04b81c166ccca27f28"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaec477d686ae2fa04b81c166ccca27f28">e_can_transport_extend_can_id</a> </td></tr>
+<tr class="separator:gaec477d686ae2fa04b81c166ccca27f28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7b936f5929c0814b8c311a5c6a1bdd68"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7b936f5929c0814b8c311a5c6a1bdd68">e_can_transport_accept_functional</a> </td></tr>
+<tr class="separator:ga7b936f5929c0814b8c311a5c6a1bdd68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf9cdee4fa937b87651615a0def84efb7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaf9cdee4fa937b87651615a0def84efb7">e_can_transport_reject_unexpected_id</a> </td></tr>
+<tr class="separator:gaf9cdee4fa937b87651615a0def84efb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad5eae9141669c4ce2bc4914544cd2cd5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gad5eae9141669c4ce2bc4914544cd2cd5">e_can_transport_timeout_unit</a> </td></tr>
+<tr class="separator:gad5eae9141669c4ce2bc4914544cd2cd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5a17948b6708cdec771c5cf9451f7050"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga5a17948b6708cdec771c5cf9451f7050">e_can_transport_rx_mode</a> </td></tr>
+<tr class="separator:ga5a17948b6708cdec771c5cf9451f7050"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8e0844e70698ee19437b2db42b51ddf0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga8e0844e70698ee19437b2db42b51ddf0">e_can_transport_buffer_overwrite</a> </td></tr>
+<tr class="separator:ga8e0844e70698ee19437b2db42b51ddf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga722ec684ad2a140b5007cdb0a85ca022"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga722ec684ad2a140b5007cdb0a85ca022">e_can_transport_event</a> </td></tr>
+<tr class="separator:ga722ec684ad2a140b5007cdb0a85ca022"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae72ef86b4a67b32f706fa0d964eecdd4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gae72ef86b4a67b32f706fa0d964eecdd4">e_can_transport_err</a> </td></tr>
+<tr class="separator:gae72ef86b4a67b32f706fa0d964eecdd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacebe62345f64d8a235512c5d67aad9f5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gacebe62345f64d8a235512c5d67aad9f5">e_can_transport_mode</a> </td></tr>
+<tr class="separator:gacebe62345f64d8a235512c5d67aad9f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__can__transport__driver__cfg" id="structst__can__transport__driver__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__driver__cfg">&#9670;&nbsp;</a></span>st_can_transport_driver_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_driver_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN Transport driver configuration structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a7c9b00855f966360f3d509b4f2d162df"></a><a class="el" href="group___c_a_n___a_p_i.html#gae0ccd59928a45a119e6132114f4438aa">can_instance_t</a> const  *</td>
+<td class="fieldname">
+p_can_instance</td>
+<td class="fielddoc">
+Pointer to CAN driver instance(s) </td></tr>
+<tr><td class="fieldtype">
+<a id="a77f44dddbe94c792968afcf028021320"></a><a class="el" href="group___c_a_n___a_p_i.html#ga53c4e33251303d21001492ce38ca51ff">can_frame_format_t</a></td>
+<td class="fieldname">
+can_type</td>
+<td class="fielddoc">
+CAN frame type. </td></tr>
+<tr><td class="fieldtype">
+<a id="a07aaeea6305f2f646157baa121c7a557"></a>uint8_t</td>
+<td class="fieldname">
+max_dlc</td>
+<td class="fielddoc">
+Maximum DLC supported. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__transport__connection__cfg" id="structst__can__transport__connection__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__connection__cfg">&#9670;&nbsp;</a></span>st_can_transport_connection_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_connection_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CAN Transport connection configuration structure </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a464a8e58c2c4bcf017697671b7306d69"><td class="memItemLeft" align="right" valign="top"><a id="a464a8e58c2c4bcf017697671b7306d69"></a>
+uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a464a8e58c2c4bcf017697671b7306d69">p_rx_alloc</a></td></tr>
+<tr class="memdesc:a464a8e58c2c4bcf017697671b7306d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">RX memory allocation. <br /></td></tr>
+<tr class="separator:a464a8e58c2c4bcf017697671b7306d69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa523ada5a2efbadbcb4254ec6843ad9"><td class="memItemLeft" align="right" valign="top"><a id="aaa523ada5a2efbadbcb4254ec6843ad9"></a>
+bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#aaa523ada5a2efbadbcb4254ec6843ad9">p_rx_ready</a> )(uint8_t <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a475062ddd89dcd75c2b3dd03c457eba7">connection_id</a>)</td></tr>
+<tr class="memdesc:aaa523ada5a2efbadbcb4254ec6843ad9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional consumer-ready query; NULL = always ready. <br /></td></tr>
+<tr class="separator:aaa523ada5a2efbadbcb4254ec6843ad9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1117bfe54afde24bb74b72a4a21a4d67"><td class="memItemLeft" align="right" valign="top"><a id="a1117bfe54afde24bb74b72a4a21a4d67"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a1117bfe54afde24bb74b72a4a21a4d67">max_payload_len</a></td></tr>
+<tr class="memdesc:a1117bfe54afde24bb74b72a4a21a4d67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max payload length. <br /></td></tr>
+<tr class="separator:a1117bfe54afde24bb74b72a4a21a4d67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3b728a046151595ae778f519b240ce7"><td class="memItemLeft" align="right" valign="top"><a id="ad3b728a046151595ae778f519b240ce7"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ad3b728a046151595ae778f519b240ce7">rx_can_id</a></td></tr>
+<tr class="memdesc:ad3b728a046151595ae778f519b240ce7"><td class="mdescLeft">&#160;</td><td class="mdescRight">RX CAN ID. <br /></td></tr>
+<tr class="separator:ad3b728a046151595ae778f519b240ce7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16b326d1cb4ee6d841eda0faf437c03e"><td class="memItemLeft" align="right" valign="top"><a id="a16b326d1cb4ee6d841eda0faf437c03e"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a16b326d1cb4ee6d841eda0faf437c03e">tx_can_id</a></td></tr>
+<tr class="memdesc:a16b326d1cb4ee6d841eda0faf437c03e"><td class="mdescLeft">&#160;</td><td class="mdescRight">TX CAN ID. <br /></td></tr>
+<tr class="separator:a16b326d1cb4ee6d841eda0faf437c03e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7b22a915baf676e5eb210c9843ee628"><td class="memItemLeft" align="right" valign="top"><a id="ae7b22a915baf676e5eb210c9843ee628"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ae7b22a915baf676e5eb210c9843ee628">fc_rx_id</a></td></tr>
+<tr class="memdesc:ae7b22a915baf676e5eb210c9843ee628"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flow Control CAN ID. <br /></td></tr>
+<tr class="separator:ae7b22a915baf676e5eb210c9843ee628"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8818713aa2a58cdc13593446c006c7d9"><td class="memItemLeft" align="right" valign="top"><a id="a8818713aa2a58cdc13593446c006c7d9"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a8818713aa2a58cdc13593446c006c7d9">fc_tx_id</a></td></tr>
+<tr class="memdesc:a8818713aa2a58cdc13593446c006c7d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flow Control CAN ID. <br /></td></tr>
+<tr class="separator:a8818713aa2a58cdc13593446c006c7d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2601fe6da90a4a05f64f0d3543754139"><td class="memItemLeft" align="right" valign="top"><a id="a2601fe6da90a4a05f64f0d3543754139"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a2601fe6da90a4a05f64f0d3543754139">rx_buf_size</a></td></tr>
+<tr class="memdesc:a2601fe6da90a4a05f64f0d3543754139"><td class="mdescLeft">&#160;</td><td class="mdescRight">RX buffer size. <br /></td></tr>
+<tr class="separator:a2601fe6da90a4a05f64f0d3543754139"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7809ad10d87569758310b38a160373bf"><td class="memItemLeft" align="right" valign="top"><a id="a7809ad10d87569758310b38a160373bf"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga2bce37e8137ff4c27d93d412806aff04">can_transport_connection_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a7809ad10d87569758310b38a160373bf">enable</a></td></tr>
+<tr class="memdesc:a7809ad10d87569758310b38a160373bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable/disable connection. <br /></td></tr>
+<tr class="separator:a7809ad10d87569758310b38a160373bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13c7914a81c3360743cfa9d54eef8c13"><td class="memItemLeft" align="right" valign="top"><a id="a13c7914a81c3360743cfa9d54eef8c13"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga0c78ac33ad033854cb1676c284aa888d">can_transport_comm_type_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a13c7914a81c3360743cfa9d54eef8c13">comm_type</a></td></tr>
+<tr class="memdesc:a13c7914a81c3360743cfa9d54eef8c13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Communication type. <br /></td></tr>
+<tr class="separator:a13c7914a81c3360743cfa9d54eef8c13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55ec510ad7abc8e97d2c81a1912685a6"><td class="memItemLeft" align="right" valign="top"><a id="a55ec510ad7abc8e97d2c81a1912685a6"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaf2b65530ffc8f8646f35bc4aa80f5569">can_transport_direction_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a55ec510ad7abc8e97d2c81a1912685a6">direction</a></td></tr>
+<tr class="memdesc:a55ec510ad7abc8e97d2c81a1912685a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">RX/TX direction. <br /></td></tr>
+<tr class="separator:a55ec510ad7abc8e97d2c81a1912685a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5e05a1c5f7bff5b2f069968bcc2a0d4"><td class="memItemLeft" align="right" valign="top"><a id="aa5e05a1c5f7bff5b2f069968bcc2a0d4"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gac53017857260cacdab1e937834663349">can_transport_addr_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#aa5e05a1c5f7bff5b2f069968bcc2a0d4">addr_mode</a></td></tr>
+<tr class="memdesc:aa5e05a1c5f7bff5b2f069968bcc2a0d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Addressing mode. <br /></td></tr>
+<tr class="separator:aa5e05a1c5f7bff5b2f069968bcc2a0d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a512fd42b0e5b45afa692a35ac4741b2b"><td class="memItemLeft" align="right" valign="top"><a id="a512fd42b0e5b45afa692a35ac4741b2b"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaeed49a3dc3d2293fec5505e34d2fe48f">can_transport_extend_can_id_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a512fd42b0e5b45afa692a35ac4741b2b">use_ext_can_id</a></td></tr>
+<tr class="memdesc:a512fd42b0e5b45afa692a35ac4741b2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use extended CAN ID. <br /></td></tr>
+<tr class="separator:a512fd42b0e5b45afa692a35ac4741b2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a883b4047ddb621697a0134209a2cd9cc"><td class="memItemLeft" align="right" valign="top"><a id="a883b4047ddb621697a0134209a2cd9cc"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga1176fe9e445a8fc1535dc939279dcdfe">can_transport_accept_functional_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a883b4047ddb621697a0134209a2cd9cc">accept_functional</a></td></tr>
+<tr class="memdesc:a883b4047ddb621697a0134209a2cd9cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accept functional addressing. <br /></td></tr>
+<tr class="separator:a883b4047ddb621697a0134209a2cd9cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ae0a10f47c7c556780bea845a456a29"><td class="memItemLeft" align="right" valign="top"><a id="a5ae0a10f47c7c556780bea845a456a29"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga6c5b2f49bf51797337b65f5380681a38">can_transport_reject_unexpected_id_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a5ae0a10f47c7c556780bea845a456a29">reject_unexpected</a></td></tr>
+<tr class="memdesc:a5ae0a10f47c7c556780bea845a456a29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reject unexpected frame. <br /></td></tr>
+<tr class="separator:a5ae0a10f47c7c556780bea845a456a29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21afcfd09699aef2fb4cf0e4c1b02166"><td class="memItemLeft" align="right" valign="top"><a id="a21afcfd09699aef2fb4cf0e4c1b02166"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga9721554352f0bb689be4cda3e2434577">can_transport_timeout_unit_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a21afcfd09699aef2fb4cf0e4c1b02166">t_unit</a></td></tr>
+<tr class="memdesc:a21afcfd09699aef2fb4cf0e4c1b02166"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time unit (ms/tick) <br /></td></tr>
+<tr class="separator:a21afcfd09699aef2fb4cf0e4c1b02166"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefeb0f6ee4d930e67b8bf79c86c473fb"><td class="memItemLeft" align="right" valign="top"><a id="aefeb0f6ee4d930e67b8bf79c86c473fb"></a>
+<a class="el" href="group___c_a_n___a_p_i.html#ga693896dc85ea92a4702dc5f2c078bd78">can_buffer_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#aefeb0f6ee4d930e67b8bf79c86c473fb">tx_buf</a></td></tr>
+<tr class="memdesc:aefeb0f6ee4d930e67b8bf79c86c473fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">TX buffer index. <br /></td></tr>
+<tr class="separator:aefeb0f6ee4d930e67b8bf79c86c473fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7e60dfb2a372f0abc817e766339af02"><td class="memItemLeft" align="right" valign="top"><a id="aa7e60dfb2a372f0abc817e766339af02"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga307faf05ee2b7a673beaf0765882616b">can_transport_rx_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#aa7e60dfb2a372f0abc817e766339af02">rx_buf_mode</a></td></tr>
+<tr class="memdesc:aa7e60dfb2a372f0abc817e766339af02"><td class="mdescLeft">&#160;</td><td class="mdescRight">RX mode (normal/stream) <br /></td></tr>
+<tr class="separator:aa7e60dfb2a372f0abc817e766339af02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefbbdd7a5fd0e8ab3ac85c7db251f8ff"><td class="memItemLeft" align="right" valign="top"><a id="aefbbdd7a5fd0e8ab3ac85c7db251f8ff"></a>
+<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga35816b8a20f56339ebc9e8d212009819">can_transport_buffer_overwrite_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#aefbbdd7a5fd0e8ab3ac85c7db251f8ff">allow_overwrite</a></td></tr>
+<tr class="memdesc:aefbbdd7a5fd0e8ab3ac85c7db251f8ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allow buffer overwrite. <br /></td></tr>
+<tr class="separator:aefbbdd7a5fd0e8ab3ac85c7db251f8ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1ddc37002866a08b3b14bce802540ab"><td class="memItemLeft" align="right" valign="top"><a id="ae1ddc37002866a08b3b14bce802540ab"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ae1ddc37002866a08b3b14bce802540ab">n_as</a></td></tr>
+<tr class="memdesc:ae1ddc37002866a08b3b14bce802540ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timeout N_As. <br /></td></tr>
+<tr class="separator:ae1ddc37002866a08b3b14bce802540ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b9c26c1727daa94a18e32f22281e5e6"><td class="memItemLeft" align="right" valign="top"><a id="a2b9c26c1727daa94a18e32f22281e5e6"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a2b9c26c1727daa94a18e32f22281e5e6">n_ar</a></td></tr>
+<tr class="memdesc:a2b9c26c1727daa94a18e32f22281e5e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timeout N_Ar. <br /></td></tr>
+<tr class="separator:a2b9c26c1727daa94a18e32f22281e5e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e1341171c458e45cae6e0eec704a462"><td class="memItemLeft" align="right" valign="top"><a id="a8e1341171c458e45cae6e0eec704a462"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a8e1341171c458e45cae6e0eec704a462">n_bs</a></td></tr>
+<tr class="memdesc:a8e1341171c458e45cae6e0eec704a462"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timeout N_Bs. <br /></td></tr>
+<tr class="separator:a8e1341171c458e45cae6e0eec704a462"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02b86be0df61eeefac116c129c120cab"><td class="memItemLeft" align="right" valign="top"><a id="a02b86be0df61eeefac116c129c120cab"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a02b86be0df61eeefac116c129c120cab">n_cr</a></td></tr>
+<tr class="memdesc:a02b86be0df61eeefac116c129c120cab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timeout N_Cr. <br /></td></tr>
+<tr class="separator:a02b86be0df61eeefac116c129c120cab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c7cd4ac076a3bf996ea3b0426a19539"><td class="memItemLeft" align="right" valign="top"><a id="a1c7cd4ac076a3bf996ea3b0426a19539"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a1c7cd4ac076a3bf996ea3b0426a19539">n_br</a></td></tr>
+<tr class="memdesc:a1c7cd4ac076a3bf996ea3b0426a19539"><td class="mdescLeft">&#160;</td><td class="mdescRight">N_Br: FC.WAIT poll/retry timeout. <br /></td></tr>
+<tr class="separator:a1c7cd4ac076a3bf996ea3b0426a19539"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a475062ddd89dcd75c2b3dd03c457eba7"><td class="memItemLeft" align="right" valign="top"><a id="a475062ddd89dcd75c2b3dd03c457eba7"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a475062ddd89dcd75c2b3dd03c457eba7">connection_id</a></td></tr>
+<tr class="memdesc:a475062ddd89dcd75c2b3dd03c457eba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logical connection ID. <br /></td></tr>
+<tr class="separator:a475062ddd89dcd75c2b3dd03c457eba7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77318583b807599c0656ba5b31a7b8d5"><td class="memItemLeft" align="right" valign="top"><a id="a77318583b807599c0656ba5b31a7b8d5"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a77318583b807599c0656ba5b31a7b8d5">bs</a></td></tr>
+<tr class="memdesc:a77318583b807599c0656ba5b31a7b8d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block Size. <br /></td></tr>
+<tr class="separator:a77318583b807599c0656ba5b31a7b8d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a301104f40b942a6c9dcf6d30ecee0b0f"><td class="memItemLeft" align="right" valign="top"><a id="a301104f40b942a6c9dcf6d30ecee0b0f"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a301104f40b942a6c9dcf6d30ecee0b0f">stmin</a></td></tr>
+<tr class="memdesc:a301104f40b942a6c9dcf6d30ecee0b0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">STmin value. <br /></td></tr>
+<tr class="separator:a301104f40b942a6c9dcf6d30ecee0b0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6df3e8721f07284ec0e7df5f8a4cf68"><td class="memItemLeft" align="right" valign="top"><a id="aa6df3e8721f07284ec0e7df5f8a4cf68"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#aa6df3e8721f07284ec0e7df5f8a4cf68">n_wftmax</a></td></tr>
+<tr class="memdesc:aa6df3e8721f07284ec0e7df5f8a4cf68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max consecutive FC.WAIT frames. <br /></td></tr>
+<tr class="separator:aa6df3e8721f07284ec0e7df5f8a4cf68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a8516bd903f57817d05e1b1472e0db9"><td class="memItemLeft" align="right" valign="top"><a id="a9a8516bd903f57817d05e1b1472e0db9"></a>
+can_transport_node_addr_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a9a8516bd903f57817d05e1b1472e0db9">tx_side</a></td></tr>
+<tr class="memdesc:a9a8516bd903f57817d05e1b1472e0db9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Addressing configuration of TX Side. <br /></td></tr>
+<tr class="separator:a9a8516bd903f57817d05e1b1472e0db9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25e13c9e1ad580079708c369e32f1998"><td class="memItemLeft" align="right" valign="top"><a id="a25e13c9e1ad580079708c369e32f1998"></a>
+can_transport_node_addr_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a25e13c9e1ad580079708c369e32f1998">rx_side</a></td></tr>
+<tr class="memdesc:a25e13c9e1ad580079708c369e32f1998"><td class="mdescLeft">&#160;</td><td class="mdescRight">Addressing configuration of RX Side. <br /></td></tr>
+<tr class="separator:a25e13c9e1ad580079708c369e32f1998"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__transport__cfg" id="structst__can__transport__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__cfg">&#9670;&nbsp;</a></span>st_can_transport_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration parameters. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a2214396f7099c690b561d96fab7a0720"><td class="memItemLeft" align="right" valign="top"><a id="a2214396f7099c690b561d96fab7a0720"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a2214396f7099c690b561d96fab7a0720">p_extend</a></td></tr>
+<tr class="memdesc:a2214396f7099c690b561d96fab7a0720"><td class="mdescLeft">&#160;</td><td class="mdescRight">Placeholder for user extension. <br /></td></tr>
+<tr class="separator:a2214396f7099c690b561d96fab7a0720"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37f2626a66008fee61fc7e8fc6e06940"><td class="memItemLeft" align="right" valign="top"><a id="a37f2626a66008fee61fc7e8fc6e06940"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a37f2626a66008fee61fc7e8fc6e06940">p_callback</a> )(can_transport_callback_args_t *p_args)</td></tr>
+<tr class="memdesc:a37f2626a66008fee61fc7e8fc6e06940"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback function. <br /></td></tr>
+<tr class="separator:a37f2626a66008fee61fc7e8fc6e06940"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bedbcde3b618c2d7958619be6f195bb"><td class="memItemLeft" align="right" valign="top"><a id="a5bedbcde3b618c2d7958619be6f195bb"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a5bedbcde3b618c2d7958619be6f195bb">p_context</a></td></tr>
+<tr class="memdesc:a5bedbcde3b618c2d7958619be6f195bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined callback context. <br /></td></tr>
+<tr class="separator:a5bedbcde3b618c2d7958619be6f195bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__can__transport__api" id="structst__can__transport__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__api">&#9670;&nbsp;</a></span>st_can_transport_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Functions implemented at the HAL layer will follow these APIs. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a6673ccdfab725976744a88518aded0eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6673ccdfab725976744a88518aded0eb">open</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a6673ccdfab725976744a88518aded0eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cbc8d7e348da284b2fbe4fd45be723d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a7cbc8d7e348da284b2fbe4fd45be723d">close</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a7cbc8d7e348da284b2fbe4fd45be723d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a302c265b862b777559c7a5d1b0fe84a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a302c265b862b777559c7a5d1b0fe84a3">write</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, uint8_t connection_id, uint8_t *p_data, uint32_t length)</td></tr>
+<tr class="separator:a302c265b862b777559c7a5d1b0fe84a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b64f4a3033f8b2a9d5678f0ef3e1605"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6b64f4a3033f8b2a9d5678f0ef3e1605">read</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, uint8_t connection_id, uint8_t *p_buf, uint32_t *p_length)</td></tr>
+<tr class="separator:a6b64f4a3033f8b2a9d5678f0ef3e1605"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e308aabadc03d376d7fb86262a1592d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a1e308aabadc03d376d7fb86262a1592d">registerConnection</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, uint8_t connection_id, <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga51f037dfe40212b7417d4ad12f2d4c74">can_transport_connection_cfg_t</a> *p_connection_cfg)</td></tr>
+<tr class="separator:a1e308aabadc03d376d7fb86262a1592d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cd3b5a208f1e21c99c2f53f1add09e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a8cd3b5a208f1e21c99c2f53f1add09e9">modeTransition</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a> operation_mode, <a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a> test_mode)</td></tr>
+<tr class="separator:a8cd3b5a208f1e21c99c2f53f1add09e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a116b734f1ca78a20a29e83c7f0338c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a0a116b734f1ca78a20a29e83c7f0338c">callbackSet</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, void(*p_callback)(can_transport_callback_args_t *), void const *p_context, can_transport_callback_args_t *p_callback_memory)</td></tr>
+<tr class="separator:a0a116b734f1ca78a20a29e83c7f0338c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a3ecc9e390f1c3c149787a792272101"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6a3ecc9e390f1c3c149787a792272101">mainFunction</a> )(<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a6a3ecc9e390f1c3c149787a792272101"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a6673ccdfab725976744a88518aded0eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6673ccdfab725976744a88518aded0eb">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_transport_api::open) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize CAN Transport module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7cbc8d7e348da284b2fbe4fd45be723d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cbc8d7e348da284b2fbe4fd45be723d">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_transport_api::close) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close CAN Transport module and stop transfer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a302c265b862b777559c7a5d1b0fe84a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a302c265b862b777559c7a5d1b0fe84a3">&#9670;&nbsp;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_transport_api::write) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, uint8_t connection_id, uint8_t *p_data, uint32_t length)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write function to specific drivers</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">connection_id</td><td>Selected Connection ID to write. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_data</td><td>Buffer data to transfer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>Data length of data. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6b64f4a3033f8b2a9d5678f0ef3e1605"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b64f4a3033f8b2a9d5678f0ef3e1605">&#9670;&nbsp;</a></span>read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_transport_api::read) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, uint8_t connection_id, uint8_t *p_buf, uint32_t *p_length)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read function to specific drivers</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">connection_id</td><td>Selected connection ID for reception. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_buf</td><td>Buffer data. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_length</td><td>Data length of data. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1e308aabadc03d376d7fb86262a1592d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e308aabadc03d376d7fb86262a1592d">&#9670;&nbsp;</a></span>registerConnection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_transport_api::registerConnection) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, uint8_t connection_id, <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga51f037dfe40212b7417d4ad12f2d4c74">can_transport_connection_cfg_t</a> *p_connection_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Register connection function to specific drivers</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the CAN control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">connection_id</td><td>Selected Connection ID to write. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_connection_cfg</td><td>Pointer to connection configuration. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8cd3b5a208f1e21c99c2f53f1add09e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd3b5a208f1e21c99c2f53f1add09e9">&#9670;&nbsp;</a></span>modeTransition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_transport_api::modeTransition) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_a_n___a_p_i.html#gac9574eacfef77e04dd62d70ecfeaba33">can_operation_mode_t</a> operation_mode, <a class="el" href="group___c_a_n___a_p_i.html#gacb8274bfccc08ed7f1fc19b1b08df6c2">can_test_mode_t</a> test_mode)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mode Transition function for CAN device</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">operation_mode</td><td>CAN operation state. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">test_mode</td><td>CAN test state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0a116b734f1ca78a20a29e83c7f0338c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a116b734f1ca78a20a29e83c7f0338c">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_can_transport_api::callbackSet) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl, void(*p_callback)(can_transport_callback_args_t *), void const *p_context, can_transport_callback_args_t *p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6673ccdfab725976744a88518aded0eb">can_transport_api_t::open</a> call. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function to register </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6a3ecc9e390f1c3c149787a792272101"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a3ecc9e390f1c3c149787a792272101">&#9670;&nbsp;</a></span>mainFunction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(*  st_can_transport_api::mainFunction) (<a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify main function to waiting to transport data.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Control block set in <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#a6673ccdfab725976744a88518aded0eb">can_transport_api_t::open</a> call. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__can__transport__instance" id="structst__can__transport__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__can__transport__instance">&#9670;&nbsp;</a></span>st_can_transport_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_can_transport_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a9776eaf7fe271ca7ac662023e89fb2a3"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0c5da33d18f293d54fd18baa783fd3b0"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae8f3129af5610278a63dbd8d8b8579a0"></a><a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga334baef0bc5af791c4faaa20d8831f2e">can_transport_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga66db533282a4183a2b53b1d5b5b0b49c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga66db533282a4183a2b53b1d5b5b0b49c">&#9670;&nbsp;</a></span>can_transport_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga66db533282a4183a2b53b1d5b5b0b49c">can_transport_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Control block. Allocate an instance specific control block to pass into the API calls. </p>
+
+</div>
+</div>
+<a id="ga2bce37e8137ff4c27d93d412806aff04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2bce37e8137ff4c27d93d412806aff04">&#9670;&nbsp;</a></span>can_transport_connection_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga040d00d14dc8edaa8ea8a0187f161743">e_can_transport_connection_status</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga2bce37e8137ff4c27d93d412806aff04">can_transport_connection_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Status </p>
+
+</div>
+</div>
+<a id="ga0c78ac33ad033854cb1676c284aa888d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0c78ac33ad033854cb1676c284aa888d">&#9670;&nbsp;</a></span>can_transport_comm_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga2d05c7b37fe5918193e106776d7590f3">e_can_transport_comm_type</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga0c78ac33ad033854cb1676c284aa888d">can_transport_comm_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Communication Type </p>
+
+</div>
+</div>
+<a id="gaf2b65530ffc8f8646f35bc4aa80f5569"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf2b65530ffc8f8646f35bc4aa80f5569">&#9670;&nbsp;</a></span>can_transport_direction_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gac3537e2503e472aecc15359be4f453a1">e_can_transport_direction</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaf2b65530ffc8f8646f35bc4aa80f5569">can_transport_direction_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Direction </p>
+
+</div>
+</div>
+<a id="gac53017857260cacdab1e937834663349"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac53017857260cacdab1e937834663349">&#9670;&nbsp;</a></span>can_transport_addr_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga30e32f9363ba52db1d2fec4db5b570dd">e_can_transport_addr_mode</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gac53017857260cacdab1e937834663349">can_transport_addr_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Addressing Mode </p>
+
+</div>
+</div>
+<a id="gaeed49a3dc3d2293fec5505e34d2fe48f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeed49a3dc3d2293fec5505e34d2fe48f">&#9670;&nbsp;</a></span>can_transport_extend_can_id_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaec477d686ae2fa04b81c166ccca27f28">e_can_transport_extend_can_id</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaeed49a3dc3d2293fec5505e34d2fe48f">can_transport_extend_can_id_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport use Extended CAN ID </p>
+
+</div>
+</div>
+<a id="ga1176fe9e445a8fc1535dc939279dcdfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1176fe9e445a8fc1535dc939279dcdfe">&#9670;&nbsp;</a></span>can_transport_accept_functional_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7b936f5929c0814b8c311a5c6a1bdd68">e_can_transport_accept_functional</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga1176fe9e445a8fc1535dc939279dcdfe">can_transport_accept_functional_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Accept Functional Request </p>
+
+</div>
+</div>
+<a id="ga6c5b2f49bf51797337b65f5380681a38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c5b2f49bf51797337b65f5380681a38">&#9670;&nbsp;</a></span>can_transport_reject_unexpected_id_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaf9cdee4fa937b87651615a0def84efb7">e_can_transport_reject_unexpected_id</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga6c5b2f49bf51797337b65f5380681a38">can_transport_reject_unexpected_id_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Reject Unexpected CAN ID </p>
+
+</div>
+</div>
+<a id="ga9721554352f0bb689be4cda3e2434577"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9721554352f0bb689be4cda3e2434577">&#9670;&nbsp;</a></span>can_transport_timeout_unit_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gad5eae9141669c4ce2bc4914544cd2cd5">e_can_transport_timeout_unit</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga9721554352f0bb689be4cda3e2434577">can_transport_timeout_unit_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timeout Unit </p>
+
+</div>
+</div>
+<a id="ga307faf05ee2b7a673beaf0765882616b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga307faf05ee2b7a673beaf0765882616b">&#9670;&nbsp;</a></span>can_transport_rx_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga5a17948b6708cdec771c5cf9451f7050">e_can_transport_rx_mode</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga307faf05ee2b7a673beaf0765882616b">can_transport_rx_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Buffer Allocation Type </p>
+
+</div>
+</div>
+<a id="ga35816b8a20f56339ebc9e8d212009819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga35816b8a20f56339ebc9e8d212009819">&#9670;&nbsp;</a></span>can_transport_buffer_overwrite_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga8e0844e70698ee19437b2db42b51ddf0">e_can_transport_buffer_overwrite</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga35816b8a20f56339ebc9e8d212009819">can_transport_buffer_overwrite_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Allow Buffer Overwrite </p>
+
+</div>
+</div>
+<a id="ga34571950f56fd4031e83dbc1bd1c15c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga34571950f56fd4031e83dbc1bd1c15c6">&#9670;&nbsp;</a></span>can_transport_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga722ec684ad2a140b5007cdb0a85ca022">e_can_transport_event</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga34571950f56fd4031e83dbc1bd1c15c6">can_transport_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport event code </p>
+
+</div>
+</div>
+<a id="ga09821bdd1f6538c2ae16437ced6ec347"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga09821bdd1f6538c2ae16437ced6ec347">&#9670;&nbsp;</a></span>can_transport_err_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gae72ef86b4a67b32f706fa0d964eecdd4">e_can_transport_err</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga09821bdd1f6538c2ae16437ced6ec347">can_transport_err_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport error code </p>
+
+</div>
+</div>
+<a id="gaa9d5baa851500b2d11845415d75ab0a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa9d5baa851500b2d11845415d75ab0a2">&#9670;&nbsp;</a></span>can_transport_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gacebe62345f64d8a235512c5d67aad9f5">e_can_transport_mode</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaa9d5baa851500b2d11845415d75ab0a2">can_transport_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport operation mode </p>
+
+</div>
+</div>
+<a id="ga176bb2b514a8bd3e525b47801f2b1615"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga176bb2b514a8bd3e525b47801f2b1615">&#9670;&nbsp;</a></span>can_transport_driver_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__driver__cfg">st_can_transport_driver_cfg</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga176bb2b514a8bd3e525b47801f2b1615">can_transport_driver_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport driver configuration structure </p>
+
+</div>
+</div>
+<a id="ga51f037dfe40212b7417d4ad12f2d4c74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga51f037dfe40212b7417d4ad12f2d4c74">&#9670;&nbsp;</a></span>can_transport_connection_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__connection__cfg">st_can_transport_connection_cfg</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga51f037dfe40212b7417d4ad12f2d4c74">can_transport_connection_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport connection configuration structure </p>
+
+</div>
+</div>
+<a id="ga7d357412ff8616ba8966c57a738cd446"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7d357412ff8616ba8966c57a738cd446">&#9670;&nbsp;</a></span>can_transport_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__cfg">st_can_transport_cfg</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7d357412ff8616ba8966c57a738cd446">can_transport_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration parameters. </p>
+
+</div>
+</div>
+<a id="ga334baef0bc5af791c4faaa20d8831f2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga334baef0bc5af791c4faaa20d8831f2e">&#9670;&nbsp;</a></span>can_transport_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__api">st_can_transport_api</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga334baef0bc5af791c4faaa20d8831f2e">can_transport_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Functions implemented at the HAL layer will follow these APIs. </p>
+
+</div>
+</div>
+<a id="ga609a32e5463553c71586779ca5eb4609"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga609a32e5463553c71586779ca5eb4609">&#9670;&nbsp;</a></span>can_transport_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#structst__can__transport__instance">st_can_transport_instance</a>  <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga609a32e5463553c71586779ca5eb4609">can_transport_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga040d00d14dc8edaa8ea8a0187f161743"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga040d00d14dc8edaa8ea8a0187f161743">&#9670;&nbsp;</a></span>e_can_transport_connection_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga040d00d14dc8edaa8ea8a0187f161743">e_can_transport_connection_status</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Status </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga040d00d14dc8edaa8ea8a0187f161743a1b47a85788cd28da9057db8cf7c103b6"></a>CAN_TRANSPORT_CONNECTION_STATUS_DISABLE&#160;</td><td class="fielddoc"><p>Connection disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga040d00d14dc8edaa8ea8a0187f161743aa13c7a1f49c0c2c06e1270112e66b45f"></a>CAN_TRANSPORT_CONNECTION_STATUS_ENABLE&#160;</td><td class="fielddoc"><p>Connection enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2d05c7b37fe5918193e106776d7590f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2d05c7b37fe5918193e106776d7590f3">&#9670;&nbsp;</a></span>e_can_transport_comm_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga2d05c7b37fe5918193e106776d7590f3">e_can_transport_comm_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Communication Type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2d05c7b37fe5918193e106776d7590f3a38518a1f54ed1f1c2b801da1ec6376af"></a>CAN_TRANSPORT_COMM_TYPE_PHYSICAL&#160;</td><td class="fielddoc"><p>Physical communication. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2d05c7b37fe5918193e106776d7590f3af2c45fe0c4881e2557b953a7855f6655"></a>CAN_TRANSPORT_COMM_TYPE_FUNCTIONAL&#160;</td><td class="fielddoc"><p>Functional communication. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac3537e2503e472aecc15359be4f453a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac3537e2503e472aecc15359be4f453a1">&#9670;&nbsp;</a></span>e_can_transport_direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gac3537e2503e472aecc15359be4f453a1">e_can_transport_direction</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Direction </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac3537e2503e472aecc15359be4f453a1a9f042fd7b406c60bd6ff192eba1a9a36"></a>CAN_TRANSPORT_DIRECTION_TX&#160;</td><td class="fielddoc"><p>Transmit only. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac3537e2503e472aecc15359be4f453a1a7db93b64ac8ff028b9ec1f4d9c4ace40"></a>CAN_TRANSPORT_DIRECTION_RX&#160;</td><td class="fielddoc"><p>Receive only. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac3537e2503e472aecc15359be4f453a1a2710aa302fb73d8bb929705c6014ee2a"></a>CAN_TRANSPORT_DIRECTION_BIDIR&#160;</td><td class="fielddoc"><p>Bidirectional. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga30e32f9363ba52db1d2fec4db5b570dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga30e32f9363ba52db1d2fec4db5b570dd">&#9670;&nbsp;</a></span>e_can_transport_addr_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga30e32f9363ba52db1d2fec4db5b570dd">e_can_transport_addr_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Addressing Mode </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga30e32f9363ba52db1d2fec4db5b570dda8150989e149afee7eac4b28aa20d7d3b"></a>CAN_TRANSPORT_ADDR_MODE_NORMAL&#160;</td><td class="fielddoc"><p>Normal addressing. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga30e32f9363ba52db1d2fec4db5b570dda1ddc688b9aa43f5a05003e79dccd699d"></a>CAN_TRANSPORT_ADDR_MODE_NORMAL_FIXED&#160;</td><td class="fielddoc"><p>Normal Fixed addressing. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga30e32f9363ba52db1d2fec4db5b570ddae8fc4fe2db1c97521ee271c0fe758e1d"></a>CAN_TRANSPORT_ADDR_MODE_EXTENDED&#160;</td><td class="fielddoc"><p>Extended addressing. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga30e32f9363ba52db1d2fec4db5b570ddada89d89e5908a972a3d8978034082ea9"></a>CAN_TRANSPORT_ADDR_MODE_MIXED&#160;</td><td class="fielddoc"><p>Mixed addressing. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaec477d686ae2fa04b81c166ccca27f28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec477d686ae2fa04b81c166ccca27f28">&#9670;&nbsp;</a></span>e_can_transport_extend_can_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaec477d686ae2fa04b81c166ccca27f28">e_can_transport_extend_can_id</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport use Extended CAN ID </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaec477d686ae2fa04b81c166ccca27f28aacbb5a2b35b3d21f43b16a232724d738"></a>CAN_TRANSPORT_EXTEND_CAN_ID_DISABLED&#160;</td><td class="fielddoc"><p>Extended CAN ID disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaec477d686ae2fa04b81c166ccca27f28a52f488cfb774977a00aa5013f46758c0"></a>CAN_TRANSPORT_EXTEND_CAN_ID_ENABLED&#160;</td><td class="fielddoc"><p>Extended CAN ID enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga7b936f5929c0814b8c311a5c6a1bdd68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7b936f5929c0814b8c311a5c6a1bdd68">&#9670;&nbsp;</a></span>e_can_transport_accept_functional</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga7b936f5929c0814b8c311a5c6a1bdd68">e_can_transport_accept_functional</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Accept Functional Request </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga7b936f5929c0814b8c311a5c6a1bdd68ae05266e1a070f4e6ccf0d66613147fe5"></a>CAN_TRANSPORT_ACCEPT_FUNCTIONAL_DISABLED&#160;</td><td class="fielddoc"><p>Functional requests rejected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7b936f5929c0814b8c311a5c6a1bdd68a8415a7fa8ea0b77ca15c310956803481"></a>CAN_TRANSPORT_ACCEPT_FUNCTIONAL_ENABLED&#160;</td><td class="fielddoc"><p>Functional requests accepted. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaf9cdee4fa937b87651615a0def84efb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf9cdee4fa937b87651615a0def84efb7">&#9670;&nbsp;</a></span>e_can_transport_reject_unexpected_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gaf9cdee4fa937b87651615a0def84efb7">e_can_transport_reject_unexpected_id</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Reject Unexpected CAN ID </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf9cdee4fa937b87651615a0def84efb7a9b4dff23bfaed066e96a791a3f80ce38"></a>CAN_TRANSPORT_REJECT_UNEXPECTED_ID_DISABLED&#160;</td><td class="fielddoc"><p>Unexpected CAN ID rejection disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf9cdee4fa937b87651615a0def84efb7a757542bf3a4b55b9d720568640f8ba8d"></a>CAN_TRANSPORT_REJECT_UNEXPECTED_ID_ENABLED&#160;</td><td class="fielddoc"><p>Unexpected CAN ID rejection enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gad5eae9141669c4ce2bc4914544cd2cd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad5eae9141669c4ce2bc4914544cd2cd5">&#9670;&nbsp;</a></span>e_can_transport_timeout_unit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gad5eae9141669c4ce2bc4914544cd2cd5">e_can_transport_timeout_unit</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timeout Unit </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad5eae9141669c4ce2bc4914544cd2cd5ac92931964afc5e8607fd7eccf1ac18c1"></a>CAN_TRANSPORT_TIMEOUT_UNIT_MS&#160;</td><td class="fielddoc"><p>Milliseconds. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad5eae9141669c4ce2bc4914544cd2cd5a288a68a02024159095922c2f99f9d29d"></a>CAN_TRANSPORT_TIMEOUT_UNIT_TICK&#160;</td><td class="fielddoc"><p>System ticks. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga5a17948b6708cdec771c5cf9451f7050"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5a17948b6708cdec771c5cf9451f7050">&#9670;&nbsp;</a></span>e_can_transport_rx_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga5a17948b6708cdec771c5cf9451f7050">e_can_transport_rx_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Buffer Allocation Type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga5a17948b6708cdec771c5cf9451f7050a86b94f343300829ec303950ca8aac49c"></a>CAN_TRANSPORT_RX_MODE_STREAMING&#160;</td><td class="fielddoc"><p>Streaming mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5a17948b6708cdec771c5cf9451f7050a46a8c9e10935e015c3b1c130442d34bc"></a>CAN_TRANSPORT_RX_MODE_NON_STREAMING&#160;</td><td class="fielddoc"><p>Non-streaming mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga8e0844e70698ee19437b2db42b51ddf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8e0844e70698ee19437b2db42b51ddf0">&#9670;&nbsp;</a></span>e_can_transport_buffer_overwrite</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga8e0844e70698ee19437b2db42b51ddf0">e_can_transport_buffer_overwrite</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Connection Allow Buffer Overwrite </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga8e0844e70698ee19437b2db42b51ddf0af6b561fe765e144b3f0db6eff635f836"></a>CAN_TRANSPORT_BUFFER_OVERWRITE_DISABLED&#160;</td><td class="fielddoc"><p>Buffer overwrite disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8e0844e70698ee19437b2db42b51ddf0a0fd1e1d6553f7ef7afb82b63ca326b44"></a>CAN_TRANSPORT_BUFFER_OVERWRITE_ENABLED&#160;</td><td class="fielddoc"><p>Buffer overwrite enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga722ec684ad2a140b5007cdb0a85ca022"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga722ec684ad2a140b5007cdb0a85ca022">&#9670;&nbsp;</a></span>e_can_transport_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#ga722ec684ad2a140b5007cdb0a85ca022">e_can_transport_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport event code </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga722ec684ad2a140b5007cdb0a85ca022a2cc9a5d8f4f1bea15c423a7b0cb868aa"></a>CAN_TRANSPORT_EVENT_TX_COMPLETE&#160;</td><td class="fielddoc"><p>CAN Transport Transmit complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga722ec684ad2a140b5007cdb0a85ca022a9d914e4e97f8f400a7930e1c1488dff0"></a>CAN_TRANSPORT_EVENT_RX_COMPLETE&#160;</td><td class="fielddoc"><p>CAN Transport Receive complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga722ec684ad2a140b5007cdb0a85ca022a5ecd314999565aa743e2aa249ffa19d4"></a>CAN_TRANSPORT_EVENT_ERROR&#160;</td><td class="fielddoc"><p>CAN Transport Error detect. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga722ec684ad2a140b5007cdb0a85ca022aead4fae125bbea3e27d1734d3ced764e"></a>CAN_TRANSPORT_EVENT_TIMEOUT&#160;</td><td class="fielddoc"><p>CAN Transport Timeout event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga722ec684ad2a140b5007cdb0a85ca022aede99d7e88f93ab83cc479ca74f79fe8"></a>CAN_TRANSPORT_EVENT_SEQ_ERROR&#160;</td><td class="fielddoc"><p>CAN Transport Sequence Error. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae72ef86b4a67b32f706fa0d964eecdd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae72ef86b4a67b32f706fa0d964eecdd4">&#9670;&nbsp;</a></span>e_can_transport_err</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gae72ef86b4a67b32f706fa0d964eecdd4">e_can_transport_err</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport error code </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4a139460c9b502905f5bea6fd50102073f"></a>CAN_TRANSPORT_ERR_NONE&#160;</td><td class="fielddoc"><p>CAN Transport No Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4a2222ffd6ceb78b01ce59367a650845fd"></a>CAN_TRANSPORT_ERR_PARAM&#160;</td><td class="fielddoc"><p>CAN Transport Parameter Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4acef4635c69574c1737b652edcb7fcfc8"></a>CAN_TRANSPORT_ERR_OVERFLOW&#160;</td><td class="fielddoc"><p>CAN Transport Overflow. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4a9bf3f861fd266de7441a4930ba49dbfb"></a>CAN_TRANSPORT_ERR_SEQ&#160;</td><td class="fielddoc"><p>CAN Transport Sequence Error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4aa71223fa2101a1f5242fe9bceb051acb"></a>CAN_TRANSPORT_ERR_FC_OVFL&#160;</td><td class="fielddoc"><p>CAN Transport FC Overflow. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4ad23b54b7898a5ec5075a852c59f69350"></a>CAN_TRANSPORT_ERR_BUSY&#160;</td><td class="fielddoc"><p>CAN Transport Busy Connection. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4a4dcdd3056d41d4bf6cda21b2da7a88d1"></a>CAN_TRANSPORT_ERR_WFT_OVERRUN&#160;</td><td class="fielddoc"><p>CAN Transport Exceeded maximum FlowControl WAIT frames. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4a936c72062aa9889ec07dd260fbf74227"></a>CAN_TRANSPORT_ERR_INVALID_FS&#160;</td><td class="fielddoc"><p>CAN Transport Invalid or unknown Flow Status. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4ac4c5e1c4efed9a4e5d014667b42c8727"></a>CAN_TRANSPORT_ERR_UNEXPECTED_PDU&#160;</td><td class="fielddoc"><p>CAN Transport Unexpected PDU. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4aac71cd6593a501c65edb5ca11ba320e9"></a>CAN_TRANSPORT_ERR_N_AR_TIMEOUT&#160;</td><td class="fielddoc"><p>CAN Transport Receiver side transmission timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4aa625b3f2e1e57a60adf09ab4fcb4b613"></a>CAN_TRANSPORT_ERR_N_AS_TIMEOUT&#160;</td><td class="fielddoc"><p>CAN Transport Sender side transmission timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4af5ddbf4ceeef7a5b1c203f28898d514e"></a>CAN_TRANSPORT_ERR_N_BS_TIMEOUT&#160;</td><td class="fielddoc"><p>CAN Transport Waiting for FlowControl frame timeout. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae72ef86b4a67b32f706fa0d964eecdd4ac70fcf18f423dae53ac1eb2e35048051"></a>CAN_TRANSPORT_ERR_N_CR_TIMEOUT&#160;</td><td class="fielddoc"><p>CAN Transport Waiting for ConsecutiveFrame timeout. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gacebe62345f64d8a235512c5d67aad9f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacebe62345f64d8a235512c5d67aad9f5">&#9670;&nbsp;</a></span>e_can_transport_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_a_n___t_r_a_n_s_p_o_r_t___a_p_i.html#gacebe62345f64d8a235512c5d67aad9f5">e_can_transport_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CAN Transport operation mode </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggacebe62345f64d8a235512c5d67aad9f5aa26559f7f548c3755a7378864dcdc66d"></a>CAN_TRANSPORT_MODE_IDLE&#160;</td><td class="fielddoc"><p>CAN Transport Idle Mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggacebe62345f64d8a235512c5d67aad9f5a081a1267e00761cd6ac2e4c051b010c3"></a>CAN_TRANSPORT_MODE_ACTIVE&#160;</td><td class="fielddoc"><p>CAN Transport Active Mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

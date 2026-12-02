@@ -1,0 +1,799 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: CRC Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___c_r_c___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">CRC Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_n_i_t_o_r_i_n_g___i_n_t_e_r_f_a_c_e_s.html">Monitoring</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for cyclic redundancy checking. </p>
+<h1><a class="anchor" id="CRC_API_SUMMARY"></a>
+Summary</h1>
+<p>The CRC (Cyclic Redundancy Check) calculator generates CRC codes using five different polynomials including 8 bit, 16 bit, 32 bit and 64 bit variations. Calculation can be performed by sending data to the block using the CPU or by snooping on read or write activity on one of SCI channels. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__crc__input__t"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#structst__crc__input__t">st_crc_input_t</a></td></tr>
+<tr class="separator:structst__crc__input__t"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__crc__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#structst__crc__cfg">st_crc_cfg</a></td></tr>
+<tr class="separator:structst__crc__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__crc__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#structst__crc__api">st_crc_api</a></td></tr>
+<tr class="separator:structst__crc__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__crc__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#structst__crc__instance">st_crc_instance</a></td></tr>
+<tr class="separator:structst__crc__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gad896cb7657187bfb4c7c49ee70f3df93"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c___a_p_i.html#ga016112788bea983facad216c81125b10">e_crc_polynomial</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#gad896cb7657187bfb4c7c49ee70f3df93">crc_polynomial_t</a></td></tr>
+<tr class="separator:gad896cb7657187bfb4c7c49ee70f3df93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gade1348f64a11287089dafd30b3569993"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c___a_p_i.html#gaafa905db22d74e2cf08e4f0481cf2d85">e_crc_bit_order</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#gade1348f64a11287089dafd30b3569993">crc_bit_order_t</a></td></tr>
+<tr class="separator:gade1348f64a11287089dafd30b3569993"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga30e089afcf716f6fcdd918fc4716c8f1"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___c_r_c___a_p_i.html#ga024e79b039d288615caf053e95109cb1">e_crc_snoop_direction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ga30e089afcf716f6fcdd918fc4716c8f1">crc_snoop_direction_t</a></td></tr>
+<tr class="separator:ga30e089afcf716f6fcdd918fc4716c8f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaac881c5f28b2e21d314bfe9ef4891fcc"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__input__t">st_crc_input_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#gaac881c5f28b2e21d314bfe9ef4891fcc">crc_input_t</a></td></tr>
+<tr class="separator:gaac881c5f28b2e21d314bfe9ef4891fcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7c6663d361406882a73e8ba171840adc"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ga7c6663d361406882a73e8ba171840adc">crc_result_t</a></td></tr>
+<tr class="separator:ga7c6663d361406882a73e8ba171840adc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4c9c5ebe6bb4522f76618993434459e0"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a></td></tr>
+<tr class="separator:ga4c9c5ebe6bb4522f76618993434459e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac6ebdd849f575b63b0095da14b8823d4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__cfg">st_crc_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#gac6ebdd849f575b63b0095da14b8823d4">crc_cfg_t</a></td></tr>
+<tr class="separator:gac6ebdd849f575b63b0095da14b8823d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga19f8a19e3ef7da3b6ad3d2d78f96a4a9"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__api">st_crc_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ga19f8a19e3ef7da3b6ad3d2d78f96a4a9">crc_api_t</a></td></tr>
+<tr class="separator:ga19f8a19e3ef7da3b6ad3d2d78f96a4a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9abe1c7c4b97da9b4040b726f27c19e9"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__instance">st_crc_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ga9abe1c7c4b97da9b4040b726f27c19e9">crc_instance_t</a></td></tr>
+<tr class="separator:ga9abe1c7c4b97da9b4040b726f27c19e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga016112788bea983facad216c81125b10"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ga016112788bea983facad216c81125b10">e_crc_polynomial</a> </td></tr>
+<tr class="separator:ga016112788bea983facad216c81125b10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaafa905db22d74e2cf08e4f0481cf2d85"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#gaafa905db22d74e2cf08e4f0481cf2d85">e_crc_bit_order</a> </td></tr>
+<tr class="separator:gaafa905db22d74e2cf08e4f0481cf2d85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga024e79b039d288615caf053e95109cb1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ga024e79b039d288615caf053e95109cb1">e_crc_snoop_direction</a> </td></tr>
+<tr class="separator:ga024e79b039d288615caf053e95109cb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__crc__input__t" id="structst__crc__input__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__crc__input__t">&#9670;&nbsp;</a></span>st_crc_input_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_crc_input_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Structure for CRC inputs </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a394fefe1bc544d7b9cb77ac294bd3bc7"></a>uint32_t</td>
+<td class="fieldname">
+num_bytes</td>
+<td class="fielddoc">
+Length of input buffer. It must be 4-byte aligned when a 32-bit CRC polynomial function is used. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac6975679305ed5446b4d6826f5ddafa8"></a>uint32_t</td>
+<td class="fieldname">
+crc_seed</td>
+<td class="fielddoc">
+CRC seed value. </td></tr>
+<tr><td class="fieldtype">
+<a id="a44a74421eb53acfdb45c5b7454fd24a3"></a>const void *</td>
+<td class="fieldname">
+p_input_buffer</td>
+<td class="fielddoc">
+Pointer to input buffer. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__crc__cfg" id="structst__crc__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__crc__cfg">&#9670;&nbsp;</a></span>st_crc_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_crc_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>User configuration structure, used in open function </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ac083ea399c6033cd2f24ca86771f04ad"></a>uint8_t</td>
+<td class="fieldname">
+channel</td>
+<td class="fielddoc">
+Channel number. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2ff312def0437a29d50bb9c3032d5d35"></a><a class="el" href="group___c_r_c___a_p_i.html#gad896cb7657187bfb4c7c49ee70f3df93">crc_polynomial_t</a></td>
+<td class="fieldname">
+polynomial</td>
+<td class="fielddoc">
+CRC Generating Polynomial Switching (GPS) </td></tr>
+<tr><td class="fieldtype">
+<a id="a0d5c6c8aa52bdb188a29013e5a34f88f"></a><a class="el" href="group___c_r_c___a_p_i.html#gade1348f64a11287089dafd30b3569993">crc_bit_order_t</a></td>
+<td class="fieldname">
+bit_order</td>
+<td class="fielddoc">
+CRC Calculation Switching (LMS) </td></tr>
+<tr><td class="fieldtype">
+<a id="a917d943639a80bbd1d37002b1bd8629d"></a>uint32_t</td>
+<td class="fieldname">
+snoop_address</td>
+<td class="fielddoc">
+Register Snoop Address (CRCSA) </td></tr>
+<tr><td class="fieldtype">
+<a id="a153d364964a4db3ca800eb9fdcded5fb"></a>void const  *</td>
+<td class="fieldname">
+p_extend</td>
+<td class="fielddoc">
+CRC Hardware Dependent Configuration. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__crc__api" id="structst__crc__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__crc__api">&#9670;&nbsp;</a></span>st_crc_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_crc_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>CRC driver structure. General CRC functions implemented at the HAL layer will follow this API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a640da4e952bf724fb958eead03ed8ba5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#a640da4e952bf724fb958eead03ed8ba5">open</a> )(<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#gac6ebdd849f575b63b0095da14b8823d4">crc_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a640da4e952bf724fb958eead03ed8ba5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23d69ac088d26a8b9169ede97dce2d41"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#a23d69ac088d26a8b9169ede97dce2d41">close</a> )(<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a23d69ac088d26a8b9169ede97dce2d41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa62d10859c978235d4c4d681b4b751c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#aa62d10859c978235d4c4d681b4b751c7">crcResultGet</a> )(<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#ga7c6663d361406882a73e8ba171840adc">crc_result_t</a> *p_crc_result)</td></tr>
+<tr class="separator:aa62d10859c978235d4c4d681b4b751c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae844ce308fd1cbfeee85b7ff601c3a5e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ae844ce308fd1cbfeee85b7ff601c3a5e">snoopEnable</a> )(<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, uint32_t crc_seed)</td></tr>
+<tr class="separator:ae844ce308fd1cbfeee85b7ff601c3a5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab916e094a7ceb350c37eb4ba6e3d486e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#ab916e094a7ceb350c37eb4ba6e3d486e">snoopDisable</a> )(<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ab916e094a7ceb350c37eb4ba6e3d486e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fdfb4fbcfde4c08245be0470707094d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___c_r_c___a_p_i.html#a2fdfb4fbcfde4c08245be0470707094d">calculate</a> )(<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#gaac881c5f28b2e21d314bfe9ef4891fcc">crc_input_t</a> *const p_crc_input, <a class="el" href="group___c_r_c___a_p_i.html#ga7c6663d361406882a73e8ba171840adc">crc_result_t</a> *p_crc_result)</td></tr>
+<tr class="separator:a2fdfb4fbcfde4c08245be0470707094d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a640da4e952bf724fb958eead03ed8ba5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a640da4e952bf724fb958eead03ed8ba5">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_crc_api::open) (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#gac6ebdd849f575b63b0095da14b8823d4">crc_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open the CRC driver module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to CRC device handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to a configuration structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a23d69ac088d26a8b9169ede97dce2d41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23d69ac088d26a8b9169ede97dce2d41">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_crc_api::close) (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the CRC module driver</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to CRC device handle </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Configuration was successful. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa62d10859c978235d4c4d681b4b751c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa62d10859c978235d4c4d681b4b751c7">&#9670;&nbsp;</a></span>crcResultGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_crc_api::crcResultGet) (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#ga7c6663d361406882a73e8ba171840adc">crc_result_t</a> *p_crc_result)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return the current calculated value.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to CRC device handle. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_crc_result</td><td>The calculated value from the last CRC calculation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae844ce308fd1cbfeee85b7ff601c3a5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae844ce308fd1cbfeee85b7ff601c3a5e">&#9670;&nbsp;</a></span>snoopEnable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_crc_api::snoopEnable) (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, uint32_t crc_seed)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure and Enable snooping.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to CRC device handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">crc_seed</td><td>CRC seed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab916e094a7ceb350c37eb4ba6e3d486e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab916e094a7ceb350c37eb4ba6e3d486e">&#9670;&nbsp;</a></span>snoopDisable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_crc_api::snoopDisable) (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable snooping.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to CRC device handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2fdfb4fbcfde4c08245be0470707094d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fdfb4fbcfde4c08245be0470707094d">&#9670;&nbsp;</a></span>calculate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_crc_api::calculate) (<a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___c_r_c___a_p_i.html#gaac881c5f28b2e21d314bfe9ef4891fcc">crc_input_t</a> *const p_crc_input, <a class="el" href="group___c_r_c___a_p_i.html#ga7c6663d361406882a73e8ba171840adc">crc_result_t</a> *p_crc_result)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Perform a CRC calculation on a block of data.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to CRC device handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_crc_input</td><td>A pointer to structure for CRC inputs </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_crc_result</td><td>The calculated value of the CRC calculation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__crc__instance" id="structst__crc__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__crc__instance">&#9670;&nbsp;</a></span>st_crc_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_crc_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ac2f99e2e4869d18458bda4e04435014c"></a><a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a75110f3e5116df4fb56ff111c5e533f3"></a><a class="el" href="group___c_r_c___a_p_i.html#gac6ebdd849f575b63b0095da14b8823d4">crc_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a788844f6ba56583c4b1b780a2b7de91d"></a><a class="el" href="group___c_r_c___a_p_i.html#ga19f8a19e3ef7da3b6ad3d2d78f96a4a9">crc_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gad896cb7657187bfb4c7c49ee70f3df93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad896cb7657187bfb4c7c49ee70f3df93">&#9670;&nbsp;</a></span>crc_polynomial_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c___a_p_i.html#ga016112788bea983facad216c81125b10">e_crc_polynomial</a>  <a class="el" href="group___c_r_c___a_p_i.html#gad896cb7657187bfb4c7c49ee70f3df93">crc_polynomial_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC Generating Polynomial Switching (GPS). </p>
+
+</div>
+</div>
+<a id="gade1348f64a11287089dafd30b3569993"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade1348f64a11287089dafd30b3569993">&#9670;&nbsp;</a></span>crc_bit_order_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c___a_p_i.html#gaafa905db22d74e2cf08e4f0481cf2d85">e_crc_bit_order</a>  <a class="el" href="group___c_r_c___a_p_i.html#gade1348f64a11287089dafd30b3569993">crc_bit_order_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC Calculation Switching (LMS) </p>
+
+</div>
+</div>
+<a id="ga30e089afcf716f6fcdd918fc4716c8f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga30e089afcf716f6fcdd918fc4716c8f1">&#9670;&nbsp;</a></span>crc_snoop_direction_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___c_r_c___a_p_i.html#ga024e79b039d288615caf053e95109cb1">e_crc_snoop_direction</a>  <a class="el" href="group___c_r_c___a_p_i.html#ga30e089afcf716f6fcdd918fc4716c8f1">crc_snoop_direction_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Snoop-On-Write/Read Switch (CRCSWR) </p>
+
+</div>
+</div>
+<a id="gaac881c5f28b2e21d314bfe9ef4891fcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaac881c5f28b2e21d314bfe9ef4891fcc">&#9670;&nbsp;</a></span>crc_input_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__input__t">st_crc_input_t</a>  <a class="el" href="group___c_r_c___a_p_i.html#gaac881c5f28b2e21d314bfe9ef4891fcc">crc_input_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Structure for CRC inputs </p>
+
+</div>
+</div>
+<a id="ga7c6663d361406882a73e8ba171840adc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7c6663d361406882a73e8ba171840adc">&#9670;&nbsp;</a></span>crc_result_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="group___c_r_c___a_p_i.html#ga7c6663d361406882a73e8ba171840adc">crc_result_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC result type </p>
+
+</div>
+</div>
+<a id="ga4c9c5ebe6bb4522f76618993434459e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4c9c5ebe6bb4522f76618993434459e0">&#9670;&nbsp;</a></span>crc_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0">crc_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC control block. Allocate an instance specific control block to pass into the CRC API calls. </p>
+
+</div>
+</div>
+<a id="gac6ebdd849f575b63b0095da14b8823d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac6ebdd849f575b63b0095da14b8823d4">&#9670;&nbsp;</a></span>crc_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__cfg">st_crc_cfg</a>  <a class="el" href="group___c_r_c___a_p_i.html#gac6ebdd849f575b63b0095da14b8823d4">crc_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>User configuration structure, used in open function </p>
+
+</div>
+</div>
+<a id="ga19f8a19e3ef7da3b6ad3d2d78f96a4a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga19f8a19e3ef7da3b6ad3d2d78f96a4a9">&#9670;&nbsp;</a></span>crc_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__api">st_crc_api</a>  <a class="el" href="group___c_r_c___a_p_i.html#ga19f8a19e3ef7da3b6ad3d2d78f96a4a9">crc_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC driver structure. General CRC functions implemented at the HAL layer will follow this API. </p>
+
+</div>
+</div>
+<a id="ga9abe1c7c4b97da9b4040b726f27c19e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9abe1c7c4b97da9b4040b726f27c19e9">&#9670;&nbsp;</a></span>crc_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___c_r_c___a_p_i.html#structst__crc__instance">st_crc_instance</a>  <a class="el" href="group___c_r_c___a_p_i.html#ga9abe1c7c4b97da9b4040b726f27c19e9">crc_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga016112788bea983facad216c81125b10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga016112788bea983facad216c81125b10">&#9670;&nbsp;</a></span>e_crc_polynomial</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c___a_p_i.html#ga016112788bea983facad216c81125b10">e_crc_polynomial</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC Generating Polynomial Switching (GPS). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga016112788bea983facad216c81125b10a3743dfb69b7a6127e74de34390f3a55c"></a>CRC_POLYNOMIAL_CRC_8&#160;</td><td class="fielddoc"><p>8-bit CRC-8 (X^8 + X^2 + X + 1) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga016112788bea983facad216c81125b10a6b5637781ae91033928a2e082c823465"></a>CRC_POLYNOMIAL_CRC_16&#160;</td><td class="fielddoc"><p>16-bit CRC-16 (X^16 + X^15 + X^2 + 1) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga016112788bea983facad216c81125b10a5f95f86fa3c29357706b0eb54223ef62"></a>CRC_POLYNOMIAL_CRC_CCITT&#160;</td><td class="fielddoc"><p>16-bit CRC-CCITT (X^16 + X^12 + X^5 + 1) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga016112788bea983facad216c81125b10ac9c97ab1a8814206b952a35066a861c2"></a>CRC_POLYNOMIAL_CRC_32&#160;</td><td class="fielddoc"><p>32-bit CRC-32 (X^32 + X^26 + X^23 + X^22 + X^16 + X^12 + X^11 + X^10 + X^8 + X^7 + X^5 + X^4 + X^2 + X + 1) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga016112788bea983facad216c81125b10a8854edee82722360b9adbfbfda3843b1"></a>CRC_POLYNOMIAL_CRC_32C&#160;</td><td class="fielddoc"><p>32-bit CRC-32C (X^32 + X^28 + X^27 + X^26 + X^25 + X^23 + X^22 + X^20 + X^19 + X^18 + X^14 + X^13 + X^11 + X^10 + X^9 + X^8 + X^6 + 1) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaafa905db22d74e2cf08e4f0481cf2d85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaafa905db22d74e2cf08e4f0481cf2d85">&#9670;&nbsp;</a></span>e_crc_bit_order</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c___a_p_i.html#gaafa905db22d74e2cf08e4f0481cf2d85">e_crc_bit_order</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CRC Calculation Switching (LMS) </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaafa905db22d74e2cf08e4f0481cf2d85a938646e39c9f235ae7a23c19e03f6d53"></a>CRC_BIT_ORDER_LMS_LSB&#160;</td><td class="fielddoc"><p>Generates CRC for LSB first communication. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaafa905db22d74e2cf08e4f0481cf2d85a929efb1d3d263f589cf6a6c650d5e393"></a>CRC_BIT_ORDER_LMS_MSB&#160;</td><td class="fielddoc"><p>Generates CRC for MSB first communication. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga024e79b039d288615caf053e95109cb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga024e79b039d288615caf053e95109cb1">&#9670;&nbsp;</a></span>e_crc_snoop_direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___c_r_c___a_p_i.html#ga024e79b039d288615caf053e95109cb1">e_crc_snoop_direction</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Snoop-On-Write/Read Switch (CRCSWR) </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga024e79b039d288615caf053e95109cb1af13bda1509e0658baf48a48eb9f1c03c"></a>CRC_SNOOP_DIRECTION_RECEIVE&#160;</td><td class="fielddoc"><p>Snoop-on-read. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga024e79b039d288615caf053e95109cb1a961727790a4640f4be3e6229068c6c62"></a>CRC_SNOOP_DIRECTION_TRANSMIT&#160;</td><td class="fielddoc"><p>Snoop-on-write. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,1841 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Time Protection Timer (r_tptm)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___t_p_t_m.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Time Protection Timer (r_tptm)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_n_i_t_o_r_i_n_g___m_o_d_u_l_e_s.html">Monitoring</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gae689ffe8f6d3c63aee7b380791d54bf6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#gae689ffe8f6d3c63aee7b380791d54bf6">R_TPTM_Open</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_p_t_m___a_p_i.html#ga6bceb80c5b65867820cf7abf57203b24">tptm_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gae689ffe8f6d3c63aee7b380791d54bf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf347d73fffdc5e86f6da2eb07cafd335"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#gaf347d73fffdc5e86f6da2eb07cafd335">R_TPTM_Close</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gaf347d73fffdc5e86f6da2eb07cafd335"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9faed4b7157ca1e689ed5ca2e2e3871d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga9faed4b7157ca1e689ed5ca2e2e3871d">R_TPTM_Start</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga9faed4b7157ca1e689ed5ca2e2e3871d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga10f8c650e6bdbc6a2e3092bb8e323f3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga10f8c650e6bdbc6a2e3092bb8e323f3b">R_TPTM_Restart</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga10f8c650e6bdbc6a2e3092bb8e323f3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae69bb13485ea742b193b6244c2ec50ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#gae69bb13485ea742b193b6244c2ec50ac">R_TPTM_Stop</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gae69bb13485ea742b193b6244c2ec50ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga40ae35588ff00c853823d058a08be441"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga40ae35588ff00c853823d058a08be441">R_TPTM_CounterSet</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl, uint32_t counter_value)</td></tr>
+<tr class="separator:ga40ae35588ff00c853823d058a08be441"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae3935831edf84270176e5f1093a0fb00"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#gae3935831edf84270176e5f1093a0fb00">R_TPTM_CompareMatchSet</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_p_t_m___a_p_i.html#ga4d5355a344368f35adac061910e531fe">tptm_compare_value_t</a> compare_value)</td></tr>
+<tr class="separator:gae3935831edf84270176e5f1093a0fb00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0a86d7cb6456779ae9527d7cdffc4b31"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga0a86d7cb6456779ae9527d7cdffc4b31">R_TPTM_ReloadCounterSet</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl, uint32_t reload_counter_value)</td></tr>
+<tr class="separator:ga0a86d7cb6456779ae9527d7cdffc4b31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga98ef354fc54389098fad7bc8f3840d3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga98ef354fc54389098fad7bc8f3840d3b">R_TPTM_ClearFlagInterrupt</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga98ef354fc54389098fad7bc8f3840d3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0d047c6c37cdce432b2a502eb19c7e40"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac3992d05a0e34bc1e5c0e4395e0f79c4">tptm_status_t</a> *const p_status)</td></tr>
+<tr class="separator:ga0d047c6c37cdce432b2a502eb19c7e40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga515b916e77b522281b7d4ddaca9679aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga515b916e77b522281b7d4ddaca9679aa">R_TPTM_CallbackSet</a> (<a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___t_p_t_m___a_p_i.html#gaa1eecb797a0b528347718c7bde114f7a">tptm_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___t_p_t_m___a_p_i.html#gaa1eecb797a0b528347718c7bde114f7a">tptm_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga515b916e77b522281b7d4ddaca9679aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the TPTM peripherals on RH850 U2x MCUs. This module implements the <a class="el" href="group___t_p_t_m___a_p_i.html">TPTM Interface</a>. </p>
+<h1><a class="anchor" id="r-tptm-overview"></a>
+Overview</h1>
+<p>The TPTM module can be used to achieve high performance and functionality of timing protection. One timer set is assigned to each CPU respectively. Each timer set is composed of two interval timers, one free-run timer, and two up timers.</p>
+<h2><a class="anchor" id="r-tptm-features"></a>
+Features</h2>
+<p>Each timer set of TPTM has the following features.</p><ul>
+<li>Interval timer × 2ch (down counter).</li>
+<li>Free-run timer × 1ch (up counter).</li>
+<li>Up timer × 2ch (up counter).</li>
+<li>Start, Stop and Restart of counter for the interval timers, the free-run timer and the up timers.</li>
+<li>Divided counter of the timers can be configured for the interval timers, the free-run timer, up timer respectively.</li>
+<li>Simultaneous count control for the up timers belonging to the same PE using registers prepared for each PE.</li>
+<li>Globally simultaneous count control registers are prepared. A PE can control all up counters including ones owned by other PEs.</li>
+<li>Comparison value matching interrupt and flag bits interrupt for the up timers.</li>
+<li>Address EDC for the access of registers.</li>
+<li>Data ECC for the access of registers.</li>
+<li>Support of guard function to prevent unauthorized access.</li>
+<li>Each timer set has 3 control signals to stop timers while in debug mode. One is for interval timers and the free-run timer, another is for up timer 0, the other is for up timer 1.</li>
+</ul>
+<h2><a class="anchor" id="r-tptm-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-tptm-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_tptm</h2>
+The following build time configurations are defined in fsp_cfg/r_tptm_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Monitoring &gt; TPTM Driver on r_tptm</h2>
+This module can be added to the Stacks tab via New Stack &gt; Monitoring &gt; TPTM Driver on r_tptm.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_tptm0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Control Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+PE CONTROL ITS OWN TIMER</li>
+<li>
+PE CONTROL UP TIMER OTHER PEs</li>
+<li>
+UP TIMER CONTROL BY OTHER PEs</li>
+</ul>
+</td><td>PE CONTROL ITS OWN TIMER </td><td>Type control the timer of the PE core.<br />
+ <br />
+ PE CONTROL ITS OWN TIMER : This PE controls its own timer.<br />
+ <br />
+ PE CONTROL UP TIMER OF OTHER PEs: This PE controls (start, restart, or stop) the Up Timer of other PEs.It only controls (start, restart, or stop) the Up Timer of other PEs and does not handle their configuration.<br />
+ <br />
+ UP TIMER CONTROLLED BY OTHER PEs: The Up Timer of this PE is controlled (start, restart, or stop) by another PE.However, the configuration of the Up Timer is still handled by this PE.  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Core</td><td>MCU Specific Options</td><td></td><td>Configure core of timer. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+TPTM Interval timer channel 0</li>
+<li>
+TPTM Interval timer channel 1</li>
+<li>
+TPTM Free run timer channel </li>
+<li>
+TPTM Up Timer channel 0</li>
+<li>
+TPTM Up Timer channel 1</li>
+<li>
+The TPTM channel is unused on this PE.</li>
+</ul>
+</td><td>TPTM Interval timer channel 0 </td><td>Physical hardware channel </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Counter Clock Frequency</td><td>Refer to the RH850 Configuration tool for available options.</td><td>CPU Clock Frequency / 1 </td><td>Clock frequency of the timer counter </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Counter Initial Value </td><td>The counter initial value must be an integer in range of [0...4294967295]</td><td>0 </td><td>Set the counter initial value. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interval Timer  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interval Timer &gt; Interrupt  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> Interval Timer &gt; Interrupt &gt; EINT Interrupt Settings  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Underflow Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Timer interrupt priority(0-63). Note: If you specify the lowest priority (i.e.,63), no interrupt will occur. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Type Interrupt</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+FEINT</li>
+<li>
+EINT</li>
+</ul>
+</td><td>FEINT </td><td>Select type interrupt </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Underflow Interrupt </td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Configure the underflow interrupt for the interval timers. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Reload Counter Initial Value </td><td>The counter initial value must be an integer in range of [0...4294967295]</td><td>0 </td><td>Set the reload counter initial value. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> UP Timer  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> UP Timer &gt; Interrupt  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> UP Timer &gt; Interrupt &gt; Compare Value 0  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Generation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Configure the compare value 0 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Configure the compare value 0 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Compare Match Value</td><td>The compare value 0 must be an integer in range of [0...4294967295]</td><td>0 </td><td>Set the value to compare with the up counter. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> UP Timer &gt; Interrupt &gt; Compare Value 1  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Generation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Configure the compare value 1 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Configure the compare value 1 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Compare Match Value</td><td>The compare value 1 must be an integer in range of [0...4294967295]</td><td>0 </td><td>Set the value to compare with the up counter. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> UP Timer &gt; Interrupt &gt; Compare Value 2  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Generation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Configure the compare value 2 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Configure the compare value 2 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Compare Match Value</td><td>The compare value 2 must be an integer in range of [0...4294967295]</td><td>0 </td><td>Set the value to compare with the up counter. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> UP Timer &gt; Interrupt &gt; Compare Value 3  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Generation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Configure the compare value 3 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Configure the compare value 3 interrupt for the up timers. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Compare Match Value</td><td>The compare value 3 must be an integer in range of [0...4294967295]</td><td>0 </td><td>Set the compare value 3. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Select Source Trigger for Up Timer</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Global trigger disable</li>
+<li>
+Global trigger enable</li>
+</ul>
+</td><td>Global trigger disable </td><td>Select source trigger for Up Timer (per-PE registers or global control register).<br />
+ Global trigger disable: Up counter channel is controlled by TPTMnURUN, TPTMnURRUN, TPTMnUSTP.<br />
+ Global trigger enable : Up counter channel is controlled by simultaneous control registers (TPTMGgURUN, TPTMGgURRUN, TPTMGgUSTP)  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Specify Up Timer Interrupt Behavior</td><td>MCU Specific Options</td><td></td><td>Configure how Up Timer interrupt (INTTPTMUni) is generated.<br />
+ Independent of UnCSTRi: A new Up Timer interrupt can be generated independently of TPTMnUCSTR.UnCSTRi.<br />
+ Dependent on U0CSTRi and U1CSTRi: A new Up Timer interrupt is generated only when TPTMnUCSTR.U0CSTRi = 0 and TPTMnUCSTR.U1CSTRi = 0. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding &gt; TPTM up timer interrupt for PE0  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 0</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE0 with comparison value 0. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 1</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE0 with comparison value 1. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 2</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE0 with comparison value 2. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 3</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE0 with comparison value 3. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding &gt; TPTM up timer interrupt for PE1  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 0</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE1 with comparison value 0. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 1</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE1 with comparison value 1. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 2</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE1 with comparison value 2. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 3</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE1 with comparison value 3. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding &gt; TPTM up timer interrupt for PE2  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 0</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE2 with comparison value 0. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 1</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE2 with comparison value 1. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 2</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE2 with comparison value 2. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 3</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE2 with comparison value 3. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding &gt; TPTM up timer interrupt for PE3  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 0</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE3 with comparison value 0. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 1</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE3 with comparison value 1. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 2</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE3 with comparison value 2. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 3</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE3 with comparison value 3. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding &gt; TPTM up timer interrupt for PE4  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 0</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE4 with comparison value 0. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 1</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE4 with comparison value 1. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 2</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE4 with comparison value 2. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 3</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE4 with comparison value 3. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding &gt; TPTM up timer interrupt for PE5  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 0</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE5 with comparison value 0. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 1</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE5 with comparison value 1. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 2</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE5 with comparison value 2. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 3</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE5 with comparison value 3. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Interrupt Up Timer Binding &gt; TPTM up timer interrupt for PE6  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 0</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE6 with comparison value 0. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 1</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE6 with comparison value 1. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 2</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE6 with comparison value 2. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Interrupt Priority Compare Value 3</td><td>MCU Specific Options</td><td></td><td>TPTM up timer interrupt for PE6 with comparison value 3. </td></tr>
+<tr class="tree_none">
+<td>Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function can be specified here.<br />
+If this callback function is provided, it will be called from the interrupt service routine (ISR). </td></tr>
+<tr class="tree_none">
+<td>Global Channel</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Global channel 0</li>
+<li>
+Global channel 1</li>
+<li>
+Unuse global channel </li>
+</ul>
+</td><td>Unuse global channel </td><td>Select global channel to control Up Timer.<br />
+ Unuse global channel : PE does not use global channel for Up Timer control.<br />
+ Global channel 0 : PE uses global channel 0 (TPTMG0URUN, TPTMG0URRUN, TPTMG0USTP) for Up Timer or another PE's Up Timer control.<br />
+ Global channel 1 : PE uses global channel 1 (TPTMG1URUN, TPTMG1URRUN, TPTMG1USTP) for Up Timer or another PE's Up Timer control.  </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-tptm-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The TPTM clock is CLK_CPU.</p>
+<h2>Pin Configuration</h2>
+<p>This module does not use I/O pins.</p>
+<h1><a class="anchor" id="r-tptm-usage_notes"></a>
+Usage Notes</h1>
+<h2>Interval Timer</h2>
+<p>In this mode, the timer counts down from either the value specified in the reload counter register (TPTMnILDm) or the current value in the counter register (TPTMnICNT).</p><ul>
+<li>If the TPTMnIRUN.IRUNm bit is set, the TPTMnICNTm value is updated with the TPTMnILDm value and starts counting down.</li>
+<li>If the TPTMnIRRUN.IRRUNm bit is set, the TPTMnICNTm starts counting down from the current value. When the interval counter is still running even though TPTMnCNTm is 0000 0000H, a counter underflow occurs and the TPTMnIUSTR.IUSTRm bit is set at the next cycle.</li>
+</ul>
+<h2>Free-run Timer</h2>
+<p>In this mode, the timer counts up from 0000 0000H or the current value in the counter register (TPTMnFCNT).</p><ul>
+<li>If the TPTMnFRUN.FRUN bit is set, the TPTMnFCNT starts counting up from 0000 0000H.</li>
+<li>If the TPTMnFRRRUN.FRUN bit is set, the TPTMnFCNT starts counting up from the current value.</li>
+</ul>
+<h2>Up Timer</h2>
+<p>In this mode, the timer counts up from 0000 0000H or the current value in the counter register (TPTMnFCNT).</p><ul>
+<li>If the TPTMnURUN.URUNm or TPTMGgURUN.URUN bit is set, the TPTMnUCNTm starts counting up from 0000 0000H.</li>
+<li>If the TPTMnURRUN.URRUNm or TPTMGgURRUN.URRUN bit is set, the TPTMnUCNTm starts counting up from the current value. Comparison value matching interrupts for the up timers. To control the Up Timer, two methods can be selected:<ul>
+<li>Using registers prepared for each PE (TPTMnURUN, TPTMnURRUN, TPTMnURRUN).</li>
+<li>Using a global channel (TPTMGgURUN, TPTMGgURRUN,TPTMGgURRUN).</li>
+</ul>
+</li>
+</ul>
+<p>Examples of periodic signals that can be generated by this module are shown below:</p>
+<h1><a class="anchor" id="r-tptm-examples"></a>
+Examples</h1>
+<h2>TPTM Interval Timer Example</h2>
+<p>This example demonstrates how to configure and start a TPTM Interval Timer channel to generate a periodic underflow event. The timer is initialized with a configurable reload value and clock divider, then started in interval mode. The application monitors the underflow status or interrupt notification generated when the counter reaches zero and automatically reloads the configured interval value.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> tptm_interval_timer_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* Set flag value before callback function is call. */</span></div><div class="line">    tptm_flag = <span class="keyword">false</span>;</div><div class="line"></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize TPTM Free run timer . */</span></div><div class="line">    err = <a class="code" href="group___t_p_t_m.html#gae689ffe8f6d3c63aee7b380791d54bf6">R_TPTM_Open</a>(&amp;g_tptm_interval_timer_ctrl, &amp;g_tptm_interval_timer_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Interval timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_interval_timer_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 1: Verify the value counter init */</span></div><div class="line">    assert(g_tptm_status_get.counter == TPTM_COUNTER_ININT);</div><div class="line"></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga515b916e77b522281b7d4ddaca9679aa">R_TPTM_CallbackSet</a>(&amp;g_tptm_interval_timer_ctrl, tptm_callback, NULL, NULL);</div><div class="line"></div><div class="line">    <span class="comment">/* Start TPTM Interval timer channel 0 .*/</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga9faed4b7157ca1e689ed5ca2e2e3871d">R_TPTM_Start</a>(&amp;g_tptm_interval_timer_ctrl);</div><div class="line"></div><div class="line">    <span class="comment">/* Check tptm_flag value is update in tptm&#39;s callback function. */</span></div><div class="line">    <span class="keywordflow">while</span> (!tptm_flag)</div><div class="line">    {</div><div class="line">        ;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 2: Verify the tptm_flag value is update in tptm&#39;s callback function. */</span></div><div class="line">    assert(<span class="keyword">true</span> == tptm_flag);</div><div class="line"></div><div class="line">    <span class="comment">/* Close TPTM Free run timer counter */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gaf347d73fffdc5e86f6da2eb07cafd335">R_TPTM_Close</a>(&amp;g_tptm_interval_timer_ctrl);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>TPTM Free-run Timer Example</h2>
+<p>This example demonstrates how to configure and start the TPTM Free-run Timer. The timer continuously counts upward from zero using the configured clock divider. The application periodically reads the counter value to measure elapsed time or create simple software timebase functionality.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> tptm_free_run_example ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize TPTM Free run timer . */</span></div><div class="line">    err = <a class="code" href="group___t_p_t_m.html#gae689ffe8f6d3c63aee7b380791d54bf6">R_TPTM_Open</a>(&amp;g_tptm_free_run_ctrl, &amp;g_tptm_free_run_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_free_run_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 1: Verify the value counter init */</span></div><div class="line">    assert(g_tptm_status_get.counter == TPTM_COUNTER_ININT);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start TPTM Free run timer counter.*/</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga9faed4b7157ca1e689ed5ca2e2e3871d">R_TPTM_Start</a>(&amp;g_tptm_free_run_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_free_run_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 2: Verify the counter start 0x0 by setting TPTMnFRUN.FRUN */</span></div><div class="line">    assert(g_tptm_status_get.counter &lt; 0xFF);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 3: Verify counter status of Free run timer. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628ba77b7de0cc42268924f7887f80d9147fa">TPTM_COUNTER_STATE_ENABLED</a>);</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (g_tptm_status_get.counter &lt;= 5)</div><div class="line">    {</div><div class="line">        <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_free_run_ctrl, &amp;g_tptm_status_get);</div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop TPTM Free run timer counter. */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gae69bb13485ea742b193b6244c2ec50ac">R_TPTM_Stop</a>(&amp;g_tptm_free_run_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_free_run_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 4: Verify counter status of Free run timer. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628baa8838886a068463458321b85423e0cfc">TPTM_COUNTER_STATE_STOPPED</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    uint32_t counter_current = g_tptm_status_get.counter;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Clear the variable that stores the counter value */</span></div><div class="line">    g_tptm_status_get.counter = 0x0;</div><div class="line"></div><div class="line">    <span class="comment">/* Restart counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga10f8c650e6bdbc6a2e3092bb8e323f3b">R_TPTM_Restart</a>(&amp;g_tptm_free_run_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_free_run_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 5: Verify the counter the counter is restarted from current value  */</span></div><div class="line">    assert(g_tptm_status_get.counter &gt;= counter_current);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop TPTM Free run timer counter. */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gae69bb13485ea742b193b6244c2ec50ac">R_TPTM_Stop</a>(&amp;g_tptm_free_run_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close TPTM Free run timer counter */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gaf347d73fffdc5e86f6da2eb07cafd335">R_TPTM_Close</a>(&amp;g_tptm_free_run_ctrl);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>TPTM Up Timer Basic Example</h2>
+<p>This example demonstrates how to use a TPTM Up Timer controlled through the local PE control registers. The timer counts upward from zero and generates compare-match events when the counter reaches configured compare values. Interrupt notifications can be used to execute application-specific processing at predefined timing points.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> tptm_up_timer_example_1 ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize TPTM Free run timer . */</span></div><div class="line">    err = <a class="code" href="group___t_p_t_m.html#gae689ffe8f6d3c63aee7b380791d54bf6">R_TPTM_Open</a>(&amp;g_tptm_up_timer_ctrl, &amp;g_tptm_up_timer_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 1: Verify the value counter init */</span></div><div class="line">    assert(g_tptm_status_get.counter == TPTM_COUNTER_ININT);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start TPTM Up timer channel 0 .*/</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga9faed4b7157ca1e689ed5ca2e2e3871d">R_TPTM_Start</a>(&amp;g_tptm_up_timer_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 3: Verify counter status of Up timer channel 0. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628ba77b7de0cc42268924f7887f80d9147fa">TPTM_COUNTER_STATE_ENABLED</a>);</div><div class="line"></div><div class="line"><span class="preprocessor">#if BSP_FEATURE_TPTM_INTERRUPT_UP_TIMER</span></div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 4: Verify TPTM up timer interrupt comparison value 0  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_0 == 1);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 5: Verify TPTM up timer interrupt comparison value 1  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_1 == 1);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 6: Verify TPTM up timer interrupt comparison value 2  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_2 == 1);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 7: Verify TPTM up timer interrupt comparison value 3  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_3 == 1);</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop TPTM Free run timer counter. */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gae69bb13485ea742b193b6244c2ec50ac">R_TPTM_Stop</a>(&amp;g_tptm_up_timer_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get status of TPTM Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 8: Verify counter status of Up timer channel 0. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628baa8838886a068463458321b85423e0cfc">TPTM_COUNTER_STATE_STOPPED</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    uint32_t counter_current = g_tptm_status_get.counter;</div><div class="line"></div><div class="line">    <span class="comment">/* Clear the variable that stores the counter value */</span></div><div class="line">    g_tptm_status_get.counter = 0x0;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Restart counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga10f8c650e6bdbc6a2e3092bb8e323f3b">R_TPTM_Restart</a>(&amp;g_tptm_up_timer_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 8: Verify counter status of Up timer channel 0. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628ba77b7de0cc42268924f7887f80d9147fa">TPTM_COUNTER_STATE_ENABLED</a>);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 9: Verify the counter the counter is restarted from current value  */</span></div><div class="line">    assert(g_tptm_status_get.counter &gt; counter_current);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop TPTM Free run timer counter. */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gae69bb13485ea742b193b6244c2ec50ac">R_TPTM_Stop</a>(&amp;g_tptm_up_timer_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close TPTM Free run timer counter */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gaf347d73fffdc5e86f6da2eb07cafd335">R_TPTM_Close</a>(&amp;g_tptm_up_timer_ctrl);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>TPTM Up Timer Using Gloabl Channel Example</h2>
+<p>This example demonstrates how to use a TPTM Up Timer controlled through the global control channel. Multiple up timers can be assigned to the same global trigger group, allowing them to be started, restarted, or stopped simultaneously from a single global control register. Compare-match interrupts are generated when configured compare values are reached.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> tptm_up_timer_example_2 ()</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize TPTM Free run timer . */</span></div><div class="line">    err = <a class="code" href="group___t_p_t_m.html#gae689ffe8f6d3c63aee7b380791d54bf6">R_TPTM_Open</a>(&amp;g_tptm_up_timer_ctrl_2, &amp;g_tptm_up_timer_cfg_2);</div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl_2, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 1: Verify the value counter init */</span></div><div class="line">    assert(g_tptm_status_get.counter == TPTM_COUNTER_ININT);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start TPTM Up timer channel 0 .*/</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga9faed4b7157ca1e689ed5ca2e2e3871d">R_TPTM_Start</a>(&amp;g_tptm_up_timer_ctrl_2);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl_2, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 3: Verify counter status of Up timer channel 0. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628ba77b7de0cc42268924f7887f80d9147fa">TPTM_COUNTER_STATE_ENABLED</a>);</div><div class="line"></div><div class="line"><span class="preprocessor">#if BSP_FEATURE_TPTM_INTERRUPT_UP_TIMER</span></div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 4: Verify TPTM up timer interrupt comparison value 0  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_0 == 1);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 5: Verify TPTM up timer interrupt comparison value 1  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_1 == 1);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 6: Verify TPTM up timer interrupt comparison value 2  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_2 == 1);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 7: Verify TPTM up timer interrupt comparison value 3  */</span></div><div class="line">    assert(g_tptm_status_get.comparison_matching_3 == 1);</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop TPTM Free run timer counter. */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gae69bb13485ea742b193b6244c2ec50ac">R_TPTM_Stop</a>(&amp;g_tptm_up_timer_ctrl_2);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get status of TPTM Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl_2, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 8: Verify counter status of Up timer channel 0. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628baa8838886a068463458321b85423e0cfc">TPTM_COUNTER_STATE_STOPPED</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Up timer channel 0 */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl_2, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    uint32_t counter_current = g_tptm_status_get.counter;</div><div class="line"></div><div class="line">    <span class="comment">/* Clear the variable that stores the counter value */</span></div><div class="line">    g_tptm_status_get.counter = 0x0;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Restart counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga10f8c650e6bdbc6a2e3092bb8e323f3b">R_TPTM_Restart</a>(&amp;g_tptm_up_timer_ctrl_2);</div><div class="line"></div><div class="line">    <span class="comment">/* Get value counter of TPTM Free run timer */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#ga0d047c6c37cdce432b2a502eb19c7e40">R_TPTM_StatusGet</a>(&amp;g_tptm_up_timer_ctrl_2, &amp;g_tptm_status_get);</div><div class="line"></div><div class="line">    <span class="comment">/* CHECKPOINT 8: Verify counter status of Up timer channel 0. */</span></div><div class="line">    assert(g_tptm_status_get.state == <a class="code" href="group___t_p_t_m___a_p_i.html#gga30943b0d219db8380d13fa46f252628ba77b7de0cc42268924f7887f80d9147fa">TPTM_COUNTER_STATE_ENABLED</a>);</div><div class="line"></div><div class="line">    <span class="comment">/*CHECKPOINT 9: Verify the counter the counter is restarted from current value  */</span></div><div class="line">    assert(g_tptm_status_get.counter &gt; counter_current);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Stop TPTM Free run timer counter. */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gae69bb13485ea742b193b6244c2ec50ac">R_TPTM_Stop</a>(&amp;g_tptm_up_timer_ctrl_2);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close TPTM Free run timer counter */</span></div><div class="line">    <a class="code" href="group___t_p_t_m.html#gaf347d73fffdc5e86f6da2eb07cafd335">R_TPTM_Close</a>(&amp;g_tptm_up_timer_ctrl_2);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__tptm__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#structst__tptm__instance__ctrl">st_tptm_instance_ctrl</a></td></tr>
+<tr class="separator:structst__tptm__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__tptm__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#structst__tptm__extended__cfg">st_tptm_extended_cfg</a></td></tr>
+<tr class="separator:structst__tptm__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga9ac90c3a25c49dae1e73abdc776f4a32"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_p_t_m.html#ga428b84b41e9c062bdbd40dcb9c623d93">e_tptm_trigger_select_up_timer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga9ac90c3a25c49dae1e73abdc776f4a32">tptm_trigger_select_up_timer_t</a></td></tr>
+<tr class="separator:ga9ac90c3a25c49dae1e73abdc776f4a32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga87c955f2f299437ad137715317c23715"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_p_t_m.html#structst__tptm__instance__ctrl">st_tptm_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga87c955f2f299437ad137715317c23715">tptm_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga87c955f2f299437ad137715317c23715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0e50cd9ae20e32bed1554a53bfe0989f"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_p_t_m.html#structst__tptm__extended__cfg">st_tptm_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga0e50cd9ae20e32bed1554a53bfe0989f">tptm_extended_cfg_t</a></td></tr>
+<tr class="separator:ga0e50cd9ae20e32bed1554a53bfe0989f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga428b84b41e9c062bdbd40dcb9c623d93"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga428b84b41e9c062bdbd40dcb9c623d93">e_tptm_trigger_select_up_timer</a> </td></tr>
+<tr class="separator:ga428b84b41e9c062bdbd40dcb9c623d93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga603ecc53cfec0fc9a67ecc99f4dc6afe"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga603ecc53cfec0fc9a67ecc99f4dc6afe">e_tptm_use_global_channel</a> </td></tr>
+<tr class="separator:ga603ecc53cfec0fc9a67ecc99f4dc6afe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga68989c345e2ef40a860649ab1a66248b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ga68989c345e2ef40a860649ab1a66248b">e_tptm_clock_div</a> </td></tr>
+<tr class="separator:ga68989c345e2ef40a860649ab1a66248b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__tptm__instance__ctrl" id="structst__tptm__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__tptm__instance__ctrl">&#9670;&nbsp;</a></span>st_tptm_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_tptm_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___t_p_t_m___a_p_i.html#aeac39be7d522148684299d38635b90f1">tptm_api_t::open</a> is called. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:aae6839f1ac7e5e2bf6d838f91b41d6d7"><td class="memItemLeft" align="right" valign="top"><a id="aae6839f1ac7e5e2bf6d838f91b41d6d7"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#aae6839f1ac7e5e2bf6d838f91b41d6d7">open</a></td></tr>
+<tr class="memdesc:aae6839f1ac7e5e2bf6d838f91b41d6d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether or not channel is open. <br /></td></tr>
+<tr class="separator:aae6839f1ac7e5e2bf6d838f91b41d6d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13cd16793711d995631481377138cac9"><td class="memItemLeft" align="right" valign="top"><a id="a13cd16793711d995631481377138cac9"></a>
+const <a class="el" href="group___t_p_t_m___a_p_i.html#ga6bceb80c5b65867820cf7abf57203b24">tptm_cfg_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#a13cd16793711d995631481377138cac9">p_cfg</a></td></tr>
+<tr class="memdesc:a13cd16793711d995631481377138cac9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to initial configurations. <br /></td></tr>
+<tr class="separator:a13cd16793711d995631481377138cac9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab50f2e881c19f4cf3609d39ad241fd71"><td class="memItemLeft" align="right" valign="top"><a id="ab50f2e881c19f4cf3609d39ad241fd71"></a>
+R_TPTM_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#ab50f2e881c19f4cf3609d39ad241fd71">p_reg</a></td></tr>
+<tr class="memdesc:ab50f2e881c19f4cf3609d39ad241fd71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base register for this channel. <br /></td></tr>
+<tr class="separator:ab50f2e881c19f4cf3609d39ad241fd71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d3545e0a4bf985de8bf6e9dd72d1cf0"><td class="memItemLeft" align="right" valign="top"><a id="a4d3545e0a4bf985de8bf6e9dd72d1cf0"></a>
+R_INTIF_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#a4d3545e0a4bf985de8bf6e9dd72d1cf0">p_reg_tmtpsel</a></td></tr>
+<tr class="memdesc:a4d3545e0a4bf985de8bf6e9dd72d1cf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base address for TPTMSEL register. <br /></td></tr>
+<tr class="separator:a4d3545e0a4bf985de8bf6e9dd72d1cf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca642d6ce4e08e40fc75b697df6b6c20"><td class="memItemLeft" align="right" valign="top"><a id="aca642d6ce4e08e40fc75b697df6b6c20"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#aca642d6ce4e08e40fc75b697df6b6c20">p_callback</a> )(<a class="el" href="group___t_p_t_m___a_p_i.html#gaa1eecb797a0b528347718c7bde114f7a">tptm_callback_args_t</a> *p_arg)</td></tr>
+<tr class="memdesc:aca642d6ce4e08e40fc75b697df6b6c20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback. <br /></td></tr>
+<tr class="separator:aca642d6ce4e08e40fc75b697df6b6c20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebe9a6edcc628ea71e0f6434dfff3095"><td class="memItemLeft" align="right" valign="top"><a id="aebe9a6edcc628ea71e0f6434dfff3095"></a>
+<a class="el" href="group___t_p_t_m___a_p_i.html#gaa1eecb797a0b528347718c7bde114f7a">tptm_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#aebe9a6edcc628ea71e0f6434dfff3095">p_callback_memory</a></td></tr>
+<tr class="memdesc:aebe9a6edcc628ea71e0f6434dfff3095"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to pre-allocated callback argument. <br /></td></tr>
+<tr class="separator:aebe9a6edcc628ea71e0f6434dfff3095"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d03324c1e76a6772ee94bda7c335278"><td class="memItemLeft" align="right" valign="top"><a id="a0d03324c1e76a6772ee94bda7c335278"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_t_m.html#a0d03324c1e76a6772ee94bda7c335278">p_context</a></td></tr>
+<tr class="memdesc:a0d03324c1e76a6772ee94bda7c335278"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context to be passed into callback function. <br /></td></tr>
+<tr class="separator:a0d03324c1e76a6772ee94bda7c335278"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__tptm__extended__cfg" id="structst__tptm__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__tptm__extended__cfg">&#9670;&nbsp;</a></span>st_tptm_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_tptm_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Optional TPTM extension data structure. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a4bc50008424ab172c6af3c4bb8fd07ae"></a>tptm_clock_div_t</td>
+<td class="fieldname">
+clk_div</td>
+<td class="fielddoc">
+Clock dividing setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9e9089622fa89e0b5f3ac501456f3a0a"></a>uint32_t</td>
+<td class="fieldname">
+counter_init_value</td>
+<td class="fielddoc">
+Set the counter initial value. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2457662d2427c6599e142d02e1d25444"></a>uint32_t</td>
+<td class="fieldname">
+reload_counter_init_value</td>
+<td class="fielddoc">
+Set the reload counter initial value. </td></tr>
+<tr><td class="fieldtype">
+<a id="a64965afb83b585a77b94826364892478"></a>bool</td>
+<td class="fieldname">
+interrupt_interval_timer</td>
+<td class="fielddoc">
+Interrupt enable bit of interval timer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a29298c7fe9f24e59e670f23d2409800b"></a>bool</td>
+<td class="fieldname">
+enable_compare_value_0</td>
+<td class="fielddoc">
+Interrupt enable bit of up timer,compare value 0. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae7d9239fe7accd390200a5d091748e1d"></a>bool</td>
+<td class="fieldname">
+enable_compare_value_1</td>
+<td class="fielddoc">
+Interrupt enable bit of up timer,compare value 1. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6fee928010feb91349534b87d1c76b5c"></a>bool</td>
+<td class="fieldname">
+enable_compare_value_2</td>
+<td class="fielddoc">
+Interrupt enable bit of up timer,compare value 2. </td></tr>
+<tr><td class="fieldtype">
+<a id="a78ba5efbdad289e019df234ae160503e"></a>bool</td>
+<td class="fieldname">
+enable_compare_value_3</td>
+<td class="fielddoc">
+Interrupt enable bit of up timer,compare value 3. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6e2189c8ad510b170c2c6f2a13824262"></a><a class="el" href="group___t_p_t_m.html#ga9ac90c3a25c49dae1e73abdc776f4a32">tptm_trigger_select_up_timer_t</a></td>
+<td class="fieldname">
+trigger_select</td>
+<td class="fielddoc">
+Select source trigger for Up Timer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a98b0f77cf265df4898706c5992d9be5b"></a><a class="el" href="group___t_p_t_m___a_p_i.html#ga4d5355a344368f35adac061910e531fe">tptm_compare_value_t</a></td>
+<td class="fieldname">
+compare_value_init</td>
+<td class="fielddoc">
+Compare value for up timer. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae79409acf5daa4e6c76b7ac7150c3577"></a>tptm_use_global_channel_t</td>
+<td class="fieldname">
+global_channel</td>
+<td class="fielddoc">
+global channel </td></tr>
+<tr><td class="fieldtype">
+<a id="a42ac4afaa59258f0eb8af8badc2644dd"></a>tptm_pe_irq_cfg_t</td>
+<td class="fieldname">
+pe_irq_cfg[TPTM_PE_NUM]</td>
+<td class="fielddoc">
+Config up timer for PEx. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga9ac90c3a25c49dae1e73abdc776f4a32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9ac90c3a25c49dae1e73abdc776f4a32">&#9670;&nbsp;</a></span>tptm_trigger_select_up_timer_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_p_t_m.html#ga428b84b41e9c062bdbd40dcb9c623d93">e_tptm_trigger_select_up_timer</a>  <a class="el" href="group___t_p_t_m.html#ga9ac90c3a25c49dae1e73abdc776f4a32">tptm_trigger_select_up_timer_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Trigger Select Register of Up Timer for PEn. </p>
+
+</div>
+</div>
+<a id="ga87c955f2f299437ad137715317c23715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga87c955f2f299437ad137715317c23715">&#9670;&nbsp;</a></span>tptm_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_p_t_m.html#structst__tptm__instance__ctrl">st_tptm_instance_ctrl</a>  <a class="el" href="group___t_p_t_m.html#ga87c955f2f299437ad137715317c23715">tptm_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___t_p_t_m___a_p_i.html#aeac39be7d522148684299d38635b90f1">tptm_api_t::open</a> is called. </p>
+
+</div>
+</div>
+<a id="ga0e50cd9ae20e32bed1554a53bfe0989f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0e50cd9ae20e32bed1554a53bfe0989f">&#9670;&nbsp;</a></span>tptm_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_p_t_m.html#structst__tptm__extended__cfg">st_tptm_extended_cfg</a>  <a class="el" href="group___t_p_t_m.html#ga0e50cd9ae20e32bed1554a53bfe0989f">tptm_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional TPTM extension data structure. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga428b84b41e9c062bdbd40dcb9c623d93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga428b84b41e9c062bdbd40dcb9c623d93">&#9670;&nbsp;</a></span>e_tptm_trigger_select_up_timer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_t_m.html#ga428b84b41e9c062bdbd40dcb9c623d93">e_tptm_trigger_select_up_timer</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Trigger Select Register of Up Timer for PEn. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga428b84b41e9c062bdbd40dcb9c623d93a4fd4b0cc5b33abb29860a4aa51150b5e"></a>TPTM_TRIGGER_SELECT_UP_TIMER_GLOBAL_DISABLE&#160;</td><td class="fielddoc"><p>Up counter is controlled by TPTMnURUN, TPTMnURRUN, TPTMnUST. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga428b84b41e9c062bdbd40dcb9c623d93a94f18f32636923f0bd5c5933aa6a7cd9"></a>TPTM_TRIGGER_SELECT_UP_TIMER_GLOBAL_ENABLE&#160;</td><td class="fielddoc"><p>Up counter is controlled by simultaneous control register (TPTMGgURUN, TPTMGgURRUN, TPTMGgUSTP) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga603ecc53cfec0fc9a67ecc99f4dc6afe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga603ecc53cfec0fc9a67ecc99f4dc6afe">&#9670;&nbsp;</a></span>e_tptm_use_global_channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_t_m.html#ga603ecc53cfec0fc9a67ecc99f4dc6afe">e_tptm_use_global_channel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga603ecc53cfec0fc9a67ecc99f4dc6afeac7468ae18b8e6c7d7c4a316945bfdd07"></a>TPTM_USE_GLOBAL_CHANNEL_0&#160;</td><td class="fielddoc"><p>PEn use global channel 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga603ecc53cfec0fc9a67ecc99f4dc6afeae1079585dd03b0332069e3a7e0b36cc5"></a>TPTM_USE_GLOBAL_CHANNEL_1&#160;</td><td class="fielddoc"><p>PEn use global channel 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga603ecc53cfec0fc9a67ecc99f4dc6afea0e8d8103409164504175dd9d0351f3fa"></a>TPTM_UNUSE_GLOBAL_CHANNEL&#160;</td><td class="fielddoc"><p>PEn not use global channel. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga68989c345e2ef40a860649ab1a66248b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga68989c345e2ef40a860649ab1a66248b">&#9670;&nbsp;</a></span>e_tptm_clock_div</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_t_m.html#ga68989c345e2ef40a860649ab1a66248b">e_tptm_clock_div</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bac77c081cd18b54cdfe1b51b2972640bc"></a>TPTM_CLOCK_DIV_1&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba03d3a79293bd15fa13fdda1be19ed25d"></a>TPTM_CLOCK_DIV_2&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa7e2d36d971a2378e68491c54c7418b0"></a>TPTM_CLOCK_DIV_3&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baeab9a1924ee8475c4e476d90d9b2bd09"></a>TPTM_CLOCK_DIV_4&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa46264aa34cc1138ac159a6fc921bbe7"></a>TPTM_CLOCK_DIV_5&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7c71f575f885423cea26eacda38beba8"></a>TPTM_CLOCK_DIV_6&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baff9cfc9430edc5aee064571c444419b3"></a>TPTM_CLOCK_DIV_7&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1ef554a7215cc400997eac334feaab89"></a>TPTM_CLOCK_DIV_8&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7ec859bde2f91829e49b37a202e9e5b5"></a>TPTM_CLOCK_DIV_9&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7feb682c8989eeaa3638e65420433719"></a>TPTM_CLOCK_DIV_10&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4d29615664e3de3c2ab6eb90726ffb7c"></a>TPTM_CLOCK_DIV_11&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba2200e311aef9c0486450ebcfd15e4b30"></a>TPTM_CLOCK_DIV_12&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bac8c13e02c0a96845c7aabbc78701681e"></a>TPTM_CLOCK_DIV_13&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4023dc51b6c8bd66cbe94b5dda447a27"></a>TPTM_CLOCK_DIV_14&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf08bed547c759fd5b8c173a1a42c5612"></a>TPTM_CLOCK_DIV_15&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bae27d89fa18c7f45415087e867766104f"></a>TPTM_CLOCK_DIV_16&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7e67b95710e1ee4c36e23b791fefc5f1"></a>TPTM_CLOCK_DIV_17&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/17. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baee5e82a29b31706128d2aeb26be15105"></a>TPTM_CLOCK_DIV_18&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/18. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad6d85ccc0c66e4c5e866907f16486185"></a>TPTM_CLOCK_DIV_19&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/19. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babd96422729f54cb4cfc9b1491d1397e7"></a>TPTM_CLOCK_DIV_20&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab38582aaa6f44578d530351ed7fa8d7e"></a>TPTM_CLOCK_DIV_21&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba8c901fbe3352fc499b7e647c59643dd1"></a>TPTM_CLOCK_DIV_22&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1e6b576a9b1640686c6af702afc1419e"></a>TPTM_CLOCK_DIV_23&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248badc0ffcf51b6fa398b25435fd0744d902"></a>TPTM_CLOCK_DIV_24&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba0f7c1cde4e2638cfef6ab6a84d28d530"></a>TPTM_CLOCK_DIV_25&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babd48a8337f158018e9926bff7de0768e"></a>TPTM_CLOCK_DIV_26&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/26. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba5bc098ddd76750a774f874ac3133c790"></a>TPTM_CLOCK_DIV_27&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/27. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4cb4a43f416310fb884c4f617355c68e"></a>TPTM_CLOCK_DIV_28&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/28. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1fa4a7f07f7543f5d4404baf548d15a1"></a>TPTM_CLOCK_DIV_29&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/29. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bae9a4fe40728ba407d7b869f8dae1f5ad"></a>TPTM_CLOCK_DIV_30&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/30. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba6345a1c3fe4b446bec6d9ae6277b7c21"></a>TPTM_CLOCK_DIV_31&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/31. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1bf3b482dfa67a66a4c4f5bbc43b9943"></a>TPTM_CLOCK_DIV_32&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba04facfc6499b9908f4d5763d77b6fe2f"></a>TPTM_CLOCK_DIV_33&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/33. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba6b6c4ac528b277d29e94c7dc6cfbb461"></a>TPTM_CLOCK_DIV_34&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/34. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba94450c410c934784e58e05515c148dba"></a>TPTM_CLOCK_DIV_35&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/35. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bac9b7172115efa3633bc195d99d3cbfb2"></a>TPTM_CLOCK_DIV_36&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/36. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba9e5ef1ea981917004afae379e7c04907"></a>TPTM_CLOCK_DIV_37&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/37. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba05e05cdc6302c35249103a8b3811da33"></a>TPTM_CLOCK_DIV_38&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/38. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba00065c182dbf1e7770a8e4ab5c3a415d"></a>TPTM_CLOCK_DIV_39&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/39. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babfbe3acb0fd2601e93aa86912599096b"></a>TPTM_CLOCK_DIV_40&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/40. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba35c7ed255496a644003dccc53bce09db"></a>TPTM_CLOCK_DIV_41&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/41. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba80120ee196d4ddb69c9b6e77afa02d8e"></a>TPTM_CLOCK_DIV_42&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/42. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba70d9a035292206c3e637b879adb1b754"></a>TPTM_CLOCK_DIV_43&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/43. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba90141ddfc8bc85f2b0333f1ffbfb3f66"></a>TPTM_CLOCK_DIV_44&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/44. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bafb75e0c80ea6ddd40861491a5ca4a05a"></a>TPTM_CLOCK_DIV_45&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/45. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba5dfce8d1f48a8868ddf57cfdf524c789"></a>TPTM_CLOCK_DIV_46&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/46. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1e152faf052df43df21ddb55b9ad265b"></a>TPTM_CLOCK_DIV_47&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/47. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bafad8a733006029271f6e04851a7cf9dc"></a>TPTM_CLOCK_DIV_48&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/48. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba16b3efdbac1fe3de2dfb7614fd61deea"></a>TPTM_CLOCK_DIV_49&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/49. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba37cd06ac401d3af81582f1053b6468e1"></a>TPTM_CLOCK_DIV_50&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/50. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba0359fe6d594d50d23c116f59078184d4"></a>TPTM_CLOCK_DIV_51&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/51. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baef5b29b8f38c84f5e8036260faa14251"></a>TPTM_CLOCK_DIV_52&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/52. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba357e48b8bb5604c70b02038e4bc2a283"></a>TPTM_CLOCK_DIV_53&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/53. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacd5d4b042b1ab16ff5868a8ded5dcf03"></a>TPTM_CLOCK_DIV_54&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/54. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba10367522ad06ec9cc33b83fad295b9fa"></a>TPTM_CLOCK_DIV_55&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/55. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba89ffcd3612e35acf5cc4c960b34f8e67"></a>TPTM_CLOCK_DIV_56&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/56. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba41e25d2f159a80f2046f37f1d183227f"></a>TPTM_CLOCK_DIV_57&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/57. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baedcc823ce7106f396ad29a45c31effcd"></a>TPTM_CLOCK_DIV_58&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/58. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba75691431bc8f789f16182e58c3985efd"></a>TPTM_CLOCK_DIV_59&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/59. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba8995613a05ea98de1c0eaa218a099d56"></a>TPTM_CLOCK_DIV_60&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/60. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baee9d194361facb2658547d0e484de307"></a>TPTM_CLOCK_DIV_61&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/61. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba62075968bd9668e4a0b4bd8ddf504008"></a>TPTM_CLOCK_DIV_62&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/62. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba513ad04abc027619a80a0561c6db86ae"></a>TPTM_CLOCK_DIV_63&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/63. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf12f98e97b58c81eadf1931718da1229"></a>TPTM_CLOCK_DIV_64&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/64. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bac28592e8cdc78eb8f523ff9547730ced"></a>TPTM_CLOCK_DIV_65&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/65. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baec35019e178cdc123ee8b2b9f26d86b4"></a>TPTM_CLOCK_DIV_66&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/66. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248badd28837d14a5e2bdb143151b74f631d7"></a>TPTM_CLOCK_DIV_67&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/67. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba2e5d28169eab76dd62b7978834f56187"></a>TPTM_CLOCK_DIV_68&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/68. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba306d7b0341cc2991b321ea7a997e09e8"></a>TPTM_CLOCK_DIV_69&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/69. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba426ee018dd4276be83d352bfd18cc358"></a>TPTM_CLOCK_DIV_70&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/70. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba5e7bf5a2151dd436e841d6f303da475f"></a>TPTM_CLOCK_DIV_71&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/71. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf803f8ee1046007ea77f0df107173c9f"></a>TPTM_CLOCK_DIV_72&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/72. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1dd327d6633351c400f1a98e06cc8329"></a>TPTM_CLOCK_DIV_73&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/73. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba8ce2b1da6e1ac3d6edbfaaea14df6b52"></a>TPTM_CLOCK_DIV_74&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/74. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab3e00f1ae74639802aca9550d392d2a5"></a>TPTM_CLOCK_DIV_75&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/75. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4a86a9f9b14d7350cc10e03a7f3c123c"></a>TPTM_CLOCK_DIV_76&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/76. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba172e1f258778fa2b4cda889bed8d3846"></a>TPTM_CLOCK_DIV_77&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/77. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba3e65fb11344e52006ec47b0277e1358e"></a>TPTM_CLOCK_DIV_78&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/78. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1fab81ee9addbc914237db7d665147fb"></a>TPTM_CLOCK_DIV_79&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/79. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa821a41c8af100b84c64219ed6543237"></a>TPTM_CLOCK_DIV_80&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/80. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacefa699fd404252810498de6ecab886d"></a>TPTM_CLOCK_DIV_81&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/81. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba113fada9fbc98d9dae98512ad6b84a4b"></a>TPTM_CLOCK_DIV_82&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/82. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba6a691c3c996abbe8129e9b7d70e4e0dc"></a>TPTM_CLOCK_DIV_83&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/83. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba233bb7efbb32dcdc48b1723693e037f1"></a>TPTM_CLOCK_DIV_84&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/84. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4a57b2c4f080a70c3fe66f42f62625e3"></a>TPTM_CLOCK_DIV_85&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/85. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf93aaebf1485310f4d858fad5a45fae5"></a>TPTM_CLOCK_DIV_86&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/86. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baeb5bc2afa1a98b2807997323d776bd37"></a>TPTM_CLOCK_DIV_87&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/87. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacda87193a0c7c6bc7b646e6a69d80cd3"></a>TPTM_CLOCK_DIV_88&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/88. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba21a2475577fabf671e2549ca28d39c75"></a>TPTM_CLOCK_DIV_89&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/89. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba3348eea254b64d33efca836045ec62a7"></a>TPTM_CLOCK_DIV_90&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/90. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba6bf3de1cfd03fa7e920c408efe47e3c1"></a>TPTM_CLOCK_DIV_91&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/91. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1066b3bb374774594d001a107fce3493"></a>TPTM_CLOCK_DIV_92&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/92. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad473ad94803f8a6f4e164ca272b53fee"></a>TPTM_CLOCK_DIV_93&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/93. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bae683b4652348ef34e65edb32f7269c07"></a>TPTM_CLOCK_DIV_94&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/94. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba44340364612ee4ea3b637bb88b196a88"></a>TPTM_CLOCK_DIV_95&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/95. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baaf080d1ac3d99e3d05b7b52beca4b66d"></a>TPTM_CLOCK_DIV_96&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/96. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba32cdefb946033f38097744936ecb1180"></a>TPTM_CLOCK_DIV_97&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/97. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba28b5c0e484c280361b99cad29efb2250"></a>TPTM_CLOCK_DIV_98&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/98. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bae3317c2633f72630f4c274f2ce5e955c"></a>TPTM_CLOCK_DIV_99&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/99. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baddbb85884887716921444be3d4b8f1a7"></a>TPTM_CLOCK_DIV_100&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/100. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bac0b31f26b6f233c80d6bac4133f24283"></a>TPTM_CLOCK_DIV_101&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/101. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba13c189932d3c6e48937e910dea9d81c7"></a>TPTM_CLOCK_DIV_102&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/102. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba69f9ed66a87836a71e35ebd057434217"></a>TPTM_CLOCK_DIV_103&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/103. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab5ad38728d396cf2c42b944836823c0a"></a>TPTM_CLOCK_DIV_104&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/104. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad6568ee2d28e756c52ac22edd84ac415"></a>TPTM_CLOCK_DIV_105&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/105. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1d94c49f753504ff5fc6c64aa92468e4"></a>TPTM_CLOCK_DIV_106&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/106. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab47813277c8278b8971ffb3496132bce"></a>TPTM_CLOCK_DIV_107&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/107. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba30e5156b104cda50db0262d07dc5f6e5"></a>TPTM_CLOCK_DIV_108&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/108. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baeb9050b0104c9a196875ba5398bc04b7"></a>TPTM_CLOCK_DIV_109&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/109. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248badce61982dff02f0ad0c7646e5463a10c"></a>TPTM_CLOCK_DIV_110&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/110. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba01b2b23701ff29be23815267d96305af"></a>TPTM_CLOCK_DIV_111&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/111. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa3952fcc24eb53386ea4028f162660ac"></a>TPTM_CLOCK_DIV_112&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/112. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf2c68e3b66337bb5d3060e00636eb6cf"></a>TPTM_CLOCK_DIV_113&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/113. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baec533ef20b34844a735d8f10d979495c"></a>TPTM_CLOCK_DIV_114&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/114. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bafd0c48c140f0991665fa295f3313aaf2"></a>TPTM_CLOCK_DIV_115&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/115. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba10b60620f4fd5e3a55466f98ed600449"></a>TPTM_CLOCK_DIV_116&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/116. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa8b220bd20419fab0950425eb39b3599"></a>TPTM_CLOCK_DIV_117&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/117. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba39628911f7cd0e7774a4e26e016781eb"></a>TPTM_CLOCK_DIV_118&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/118. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacfae1b93d403a8cbf237c678a3923444"></a>TPTM_CLOCK_DIV_119&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/119. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba0ba6334dc2724581c6698246793fd595"></a>TPTM_CLOCK_DIV_120&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/120. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba0f182441080b1542bb76d8ebaa965512"></a>TPTM_CLOCK_DIV_121&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/121. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba37f97a158a9f49512ae1a443cbbdc912"></a>TPTM_CLOCK_DIV_122&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/122. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba91e6a2a683015467333cdaa96b5b8df2"></a>TPTM_CLOCK_DIV_123&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/123. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babfbb97b21eaca83d6ea99318be71b90c"></a>TPTM_CLOCK_DIV_124&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/124. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7ac7a8e45bab9d200aed03d5339294a3"></a>TPTM_CLOCK_DIV_125&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/125. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba045231e8120e30021d14c5da39f413f5"></a>TPTM_CLOCK_DIV_126&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/126. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab4c42c6537dfb47edcc493f99d83997a"></a>TPTM_CLOCK_DIV_127&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/127. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4e26503906f601d09d80cb4f31ea30fc"></a>TPTM_CLOCK_DIV_128&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/128. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba10f219d5037064b67c34d9427c19c3c2"></a>TPTM_CLOCK_DIV_129&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/129. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba529b5e9bdb26539c1431a0f3a57ea776"></a>TPTM_CLOCK_DIV_130&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/130. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad1c590f9e563721897fbd6d808bee7fe"></a>TPTM_CLOCK_DIV_131&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/131. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba0ba31d8eb1c29079cbe344519773c97f"></a>TPTM_CLOCK_DIV_132&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/132. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad3c0458eb527ba118dded69eaffc75cf"></a>TPTM_CLOCK_DIV_133&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/133. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba22a2f0146a284311997f4ca12f8ca02c"></a>TPTM_CLOCK_DIV_134&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/134. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab9882ef2ede12e066002457415e5b10d"></a>TPTM_CLOCK_DIV_135&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/135. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad79753405864774deb9a93802f83f1f4"></a>TPTM_CLOCK_DIV_136&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/136. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba8cc78032d7185522e38c54b59b1d78f7"></a>TPTM_CLOCK_DIV_137&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/137. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf556d44b78fde6edba87927091535018"></a>TPTM_CLOCK_DIV_138&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/138. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab36abcbbe57aa6968ac7d6204c8727e2"></a>TPTM_CLOCK_DIV_139&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/139. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4999e1ddb88110fbb2da3653d2834def"></a>TPTM_CLOCK_DIV_140&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/140. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248badac6b233bd0ea634749b06daa298eb6a"></a>TPTM_CLOCK_DIV_141&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/141. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babc44ac2ad1186db905e8d56914d7fd10"></a>TPTM_CLOCK_DIV_142&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/142. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba156952d4cfeb6f335dd274e0d91fd6bd"></a>TPTM_CLOCK_DIV_143&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/143. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf964afff907da9d4923f24077ebd6d21"></a>TPTM_CLOCK_DIV_144&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/144. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba95c5459263409e7012bf3af6328e9d54"></a>TPTM_CLOCK_DIV_145&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/145. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad487e44ec00d73d2efd52ea42f500c12"></a>TPTM_CLOCK_DIV_146&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/146. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba23ad81d88fcb803e96e812520d3d8f32"></a>TPTM_CLOCK_DIV_147&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/147. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba83f56bc4f1cc3e964035997eeee6b12e"></a>TPTM_CLOCK_DIV_148&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/148. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba2bf2c3c1e0525f4f95d584bbc9935a7b"></a>TPTM_CLOCK_DIV_149&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/149. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba552d2c3bdf5da06906221426f7df6592"></a>TPTM_CLOCK_DIV_150&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/150. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf787dbf65147e6c620b99d976a0bac0f"></a>TPTM_CLOCK_DIV_151&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/151. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba682944e3431036af8608d5d162bdb669"></a>TPTM_CLOCK_DIV_152&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/152. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf8326138e519203ec0f402cc7b5815cc"></a>TPTM_CLOCK_DIV_153&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/153. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba8ea4c7695725a26654c568cd28b815c1"></a>TPTM_CLOCK_DIV_154&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/154. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf6be223473492bd8b5a151bc03ded794"></a>TPTM_CLOCK_DIV_155&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/155. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba9352b01973112fbae7d83bbb72d8f94a"></a>TPTM_CLOCK_DIV_156&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/156. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bac0d598780563a13a15625a199d863d51"></a>TPTM_CLOCK_DIV_157&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/157. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba0a95be88e77f85e35043d09f5780fd8f"></a>TPTM_CLOCK_DIV_158&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/158. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab6bae6434148324bdbcdd0bd36570f24"></a>TPTM_CLOCK_DIV_159&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/159. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba898dc402b52a1e5b05367973dd103fb5"></a>TPTM_CLOCK_DIV_160&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/160. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba31900855144b0c60880b353ff107cad2"></a>TPTM_CLOCK_DIV_161&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/161. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bafc7992328e528164f30547dc40cc00a4"></a>TPTM_CLOCK_DIV_162&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/162. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bae0d053a3bd50c9a61454012a9e10f2b5"></a>TPTM_CLOCK_DIV_163&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/163. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab03c6900786403efb6205bb8eca21008"></a>TPTM_CLOCK_DIV_164&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/164. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba27150544d679f9feac3ccda62c169d75"></a>TPTM_CLOCK_DIV_165&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/165. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba643aa8bf4298a9f1db75577c7b8f491f"></a>TPTM_CLOCK_DIV_166&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/166. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacd0842bf694372248636c8af91e19f77"></a>TPTM_CLOCK_DIV_167&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/167. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4476f30529db3e6f2d2d007445227155"></a>TPTM_CLOCK_DIV_168&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/168. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa71515683689cc9807977591e5a31ea9"></a>TPTM_CLOCK_DIV_169&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/169. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bae1e79eb0764b70d6ae35a1edbcda5a92"></a>TPTM_CLOCK_DIV_170&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/170. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba641864ced8949d512f435c2526401004"></a>TPTM_CLOCK_DIV_171&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/171. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba589e683142ee58e65739c7abd63ad678"></a>TPTM_CLOCK_DIV_172&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/172. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa7460a57fd5e7e85ef0d0b8cd3218822"></a>TPTM_CLOCK_DIV_173&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/173. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bae85dab55eef2dd7584210e0270ac2c8d"></a>TPTM_CLOCK_DIV_174&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/174. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba2b7acd2f506c4e175ef3decfae6ba1c1"></a>TPTM_CLOCK_DIV_175&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/175. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba38fdeb5e7c22065340de81b6c05b6bbf"></a>TPTM_CLOCK_DIV_176&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/176. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba27f7f35ac451df86e5aead635881ed69"></a>TPTM_CLOCK_DIV_177&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/177. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7aeaa5fbba81acc144c49c698a168cb2"></a>TPTM_CLOCK_DIV_178&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/178. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba2a9c389550896c07aec19bd4e9ff3291"></a>TPTM_CLOCK_DIV_179&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/179. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba563a5e10fde0e664674d69ad5b962d0e"></a>TPTM_CLOCK_DIV_180&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/180. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba4b7772596646bfd7f3034042fc5fa189"></a>TPTM_CLOCK_DIV_181&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/181. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babfda6110a93a097d9ce98138c4c86397"></a>TPTM_CLOCK_DIV_182&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/182. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf26d18d8c455d130bb5d7a25ae308dc1"></a>TPTM_CLOCK_DIV_183&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/183. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba3b9c78a5bf67b13e764cf432c45474d9"></a>TPTM_CLOCK_DIV_184&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/184. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa4280076062b46fe1b1dcf65331dc60f"></a>TPTM_CLOCK_DIV_185&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/185. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba58d106a1ea9c57ecd177838423bc3ec3"></a>TPTM_CLOCK_DIV_186&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/186. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba755f2a14d67f6ac1b34b09289d92b381"></a>TPTM_CLOCK_DIV_187&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/187. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba9d9a2ca299fe34e288bd95702320b234"></a>TPTM_CLOCK_DIV_188&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/188. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba670b011bec0c441e0602556973eb42f3"></a>TPTM_CLOCK_DIV_189&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/189. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad576b2f37e5eca6e1f18dc7041e2ad7d"></a>TPTM_CLOCK_DIV_190&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/190. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba9bcdf995f74b62d2ba467d8dec78f500"></a>TPTM_CLOCK_DIV_191&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/191. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacebc4e044a65f73370254c41b8984f2e"></a>TPTM_CLOCK_DIV_192&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/192. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa19ca19a46b7c829607e67afd7962a71"></a>TPTM_CLOCK_DIV_193&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/193. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1ec6fda1b62a3c840de7da9a8d6b89ea"></a>TPTM_CLOCK_DIV_194&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/194. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babe68a6c6129a05daff185bf2d06d1cf8"></a>TPTM_CLOCK_DIV_195&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/195. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba804920a0f9e2457b5db896a1cdd70fc6"></a>TPTM_CLOCK_DIV_196&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/196. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baa4421b511820cd5137f71d048c692f66"></a>TPTM_CLOCK_DIV_197&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/197. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba50868073e4ebd8ff04d047c06b4ad78b"></a>TPTM_CLOCK_DIV_198&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/198. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba3a1794ad1a382069406f9de30c2daeeb"></a>TPTM_CLOCK_DIV_199&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/199. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba774aae90919a2b9db8e8037af2c4577c"></a>TPTM_CLOCK_DIV_200&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/200. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba63b4f5f8ea5e35d2740e159fc29cfa6c"></a>TPTM_CLOCK_DIV_201&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/201. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba61dc5cabece7514732f156835b6d12dc"></a>TPTM_CLOCK_DIV_202&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/202. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babc8982758d8ff54099fcb3e2b43e6629"></a>TPTM_CLOCK_DIV_203&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/203. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba2e855ec2b42d4909e5abe3595fe92949"></a>TPTM_CLOCK_DIV_204&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/204. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba2a704307a1350684945ae8dd38818eb5"></a>TPTM_CLOCK_DIV_205&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/205. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baffa6ff29bf80de1edafa4ae67419e1c8"></a>TPTM_CLOCK_DIV_206&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/206. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba39acd631ef2b6d0041ab3f7e8314258c"></a>TPTM_CLOCK_DIV_207&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/207. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba3194a9a7a8d3c687c904e0c4be2e4866"></a>TPTM_CLOCK_DIV_208&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/208. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf25e830de8b286eb3b4185f35cc04252"></a>TPTM_CLOCK_DIV_209&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/209. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf695acc2fff1b61bd51bf5ad559d8031"></a>TPTM_CLOCK_DIV_210&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/210. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248badab46f8b53778849766698c019929e4b"></a>TPTM_CLOCK_DIV_211&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/211. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba8854c2edd605cce8ce921bcdeffbae4c"></a>TPTM_CLOCK_DIV_212&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/212. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bafcb8948b4326b219ce8802419d541a2b"></a>TPTM_CLOCK_DIV_213&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/213. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba98fcde9b4bd58f5d70859897c28f8632"></a>TPTM_CLOCK_DIV_214&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/214. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7e8959501faab81ded1f83cc7e96f324"></a>TPTM_CLOCK_DIV_215&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/215. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacbf0ac1f5686de9ca143932fd213699d"></a>TPTM_CLOCK_DIV_216&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/216. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bada299fc0c63346811749d04d9bb1b107"></a>TPTM_CLOCK_DIV_217&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/217. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba48e8272a6d82443c79657821567a2547"></a>TPTM_CLOCK_DIV_218&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/218. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7b8efb8b44b70bd91bc043725d5fb044"></a>TPTM_CLOCK_DIV_219&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/219. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baee6c3ee9835339e53de8aa78d32e015b"></a>TPTM_CLOCK_DIV_220&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/220. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba058ebda68730026752fcd7ca44ae00d8"></a>TPTM_CLOCK_DIV_221&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/221. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad47debd043f3cd9582440859afe4220a"></a>TPTM_CLOCK_DIV_222&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/222. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba41bf8fd86da74e940fc413357b6e29fd"></a>TPTM_CLOCK_DIV_223&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/223. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba632c0fadf2db9804b97fa02e7b9d11e2"></a>TPTM_CLOCK_DIV_224&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/224. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba10eaa4ecfa9310b1bfe7320e569db714"></a>TPTM_CLOCK_DIV_225&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/225. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba6ac3cf7084d5d9b79d5a18c88a47802d"></a>TPTM_CLOCK_DIV_226&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/226. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1a34a791bd5828edefecd20345a45d8d"></a>TPTM_CLOCK_DIV_227&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/227. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba6d928ba8a40f2afbebf26cee1ebc5d27"></a>TPTM_CLOCK_DIV_228&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/228. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba87fb438a46d16b036bc73943d84c6873"></a>TPTM_CLOCK_DIV_229&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/229. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba0bf55152d2a44a56c60533da3aa851d3"></a>TPTM_CLOCK_DIV_230&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/230. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba8eea1bda335ca2d5fdeba53a21ed36d0"></a>TPTM_CLOCK_DIV_231&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/231. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba430c1b2c327a4daf9020ff39ea1d1612"></a>TPTM_CLOCK_DIV_232&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/232. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba936c11859a6d18fef2f16b35326b0e1f"></a>TPTM_CLOCK_DIV_233&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/233. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baeff9fbcccade80fe9603e392c1a3c967"></a>TPTM_CLOCK_DIV_234&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/234. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baf012b64094082b82770972c5f41bc038"></a>TPTM_CLOCK_DIV_235&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/235. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baddc17b728a46baf3698524dee7b657e8"></a>TPTM_CLOCK_DIV_236&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/236. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad5db6d4409c56456e92b26b8217b17e3"></a>TPTM_CLOCK_DIV_237&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/237. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba85ad0a454e1fbfa2345de1f792cdb96e"></a>TPTM_CLOCK_DIV_238&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/238. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bad8c4266d4ccca4fe567881c50817d97b"></a>TPTM_CLOCK_DIV_239&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/239. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba5eb8a9fbe060da333a999fb3bc1a04d9"></a>TPTM_CLOCK_DIV_240&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/240. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba50fe211716b0ea611f5395ba51858ca5"></a>TPTM_CLOCK_DIV_241&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/241. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacf76b18ab5a63ecd8b7cbb3e7b8cdd5d"></a>TPTM_CLOCK_DIV_242&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/242. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248badf860ff8681f446a45c866e0bf2604a3"></a>TPTM_CLOCK_DIV_243&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/243. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba3442997dcc3c9cd415ad79fbd97b237d"></a>TPTM_CLOCK_DIV_244&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/244. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248babfb5a1833ddb3118056d8c24a7804f02"></a>TPTM_CLOCK_DIV_245&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/245. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba3a5e162f256a4969371d9349c05f8e2f"></a>TPTM_CLOCK_DIV_246&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/246. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba7079b86f7fa458516afd9ec6aba9f2b7"></a>TPTM_CLOCK_DIV_247&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/247. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bab02c9d73e6a416932570918c98c207c5"></a>TPTM_CLOCK_DIV_248&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/248. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba64a257e0358cbc3a56de7c0ae3972040"></a>TPTM_CLOCK_DIV_249&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/249. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bac85c34ff7f503ca731b09e44d163f924"></a>TPTM_CLOCK_DIV_250&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/250. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba9f6e84385340722bb2aa0aee00894c5d"></a>TPTM_CLOCK_DIV_251&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/251. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baab0b6e080556bd14da9a07a0230b4d4d"></a>TPTM_CLOCK_DIV_252&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/252. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248bacf149320c1bf98aa6834c9fb091896d7"></a>TPTM_CLOCK_DIV_253&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/253. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1c7a1e813f33ae6d787ee1764e3940ac"></a>TPTM_CLOCK_DIV_254&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/254. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248baede03a4a41171d2bb237bf89195ca220"></a>TPTM_CLOCK_DIV_255&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/255. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga68989c345e2ef40a860649ab1a66248ba1a7d33e6d1882ef84128978086526677"></a>TPTM_CLOCK_DIV_256&#160;</td><td class="fielddoc"><p>Count_clock = cpu_clk/256. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gae689ffe8f6d3c63aee7b380791d54bf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae689ffe8f6d3c63aee7b380791d54bf6">&#9670;&nbsp;</a></span>R_TPTM_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#ga6bceb80c5b65867820cf7abf57203b24">tptm_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize TPTM module and applies configurations. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#aeac39be7d522148684299d38635b90f1">tptm_api_t::open</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>TPTM module is initialized successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf347d73fffdc5e86f6da2eb07cafd335"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf347d73fffdc5e86f6da2eb07cafd335">&#9670;&nbsp;</a></span>R_TPTM_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>De-initialize TPTM module and clear internal driver data. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#a26e41fe388259ca63caf08e4b511a4be">tptm_api_t::close</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful close. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9faed4b7157ca1e689ed5ca2e2e3871d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9faed4b7157ca1e689ed5ca2e2e3871d">&#9670;&nbsp;</a></span>R_TPTM_Start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_Start </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Start counter timer of TPTM module. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#a24d3e4f42b4d47d1d261d4208f0c0676">tptm_api_t::start</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>TPTM is started successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga10f8c650e6bdbc6a2e3092bb8e323f3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga10f8c650e6bdbc6a2e3092bb8e323f3b">&#9670;&nbsp;</a></span>R_TPTM_Restart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_Restart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Restart counter timer of TPTM module. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#abfd796cfef64736abd5b6f84501a2dfe">tptm_api_t::restart</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>TPTM is restarted successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae69bb13485ea742b193b6244c2ec50ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae69bb13485ea742b193b6244c2ec50ac">&#9670;&nbsp;</a></span>R_TPTM_Stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_Stop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stop counter timer of TPTM. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#aa81166577d6326bdef6629d1a74a583b">tptm_api_t::stop</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>TPTM is stopped successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga40ae35588ff00c853823d058a08be441"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga40ae35588ff00c853823d058a08be441">&#9670;&nbsp;</a></span>R_TPTM_CounterSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_CounterSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>counter_value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set counter value. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#a96b014a951f803ec1ba06f79fc01bd76">tptm_api_t::counterSet</a>.</p>
+<dl class="section note"><dt>Note</dt><dd>Timer counter register can be written only when the TPTM operation is stopped. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">counter_value</td><td>The value set in the counter register.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Counter value is updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_STATE</td><td>Timer operation is running. Therefore, timer reload counter register can not be written </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae3935831edf84270176e5f1093a0fb00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae3935831edf84270176e5f1093a0fb00">&#9670;&nbsp;</a></span>R_TPTM_CompareMatchSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_CompareMatchSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#ga4d5355a344368f35adac061910e531fe">tptm_compare_value_t</a>&#160;</td>
+          <td class="paramname"><em>compare_value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set compare value for TPTM Up Timer. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#af0487cd39fcbbad14d5a02a069f5ddb4">tptm_api_t::compareMatchSet</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">compare_value</td><td>The value set in the compare value.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>The compare value updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_STATE</td><td>Timer operation is running. Therefore, timer compare register can not be written. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga0a86d7cb6456779ae9527d7cdffc4b31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0a86d7cb6456779ae9527d7cdffc4b31">&#9670;&nbsp;</a></span>R_TPTM_ReloadCounterSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_ReloadCounterSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>reload_counter_value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set reload counter for TPTM Interval Timer.</p>
+<dl class="section note"><dt>Note</dt><dd>Timer counter register can be written only when the TPTM Interval Timer is stopped. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">reload_counter_value</td><td>The value set in the reload counter register.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Reload counter value is updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_STATE</td><td>Interval timer operation is running. Therefore, timer reload counter register can not be written. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga98ef354fc54389098fad7bc8f3840d3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga98ef354fc54389098fad7bc8f3840d3b">&#9670;&nbsp;</a></span>R_TPTM_ClearFlagInterrupt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_ClearFlagInterrupt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clear flag interrupt of TPTM timer. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#a67c2572cbf33295155f41c9f032d0749">tptm_api_t::clearFlagInterrupt</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>The interrupt flag has been cleared successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga0d047c6c37cdce432b2a502eb19c7e40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0d047c6c37cdce432b2a502eb19c7e40">&#9670;&nbsp;</a></span>R_TPTM_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac3992d05a0e34bc1e5c0e4395e0f79c4">tptm_status_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the current statuses of TPTM and store them in p_status. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#ac456a8640613a1a39b44e72f9776e45a">tptm_api_t::statusGet</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_status</td><td>Pointer to current status structure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Current statuses of TPTM are updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga515b916e77b522281b7d4ddaca9679aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga515b916e77b522281b7d4ddaca9679aa">&#9670;&nbsp;</a></span>R_TPTM_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPTM_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa0c8fcfc729ade5bfd419f167f1e63a8">tptm_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___t_p_t_m___a_p_i.html#gaa1eecb797a0b528347718c7bde114f7a">tptm_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_p_t_m___a_p_i.html#gaa1eecb797a0b528347718c7bde114f7a">tptm_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback with the option to provide memory for the callback argument structure. Implements <a class="el" href="group___t_p_t_m___a_p_i.html#a331c9842ec00bacf0ccb706da4c0c1af">tptm_api_t::callbackSet</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback is updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

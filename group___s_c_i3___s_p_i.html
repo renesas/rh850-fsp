@@ -1,0 +1,1040 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: SPI (r_sci3_spi)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___s_c_i3___s_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
+  <div class="headertitle">
+<div class="title">SPI (r_sci3_spi)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___m_o_d_u_l_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaa2baa31931856f93cc705bce5268949b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#gaa2baa31931856f93cc705bce5268949b">R_SCI3_SPI_Open</a> (<a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *p_api_ctrl, <a class="el" href="group___s_p_i___a_p_i.html#ga4ec80f281ec3e41da743656856597dd4">spi_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gaa2baa31931856f93cc705bce5268949b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaffefef0de204a94eb8f354ce6b93264d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#gaffefef0de204a94eb8f354ce6b93264d">R_SCI3_SPI_Read</a> (<a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const p_api_ctrl, void *p_dest, uint32_t const length, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gadbb394deef64a48d5dcf8b8e132504e4">spi_bit_width_t</a> const bit_width)</td></tr>
+<tr class="separator:gaffefef0de204a94eb8f354ce6b93264d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab7f72deaa0c9aba77b131da392fba5a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#gab7f72deaa0c9aba77b131da392fba5a5">R_SCI3_SPI_Write</a> (<a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const p_api_ctrl, void const *p_src, uint32_t const length, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gadbb394deef64a48d5dcf8b8e132504e4">spi_bit_width_t</a> const bit_width)</td></tr>
+<tr class="separator:gab7f72deaa0c9aba77b131da392fba5a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadb05f427b963a26c388814773a185cac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#gadb05f427b963a26c388814773a185cac">R_SCI3_SPI_WriteRead</a> (<a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const p_api_ctrl, void const *p_src, void *p_dest, uint32_t const length, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gadbb394deef64a48d5dcf8b8e132504e4">spi_bit_width_t</a> const bit_width)</td></tr>
+<tr class="separator:gadb05f427b963a26c388814773a185cac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga21113759aa3c77170be820a1335d8339"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#ga21113759aa3c77170be820a1335d8339">R_SCI3_SPI_CallbackSet</a> (<a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga21113759aa3c77170be820a1335d8339"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaca41459b0dce0b5c51c55ecf4d647b0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#gaca41459b0dce0b5c51c55ecf4d647b0c">R_SCI3_SPI_Close</a> (<a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gaca41459b0dce0b5c51c55ecf4d647b0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga11a3319f34962b1a3d9f9dd15ceb549b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#ga11a3319f34962b1a3d9f9dd15ceb549b">R_SCI3_SPI_CalculateBitrate</a> (uint32_t bitrate, <a class="el" href="group___s_c_i3___s_p_i.html#ga9fffb5e2f1e331e3d95d150ac441bf5b">sci3_spi_div_setting_t</a> *sclk_div, bool use_mddr)</td></tr>
+<tr class="separator:ga11a3319f34962b1a3d9f9dd15ceb549b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the SCI3 peripheral operating in SPI clock synchronous mode on RH850 MCUs. This module implements the <a class="el" href="group___s_p_i___a_p_i.html">SPI Interface</a>. </p>
+<h1><a class="anchor" id="r-sci3-spi-overview"></a>
+Overview</h1>
+<p>The r_sci3_spi module provides SPI serial communication using the SCI3 peripheral on RH850 MCUs. The driver operates in clock synchronous mode and supports master and slave configurations.</p>
+<h2><a class="anchor" id="r-sci3-spi-features"></a>
+Features</h2>
+<ul>
+<li><a class="anchor" id="um_sci3_spi_full_duplex"></a>Full-duplex synchronous serial communication (simultaneous transmit and receive).</li>
+<li><a class="anchor" id="um_sci3_spi_transmit_only"></a>Transmit-only operation using <a class="el" href="group___s_c_i3___s_p_i.html#gab7f72deaa0c9aba77b131da392fba5a5">R_SCI3_SPI_Write</a>.</li>
+<li><a class="anchor" id="um_sci3_spi_receive_only"></a>Receive-only operation using <a class="el" href="group___s_c_i3___s_p_i.html#gaffefef0de204a94eb8f354ce6b93264d">R_SCI3_SPI_Read</a>.</li>
+<li><a class="anchor" id="um_sci3_spi_write_read"></a>Simultaneous transmit and receive using <a class="el" href="group___s_c_i3___s_p_i.html#gadb05f427b963a26c388814773a185cac">R_SCI3_SPI_WriteRead</a>.</li>
+<li><a class="anchor" id="um_sci3_spi_master_slave"></a>Master mode and slave mode selectable.</li>
+<li><a class="anchor" id="um_sci3_spi_bit_order"></a>MSB-first or LSB-first data ordering selectable.</li>
+<li><a class="anchor" id="um_sci3_spi_data_width"></a>Transfer data width: 8-bit or 16-bit per data unit.</li>
+<li><a class="anchor" id="um_sci3_spi_baudrate"></a>Configurable baud rate via BRR and optional bit rate modulation (MDDR) for higher accuracy.</li>
+<li><a class="anchor" id="um_sci3_spi_calculate_baudrate"></a>Runtime baud rate calculation using <a class="el" href="group___s_c_i3___s_p_i.html#ga11a3319f34962b1a3d9f9dd15ceb549b">R_SCI3_SPI_CalculateBitrate</a>.</li>
+<li><a class="anchor" id="um_sci3_spi_dma"></a>Optional DMA transfer support for transmit and receive paths.</li>
+<li><a class="anchor" id="um_sci3_spi_callback_set"></a>Callback and context can be updated at runtime using <a class="el" href="group___s_c_i3___s_p_i.html#ga21113759aa3c77170be820a1335d8339">R_SCI3_SPI_CallbackSet</a>.</li>
+<li><a class="anchor" id="um_sci3_spi_error_detection"></a>Receive error detection: overrun error reported via callback event <a class="el" href="group___s_p_i___a_p_i.html#gga0ee6bada6b3bf4e459e7e34fb2e82d04a055c216253298b6af279e64eb542b689">SPI_EVENT_ERR_OVERRUN</a>.</li>
+</ul>
+<h2><a class="anchor" id="r-sci3-spi-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="2">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-sci3-spi-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_sci3_spi</h2>
+The following build time configurations are defined in fsp_cfg/r_sci3_spi_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+<tr class="tree_none">
+<td>Enable Support for using a transfer API</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>If enabled, transfer instances will be included in the build for both transmission and reception. </td></tr>
+</table>
+ <h2>Configurations for Connectivity &gt; SPI (r_sci3_spi)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; SPI (r_sci3_spi).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_spi0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel</td><td>Value must be a non-negative integer</td><td>0 </td><td>Select the SCI3 channel. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Operating Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Master</li>
+<li>
+Slave</li>
+</ul>
+</td><td>Master </td><td>Select the SPI operating mode. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Bit Order</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+MSB First</li>
+<li>
+LSB First</li>
+</ul>
+</td><td>MSB First </td><td>Select the data bit order. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>sci3_spi_callback </td><td>A user callback function that is called from the sci3 spi interrupts when a transfer is completed or an error has occurred. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Receive Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the receive interrupt priority. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmit Data Empty Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the transmit interrupt priority. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmit End Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the transmit end interrupt priority. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Error Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the error interrupt priority. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Bitrate  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Bitrate</td><td>Value must be an integer greater than 0</td><td>1000000 </td><td>Enter the desired bitrate.<br />
+<br />
+If the requested bitrate cannot be achieved, the settings with the largest possible value that is less than or equal to the requested bitrate is used. The actual bitrate is printed in a comment in the generated sci3_spi_extended_cfg_t structure. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Bitrate Modulation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enabling bitrate modulation reduces the percent error of the actual bitrate with respect to the requested baud rate. It does this by modulating the number of cycles per clock output pulse, so the clock is no longer a square wave. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-sci3-spi-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The SCI3 SPI module uses CLK_HSB as its clock source. The baud rate is derived from this clock using the BRR divider and an optional CKS prescaler (divide by 1/4/16/64). If bit rate modulation (MDDR) is enabled, finer accuracy can be achieved.</p>
+<p>Use <a class="el" href="group___s_c_i3___s_p_i.html#ga11a3319f34962b1a3d9f9dd15ceb549b">R_SCI3_SPI_CalculateBitrate</a> to determine the correct BRR, CKS, and MDDR values for a given target baud rate. If the requested rate cannot be achieved within the supported range, <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gga25759f16cf2b5509df9ddc52471d7e1fa47437bfbf555a04e9bad25b75425657f">FSP_ERR_INVALID_ARGUMENT</a> is returned.</p>
+<p>SCI3 clock synchronous mode uses a fixed hardware clock format: the serial clock is held high while idle, transmit data changes on the falling edge, and receive data is sampled on the rising edge. This corresponds to SPI mode 3 (CPOL = 1, CPHA = 1) and cannot be changed.</p>
+<h2><a class="anchor" id="r-sci3-spi-pin-configuration"></a>
+Pin Configuration</h2>
+<p>The following pins must be configured for SCI3 SPI operation:</p>
+<ul>
+<li><b>SCI3nSCK</b> — Serial clock (output in master mode, input in slave mode).</li>
+<li><b>SCI3nRXD</b> — Receive data (master in, slave out; MISO).</li>
+<li><b>SCI3nTXD</b> — Transmit data (master out, slave in; MOSI).</li>
+<li><b>SS</b> — Slave select (optional; must be managed by the application if used).</li>
+</ul>
+<p>Pins must be assigned to the selected SCI3 channel using the pin configuration editor.</p>
+<h1><a class="anchor" id="r-sci3-spi-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="r-sci3-spi-interrupt-configuration"></a>
+Interrupt Configuration</h2>
+<p>The following four interrupts must be enabled and assigned to the selected SCI3 channel:</p>
+<ul>
+<li><b>ERI</b> — Receive error interrupt.</li>
+<li><b>RXI</b> — Receive buffer full interrupt.</li>
+<li><b>TXI</b> — Transmit buffer empty interrupt.</li>
+<li><b>TEI</b> — Transmit end interrupt.</li>
+</ul>
+<h2><a class="anchor" id="r-sci3-spi-transfer-modes"></a>
+Transfer Modes</h2>
+<ul>
+<li><b>Write</b> — Only the transmit path is active. Received data is discarded. Use when the application needs to send data to a slave device without reading the response.</li>
+<li><b>Read</b> — Only the receive path is active. Dummy bytes are clocked out on SCI3nTXD (MOSI) to drive the SPI clock. Use when the application needs to read data from a slave device.</li>
+<li><b>WriteRead</b> — Both transmit and receive paths are active simultaneously (full duplex). TX and RX buffers must have the same length.</li>
+</ul>
+<h2><a class="anchor" id="r-sci3-spi-dma-support"></a>
+DMA Support</h2>
+<ul>
+<li>Enable the <b>Supporting transfer</b> option to use DMA for data transfer.</li>
+<li>TX DMA uses the SCI3 TXI trigger and writes to SCI3nTDR. RX DMA uses the SCI3 RXI trigger and reads from SCI3nRDR.</li>
+<li>TEI remains enabled for final transfer completion notification so callbacks are issued after the last bit has shifted out.</li>
+</ul>
+<h2><a class="anchor" id="r-sci3-spi-slave-mode-notes"></a>
+Slave Mode Notes</h2>
+<ul>
+<li>In slave mode, the SCI3 channel uses an external clock (SCK driven by the master). The internal clock source selection is overridden automatically.</li>
+<li>For CPU-driven receive requests, the receive interrupt is masked while the first transmit unit is preloaded. In slave mode the second data unit is also preloaded before the receive interrupt is re-enabled, improving back-to-back transfer reliability.</li>
+</ul>
+<h2><a class="anchor" id="r-sci3-spi-baudrate-accuracy"></a>
+Baud Rate Accuracy</h2>
+<ul>
+<li>Use <code>use_mddr = true</code> in <a class="el" href="group___s_c_i3___s_p_i.html#ga11a3319f34962b1a3d9f9dd15ceb549b">R_SCI3_SPI_CalculateBitrate</a> to enable bit rate modulation. This reduces the baud rate error by fine-tuning the clock frequency using the MDDR register.</li>
+<li>The function selects the BRR and MDDR combination that minimizes the deviation from the requested baud rate.</li>
+<li>Bit rate modulation is not applied at the maximum serial clock setting (CKS = 0, BRR = 0), per the hardware manual.</li>
+</ul>
+<h2><a class="anchor" id="r-sci3-spi-limitations"></a>
+Limitations</h2>
+<ul>
+<li>Transfer data width is limited to <b>8 bits</b> or <b>16 bits</b> per data unit.</li>
+<li>The clock polarity and phase are fixed by hardware (SPI mode 3) and cannot be selected; SPI mode-fault detection is not supported.</li>
+<li>The maximum serial clock in clock synchronous mode is <b>PCLK/16</b> (for example, 5 MHz at PCLK = 80 MHz). Higher rates are rejected by <a class="el" href="group___s_c_i3___s_p_i.html#ga11a3319f34962b1a3d9f9dd15ceb549b">R_SCI3_SPI_CalculateBitrate</a>.</li>
+<li>Only one transfer can be active at a time per channel. Starting a new transfer while one is in progress returns <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gga25759f16cf2b5509df9ddc52471d7e1fa2273c35317c397d5b1b3e2709facadd0">FSP_ERR_IN_USE</a>.</li>
+<li>The slave select (SS) signal is not managed by the driver. The application is responsible for asserting and de-asserting the chip select.</li>
+</ul>
+<h1><a class="anchor" id="r-sci3-spi-examples"></a>
+Examples</h1>
+<h2>Basic Write and Read Example</h2>
+<p>This example shows how to open the SCI3 SPI channel, write data to a slave, read data back, and then close the channel.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> spi_write_read_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>         err;</div><div class="line">    <span class="keyword">volatile</span> uint32_t timeout;</div><div class="line"></div><div class="line">    <span class="comment">/* Prepare TX buffer with an incrementing pattern. */</span></div><div class="line">    <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; SPI_BUFFER_SIZE_BYTES; i++)</div><div class="line">    {</div><div class="line">        g_tx_buf[i] = (uint8_t) i;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Clear RX buffer so received data can be distinguished from stale content. */</span></div><div class="line">    memset(g_rx_buf, 0, <span class="keyword">sizeof</span>(g_rx_buf));</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Open the channel with the default master configuration. */</span></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gaa2baa31931856f93cc705bce5268949b">R_SCI3_SPI_Open</a>(&amp;g_spi0_ctrl, &amp;g_spi0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Register the callback with dedicated argument memory for safe nested-interrupt handling. */</span></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#ga21113759aa3c77170be820a1335d8339">R_SCI3_SPI_CallbackSet</a>(&amp;g_spi0_ctrl, sci3_spi_callback, NULL, &amp;g_spi_callback_memory);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start the transmit and wait for the transfer-complete event. */</span></div><div class="line">    g_spi_transfer_complete = 0U;</div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gab7f72deaa0c9aba77b131da392fba5a5">R_SCI3_SPI_Write</a>(&amp;g_spi0_ctrl, g_tx_buf, SPI_BUFFER_SIZE_BYTES, <a class="code" href="group___s_p_i___a_p_i.html#ggacb7cd90c74135ffc6abb0c0cf1001679ad6fa8af050db98465c43fd25fb8e8090">SPI_BIT_WIDTH_8_BITS</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    timeout = SPI_TRANSACTION_TIMEOUT;</div><div class="line">    <span class="keywordflow">while</span> ((0U == g_spi_transfer_complete) &amp;&amp; timeout)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Waiting for SPI_EVENT_TRANSFER_COMPLETE. */</span></div><div class="line">        timeout--;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* A zero flag here indicates the timeout elapsed before completion. */</span></div><div class="line">    assert(0U != g_spi_transfer_complete);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Start the receive and wait for the transfer-complete event. Dummy data is clocked out to drive SCK. */</span></div><div class="line">    g_spi_transfer_complete = 0U;</div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gaffefef0de204a94eb8f354ce6b93264d">R_SCI3_SPI_Read</a>(&amp;g_spi0_ctrl, g_rx_buf, SPI_BUFFER_SIZE_BYTES, <a class="code" href="group___s_p_i___a_p_i.html#ggacb7cd90c74135ffc6abb0c0cf1001679ad6fa8af050db98465c43fd25fb8e8090">SPI_BIT_WIDTH_8_BITS</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    timeout = SPI_TRANSACTION_TIMEOUT;</div><div class="line">    <span class="keywordflow">while</span> ((0U == g_spi_transfer_complete) &amp;&amp; timeout)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Waiting for SPI_EVENT_TRANSFER_COMPLETE. */</span></div><div class="line">        timeout--;</div><div class="line">    }</div><div class="line"></div><div class="line">    assert(0U != g_spi_transfer_complete);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Release the channel. */</span></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gaca41459b0dce0b5c51c55ecf4d647b0c">R_SCI3_SPI_Close</a>(&amp;g_spi0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Baud Rate Configuration Example</h2>
+<p>This example demonstrates using <a class="el" href="group___s_c_i3___s_p_i.html#ga11a3319f34962b1a3d9f9dd15ceb549b">R_SCI3_SPI_CalculateBitrate</a> to compute clock divider settings for a target baud rate and applying those settings at channel open.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> spi_calculate_baudrate_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>         err;</div><div class="line">    <span class="keyword">volatile</span> uint32_t timeout;</div><div class="line"></div><div class="line">    <span class="comment">/* Target baud rate for this example. */</span></div><div class="line">    <span class="keyword">const</span> uint32_t target_bitrate_bps = 500000U; <span class="comment">/* 500 kbps */</span></div><div class="line"></div><div class="line">    <span class="comment">/* Local configuration copies so the global defaults are not modified. */</span></div><div class="line">    <a class="code" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__div__setting">sci3_spi_div_setting_t</a>  clk_div;</div><div class="line">    <a class="code" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__extended__cfg">sci3_spi_extended_cfg_t</a> spi_ext;</div><div class="line">    <a class="code" href="group___s_p_i___a_p_i.html#structst__spi__cfg">spi_cfg_t</a>               spi_cfg;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Compute divider settings for the target bitrate (MDDR disabled). */</span></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#ga11a3319f34962b1a3d9f9dd15ceb549b">R_SCI3_SPI_CalculateBitrate</a>(target_bitrate_bps, &amp;clk_div, <span class="keyword">false</span>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Link the calculated divider into a local extended configuration. */</span></div><div class="line">    spi_ext           = g_spi0_cfg_extend;</div><div class="line">    spi_ext.<a class="code" href="group___s_c_i3___s_p_i.html#a53f716031300933c3c2ef984f7d4cafc">p_clk_div</a> = &amp;clk_div;</div><div class="line"></div><div class="line">    <span class="comment">/* Copy the base configuration and override p_extend so the new baud rate takes effect. */</span></div><div class="line">    spi_cfg          = g_spi0_cfg;</div><div class="line">    spi_cfg.<a class="code" href="group___s_p_i___a_p_i.html#a4de8ba976a7f425ba9622e1c56df1333">p_extend</a> = &amp;spi_ext;</div><div class="line"></div><div class="line">    <span class="comment">/* Open with the runtime-calculated configuration. */</span></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gaa2baa31931856f93cc705bce5268949b">R_SCI3_SPI_Open</a>(&amp;g_spi0_ctrl, &amp;spi_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#ga21113759aa3c77170be820a1335d8339">R_SCI3_SPI_CallbackSet</a>(&amp;g_spi0_ctrl, sci3_spi_callback, NULL, &amp;g_spi_callback_memory);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Send a short test frame at the new baud rate. */</span></div><div class="line">    uint8_t tx_data[4] = {0xAA, 0xBB, 0xCC, 0xDD};</div><div class="line"></div><div class="line">    g_spi_transfer_complete = 0U;</div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gab7f72deaa0c9aba77b131da392fba5a5">R_SCI3_SPI_Write</a>(&amp;g_spi0_ctrl, tx_data, <span class="keyword">sizeof</span>(tx_data), <a class="code" href="group___s_p_i___a_p_i.html#ggacb7cd90c74135ffc6abb0c0cf1001679ad6fa8af050db98465c43fd25fb8e8090">SPI_BIT_WIDTH_8_BITS</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    timeout = SPI_TRANSACTION_TIMEOUT;</div><div class="line">    <span class="keywordflow">while</span> ((0U == g_spi_transfer_complete) &amp;&amp; timeout)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Waiting for SPI_EVENT_TRANSFER_COMPLETE. */</span></div><div class="line">        timeout--;</div><div class="line">    }</div><div class="line"></div><div class="line">    assert(0U != g_spi_transfer_complete);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gaca41459b0dce0b5c51c55ecf4d647b0c">R_SCI3_SPI_Close</a>(&amp;g_spi0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Full-Duplex WriteRead Example</h2>
+<p>This example demonstrates simultaneous transmit and receive using <a class="el" href="group___s_c_i3___s_p_i.html#gadb05f427b963a26c388814773a185cac">R_SCI3_SPI_WriteRead</a>. Both the TX buffer and the RX buffer are active within the same SPI transaction.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> spi_full_duplex_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>         err;</div><div class="line">    <span class="keyword">volatile</span> uint32_t timeout;</div><div class="line"></div><div class="line">    <span class="comment">/* Prepare TX buffer with a distinct pattern for easy identification on a logic analyzer. */</span></div><div class="line">    <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; SPI_BUFFER_SIZE_BYTES; i++)</div><div class="line">    {</div><div class="line">        g_tx_buf[i] = (uint8_t) (0xA0U + i);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Clear RX buffer prior to the transaction. */</span></div><div class="line">    memset(g_rx_buf, 0, <span class="keyword">sizeof</span>(g_rx_buf));</div><div class="line"></div><div class="line">    <span class="comment">/* Open the channel and register the callback. */</span></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gaa2baa31931856f93cc705bce5268949b">R_SCI3_SPI_Open</a>(&amp;g_spi0_ctrl, &amp;g_spi0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#ga21113759aa3c77170be820a1335d8339">R_SCI3_SPI_CallbackSet</a>(&amp;g_spi0_ctrl, sci3_spi_callback, NULL, &amp;g_spi_callback_memory);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Exchange TX and RX buffers simultaneously and wait for completion. */</span></div><div class="line">    g_spi_transfer_complete = 0U;</div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gadb05f427b963a26c388814773a185cac">R_SCI3_SPI_WriteRead</a>(&amp;g_spi0_ctrl, g_tx_buf, g_rx_buf, SPI_BUFFER_SIZE_BYTES, <a class="code" href="group___s_p_i___a_p_i.html#ggacb7cd90c74135ffc6abb0c0cf1001679ad6fa8af050db98465c43fd25fb8e8090">SPI_BIT_WIDTH_8_BITS</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    timeout = SPI_TRANSACTION_TIMEOUT;</div><div class="line">    <span class="keywordflow">while</span> ((0U == g_spi_transfer_complete) &amp;&amp; timeout)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Waiting for SPI_EVENT_TRANSFER_COMPLETE. */</span></div><div class="line">        timeout--;</div><div class="line">    }</div><div class="line"></div><div class="line">    assert(0U != g_spi_transfer_complete);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* g_rx_buf now holds the data shifted in from the slave during the same transaction. */</span></div><div class="line"></div><div class="line">    err = <a class="code" href="group___s_c_i3___s_p_i.html#gaca41459b0dce0b5c51c55ecf4d647b0c">R_SCI3_SPI_Close</a>(&amp;g_spi0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__sci3__spi__div__setting"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__div__setting">st_sci3_spi_div_setting</a></td></tr>
+<tr class="separator:structst__sci3__spi__div__setting"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__sci3__spi__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__extended__cfg">st_sci3_spi_extended_cfg</a></td></tr>
+<tr class="separator:structst__sci3__spi__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__sci3__spi__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__instance__ctrl">st_sci3_spi_instance_ctrl</a></td></tr>
+<tr class="separator:structst__sci3__spi__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga9fffb5e2f1e331e3d95d150ac441bf5b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__div__setting">st_sci3_spi_div_setting</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#ga9fffb5e2f1e331e3d95d150ac441bf5b">sci3_spi_div_setting_t</a></td></tr>
+<tr class="separator:ga9fffb5e2f1e331e3d95d150ac441bf5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga79e7e4b797448c54e519899c5e64d98e"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__extended__cfg">st_sci3_spi_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#ga79e7e4b797448c54e519899c5e64d98e">sci3_spi_extended_cfg_t</a></td></tr>
+<tr class="separator:ga79e7e4b797448c54e519899c5e64d98e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3541cbb0bc2b57452bda2fdc0c9307c3"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__instance__ctrl">st_sci3_spi_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#ga3541cbb0bc2b57452bda2fdc0c9307c3">sci3_spi_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga3541cbb0bc2b57452bda2fdc0c9307c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__sci3__spi__div__setting" id="structst__sci3__spi__div__setting"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__sci3__spi__div__setting">&#9670;&nbsp;</a></span>st_sci3_spi_div_setting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_sci3_spi_div_setting</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SCI3 SPI serial clock divider settings. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a91bd2bd73e5935c56b73a3b13130332d"></a>uint8_t</td>
+<td class="fieldname">
+brme</td>
+<td class="fielddoc">
+Bit-rate modulation enable setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab222be56525aaa25a0cba1b296166ab9"></a>uint8_t</td>
+<td class="fieldname">
+brr</td>
+<td class="fielddoc">
+Bit-rate register setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae1659d2e1b0109e414ce6e6a7a2b2d90"></a>uint8_t</td>
+<td class="fieldname">
+mddr</td>
+<td class="fielddoc">
+Modulation duty register setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3839a1a26c983a65c7b9d8b2a8e610e1"></a>uint8_t</td>
+<td class="fieldname">
+cks: 2</td>
+<td class="fielddoc">
+Clock select setting for SCI3nSMR.CKS[1:0]. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__sci3__spi__extended__cfg" id="structst__sci3__spi__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__sci3__spi__extended__cfg">&#9670;&nbsp;</a></span>st_sci3_spi_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_sci3_spi_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SCI3 SPI extended configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a53f716031300933c3c2ef984f7d4cafc"></a><a class="el" href="group___s_c_i3___s_p_i.html#ga9fffb5e2f1e331e3d95d150ac441bf5b">sci3_spi_div_setting_t</a> *</td>
+<td class="fieldname">
+p_clk_div</td>
+<td class="fielddoc">
+Pointer to SCI3 serial clock divider settings. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__sci3__spi__instance__ctrl" id="structst__sci3__spi__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__sci3__spi__instance__ctrl">&#9670;&nbsp;</a></span>st_sci3_spi_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_sci3_spi_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SCI3 SPI instance control block. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a4e8dce5fcfc69023c61416637e3ba2ab"><td class="memItemLeft" align="right" valign="top"><a id="a4e8dce5fcfc69023c61416637e3ba2ab"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a4e8dce5fcfc69023c61416637e3ba2ab">open</a></td></tr>
+<tr class="memdesc:a4e8dce5fcfc69023c61416637e3ba2ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open state used to validate the control block. <br /></td></tr>
+<tr class="separator:a4e8dce5fcfc69023c61416637e3ba2ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6337e837a3f5a913a00a8365fbba69d"><td class="memItemLeft" align="right" valign="top"><a id="aa6337e837a3f5a913a00a8365fbba69d"></a>
+<a class="el" href="group___s_p_i___a_p_i.html#ga4ec80f281ec3e41da743656856597dd4">spi_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#aa6337e837a3f5a913a00a8365fbba69d">p_cfg</a></td></tr>
+<tr class="memdesc:aa6337e837a3f5a913a00a8365fbba69d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the user configuration. <br /></td></tr>
+<tr class="separator:aa6337e837a3f5a913a00a8365fbba69d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd4b25c3fd38d79a16a91358ee2b76b2"><td class="memItemLeft" align="right" valign="top"><a id="abd4b25c3fd38d79a16a91358ee2b76b2"></a>
+R_SCI30_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#abd4b25c3fd38d79a16a91358ee2b76b2">p_reg</a></td></tr>
+<tr class="memdesc:abd4b25c3fd38d79a16a91358ee2b76b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base register address for the selected SCI3 channel. <br /></td></tr>
+<tr class="separator:abd4b25c3fd38d79a16a91358ee2b76b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86f0f829e6781032c1a42752f4544114"><td class="memItemLeft" align="right" valign="top"><a id="a86f0f829e6781032c1a42752f4544114"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a86f0f829e6781032c1a42752f4544114">p_src</a></td></tr>
+<tr class="memdesc:a86f0f829e6781032c1a42752f4544114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the active transmit buffer. <br /></td></tr>
+<tr class="separator:a86f0f829e6781032c1a42752f4544114"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68de5eec572ee3b8d5c1ac453fed040e"><td class="memItemLeft" align="right" valign="top"><a id="a68de5eec572ee3b8d5c1ac453fed040e"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a68de5eec572ee3b8d5c1ac453fed040e">p_dest</a></td></tr>
+<tr class="memdesc:a68de5eec572ee3b8d5c1ac453fed040e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the active receive buffer. <br /></td></tr>
+<tr class="separator:a68de5eec572ee3b8d5c1ac453fed040e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57de456517b7fa3a23b60c5c6ec2e803"><td class="memItemLeft" align="right" valign="top"><a id="a57de456517b7fa3a23b60c5c6ec2e803"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a57de456517b7fa3a23b60c5c6ec2e803">tx_count</a></td></tr>
+<tr class="memdesc:a57de456517b7fa3a23b60c5c6ec2e803"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of data units loaded into SCI3nTDR. <br /></td></tr>
+<tr class="separator:a57de456517b7fa3a23b60c5c6ec2e803"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82f7063a294ebc66277b57349ce7135f"><td class="memItemLeft" align="right" valign="top"><a id="a82f7063a294ebc66277b57349ce7135f"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a82f7063a294ebc66277b57349ce7135f">rx_count</a></td></tr>
+<tr class="memdesc:a82f7063a294ebc66277b57349ce7135f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of data units read from SCI3nRDR. <br /></td></tr>
+<tr class="separator:a82f7063a294ebc66277b57349ce7135f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23380516ecacee2d9ff1e08b97b7b6b4"><td class="memItemLeft" align="right" valign="top"><a id="a23380516ecacee2d9ff1e08b97b7b6b4"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a23380516ecacee2d9ff1e08b97b7b6b4">count</a></td></tr>
+<tr class="memdesc:a23380516ecacee2d9ff1e08b97b7b6b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of data units requested by the user. <br /></td></tr>
+<tr class="separator:a23380516ecacee2d9ff1e08b97b7b6b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f7e496ace4a546916379645698a403a"><td class="memItemLeft" align="right" valign="top"><a id="a7f7e496ace4a546916379645698a403a"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a7f7e496ace4a546916379645698a403a">bytes_per_transfer</a></td></tr>
+<tr class="memdesc:a7f7e496ace4a546916379645698a403a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of bytes in each SPI data unit. <br /></td></tr>
+<tr class="separator:a7f7e496ace4a546916379645698a403a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeff79772213c0685df3e94aa092cf1d1"><td class="memItemLeft" align="right" valign="top"><a id="aeff79772213c0685df3e94aa092cf1d1"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#aeff79772213c0685df3e94aa092cf1d1">tx_transfer_active</a></td></tr>
+<tr class="memdesc:aeff79772213c0685df3e94aa092cf1d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when TX data is handled by a transfer instance. <br /></td></tr>
+<tr class="separator:aeff79772213c0685df3e94aa092cf1d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fa6b079cde4d12eabd79ed570f3c31f"><td class="memItemLeft" align="right" valign="top"><a id="a2fa6b079cde4d12eabd79ed570f3c31f"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a2fa6b079cde4d12eabd79ed570f3c31f">rx_transfer_active</a></td></tr>
+<tr class="memdesc:a2fa6b079cde4d12eabd79ed570f3c31f"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when RX data is handled by a transfer instance. <br /></td></tr>
+<tr class="separator:a2fa6b079cde4d12eabd79ed570f3c31f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a013780ae94f297198163121b5a4c034b"><td class="memItemLeft" align="right" valign="top"><a id="a013780ae94f297198163121b5a4c034b"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#a013780ae94f297198163121b5a4c034b">tx_complete</a></td></tr>
+<tr class="memdesc:a013780ae94f297198163121b5a4c034b"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when all transmit data has been loaded. <br /></td></tr>
+<tr class="separator:a013780ae94f297198163121b5a4c034b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcd4d6855d0ba75428cfc8986b567e76"><td class="memItemLeft" align="right" valign="top"><a id="adcd4d6855d0ba75428cfc8986b567e76"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#adcd4d6855d0ba75428cfc8986b567e76">rx_complete</a></td></tr>
+<tr class="memdesc:adcd4d6855d0ba75428cfc8986b567e76"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when all receive data has been read. <br /></td></tr>
+<tr class="separator:adcd4d6855d0ba75428cfc8986b567e76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa50f1e2f929d0845678cc6429845fba5"><td class="memItemLeft" align="right" valign="top"><a id="aa50f1e2f929d0845678cc6429845fba5"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#aa50f1e2f929d0845678cc6429845fba5">p_callback</a> )(<a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:aa50f1e2f929d0845678cc6429845fba5"><td class="mdescLeft">&#160;</td><td class="mdescRight">User callback invoked from interrupt context. <br /></td></tr>
+<tr class="separator:aa50f1e2f929d0845678cc6429845fba5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbd92125b4b672d8408f159d14c097e8"><td class="memItemLeft" align="right" valign="top"><a id="afbd92125b4b672d8408f159d14c097e8"></a>
+<a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#afbd92125b4b672d8408f159d14c097e8">p_callback_memory</a></td></tr>
+<tr class="memdesc:afbd92125b4b672d8408f159d14c097e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional callback argument memory supplied by the user. <br /></td></tr>
+<tr class="separator:afbd92125b4b672d8408f159d14c097e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9631d9beed4aa4089edf9eb0acbdbed"><td class="memItemLeft" align="right" valign="top"><a id="af9631d9beed4aa4089edf9eb0acbdbed"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i3___s_p_i.html#af9631d9beed4aa4089edf9eb0acbdbed">p_context</a></td></tr>
+<tr class="memdesc:af9631d9beed4aa4089edf9eb0acbdbed"><td class="mdescLeft">&#160;</td><td class="mdescRight">User context passed to the callback. <br /></td></tr>
+<tr class="separator:af9631d9beed4aa4089edf9eb0acbdbed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga9fffb5e2f1e331e3d95d150ac441bf5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9fffb5e2f1e331e3d95d150ac441bf5b">&#9670;&nbsp;</a></span>sci3_spi_div_setting_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__div__setting">st_sci3_spi_div_setting</a>  <a class="el" href="group___s_c_i3___s_p_i.html#ga9fffb5e2f1e331e3d95d150ac441bf5b">sci3_spi_div_setting_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SCI3 SPI serial clock divider settings. </p>
+
+</div>
+</div>
+<a id="ga79e7e4b797448c54e519899c5e64d98e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga79e7e4b797448c54e519899c5e64d98e">&#9670;&nbsp;</a></span>sci3_spi_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__extended__cfg">st_sci3_spi_extended_cfg</a>  <a class="el" href="group___s_c_i3___s_p_i.html#ga79e7e4b797448c54e519899c5e64d98e">sci3_spi_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SCI3 SPI extended configuration. </p>
+
+</div>
+</div>
+<a id="ga3541cbb0bc2b57452bda2fdc0c9307c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3541cbb0bc2b57452bda2fdc0c9307c3">&#9670;&nbsp;</a></span>sci3_spi_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_c_i3___s_p_i.html#structst__sci3__spi__instance__ctrl">st_sci3_spi_instance_ctrl</a>  <a class="el" href="group___s_c_i3___s_p_i.html#ga3541cbb0bc2b57452bda2fdc0c9307c3">sci3_spi_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SCI3 SPI instance control block. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gaa2baa31931856f93cc705bce5268949b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa2baa31931856f93cc705bce5268949b">&#9670;&nbsp;</a></span>R_SCI3_SPI_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SCI3_SPI_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#ga4ec80f281ec3e41da743656856597dd4">spi_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize a channel for SPI communication mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p_api_ctrl</td><td>Pointer to the control structure. </td></tr>
+    <tr><td class="paramname">p_cfg</td><td>Pointer to a configuration structure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel initialized successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid or NULL, or an unsupported clock polarity/phase/mode-fault setting was requested. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>The instance has already been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaffefef0de204a94eb8f354ce6b93264d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaffefef0de204a94eb8f354ce6b93264d">&#9670;&nbsp;</a></span>R_SCI3_SPI_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SCI3_SPI_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>p_dest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gadbb394deef64a48d5dcf8b8e132504e4">spi_bit_width_t</a> const&#160;</td>
+          <td class="paramname"><em>bit_width</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Receive data from an SPI device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">p_api_ctrl</td><td>Pointer to the control structure. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">p_dest</td><td>Pointer to the destination buffer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>The number of data units (frames) to transfer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bit_width</td><td>Data bit width to be transferred (8-bit or 16-bit).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Read operation successfully completed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL or a parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel has not been opened. Open the channel first. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The given bit_width is not supported. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The requested length is zero. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transfer is already in progress. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab7f72deaa0c9aba77b131da392fba5a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab7f72deaa0c9aba77b131da392fba5a5">&#9670;&nbsp;</a></span>R_SCI3_SPI_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SCI3_SPI_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *&#160;</td>
+          <td class="paramname"><em>p_src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gadbb394deef64a48d5dcf8b8e132504e4">spi_bit_width_t</a> const&#160;</td>
+          <td class="paramname"><em>bit_width</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Transmit data to a SPI device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">p_api_ctrl</td><td>Pointer to the control structure. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">p_src</td><td>Pointer to the source buffer.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>The number of data units (frames) to transfer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bit_width</td><td>Data bit width to be transferred (8-bit or 16-bit).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Write operation successfully completed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL or a parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel has not been opened. Open the channel first. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The given bit_width is not supported. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The requested length is zero. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transfer is already in progress. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadb05f427b963a26c388814773a185cac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadb05f427b963a26c388814773a185cac">&#9670;&nbsp;</a></span>R_SCI3_SPI_WriteRead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SCI3_SPI_WriteRead </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *&#160;</td>
+          <td class="paramname"><em>p_src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>p_dest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gadbb394deef64a48d5dcf8b8e132504e4">spi_bit_width_t</a> const&#160;</td>
+          <td class="paramname"><em>bit_width</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Simultaneously transmit data to SPI device while receiving data from SPI device (full duplex).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">p_api_ctrl</td><td>Pointer to the control structure. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">p_src</td><td>Pointer to the source buffer. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">p_dest</td><td>Pointer to the destination buffer.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>The number of data units (frames) to transfer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bit_width</td><td>Data bit width to be transferred (8-bit or 16-bit).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Write/Read operation successfully completed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL or a parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel has not been opened. Open the channel first. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>The given bit_width is not supported. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The requested length is zero. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transfer is already in progress. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga21113759aa3c77170be820a1335d8339"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga21113759aa3c77170be820a1335d8339">&#9670;&nbsp;</a></span>R_SCI3_SPI_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SCI3_SPI_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gac635c25d6f38d27bd49383335a27fed8">spi_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaca41459b0dce0b5c51c55ecf4d647b0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaca41459b0dce0b5c51c55ecf4d647b0c">&#9670;&nbsp;</a></span>R_SCI3_SPI_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SCI3_SPI_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#gacb036be7f805dbb8d2092486d1aeb242">spi_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable the SCI3 channel and set the instance as not open.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p_api_ctrl</td><td>Pointer to an opened instance.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The parameter p_api_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel has not been opened. Open the channel first. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga11a3319f34962b1a3d9f9dd15ceb549b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga11a3319f34962b1a3d9f9dd15ceb549b">&#9670;&nbsp;</a></span>R_SCI3_SPI_CalculateBitrate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_SCI3_SPI_CalculateBitrate </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>bitrate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_c_i3___s_p_i.html#ga9fffb5e2f1e331e3d95d150ac441bf5b">sci3_spi_div_setting_t</a> *&#160;</td>
+          <td class="paramname"><em>sclk_div</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>use_mddr</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculate the register settings required to achieve the desired bitrate.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">bitrate</td><td>Target bitrate in bps (for example, 250,000; 500,000). </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">sclk_div</td><td>Pointer to sci3_spi_div_setting_t receiving the calculated CKS, BRR, MDDR, and BRME values. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">use_mddr</td><td>When true, bit rate modulation (MDDR) is evaluated for finer accuracy.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Divider settings calculated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The sclk_div parameter is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The bitrate is zero or cannot be achieved within the supported range. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

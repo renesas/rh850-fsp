@@ -1,0 +1,1133 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Watchdog Timer (r_wdt)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___w_d_t.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Watchdog Timer (r_wdt)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_n_i_t_o_r_i_n_g___m_o_d_u_l_e_s.html">Monitoring</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gad64d0778fd0ceccb13a7287bb0d1fca8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gad64d0778fd0ceccb13a7287bb0d1fca8">R_WDT_Open</a> (<a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const p_ctrl, <a class="el" href="group___w_d_t___a_p_i.html#gac553068090c4f0ef78bf0e14765e2918">wdt_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gad64d0778fd0ceccb13a7287bb0d1fca8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac6e98a5b526d81651da1ffeda3f70263"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gac6e98a5b526d81651da1ffeda3f70263">R_WDT_TimeoutGet</a> (<a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const p_ctrl, <a class="el" href="group___w_d_t___a_p_i.html#ga11478991f7787effafc6c06c2dbacda1">wdt_timeout_values_t</a> *const p_timeout)</td></tr>
+<tr class="separator:gac6e98a5b526d81651da1ffeda3f70263"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaff080d0dcc993cfbe7e99771396feffb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gaff080d0dcc993cfbe7e99771396feffb">R_WDT_Refresh</a> (<a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gaff080d0dcc993cfbe7e99771396feffb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga17bf328598042575cbe4f126f59bbc1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga17bf328598042575cbe4f126f59bbc1b">R_WDT_StatusGet</a> (<a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const p_ctrl, <a class="el" href="group___w_d_t___a_p_i.html#gac5d5dee9077c2da6ca674c03679a2b88">wdt_status_t</a> *const p_status)</td></tr>
+<tr class="separator:ga17bf328598042575cbe4f126f59bbc1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacd5b9ff42df96b9fd4603dda47b946cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gacd5b9ff42df96b9fd4603dda47b946cb">R_WDT_StatusClear</a> (<a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const p_ctrl, const <a class="el" href="group___w_d_t___a_p_i.html#gac5d5dee9077c2da6ca674c03679a2b88">wdt_status_t</a> status)</td></tr>
+<tr class="separator:gacd5b9ff42df96b9fd4603dda47b946cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf6b4f726ecfe6795c7887dc1226450ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gaf6b4f726ecfe6795c7887dc1226450ca">R_WDT_CounterGet</a> (<a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const p_ctrl, uint32_t *const p_count)</td></tr>
+<tr class="separator:gaf6b4f726ecfe6795c7887dc1226450ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga55034c8e40df44fdb4ee09a0611adf39"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga55034c8e40df44fdb4ee09a0611adf39">R_WDT_CallbackSet</a> (<a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___w_d_t___a_p_i.html#ga64c7449bf0903047d704f8956520f191">wdt_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___w_d_t___a_p_i.html#ga64c7449bf0903047d704f8956520f191">wdt_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga55034c8e40df44fdb4ee09a0611adf39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the WDT peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___w_d_t___a_p_i.html">WDT Interface</a>. </p>
+<h1><a class="anchor" id="r-wdt-overview"></a>
+Overview</h1>
+<p>The watchdog timer is used to recover from unexpected errors in an application. The watchdog timer must be refreshed periodically by the application within the permitted count window. If the count overflows or a refresh occurs outside the valid window, the WDTB resets the device.</p>
+<h2><a class="anchor" id="r-wdt-features"></a>
+Features</h2>
+<p>The WDT HAL module has the following key features:</p>
+<ul>
+<li>When the WDTB overflows or is refreshed outside of the permitted refresh window, one of the following events can occur:<ul>
+<li>Resetting of the device<a class="anchor" id="um_wdt_configuration_for_reset_control"></a></li>
+</ul>
+</li>
+<li>The WDTB has two supported modes:<ul>
+<li>In default start mode, the WDTB begins counting at reset.<a class="anchor" id="um_wdt_default_start_mode"></a></li>
+<li>In software trigger start mode, the WDT can be started from the application.<a class="anchor" id="um_wdt_software_trigger_start_mode"></a></li>
+</ul>
+</li>
+<li>When the WDT counter reaches 75% of the time set for the overflow interval, the interrupt request WDTBnTIT/WDTBATIT is generated.</li>
+<li>When WDTB counter value = Timing of the WDTB interrupt generation, interrupt request WDTBnTIT/WDTBATIT is generated.</li>
+<li>When an error is detected, a non-maskable interrupt request (WDTBnTNMI) is generated.</li>
+</ul>
+<h2>Limitations</h2>
+<p>There is no limitation.</p>
+<h2>Selecting a Watchdog</h2>
+<p>RH850 U2x MCUs have two types of watchdog units: WDTBA and WDTBn. WDTB unit A is not supported on the RH850/U2Bx (B10 &amp; B6) devices, which only have WDTB unit n, while all other devices include multiple WDTBn units and WDTBA units.</p>
+<h2><a class="anchor" id="r-wdt-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1>Configuration</h1>
+<p><a class="anchor" id="um_wdt_callback_required"></a><a class="anchor" id="um_wdt_configuration_for_overflow_interval_time"></a><a class="anchor" id="um_wdt_configuration_for_interrupt_request"></a><a class="anchor" id="um_wdt_configuration_for_window_open_period"></a><a class="anchor" id="um_wdt_configuration_for_activation_code"></a><a class="anchor" id="um_wdt_configuration_for_refresh_window_open_position"></a><a class="anchor" id="um_wdt_isr_callback_support"></a><a class="anchor" id="um_wdt_window_open_support"></a><a class="anchor" id="um_wdt_configuration_for_overflow_interval_time"></a><a class="anchor" id="um_wdt_nmi_callback_required"></a><a class="anchor" id="um_wdt_nmi_callback_support"></a> <h2>Build Time Configurations for r_wdt</h2>
+The following build time configurations are defined in fsp_cfg/r_wdt_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Monitoring &gt; Window Watchdog Timer Driver on r_wdtb</h2>
+This module can be added to the Stacks tab via New Stack &gt; Monitoring &gt; Window Watchdog Timer Driver on r_wdtb.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_wdt0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Unit</td><td>MCU Specific Options</td><td></td><td>Specify the watchdog unit. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Error mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Reset mode</li>
+<li>
+NMI request mode</li>
+</ul>
+</td><td>Reset mode </td><td>Watchdog Counter overflow and refresh error control. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Activation code</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Fixed</li>
+<li>
+Variable</li>
+</ul>
+</td><td>Fixed </td><td>Select the activation code method. The WDTA trigger register, which generates a WDTA trigger, is specified by the start-up option OPWDVAC. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Overflow interval time</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+2^9/WDTBTCKI</li>
+<li>
+2^10/WDTBTCKI</li>
+<li>
+2^11/WDTBTCKI</li>
+<li>
+2^12/WDTBTCKI</li>
+<li>
+2^13/WDTBTCKI</li>
+<li>
+2^14/WDTBTCKI</li>
+<li>
+2^15/WDTBTCKI</li>
+<li>
+2^16/WDTBTCKI</li>
+</ul>
+</td><td>2^9/WDTBTCKI </td><td>Select the overflow interval time. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Window open function  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Window open function mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Use windows open period config</li>
+<li>
+Use windows open timing config</li>
+</ul>
+</td><td>Use windows open period config </td><td>Specify the window open function mode selection. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Window open period (WDT clock cycles)</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+100%</li>
+<li>
+75%</li>
+<li>
+50%</li>
+<li>
+25%</li>
+</ul>
+</td><td>100% </td><td>Select the period over which the window is open. This setting only available when the Window open function mode is set to Use windows open period config </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Start timing of the window open (counter value)</td><td>Value must be an integer between 1 and 65535</td><td>32767 </td><td>Specify the the start timing of the window open. This setting only available when the Window open function mode is set to Use windows open timing config. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Timing of the WDTB interrupt generation (counter value)</td><td>Value must be an integer between 1 and 65535</td><td>32767 </td><td>Specify the the timing of the WDTB interrupt generation. This setting only available when the Window open function mode is set to Use windows open timing config </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupt  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">WDT Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function must be provided. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">75% Interrupt</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enables or disables the 75% interrupt request. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">75% Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Choose priority for 75% interrupts. </td></tr>
+</table>
+</p>
+<h2>Clock Configuration</h2>
+<p>The WDT clock is WDTBTCKI for unit WDTBA and WDTBn.</p>
+<h2>Pin Configuration</h2>
+<p>This module does not use I/O pins.</p>
+<h1>Usage Notes</h1>
+<ul>
+<li>To use WDTB Reset, need to Enable WDTBRES_EN bit into option byte 0.</li>
+<li>The WDTB watchdog timer supports an NMI output signal. In NMI mode, the WDTBnTNMI is an output signal connected to PIC1 for Hi-Z control. It does not trigger an NMI interrupt for executing the NMI handler. WDTBA does not support NMI mode.</li>
+<li>The watchdog timer uses a 75% interrupt, the function can be enabled or disabled by the WDTBnMD.WDTBnWIE register.</li>
+</ul>
+<h1>Examples</h1>
+<h2>WDT Basic Example</h2>
+<p>This is a basic example of minimal use of the WDT in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> wdt_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* In auto start mode, the WDT starts counting immediately when the MCU is powered on. */</span></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module. */</span></div><div class="line">    err = <a class="code" href="group___w_d_t.html#gad64d0778fd0ceccb13a7287bb0d1fca8">R_WDT_Open</a>(&amp;g_wdt0_ctrl, &amp;g_wdt0_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* In software trigger start mode, start the watchdog by calling R_WDT_Refresh. */</span></div><div class="line">    err = <a class="code" href="group___w_d_t.html#gaff080d0dcc993cfbe7e99771396feffb">R_WDT_Refresh</a>(&amp;g_wdt0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (<span class="keyword">true</span>)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Application work here. */</span></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Refresh before the counter overflows to prevent reset or NMI. */</span></div><div class="line">        err = <a class="code" href="group___w_d_t.html#gaff080d0dcc993cfbe7e99771396feffb">R_WDT_Refresh</a>(&amp;g_wdt0_ctrl);</div><div class="line">        assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__wdt__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#structst__wdt__instance__ctrl">st_wdt_instance_ctrl</a></td></tr>
+<tr class="separator:structst__wdt__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__wdt__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#structst__wdt__extended__cfg">st_wdt_extended_cfg</a></td></tr>
+<tr class="separator:structst__wdt__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga63a435525c40bac05e9ceb36f39bf1db"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___w_d_t.html#gaf3b48e8aefdab9412b448cfd8d990a1f">e_wdt_window_open_function_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga63a435525c40bac05e9ceb36f39bf1db">wdt_window_open_function_mode_t</a></td></tr>
+<tr class="separator:ga63a435525c40bac05e9ceb36f39bf1db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadbbe274db67e0f221f5c33ffc9a79acd"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___w_d_t.html#ga345f5c2c554cbd6f71104a02905561b6">e_wdt_interrupt_request</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gadbbe274db67e0f221f5c33ffc9a79acd">wdt_interrrupt_request_t</a></td></tr>
+<tr class="separator:gadbbe274db67e0f221f5c33ffc9a79acd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga69f0e99c11224f88f17b1ee5f0b3fd4d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___w_d_t.html#ga2abcf233f82bbe3acc881a019697e7e1">e_wdt_window_open</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga69f0e99c11224f88f17b1ee5f0b3fd4d">wdt_window_open_t</a></td></tr>
+<tr class="separator:ga69f0e99c11224f88f17b1ee5f0b3fd4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga908dcade1019b2d0cec1d6d9c31ff145"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___w_d_t.html#ga0c8ea3ec07cc10bf480f538286cf70ea">e_wdt_overflow_time</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga908dcade1019b2d0cec1d6d9c31ff145">wdt_overflow_time_t</a></td></tr>
+<tr class="separator:ga908dcade1019b2d0cec1d6d9c31ff145"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf15577ad9a8031b1e7d0cb6325d3d926"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___w_d_t.html#ga0ad2111f564777296eae1f74167c523d">e_wdt_activation_code</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gaf15577ad9a8031b1e7d0cb6325d3d926">wdt_activation_code_t</a></td></tr>
+<tr class="separator:gaf15577ad9a8031b1e7d0cb6325d3d926"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga950e0b7b569b0a4f09f40b3f4aa584e5"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___w_d_t.html#structst__wdt__instance__ctrl">st_wdt_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga950e0b7b569b0a4f09f40b3f4aa584e5">wdt_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga950e0b7b569b0a4f09f40b3f4aa584e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa65b47fd2f4ae7d5f800ab331ab8b1bd"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___w_d_t.html#structst__wdt__extended__cfg">st_wdt_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gaa65b47fd2f4ae7d5f800ab331ab8b1bd">wdt_extended_cfg_t</a></td></tr>
+<tr class="separator:gaa65b47fd2f4ae7d5f800ab331ab8b1bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaf3b48e8aefdab9412b448cfd8d990a1f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#gaf3b48e8aefdab9412b448cfd8d990a1f">e_wdt_window_open_function_mode</a> </td></tr>
+<tr class="separator:gaf3b48e8aefdab9412b448cfd8d990a1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga345f5c2c554cbd6f71104a02905561b6"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga345f5c2c554cbd6f71104a02905561b6">e_wdt_interrupt_request</a> </td></tr>
+<tr class="separator:ga345f5c2c554cbd6f71104a02905561b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2abcf233f82bbe3acc881a019697e7e1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga2abcf233f82bbe3acc881a019697e7e1">e_wdt_window_open</a> </td></tr>
+<tr class="separator:ga2abcf233f82bbe3acc881a019697e7e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0c8ea3ec07cc10bf480f538286cf70ea"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga0c8ea3ec07cc10bf480f538286cf70ea">e_wdt_overflow_time</a> </td></tr>
+<tr class="separator:ga0c8ea3ec07cc10bf480f538286cf70ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0ad2111f564777296eae1f74167c523d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga0ad2111f564777296eae1f74167c523d">e_wdt_activation_code</a> </td></tr>
+<tr class="separator:ga0ad2111f564777296eae1f74167c523d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4f4cc670db856447c003a1f22bed5615"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ga4f4cc670db856447c003a1f22bed5615">e_wdt_unit</a> </td></tr>
+<tr class="separator:ga4f4cc670db856447c003a1f22bed5615"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__wdt__instance__ctrl" id="structst__wdt__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__wdt__instance__ctrl">&#9670;&nbsp;</a></span>st_wdt_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_wdt_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>WDT private control block. DO NOT MODIFY. Initialization occurs when <a class="el" href="group___w_d_t.html#gad64d0778fd0ceccb13a7287bb0d1fca8">R_WDT_Open()</a> is called. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:acc66a4f3f9f2a6a324d57e3e927baa62"><td class="memItemLeft" align="right" valign="top"><a id="acc66a4f3f9f2a6a324d57e3e927baa62"></a>
+<a class="el" href="group___w_d_t___a_p_i.html#gac553068090c4f0ef78bf0e14765e2918">wdt_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#acc66a4f3f9f2a6a324d57e3e927baa62">p_cfg</a></td></tr>
+<tr class="memdesc:acc66a4f3f9f2a6a324d57e3e927baa62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the configuration block. <br /></td></tr>
+<tr class="separator:acc66a4f3f9f2a6a324d57e3e927baa62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d05fe5b8fe764198bf3a8569c720f5f"><td class="memItemLeft" align="right" valign="top"><a id="a5d05fe5b8fe764198bf3a8569c720f5f"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#a5d05fe5b8fe764198bf3a8569c720f5f">wdt_open</a></td></tr>
+<tr class="memdesc:a5d05fe5b8fe764198bf3a8569c720f5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether the open() API has been successfully called. <br /></td></tr>
+<tr class="separator:a5d05fe5b8fe764198bf3a8569c720f5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af727fd09899bc42785fe6be9f3bfb4e3"><td class="memItemLeft" align="right" valign="top"><a id="af727fd09899bc42785fe6be9f3bfb4e3"></a>
+R_WDTB1_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#af727fd09899bc42785fe6be9f3bfb4e3">p_reg</a></td></tr>
+<tr class="memdesc:af727fd09899bc42785fe6be9f3bfb4e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base register for this channel. <br /></td></tr>
+<tr class="separator:af727fd09899bc42785fe6be9f3bfb4e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a323df688778627dad2520218ab013e0b"><td class="memItemLeft" align="right" valign="top"><a id="a323df688778627dad2520218ab013e0b"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#a323df688778627dad2520218ab013e0b">p_context</a></td></tr>
+<tr class="memdesc:a323df688778627dad2520218ab013e0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Placeholder for user data. Passed to the user callback in wdt_callback_args_t. <br /></td></tr>
+<tr class="separator:a323df688778627dad2520218ab013e0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1364cfd5c4a57c85b07e8e15d2c6aa6"><td class="memItemLeft" align="right" valign="top"><a id="ae1364cfd5c4a57c85b07e8e15d2c6aa6"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#ae1364cfd5c4a57c85b07e8e15d2c6aa6">p_callback</a> )(<a class="el" href="group___w_d_t___a_p_i.html#ga64c7449bf0903047d704f8956520f191">wdt_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:ae1364cfd5c4a57c85b07e8e15d2c6aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback provided when a WDT ISR occurs. <br /></td></tr>
+<tr class="separator:ae1364cfd5c4a57c85b07e8e15d2c6aa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92310a3f42c8a17d2362c16956dbe457"><td class="memItemLeft" align="right" valign="top"><a id="a92310a3f42c8a17d2362c16956dbe457"></a>
+<a class="el" href="group___w_d_t___a_p_i.html#ga64c7449bf0903047d704f8956520f191">wdt_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___w_d_t.html#a92310a3f42c8a17d2362c16956dbe457">p_callback_memory</a></td></tr>
+<tr class="memdesc:a92310a3f42c8a17d2362c16956dbe457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to non-secure memory that can be used to pass arguments to a callback in non-secure memory. <br /></td></tr>
+<tr class="separator:a92310a3f42c8a17d2362c16956dbe457"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__wdt__extended__cfg" id="structst__wdt__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__wdt__extended__cfg">&#9670;&nbsp;</a></span>st_wdt_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_wdt_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>WDT extended configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a83caef6b8b848b4cc13722689ca62b53"></a><a class="el" href="group___w_d_t.html#ga63a435525c40bac05e9ceb36f39bf1db">wdt_window_open_function_mode_t</a></td>
+<td class="fieldname">
+window_open_mode_select</td>
+<td class="fielddoc">
+Window Open function mode selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="a307f79bebff60b30435ccd0b3540e433"></a>uint16_t</td>
+<td class="fieldname">
+window_open_start</td>
+<td class="fielddoc">
+Setting for the start timing of the window open. </td></tr>
+<tr><td class="fieldtype">
+<a id="a817df497b9078162debc893971fb9520"></a>uint16_t</td>
+<td class="fieldname">
+window_open_interrupt_output_timimg</td>
+<td class="fielddoc">
+Window Open interrupt output timing setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="af594dbdc9d08b95b396770e34a54cf6c"></a>wdt_unit_t</td>
+<td class="fieldname">
+unit</td>
+<td class="fielddoc">
+Select a unit corresponding to the unit number of the hardware. </td></tr>
+<tr><td class="fieldtype">
+<a id="a13995c8a67bf4802d88484a78e7f5697"></a>uint8_t</td>
+<td class="fieldname">
+channel</td>
+<td class="fielddoc">
+Identifier recognizable by implementation. </td></tr>
+<tr><td class="fieldtype">
+<a id="a98186a5d7271c6a8acb50dd7bae64065"></a><a class="el" href="group___w_d_t.html#ga69f0e99c11224f88f17b1ee5f0b3fd4d">wdt_window_open_t</a></td>
+<td class="fieldname">
+window_open</td>
+<td class="fielddoc">
+Refresh permitted window open position. </td></tr>
+<tr><td class="fieldtype">
+<a id="a081da5045c5c1f26cf7d629c5d14a515"></a><a class="el" href="group___w_d_t.html#ga908dcade1019b2d0cec1d6d9c31ff145">wdt_overflow_time_t</a></td>
+<td class="fieldname">
+overflow_time</td>
+<td class="fielddoc">
+Overflow Interval Time. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae99ba706da3b12e4334a67b7552c67dc"></a><a class="el" href="group___w_d_t.html#gadbbe274db67e0f221f5c33ffc9a79acd">wdt_interrrupt_request_t</a></td>
+<td class="fieldname">
+isr_request</td>
+<td class="fielddoc">
+Enable/disables the 75% interrupt. </td></tr>
+<tr><td class="fieldtype">
+<a id="a70f194ed61f1e984452c883eec6be559"></a><a class="el" href="group___w_d_t.html#gaf15577ad9a8031b1e7d0cb6325d3d926">wdt_activation_code_t</a></td>
+<td class="fieldname">
+activation_code</td>
+<td class="fielddoc">
+Trigger function. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab5d0bf88a96e21a70352e32bca6371ce"></a>uint8_t</td>
+<td class="fieldname">
+ipl</td>
+<td class="fielddoc">
+Interrupt priority level. </td></tr>
+<tr><td class="fieldtype">
+<a id="ade3aec89243e2118f1acb6804a8170c4"></a><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a></td>
+<td class="fieldname">
+wdt_irq</td>
+<td class="fielddoc">
+75% interrupt number. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga63a435525c40bac05e9ceb36f39bf1db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga63a435525c40bac05e9ceb36f39bf1db">&#9670;&nbsp;</a></span>wdt_window_open_function_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___w_d_t.html#gaf3b48e8aefdab9412b448cfd8d990a1f">e_wdt_window_open_function_mode</a>  <a class="el" href="group___w_d_t.html#ga63a435525c40bac05e9ceb36f39bf1db">wdt_window_open_function_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Window Open function mode selection </p>
+
+</div>
+</div>
+<a id="gadbbe274db67e0f221f5c33ffc9a79acd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadbbe274db67e0f221f5c33ffc9a79acd">&#9670;&nbsp;</a></span>wdt_interrrupt_request_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___w_d_t.html#ga345f5c2c554cbd6f71104a02905561b6">e_wdt_interrupt_request</a>  <a class="el" href="group___w_d_t.html#gadbbe274db67e0f221f5c33ffc9a79acd">wdt_interrrupt_request_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enables/disables the 75% interrupt request </p>
+
+</div>
+</div>
+<a id="ga69f0e99c11224f88f17b1ee5f0b3fd4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga69f0e99c11224f88f17b1ee5f0b3fd4d">&#9670;&nbsp;</a></span>wdt_window_open_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___w_d_t.html#ga2abcf233f82bbe3acc881a019697e7e1">e_wdt_window_open</a>  <a class="el" href="group___w_d_t.html#ga69f0e99c11224f88f17b1ee5f0b3fd4d">wdt_window_open_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the period over which the window is open </p>
+
+</div>
+</div>
+<a id="ga908dcade1019b2d0cec1d6d9c31ff145"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga908dcade1019b2d0cec1d6d9c31ff145">&#9670;&nbsp;</a></span>wdt_overflow_time_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___w_d_t.html#ga0c8ea3ec07cc10bf480f538286cf70ea">e_wdt_overflow_time</a>  <a class="el" href="group___w_d_t.html#ga908dcade1019b2d0cec1d6d9c31ff145">wdt_overflow_time_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the overflow interval time </p>
+
+</div>
+</div>
+<a id="gaf15577ad9a8031b1e7d0cb6325d3d926"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf15577ad9a8031b1e7d0cb6325d3d926">&#9670;&nbsp;</a></span>wdt_activation_code_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___w_d_t.html#ga0ad2111f564777296eae1f74167c523d">e_wdt_activation_code</a>  <a class="el" href="group___w_d_t.html#gaf15577ad9a8031b1e7d0cb6325d3d926">wdt_activation_code_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the activation code method. The WDTB trigger register, which generates a WDTB trigger, is specified by the start-up option OPWDVAC </p>
+
+</div>
+</div>
+<a id="ga950e0b7b569b0a4f09f40b3f4aa584e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga950e0b7b569b0a4f09f40b3f4aa584e5">&#9670;&nbsp;</a></span>wdt_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___w_d_t.html#structst__wdt__instance__ctrl">st_wdt_instance_ctrl</a>  <a class="el" href="group___w_d_t.html#ga950e0b7b569b0a4f09f40b3f4aa584e5">wdt_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>WDT private control block. DO NOT MODIFY. Initialization occurs when <a class="el" href="group___w_d_t.html#gad64d0778fd0ceccb13a7287bb0d1fca8">R_WDT_Open()</a> is called. </p>
+
+</div>
+</div>
+<a id="gaa65b47fd2f4ae7d5f800ab331ab8b1bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa65b47fd2f4ae7d5f800ab331ab8b1bd">&#9670;&nbsp;</a></span>wdt_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___w_d_t.html#structst__wdt__extended__cfg">st_wdt_extended_cfg</a>  <a class="el" href="group___w_d_t.html#gaa65b47fd2f4ae7d5f800ab331ab8b1bd">wdt_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>WDT extended configuration </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaf3b48e8aefdab9412b448cfd8d990a1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf3b48e8aefdab9412b448cfd8d990a1f">&#9670;&nbsp;</a></span>e_wdt_window_open_function_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___w_d_t.html#gaf3b48e8aefdab9412b448cfd8d990a1f">e_wdt_window_open_function_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Window Open function mode selection </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf3b48e8aefdab9412b448cfd8d990a1fa5b9a729601005ccdf02d30aca032c59d"></a>WDT_WINDOW_OPEN_FUNCTION_MODE_SELECT_BY_WS&#160;</td><td class="fielddoc"><p>Outputs when the counter reaches 75% of the overflow setting defined. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf3b48e8aefdab9412b448cfd8d990a1fa0046663aa1c6f245d7bcbabc33fe962b"></a>WDT_WINDOW_OPEN_FUNCTION_MODE_SET_BY_WOST&#160;</td><td class="fielddoc"><p>Outputs when WDTBnWIS/WDTBAWIS matches WDTB counter. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga345f5c2c554cbd6f71104a02905561b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga345f5c2c554cbd6f71104a02905561b6">&#9670;&nbsp;</a></span>e_wdt_interrupt_request</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___w_d_t.html#ga345f5c2c554cbd6f71104a02905561b6">e_wdt_interrupt_request</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enables/disables the 75% interrupt request </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga345f5c2c554cbd6f71104a02905561b6a38bbeeaf02e5f1a43a5f793f54602597"></a>WDT_INTERRUPT_DISABLED&#160;</td><td class="fielddoc"><p>Disable 75% interrupt. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga345f5c2c554cbd6f71104a02905561b6a8f4b1ff693515ec8ea0079cdd0ead836"></a>WDT_INTERRUPT_ENABLED&#160;</td><td class="fielddoc"><p>Enable 75% interrupt. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2abcf233f82bbe3acc881a019697e7e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2abcf233f82bbe3acc881a019697e7e1">&#9670;&nbsp;</a></span>e_wdt_window_open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___w_d_t.html#ga2abcf233f82bbe3acc881a019697e7e1">e_wdt_window_open</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the period over which the window is open </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2abcf233f82bbe3acc881a019697e7e1a3b21d45be6d79fafa3668d755ce7bed3"></a>WDT_PERIOD_25&#160;</td><td class="fielddoc"><p>Window-Open Period 25%. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2abcf233f82bbe3acc881a019697e7e1a317d5d0b12fc0ffed7f008e4d83c1b59"></a>WDT_PERIOD_50&#160;</td><td class="fielddoc"><p>Window-Open Period 50%. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2abcf233f82bbe3acc881a019697e7e1a9ec191658a7972a7b5dd975ec90733f5"></a>WDT_PERIOD_75&#160;</td><td class="fielddoc"><p>Window-Open Period 75%. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2abcf233f82bbe3acc881a019697e7e1a0c36825b4292aba25e847b53758e69e2"></a>WDT_PERIOD_100&#160;</td><td class="fielddoc"><p>Window-Open Period 100%. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0c8ea3ec07cc10bf480f538286cf70ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0c8ea3ec07cc10bf480f538286cf70ea">&#9670;&nbsp;</a></span>e_wdt_overflow_time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___w_d_t.html#ga0c8ea3ec07cc10bf480f538286cf70ea">e_wdt_overflow_time</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the overflow interval time </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaaa859e6437d1512940f3bd153e56b9245"></a>WDT_OVERFLOW_WDTBTCKI_2_9&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^9/WDTBTCKI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaad834fda18a26f23160172867231ef849"></a>WDT_OVERFLOW_WDTBTCKI_2_10&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^10/WDTBTCKI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaa1a59d6e7df2c16f7e58e15501ccd8909"></a>WDT_OVERFLOW_WDTBTCKI_2_11&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^11/WDTBTCKI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaa89e1f9bfb816f0e9206213ce013de2d2"></a>WDT_OVERFLOW_WDTBTCKI_2_12&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^12/WDTBTCKI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaa472f10785221efb868e62f54b3f173cc"></a>WDT_OVERFLOW_WDTBTCKI_2_13&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^13/WDTBTCKI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaaf3f7aa821218fde99c63efacae6551af"></a>WDT_OVERFLOW_WDTBTCKI_2_14&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^14/WDTBTCKI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaaf93215f6221bbd63fb64b0230baaa79c"></a>WDT_OVERFLOW_WDTBTCKI_2_15&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^15/WDTBTCKI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c8ea3ec07cc10bf480f538286cf70eaa4b2930281e6cfb47484a2a92e0016a28"></a>WDT_OVERFLOW_WDTBTCKI_2_16&#160;</td><td class="fielddoc"><p>Overflow Interval Time: 2^16/WDTBTCKI. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0ad2111f564777296eae1f74167c523d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0ad2111f564777296eae1f74167c523d">&#9670;&nbsp;</a></span>e_wdt_activation_code</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___w_d_t.html#ga0ad2111f564777296eae1f74167c523d">e_wdt_activation_code</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the activation code method. The WDTB trigger register, which generates a WDTB trigger, is specified by the start-up option OPWDVAC </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0ad2111f564777296eae1f74167c523da430a2ebe46908cc5728e82c71ddc2984"></a>WDT_ACTIVATION_CODE_FIX&#160;</td><td class="fielddoc"><p>WDTB trigger with fixed activation code (0xAC) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0ad2111f564777296eae1f74167c523da4e8dfb9964a394c02e294f6b2022ba81"></a>WDT_ACTIVATION_CODE_VARIABLE&#160;</td><td class="fielddoc"><p>WDTB trigger with variable activation code. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4f4cc670db856447c003a1f22bed5615"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4f4cc670db856447c003a1f22bed5615">&#9670;&nbsp;</a></span>e_wdt_unit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___w_d_t.html#ga4f4cc670db856447c003a1f22bed5615">e_wdt_unit</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615a7af1db79cbe97c924b15c9b435dbfa75"></a>WDT_UNIT_A&#160;</td><td class="fielddoc"><p>WDTB Unit A. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615a0620ad1359c9a14b959251e6b84be7a2"></a>WDT_UNIT_0&#160;</td><td class="fielddoc"><p>WDTB Unit 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615af606a264a8d40f56c9654e3b7a4a7367"></a>WDT_UNIT_1&#160;</td><td class="fielddoc"><p>WDTB Unit 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615a333ad20b9bb82d628a5b9f52206a6f20"></a>WDT_UNIT_2&#160;</td><td class="fielddoc"><p>WDTB Unit 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615a5fa4326f841a8c44bafae91c45bc57fc"></a>WDT_UNIT_3&#160;</td><td class="fielddoc"><p>WDTB Unit 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615ada6cc69743fcf18b38f9de28dee6bad2"></a>WDT_UNIT_4&#160;</td><td class="fielddoc"><p>WDTB Unit 4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615aa7174c2aeb41f2f04c64950e1d8daf32"></a>WDT_UNIT_5&#160;</td><td class="fielddoc"><p>WDTB Unit 5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4f4cc670db856447c003a1f22bed5615a0020b76411d8fa9ef2aac90b8ef11161"></a>WDT_UNIT_6&#160;</td><td class="fielddoc"><p>WDTB Unit 6. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gad64d0778fd0ceccb13a7287bb0d1fca8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad64d0778fd0ceccb13a7287bb0d1fca8">&#9670;&nbsp;</a></span>R_WDT_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_WDT_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gac553068090c4f0ef78bf0e14765e2918">wdt_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure the WDT in register start mode. Implements</p>
+<p>This function should only be called once as WDT configuration registers can only be written to once so subsequent calls will have no effect.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>WDT successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac6e98a5b526d81651da1ffeda3f70263"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac6e98a5b526d81651da1ffeda3f70263">&#9670;&nbsp;</a></span>R_WDT_TimeoutGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_WDT_TimeoutGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#ga11478991f7787effafc6c06c2dbacda1">wdt_timeout_values_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_timeout</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read timeout information for the watchdog timer.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function is not supported in this implementation. </dd></dl>
+
+</div>
+</div>
+<a id="gaff080d0dcc993cfbe7e99771396feffb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaff080d0dcc993cfbe7e99771396feffb">&#9670;&nbsp;</a></span>R_WDT_Refresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_WDT_Refresh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Refresh the watchdog timer.</p>
+<p>In addition to refreshing the watchdog counter this function can be used to start the counter in register start mode.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>WDT successfully refreshed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not initialized.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function only returns FSP_SUCCESS. If the refresh fails due to being performed outside of the permitted refresh period the device will either reset or trigger an NMI ISR to run. </dd></dl>
+
+</div>
+</div>
+<a id="ga17bf328598042575cbe4f126f59bbc1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga17bf328598042575cbe4f126f59bbc1b">&#9670;&nbsp;</a></span>R_WDT_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_WDT_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gac5d5dee9077c2da6ca674c03679a2b88">wdt_status_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read the WDT status flags. Implements .</p>
+<p>Indicates both status and error conditions.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function is not supported in this implementation. </dd></dl>
+
+</div>
+</div>
+<a id="gacd5b9ff42df96b9fd4603dda47b946cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd5b9ff42df96b9fd4603dda47b946cb">&#9670;&nbsp;</a></span>R_WDT_StatusClear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_WDT_StatusClear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___w_d_t___a_p_i.html#gac5d5dee9077c2da6ca674c03679a2b88">wdt_status_t</a>&#160;</td>
+          <td class="paramname"><em>status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clear the WDT status and error flags. Implements</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function is not supported in this implementation. </dd></dl>
+
+</div>
+</div>
+<a id="gaf6b4f726ecfe6795c7887dc1226450ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf6b4f726ecfe6795c7887dc1226450ca">&#9670;&nbsp;</a></span>R_WDT_CounterGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_WDT_CounterGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *const&#160;</td>
+          <td class="paramname"><em>p_count</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read the current count value of the WDT. Implement.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function is not supported in this implementation. </dd></dl>
+
+</div>
+</div>
+<a id="ga55034c8e40df44fdb4ee09a0611adf39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga55034c8e40df44fdb4ee09a0611adf39">&#9670;&nbsp;</a></span>R_WDT_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_WDT_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#gacb273fc13cd5efef455f45486b436efe">wdt_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___w_d_t___a_p_i.html#ga64c7449bf0903047d704f8956520f191">wdt_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___w_d_t___a_p_i.html#ga64c7449bf0903047d704f8956520f191">wdt_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure. Implements <a class="el" href="group___w_d_t___a_p_i.html#a5ac82277d0375b7706fa02ea12296ba2">wdt_api_t::callbackSet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

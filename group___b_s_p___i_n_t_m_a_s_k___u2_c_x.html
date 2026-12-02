@@ -1,0 +1,783 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP Interrupt Mask</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#define-members">Macros</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP Interrupt Mask<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850.html">BSP MCU</a> &raquo; <a class="el" href="group___b_s_p___m_c_u___r_h850_u2_c_x.html">BSP U2CX MCU</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaf7610a236cb480b66cb0667d6594b25f"><td class="memItemLeft" align="right" valign="top"><a id="gaf7610a236cb480b66cb0667d6594b25f"></a>
+__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaf7610a236cb480b66cb0667d6594b25f">R_BSP_ORed_IrqInit</a> (void)</td></tr>
+<tr class="memdesc:gaf7610a236cb480b66cb0667d6594b25f"><td class="mdescLeft">&#160;</td><td class="mdescRight">It sets all interrupt sources to masked state, effectively disabling them at startup. This ensures that no interrupt is triggered until explicitly enabled by the application. <br /></td></tr>
+<tr class="separator:gaf7610a236cb480b66cb0667d6594b25f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2dfcb9d03aec4a40fa5d118d283fdbf6"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga2dfcb9d03aec4a40fa5d118d283fdbf6">R_BSP_ORed_IrqCfgEnable</a> (<a class="el" href="group___b_s_p___i_n_t_e_r_r_u_p_t___u2_c4.html#ga3fa7edeec6227db92d847f1bbca4c2cb">bsp_ored_t</a> const ored_int, uint16_t priority, void *p_context)</td></tr>
+<tr class="memdesc:ga2dfcb9d03aec4a40fa5d118d283fdbf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the interrupt source mask for a peripheral module.  <a href="#ga2dfcb9d03aec4a40fa5d118d283fdbf6">More...</a><br /></td></tr>
+<tr class="separator:ga2dfcb9d03aec4a40fa5d118d283fdbf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga610c632d03db825bc9bcf339ef946b13"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga610c632d03db825bc9bcf339ef946b13">R_BSP_ORed_IrqCfgDisable</a> (<a class="el" href="group___b_s_p___i_n_t_e_r_r_u_p_t___u2_c4.html#ga3fa7edeec6227db92d847f1bbca4c2cb">bsp_ored_t</a> const ored_int)</td></tr>
+<tr class="memdesc:ga610c632d03db825bc9bcf339ef946b13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables the interrupt source mask for a peripheral module.  <a href="#ga610c632d03db825bc9bcf339ef946b13">More...</a><br /></td></tr>
+<tr class="separator:ga610c632d03db825bc9bcf339ef946b13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaa7bf53597f362c684b158b8b2038535"><td class="memItemLeft" align="right" valign="top"><a id="gaaa7bf53597f362c684b158b8b2038535"></a>
+__STATIC_INLINE <a class="elRef" doxygen="/home/rvc/cicd_rh850/builds/aLq1Xn64L/0/mcu_fsp/mcu-fsp-develop/peaks_rh850_fsp/scripts/doxy_runs/common/common.tag:./" href="./group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaaa7bf53597f362c684b158b8b2038535">R_FSP_ORed_CurrentIrqGet</a> (void)</td></tr>
+<tr class="memdesc:gaaa7bf53597f362c684b158b8b2038535"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the IRQ for a peripheral module. <br /></td></tr>
+<tr class="separator:gaaa7bf53597f362c684b158b8b2038535"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interrupt source mask for RH850 MCUs. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga4289b2e6ce24ba97c25b7b41bde5d62c"><td class="memItemLeft" align="right" valign="top"><a id="ga4289b2e6ce24ba97c25b7b41bde5d62c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga4289b2e6ce24ba97c25b7b41bde5d62c">BSP_ORED_MASK</a></td></tr>
+<tr class="memdesc:ga4289b2e6ce24ba97c25b7b41bde5d62c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for extracting 8-bit ORed fields. <br /></td></tr>
+<tr class="separator:ga4289b2e6ce24ba97c25b7b41bde5d62c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga82a101792469ea663968382a03a6b289"><td class="memItemLeft" align="right" valign="top"><a id="ga82a101792469ea663968382a03a6b289"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga82a101792469ea663968382a03a6b289">BSP_MAX_NUMBER_OF_IRQ</a></td></tr>
+<tr class="memdesc:ga82a101792469ea663968382a03a6b289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max number of IRQ. <br /></td></tr>
+<tr class="separator:ga82a101792469ea663968382a03a6b289"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafe2a4ee846f1b1d3a11621ff3af2f0b8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gafe2a4ee846f1b1d3a11621ff3af2f0b8">BSP_OREDINT_SHIFT_MODULE_ID</a></td></tr>
+<tr class="memdesc:gafe2a4ee846f1b1d3a11621ff3af2f0b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit shift for module ID.  <a href="#gafe2a4ee846f1b1d3a11621ff3af2f0b8">More...</a><br /></td></tr>
+<tr class="separator:gafe2a4ee846f1b1d3a11621ff3af2f0b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6fabce23647823413d23143d9161748a"><td class="memItemLeft" align="right" valign="top"><a id="ga6fabce23647823413d23143d9161748a"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga6fabce23647823413d23143d9161748a">BSP_OREDINT_SHIFT_EIC</a></td></tr>
+<tr class="memdesc:ga6fabce23647823413d23143d9161748a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit shift for EIC index. <br /></td></tr>
+<tr class="separator:ga6fabce23647823413d23143d9161748a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8de83f2b14dd26925850ced164f2ed88"><td class="memItemLeft" align="right" valign="top"><a id="ga8de83f2b14dd26925850ced164f2ed88"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga8de83f2b14dd26925850ced164f2ed88">BSP_OREDINT_SHIFT_CHANNEL</a></td></tr>
+<tr class="memdesc:ga8de83f2b14dd26925850ced164f2ed88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit shift for channel value. <br /></td></tr>
+<tr class="separator:ga8de83f2b14dd26925850ced164f2ed88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae8812c91bc543bcee74c9b9081b5886c"><td class="memItemLeft" align="right" valign="top"><a id="gae8812c91bc543bcee74c9b9081b5886c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gae8812c91bc543bcee74c9b9081b5886c">BSP_OREDINT_SHIFT_ORED</a></td></tr>
+<tr class="memdesc:gae8812c91bc543bcee74c9b9081b5886c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit shift for ORed ID. <br /></td></tr>
+<tr class="separator:gae8812c91bc543bcee74c9b9081b5886c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacab8a5c46c427ade3dd1584238088dce"><td class="memItemLeft" align="right" valign="top"><a id="gacab8a5c46c427ade3dd1584238088dce"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gacab8a5c46c427ade3dd1584238088dce">BSP_OREDINT_GET_MODULE_ID</a>(cfg)</td></tr>
+<tr class="memdesc:gacab8a5c46c427ade3dd1584238088dce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get module ID. <br /></td></tr>
+<tr class="separator:gacab8a5c46c427ade3dd1584238088dce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf814c59a5f8db158528487c786ec8945"><td class="memItemLeft" align="right" valign="top"><a id="gaf814c59a5f8db158528487c786ec8945"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaf814c59a5f8db158528487c786ec8945">BSP_OREDINT_GET_EIC</a>(cfg)</td></tr>
+<tr class="memdesc:gaf814c59a5f8db158528487c786ec8945"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get EIC index. <br /></td></tr>
+<tr class="separator:gaf814c59a5f8db158528487c786ec8945"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab61523a9ae16126a36e801ae8232c573"><td class="memItemLeft" align="right" valign="top"><a id="gab61523a9ae16126a36e801ae8232c573"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gab61523a9ae16126a36e801ae8232c573">BSP_OREDINT_GET_CHANNEL</a>(cfg)</td></tr>
+<tr class="memdesc:gab61523a9ae16126a36e801ae8232c573"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get channel ID. <br /></td></tr>
+<tr class="separator:gab61523a9ae16126a36e801ae8232c573"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5433d4447f65b81cc1183fd3d70ec31a"><td class="memItemLeft" align="right" valign="top"><a id="ga5433d4447f65b81cc1183fd3d70ec31a"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga5433d4447f65b81cc1183fd3d70ec31a">BSP_OREDINT_GET_ORED</a>(cfg)</td></tr>
+<tr class="memdesc:ga5433d4447f65b81cc1183fd3d70ec31a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get ORed index. <br /></td></tr>
+<tr class="separator:ga5433d4447f65b81cc1183fd3d70ec31a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gada63c8edcc352e0a7cbf2309547dac7e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gada63c8edcc352e0a7cbf2309547dac7e">BSP_ORED_MAX_OFFSET_CHANNEL</a></td></tr>
+<tr class="memdesc:gada63c8edcc352e0a7cbf2309547dac7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum number of ORed channels.  <a href="#gada63c8edcc352e0a7cbf2309547dac7e">More...</a><br /></td></tr>
+<tr class="separator:gada63c8edcc352e0a7cbf2309547dac7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacf9961dca6db733238af4c0cdbcb3000"><td class="memItemLeft" align="right" valign="top"><a id="gacf9961dca6db733238af4c0cdbcb3000"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gacf9961dca6db733238af4c0cdbcb3000">BSP_ORED_OFFSET_CHANNEL</a></td></tr>
+<tr class="memdesc:gacf9961dca6db733238af4c0cdbcb3000"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset per ORed channel. <br /></td></tr>
+<tr class="separator:gacf9961dca6db733238af4c0cdbcb3000"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6c6ad1fbebc349f086efa1c3e7a3cf56"><td class="memItemLeft" align="right" valign="top"><a id="ga6c6ad1fbebc349f086efa1c3e7a3cf56"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga6c6ad1fbebc349f086efa1c3e7a3cf56">BSP_ORED_OFFSET_REGISTER</a></td></tr>
+<tr class="memdesc:ga6c6ad1fbebc349f086efa1c3e7a3cf56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset to ORed mask register. <br /></td></tr>
+<tr class="separator:ga6c6ad1fbebc349f086efa1c3e7a3cf56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa08d2ab94091370f29057863423afc7e"><td class="memItemLeft" align="right" valign="top"><a id="gaa08d2ab94091370f29057863423afc7e"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaa08d2ab94091370f29057863423afc7e">BSP_ORED_OFFSET_TYPE_REGISTER</a></td></tr>
+<tr class="memdesc:gaa08d2ab94091370f29057863423afc7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset to ORed type register. <br /></td></tr>
+<tr class="separator:gaa08d2ab94091370f29057863423afc7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga78ba981d875d3cf2b7ff02e15d67726e"><td class="memItemLeft" align="right" valign="top"><a id="ga78ba981d875d3cf2b7ff02e15d67726e"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga78ba981d875d3cf2b7ff02e15d67726e">BSP_ORED_REG_COUNT_MAX</a></td></tr>
+<tr class="memdesc:ga78ba981d875d3cf2b7ff02e15d67726e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum count of ORed registers. <br /></td></tr>
+<tr class="separator:ga78ba981d875d3cf2b7ff02e15d67726e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga86f50ba6dc6cd9e17e7d8f372c2d9b15"><td class="memItemLeft" align="right" valign="top"><a id="ga86f50ba6dc6cd9e17e7d8f372c2d9b15"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga86f50ba6dc6cd9e17e7d8f372c2d9b15">BSP_ORED_MAX_TYPE_MSPI_COUNT</a></td></tr>
+<tr class="memdesc:ga86f50ba6dc6cd9e17e7d8f372c2d9b15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max MSPI ORed type count. <br /></td></tr>
+<tr class="separator:ga86f50ba6dc6cd9e17e7d8f372c2d9b15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaefb75fdd0ba7a748dce6355d6bf8b378"><td class="memItemLeft" align="right" valign="top"><a id="gaefb75fdd0ba7a748dce6355d6bf8b378"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaefb75fdd0ba7a748dce6355d6bf8b378">BSP_ORED_MAX_TYPE_CANFD_COUNT</a></td></tr>
+<tr class="memdesc:gaefb75fdd0ba7a748dce6355d6bf8b378"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max CANFD ORed type count. <br /></td></tr>
+<tr class="separator:gaefb75fdd0ba7a748dce6355d6bf8b378"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9ab92d4ed8ef9ac6199ffc7ba4bb9e7e"><td class="memItemLeft" align="right" valign="top"><a id="ga9ab92d4ed8ef9ac6199ffc7ba4bb9e7e"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga9ab92d4ed8ef9ac6199ffc7ba4bb9e7e">BSP_ORED_MAX_TYPE_COUNT</a></td></tr>
+<tr class="memdesc:ga9ab92d4ed8ef9ac6199ffc7ba4bb9e7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total ORed type count. <br /></td></tr>
+<tr class="separator:ga9ab92d4ed8ef9ac6199ffc7ba4bb9e7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1e2d703fdb32057ca2646c4aafb28034"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga1e2d703fdb32057ca2646c4aafb28034">BSP_ORED_MSK_ALL_CHANNELS</a></td></tr>
+<tr class="memdesc:ga1e2d703fdb32057ca2646c4aafb28034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for all ORed channels enabled.  <a href="#ga1e2d703fdb32057ca2646c4aafb28034">More...</a><br /></td></tr>
+<tr class="separator:ga1e2d703fdb32057ca2646c4aafb28034"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga46bddc00e995e3ceedaf24d8190f2e29"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga46bddc00e995e3ceedaf24d8190f2e29">BSP_ORED_MSK_MSPI_ALL_CHANNELS</a></td></tr>
+<tr class="memdesc:ga46bddc00e995e3ceedaf24d8190f2e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI: disable all channels.  <a href="#ga46bddc00e995e3ceedaf24d8190f2e29">More...</a><br /></td></tr>
+<tr class="separator:ga46bddc00e995e3ceedaf24d8190f2e29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1bf448afa500c6aba295a063c3fac177"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga1bf448afa500c6aba295a063c3fac177">BSP_ORED_MSK_CANFD_ALL_CHANNELS</a></td></tr>
+<tr class="memdesc:ga1bf448afa500c6aba295a063c3fac177"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD: disable all channels.  <a href="#ga1bf448afa500c6aba295a063c3fac177">More...</a><br /></td></tr>
+<tr class="separator:ga1bf448afa500c6aba295a063c3fac177"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab5543d1debd8d1c9997a6b2848d9078c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gab5543d1debd8d1c9997a6b2848d9078c">BSP_ORED_MSPI_EIC_START</a></td></tr>
+<tr class="memdesc:gab5543d1debd8d1c9997a6b2848d9078c"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI EIC start index.  <a href="#gab5543d1debd8d1c9997a6b2848d9078c">More...</a><br /></td></tr>
+<tr class="separator:gab5543d1debd8d1c9997a6b2848d9078c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6e0b7f24080ac41b6a93d59161fed3f4"><td class="memItemLeft" align="right" valign="top"><a id="ga6e0b7f24080ac41b6a93d59161fed3f4"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga6e0b7f24080ac41b6a93d59161fed3f4">BSP_ORED_CANFD_EIC_START</a></td></tr>
+<tr class="memdesc:ga6e0b7f24080ac41b6a93d59161fed3f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD EIC start index. <br /></td></tr>
+<tr class="separator:ga6e0b7f24080ac41b6a93d59161fed3f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaad26a7e80d7b7f31e83ab07158beb4f"><td class="memItemLeft" align="right" valign="top"><a id="gaaad26a7e80d7b7f31e83ab07158beb4f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaaad26a7e80d7b7f31e83ab07158beb4f">BSP_ORED_MSPI_GROUP_SIZE</a></td></tr>
+<tr class="memdesc:gaaad26a7e80d7b7f31e83ab07158beb4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI group size. <br /></td></tr>
+<tr class="separator:gaaad26a7e80d7b7f31e83ab07158beb4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5aa928562972bd33401c7fb33f3afd38"><td class="memItemLeft" align="right" valign="top"><a id="ga5aa928562972bd33401c7fb33f3afd38"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga5aa928562972bd33401c7fb33f3afd38">BSP_ORED_CANFD_GROUP_SIZE</a></td></tr>
+<tr class="memdesc:ga5aa928562972bd33401c7fb33f3afd38"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD group size. <br /></td></tr>
+<tr class="separator:ga5aa928562972bd33401c7fb33f3afd38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga324b3a4f03fb9ab713ac283e595d08a9"><td class="memItemLeft" align="right" valign="top"><a id="ga324b3a4f03fb9ab713ac283e595d08a9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga324b3a4f03fb9ab713ac283e595d08a9">BSP_ORED_GROUP_SIZE_DIFF</a></td></tr>
+<tr class="memdesc:ga324b3a4f03fb9ab713ac283e595d08a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Difference between group sizes. <br /></td></tr>
+<tr class="separator:ga324b3a4f03fb9ab713ac283e595d08a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga78c64eb449eae9362398d5e11f186ff1"><td class="memItemLeft" align="right" valign="top"><a id="ga78c64eb449eae9362398d5e11f186ff1"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga78c64eb449eae9362398d5e11f186ff1">BSP_ORED_EIC_START_DIFF</a></td></tr>
+<tr class="memdesc:ga78c64eb449eae9362398d5e11f186ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">EIC offset between MSPI and CANFD. <br /></td></tr>
+<tr class="separator:ga78c64eb449eae9362398d5e11f186ff1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab1956f354e587c6c3832716a0db93554"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gab1956f354e587c6c3832716a0db93554">BSP_MASK_BASE</a></td></tr>
+<tr class="memdesc:gab1956f354e587c6c3832716a0db93554"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base address for ORed mask registers.  <a href="#gab1956f354e587c6c3832716a0db93554">More...</a><br /></td></tr>
+<tr class="separator:gab1956f354e587c6c3832716a0db93554"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga71605f27ec5456122cd94ed69faa1cb8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga71605f27ec5456122cd94ed69faa1cb8">BSP_MSPI_EIC_START</a></td></tr>
+<tr class="memdesc:ga71605f27ec5456122cd94ed69faa1cb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI EIC range start.  <a href="#ga71605f27ec5456122cd94ed69faa1cb8">More...</a><br /></td></tr>
+<tr class="separator:ga71605f27ec5456122cd94ed69faa1cb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga34c1f3ffe49ca4b192e97cb9344f5a1b"><td class="memItemLeft" align="right" valign="top"><a id="ga34c1f3ffe49ca4b192e97cb9344f5a1b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga34c1f3ffe49ca4b192e97cb9344f5a1b">BSP_MSPI_EIC_END</a></td></tr>
+<tr class="memdesc:ga34c1f3ffe49ca4b192e97cb9344f5a1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI EIC range end. <br /></td></tr>
+<tr class="separator:ga34c1f3ffe49ca4b192e97cb9344f5a1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf2f527a7cf8517ea1a2eb03b333c30cb"><td class="memItemLeft" align="right" valign="top"><a id="gaf2f527a7cf8517ea1a2eb03b333c30cb"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaf2f527a7cf8517ea1a2eb03b333c30cb">BSP_MSPI_GROUP_SIZE</a></td></tr>
+<tr class="memdesc:gaf2f527a7cf8517ea1a2eb03b333c30cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI group size. <br /></td></tr>
+<tr class="separator:gaf2f527a7cf8517ea1a2eb03b333c30cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabaa5385dcaa013c71d25612a249d048f"><td class="memItemLeft" align="right" valign="top"><a id="gabaa5385dcaa013c71d25612a249d048f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gabaa5385dcaa013c71d25612a249d048f">BSP_MSPI_OFFSET_BASE</a></td></tr>
+<tr class="memdesc:gabaa5385dcaa013c71d25612a249d048f"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI base offset. <br /></td></tr>
+<tr class="separator:gabaa5385dcaa013c71d25612a249d048f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafa8dc42d04d72a867e0b58988ae22a16"><td class="memItemLeft" align="right" valign="top"><a id="gafa8dc42d04d72a867e0b58988ae22a16"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gafa8dc42d04d72a867e0b58988ae22a16">BSP_MSPI_OFFSET_STEP</a></td></tr>
+<tr class="memdesc:gafa8dc42d04d72a867e0b58988ae22a16"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSPI offset step. <br /></td></tr>
+<tr class="separator:gafa8dc42d04d72a867e0b58988ae22a16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga879705af0d4d286c79df5a8d95b6abdd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga879705af0d4d286c79df5a8d95b6abdd">BSP_CANFD_EIC_START</a></td></tr>
+<tr class="memdesc:ga879705af0d4d286c79df5a8d95b6abdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD EIC range start.  <a href="#ga879705af0d4d286c79df5a8d95b6abdd">More...</a><br /></td></tr>
+<tr class="separator:ga879705af0d4d286c79df5a8d95b6abdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga20e5552c13b4511b238557cc9bffa719"><td class="memItemLeft" align="right" valign="top"><a id="ga20e5552c13b4511b238557cc9bffa719"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga20e5552c13b4511b238557cc9bffa719">BSP_CANFD_EIC_END</a></td></tr>
+<tr class="memdesc:ga20e5552c13b4511b238557cc9bffa719"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD EIC range end. <br /></td></tr>
+<tr class="separator:ga20e5552c13b4511b238557cc9bffa719"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaec4499f0f014c68cca8ea6a020260440"><td class="memItemLeft" align="right" valign="top"><a id="gaec4499f0f014c68cca8ea6a020260440"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaec4499f0f014c68cca8ea6a020260440">BSP_CANFD_GROUP_SIZE</a></td></tr>
+<tr class="memdesc:gaec4499f0f014c68cca8ea6a020260440"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD group size. <br /></td></tr>
+<tr class="separator:gaec4499f0f014c68cca8ea6a020260440"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaf7f81a76f7a4f59b739feda6a59651c"><td class="memItemLeft" align="right" valign="top"><a id="gaaf7f81a76f7a4f59b739feda6a59651c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gaaf7f81a76f7a4f59b739feda6a59651c">BSP_CANFD_OFFSET_BASE</a></td></tr>
+<tr class="memdesc:gaaf7f81a76f7a4f59b739feda6a59651c"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD base offset. <br /></td></tr>
+<tr class="separator:gaaf7f81a76f7a4f59b739feda6a59651c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad336b000a5e426a9ef2ba25c7c44a39c"><td class="memItemLeft" align="right" valign="top"><a id="gad336b000a5e426a9ef2ba25c7c44a39c"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gad336b000a5e426a9ef2ba25c7c44a39c">BSP_CANFD_OFFSET_STEP</a></td></tr>
+<tr class="memdesc:gad336b000a5e426a9ef2ba25c7c44a39c"><td class="mdescLeft">&#160;</td><td class="mdescRight">CANFD offset step. <br /></td></tr>
+<tr class="separator:gad336b000a5e426a9ef2ba25c7c44a39c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga543e3156832a40322cf0dd343b45485f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga543e3156832a40322cf0dd343b45485f">BSP_EIC_OFFSET</a>(eic)</td></tr>
+<tr class="separator:ga543e3156832a40322cf0dd343b45485f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga901586c52d8d255c3217432de7d773a1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga901586c52d8d255c3217432de7d773a1">BSP_ORED_GET_CHANNEL</a>(eic)</td></tr>
+<tr class="separator:ga901586c52d8d255c3217432de7d773a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4098e40487b67a54142abecdbe9d7e5f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#ga4098e40487b67a54142abecdbe9d7e5f">BSP_ORED_IRQ_CONVERT</a>(eic,  channel)</td></tr>
+<tr class="separator:ga4098e40487b67a54142abecdbe9d7e5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacaf43e7e03e0b6c8b55f231cd709ba3f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gacaf43e7e03e0b6c8b55f231cd709ba3f">BSP_MASK_ADDR</a>(eic,  ored)</td></tr>
+<tr class="separator:gacaf43e7e03e0b6c8b55f231cd709ba3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad7b0d04af4b33e2925bdbd0f5bee99ec"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___i_n_t_m_a_s_k___u2_c_x.html#gad7b0d04af4b33e2925bdbd0f5bee99ec">BSP_READ_MASK_ADDR</a>(eic,  ored)</td></tr>
+<tr class="separator:gad7b0d04af4b33e2925bdbd0f5bee99ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="gafe2a4ee846f1b1d3a11621ff3af2f0b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafe2a4ee846f1b1d3a11621ff3af2f0b8">&#9670;&nbsp;</a></span>BSP_OREDINT_SHIFT_MODULE_ID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_OREDINT_SHIFT_MODULE_ID</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bit shift for module ID. </p>
+<p>Extract fields from compact ID </p>
+
+</div>
+</div>
+<a id="gada63c8edcc352e0a7cbf2309547dac7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada63c8edcc352e0a7cbf2309547dac7e">&#9670;&nbsp;</a></span>BSP_ORED_MAX_OFFSET_CHANNEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_ORED_MAX_OFFSET_CHANNEL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Maximum number of ORed channels. </p>
+<p>Maximum number of supported ORed channels </p>
+
+</div>
+</div>
+<a id="ga1e2d703fdb32057ca2646c4aafb28034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e2d703fdb32057ca2646c4aafb28034">&#9670;&nbsp;</a></span>BSP_ORED_MSK_ALL_CHANNELS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_ORED_MSK_ALL_CHANNELS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mask for all ORed channels enabled. </p>
+<p>ORed register mask </p>
+
+</div>
+</div>
+<a id="ga46bddc00e995e3ceedaf24d8190f2e29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga46bddc00e995e3ceedaf24d8190f2e29">&#9670;&nbsp;</a></span>BSP_ORED_MSK_MSPI_ALL_CHANNELS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_ORED_MSK_MSPI_ALL_CHANNELS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MSPI: disable all channels. </p>
+<p>Mask value to disable all MSPI interrupt channels in OR-ed configuration </p>
+
+</div>
+</div>
+<a id="ga1bf448afa500c6aba295a063c3fac177"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1bf448afa500c6aba295a063c3fac177">&#9670;&nbsp;</a></span>BSP_ORED_MSK_CANFD_ALL_CHANNELS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_ORED_MSK_CANFD_ALL_CHANNELS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>CANFD: disable all channels. </p>
+<p>Mask value to disable all CANFD interrupt channels in OR-ed configuration </p>
+
+</div>
+</div>
+<a id="gab5543d1debd8d1c9997a6b2848d9078c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab5543d1debd8d1c9997a6b2848d9078c">&#9670;&nbsp;</a></span>BSP_ORED_MSPI_EIC_START</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_ORED_MSPI_EIC_START</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MSPI EIC start index. </p>
+<p>EIIC status register mask </p>
+
+</div>
+</div>
+<a id="gab1956f354e587c6c3832716a0db93554"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab1956f354e587c6c3832716a0db93554">&#9670;&nbsp;</a></span>BSP_MASK_BASE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_MASK_BASE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Base address for ORed mask registers. </p>
+<p>Base address for interrupt mask registers </p>
+
+</div>
+</div>
+<a id="ga71605f27ec5456122cd94ed69faa1cb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga71605f27ec5456122cd94ed69faa1cb8">&#9670;&nbsp;</a></span>BSP_MSPI_EIC_START</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_MSPI_EIC_START</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MSPI EIC range start. </p>
+<p>MSPI EIC range </p>
+
+</div>
+</div>
+<a id="ga879705af0d4d286c79df5a8d95b6abdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga879705af0d4d286c79df5a8d95b6abdd">&#9670;&nbsp;</a></span>BSP_CANFD_EIC_START</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_CANFD_EIC_START</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>CANFD EIC range start. </p>
+<p>CANFD EIC range </p>
+
+</div>
+</div>
+<a id="ga543e3156832a40322cf0dd343b45485f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga543e3156832a40322cf0dd343b45485f">&#9670;&nbsp;</a></span>BSP_EIC_OFFSET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_EIC_OFFSET</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">eic</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculate register offset for a given EIC </p>
+
+</div>
+</div>
+<a id="ga901586c52d8d255c3217432de7d773a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga901586c52d8d255c3217432de7d773a1">&#9670;&nbsp;</a></span>BSP_ORED_GET_CHANNEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_ORED_GET_CHANNEL</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">eic</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculate ORED number from EIIC value </p>
+
+</div>
+</div>
+<a id="ga4098e40487b67a54142abecdbe9d7e5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4098e40487b67a54142abecdbe9d7e5f">&#9670;&nbsp;</a></span>BSP_ORED_IRQ_CONVERT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_ORED_IRQ_CONVERT</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">eic, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">channel&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculate OREDIRQ number from EIC and channel </p>
+
+</div>
+</div>
+<a id="gacaf43e7e03e0b6c8b55f231cd709ba3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacaf43e7e03e0b6c8b55f231cd709ba3f">&#9670;&nbsp;</a></span>BSP_MASK_ADDR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_MASK_ADDR</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">eic, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">ored&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mask address = base + offset + per-channel increment </p>
+
+</div>
+</div>
+<a id="gad7b0d04af4b33e2925bdbd0f5bee99ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7b0d04af4b33e2925bdbd0f5bee99ec">&#9670;&nbsp;</a></span>BSP_READ_MASK_ADDR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_READ_MASK_ADDR</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">eic, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">ored&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read mask address </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga2dfcb9d03aec4a40fa5d118d283fdbf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2dfcb9d03aec4a40fa5d118d283fdbf6">&#9670;&nbsp;</a></span>R_BSP_ORed_IrqCfgEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__STATIC_INLINE void R_BSP_ORed_IrqCfgEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_n_t_e_r_r_u_p_t___u2_c4.html#ga3fa7edeec6227db92d847f1bbca4c2cb">bsp_ored_t</a> const&#160;</td>
+          <td class="paramname"><em>ored_int</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>priority</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>p_context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configures the interrupt source mask for a peripheral module. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ored_int</td><td>ORED Interrupt source mask. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">priority</td><td>Priority of the interrupt </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>The interrupt context is a pointer to data required in the ISR. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga610c632d03db825bc9bcf339ef946b13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga610c632d03db825bc9bcf339ef946b13">&#9670;&nbsp;</a></span>R_BSP_ORed_IrqCfgDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__STATIC_INLINE void R_BSP_ORed_IrqCfgDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_n_t_e_r_r_u_p_t___u2_c4.html#ga3fa7edeec6227db92d847f1bbca4c2cb">bsp_ored_t</a> const&#160;</td>
+          <td class="paramname"><em>ored_int</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables the interrupt source mask for a peripheral module. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ored_int</td><td>ORED Interrupt source mask. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,981 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Motor Angle and Speed Calculation with Encoder sensors (rm_motor_sense_encoder)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Motor Angle and Speed Calculation with Encoder sensors (rm_motor_sense_encoder)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga872e1083c53f27b82a0c1e6140b77916"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga872e1083c53f27b82a0c1e6140b77916">RM_MOTOR_SENSE_ENCODER_Open</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga872e1083c53f27b82a0c1e6140b77916"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the Angle Encoder module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a3f2c7a6910c5842bc709f6f83848e24a">motor_angle_api_t::open</a>.  <a href="#ga872e1083c53f27b82a0c1e6140b77916">More...</a><br /></td></tr>
+<tr class="separator:ga872e1083c53f27b82a0c1e6140b77916"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaba0c9a99fae3a271c5a80e75a7acc747"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gaba0c9a99fae3a271c5a80e75a7acc747">RM_MOTOR_SENSE_ENCODER_Close</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaba0c9a99fae3a271c5a80e75a7acc747"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables specified Angle Encoder module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a81a9a9ac44e41dfb621e866af9bbdd31">motor_angle_api_t::close</a>.  <a href="#gaba0c9a99fae3a271c5a80e75a7acc747">More...</a><br /></td></tr>
+<tr class="separator:gaba0c9a99fae3a271c5a80e75a7acc747"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadae598aac0a4cf1924e9abb98aa22340"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gadae598aac0a4cf1924e9abb98aa22340">RM_MOTOR_SENSE_ENCODER_Reset</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gadae598aac0a4cf1924e9abb98aa22340"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset variables of Angle Encoder module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab587a766d9a1af4c6cd6e3c53ddd79c3">motor_angle_api_t::reset</a>.  <a href="#gadae598aac0a4cf1924e9abb98aa22340">More...</a><br /></td></tr>
+<tr class="separator:gadae598aac0a4cf1924e9abb98aa22340"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5fdccb46cbbb87404c66be9476619569"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga5fdccb46cbbb87404c66be9476619569">RM_MOTOR_SENSE_ENCODER_InternalCalculate</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga5fdccb46cbbb87404c66be9476619569"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate internal parameters. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad8c35d7fe9117282136e9526ecf98894">motor_angle_api_t::internalCalculate</a>.  <a href="#ga5fdccb46cbbb87404c66be9476619569">More...</a><br /></td></tr>
+<tr class="separator:ga5fdccb46cbbb87404c66be9476619569"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabfdb1bac4344e5839477a7190240bca7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gabfdb1bac4344e5839477a7190240bca7">RM_MOTOR_SENSE_ENCODER_AngleSpeedGet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, float *const p_angle, float *const p_speed, float *const p_phase_err)</td></tr>
+<tr class="memdesc:gabfdb1bac4344e5839477a7190240bca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the current rotor's angle and rotation speed. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#af652b7ebc684dad50f93a4ef954b536c">motor_angle_api_t::angleSpeedGet</a>.  <a href="#gabfdb1bac4344e5839477a7190240bca7">More...</a><br /></td></tr>
+<tr class="separator:gabfdb1bac4344e5839477a7190240bca7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa8d9fbed3f6a00c577f1bf245ec22950"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gaa8d9fbed3f6a00c577f1bf245ec22950">RM_MOTOR_SENSE_ENCODER_AngleAdjust</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaa8d9fbed3f6a00c577f1bf245ec22950"><td class="mdescLeft">&#160;</td><td class="mdescRight">Angle Adjustment Process. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a456d5b097f1c1bac212aa98715820db6">motor_angle_api_t::angleAdjust</a>.  <a href="#gaa8d9fbed3f6a00c577f1bf245ec22950">More...</a><br /></td></tr>
+<tr class="separator:gaa8d9fbed3f6a00c577f1bf245ec22950"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2f090bf0e113cf9cb539cb03d718394c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga2f090bf0e113cf9cb539cb03d718394c">RM_MOTOR_SENSE_ENCODER_EncoderCyclic</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga2f090bf0e113cf9cb539cb03d718394c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encoder Cyclic Process (Call in cyclic timer). Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a1077736b16f4e61a6204e75cde011ca7">motor_angle_api_t::encoderCyclic</a>.  <a href="#ga2f090bf0e113cf9cb539cb03d718394c">More...</a><br /></td></tr>
+<tr class="separator:ga2f090bf0e113cf9cb539cb03d718394c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4df75c639320b2b404307b06aa663bef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga4df75c639320b2b404307b06aa663bef">RM_MOTOR_SENSE_ENCODER_CyclicProcess</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga4df75c639320b2b404307b06aa663bef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform cyclic process. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a5b6f251eeac87a62941d0c5e2f8115d2">motor_angle_api_t::cyclicProcess</a>.  <a href="#ga4df75c639320b2b404307b06aa663bef">More...</a><br /></td></tr>
+<tr class="separator:ga4df75c639320b2b404307b06aa663bef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad59eec5ae3ec9e350a7c14bb497c1e44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gad59eec5ae3ec9e350a7c14bb497c1e44">RM_MOTOR_SENSE_ENCODER_InfoGet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gab8f52c0c73bef6a7ce32984aed2ffbc7">motor_angle_encoder_info_t</a> *const p_info)</td></tr>
+<tr class="memdesc:gad59eec5ae3ec9e350a7c14bb497c1e44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets information of Encoder Angle Module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa8a682372876fe94ff0013cad29941c9">motor_angle_api_t::infoGet</a>.  <a href="#gad59eec5ae3ec9e350a7c14bb497c1e44">More...</a><br /></td></tr>
+<tr class="separator:gad59eec5ae3ec9e350a7c14bb497c1e44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac4f6ccff0fa9d5c770545deacae169b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gac4f6ccff0fa9d5c770545deacae169b5">RM_MOTOR_SENSE_ENCODER_ParameterUpdate</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *p_cfg)</td></tr>
+<tr class="memdesc:gac4f6ccff0fa9d5c770545deacae169b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of Angle&amp;Speed calculation with an encoder. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a188c25bf8640f817a6acb4c63611a979">motor_angle_api_t::parameterUpdate</a>.  <a href="#gac4f6ccff0fa9d5c770545deacae169b5">More...</a><br /></td></tr>
+<tr class="separator:gac4f6ccff0fa9d5c770545deacae169b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaccdf1dc37bd74676ad140595d17c702f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gaccdf1dc37bd74676ad140595d17c702f">RM_MOTOR_SENSE_ENCODER_CurrentSet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gaaadf3ada6eb6e89e5ab56934a699f4b2">motor_angle_current_t</a> *const p_st_current, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga66189aa9f5421b6ccf343309fb6b6724">motor_angle_voltage_reference_t</a> *const p_st_voltage)</td></tr>
+<tr class="memdesc:gaccdf1dc37bd74676ad140595d17c702f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set d/q-axis Current Data &amp; Voltage Reference. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a978a69f203cfffd51e187f169755eaa4">motor_angle_api_t::currentSet</a>.  <a href="#gaccdf1dc37bd74676ad140595d17c702f">More...</a><br /></td></tr>
+<tr class="separator:gaccdf1dc37bd74676ad140595d17c702f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga19d69547a77cf49e6a06079715c49e13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga19d69547a77cf49e6a06079715c49e13">RM_MOTOR_SENSE_ENCODER_SpeedSet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, float const speed_ctrl, float const damp_speed)</td></tr>
+<tr class="memdesc:ga19d69547a77cf49e6a06079715c49e13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set Speed Information. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a4ecd49f995ddc614685a9fbd4c9d251c">motor_angle_api_t::speedSet</a>.  <a href="#ga19d69547a77cf49e6a06079715c49e13">More...</a><br /></td></tr>
+<tr class="separator:ga19d69547a77cf49e6a06079715c49e13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga990617d4a8f9afc689ec3a2c66f6755c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga990617d4a8f9afc689ec3a2c66f6755c">RM_MOTOR_SENSE_ENCODER_FlagPiCtrlSet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, uint32_t const flag_pi)</td></tr>
+<tr class="memdesc:ga990617d4a8f9afc689ec3a2c66f6755c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the flag of PI Control runs. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aee8cf65798c25121a03318c5170e0971">motor_angle_api_t::flagPiCtrlSet</a>.  <a href="#ga990617d4a8f9afc689ec3a2c66f6755c">More...</a><br /></td></tr>
+<tr class="separator:ga990617d4a8f9afc689ec3a2c66f6755c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac6288e2d4ee07e4d81d09e79769196ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gac6288e2d4ee07e4d81d09e79769196ce">RM_MOTOR_SENSE_ENCODER_EstimatedComponentGet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, float *const p_ed, float *const p_eq)</td></tr>
+<tr class="memdesc:gac6288e2d4ee07e4d81d09e79769196ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets estimated d/q-axis component. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa60cfd1a8fbd82009732c6862a859c43">motor_angle_api_t::estimatedComponentGet</a>.  <a href="#gac6288e2d4ee07e4d81d09e79769196ce">More...</a><br /></td></tr>
+<tr class="separator:gac6288e2d4ee07e4d81d09e79769196ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3af6a806c1ff7032c46431e2737385f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga3af6a806c1ff7032c46431e2737385f6">RM_MOTOR_SENSE_ENCODER_SensorDataSet</a> (<a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga9e96f550e3b3633e59a35813eca7ec96">motor_angle_ad_data_t</a> *const p_ad_data)</td></tr>
+<tr class="memdesc:ga3af6a806c1ff7032c46431e2737385f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set sensor data. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa00d765d970ce5661053e424fd4f83b9">motor_angle_api_t::sensorDataSet</a>.  <a href="#ga3af6a806c1ff7032c46431e2737385f6">More...</a><br /></td></tr>
+<tr class="separator:ga3af6a806c1ff7032c46431e2737385f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Calculation proccess for the motor control on RH850 U2x MCUs. This module implements the <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html">Motor angle Interface</a>. </p>
+<h1><a class="anchor" id="rm-motor-sense-encoder-overview"></a>
+Overview</h1>
+<p>The motor angle and speed calculation with an encoder module is used to calculate rotor angle and rotational speed in an application. This module is designed to be used with the motor hardware enhanced module (rm_motor_hw_enhanced).</p>
+<h2><a class="anchor" id="rm-motor-sense-encoder-features"></a>
+Features</h2>
+<p>The motor angle and speed calculation with an encoder module has the features listed below.</p><ul>
+<li>Calculate rotor angle [radian].</li>
+<li>Calculate rotational speed [radian/second].</li>
+<li>Supported control type: Speed control, Position control</li>
+</ul>
+<h2><a class="anchor" id="rm-motor-sense-encoder-target-hardware"></a>
+Target Hardware</h2>
+<ul>
+<li>Renesas RH850 U2B6 MCUs (R7F70255xFABB-C, R7F70255xAFABB-C, R7F70255xBFABB-C)</li>
+</ul>
+<h2><a class="anchor" id="rm-motor-sense-encoder-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-motor-sense-encoder-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for rm_motor_sense_encoder</h2>
+The following build time configurations are defined in fsp_cfg/rm_motor_sense_encoder_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>Enables runtime parameter checking. When enabled, APIs check for NULL pointers and invalid or out-of-range arguments. Disable only if the application guarantees all inputs are valid. Disabling reduces code size but removes runtime safety checks. </td></tr>
+</table>
+ <h2>Configurations for Motor &gt; Motor Angle and Speed Calculation with encoder (rm_motor_sense_encoder)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Motor &gt; Motor Angle and Speed Calculation with encoder (rm_motor_sense_encoder).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_motor_sense_encoder0 </td><td>Name used for this module instance. It is applied as the prefix of the generated control structures and API instance, so it must be a unique, valid C symbol. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Encoder Sensor Parameter  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PPR</td><td>Must be a valid non-negative value.</td><td>1000 </td><td>Encoder pulses per mechanical revolution. Set this according to the encoder specification because it is used to calculate angle and speed. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Motor Parameter  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pole pairs</td><td>Must be a valid positive integer value.</td><td>4 </td><td>Number of motor pole pairs. Set this according to the motor specification because it is used for electrical angle and speed calculations. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Resistance (ohm)</td><td>Must be a valid non-negative value</td><td>1.25F </td><td>Motor phase resistance in ohms. Set this according to the motor specification for motor model and control calculations. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inductance of d-axis (H)</td><td>Must be a valid non-negative value</td><td>0.0013F </td><td>Motor d-axis (direct-axis) winding inductance, in henries (H). This parameter is typically obtained from motor characterization or measurement, as Ld may not be provided in standard motor datasheets. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Inductance of q-axis (H)</td><td>Must be a valid non-negative value</td><td>0.0013F </td><td>Motor q-axis (quadrature-axis) winding inductance, in henries (H). This parameter is typically obtained from motor characterization or measurement, as Lq may not be provided in standard motor datasheets. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Permanent magnetic flux (Wb)</td><td>Must be a valid non-negative value</td><td>0.01119F </td><td>Motor permanent magnetic flux in webers. Set this according to the motor specification because it is used for torque and motor model calculations. </td></tr>
+<tr>
+<td>Motor Parameter &gt; Rotor inertia (kgm^2)</td><td>Must be a valid non-negative value</td><td>0.000003666F </td><td>Rotor inertia in kgm^2. Set this according to the motor and load specification for speed and motion control calculations. </td></tr>
+<tr class="tree_none">
+<td>Control Type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Speed</li>
+<li>
+Position</li>
+</ul>
+</td><td>Speed </td><td>Selects the control loop mode used by the encoder angle and speed calculation module. Choose Speed for speed control or Position for position control. </td></tr>
+<tr class="tree_none">
+<td>Frequency of Current control (kHz)</td><td>Must be a valid non-negative value</td><td>20.0F </td><td>Current control frequency in kilohertz. Set this to match the current control frequency used by the motor control system. </td></tr>
+<tr class="tree_none">
+<td>Counts for Angle Adjust</td><td>Must be a valid non-negative value.</td><td>512U </td><td>Number of processing counts used for encoder angle adjustment. Increase this value if more time is required to stabilize the angle adjustment process. </td></tr>
+<tr class="tree_none">
+<td>LPF parameter for Highspeed Filter</td><td>Must be a valid non-negative value</td><td>0.1F </td><td>Low-pass filter parameter used for speed calculation in high-speed mode. Adjust this value to balance noise reduction and speed response. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="rm-motor_sense_encoder-clock-configuration"></a>
+Clock Configuration</h2>
+<h2><a class="anchor" id="rm-motor-sense-encoder-pin-configuration"></a>
+Pin Configuration</h2>
+<h1><a class="anchor" id="rm-motor-sense-encoder-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="rm-motor-sense-encoder-limitations"></a>
+Limitations</h2>
+<ul>
+<li>Users should be aware of the following limitations when using the motor angle and speed calculation with an encoder: all configurations should be set as positive values.</li>
+<li>The low speed sensing by encoder is limited to approximately 200 RPM. At speeds below this threshold, the encoder output pulse frequency becomes too low relative to the control cycle, resulting in insufficient resolution for accurate speed calculation. Consequently, the detected speed value may become unstable or fluctuate.</li>
+</ul>
+<h1><a class="anchor" id="rm-motor-sense-encoder-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the motor angle and speed calculation with an encoder in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> motor_sense_encoder_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module. */</span></div><div class="line">    err = <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga872e1083c53f27b82a0c1e6140b77916">RM_MOTOR_SENSE_ENCODER_Open</a>(&amp;g_mtr_angle0_ctrl, &amp;g_mtr_angle_set0_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Basically run this module at A/D conversion finish interrupt.</span></div><div class="line"><span class="comment">     * This implementation is an example. */</span></div><div class="line"></div><div class="line">    <span class="comment">// while (true)</span></div><div class="line">    {</div><div class="line">        <span class="comment">/* Application work here. */</span></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Initialize motor with the encoder */</span></div><div class="line">        (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gaa8d9fbed3f6a00c577f1bf245ec22950">RM_MOTOR_SENSE_ENCODER_AngleAdjust</a>(&amp;g_mtr_angle0_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Perform cyclic encoder process*/</span></div><div class="line">        (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga4df75c639320b2b404307b06aa663bef">RM_MOTOR_SENSE_ENCODER_CyclicProcess</a>(&amp;g_mtr_angle0_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Calculate information with encoder signal input */</span></div><div class="line">        (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga5fdccb46cbbb87404c66be9476619569">RM_MOTOR_SENSE_ENCODER_InternalCalculate</a>(&amp;g_mtr_angle0_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Get angle/speed data */</span></div><div class="line">        (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gabfdb1bac4344e5839477a7190240bca7">RM_MOTOR_SENSE_ENCODER_AngleSpeedGet</a>(&amp;g_mtr_angle0_ctrl, &amp;f_get_angle, &amp;f_get_speed, &amp;f_get_phase_err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">        <span class="comment">/* Get calculated component */</span></div><div class="line">        (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gad59eec5ae3ec9e350a7c14bb497c1e44">RM_MOTOR_SENSE_ENCODER_InfoGet</a>(&amp;g_mtr_angle0_ctrl, &amp;temp_info);</div><div class="line"></div><div class="line">    }</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Reset the module */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gadae598aac0a4cf1924e9abb98aa22340">RM_MOTOR_SENSE_ENCODER_Reset</a>(&amp;g_mtr_angle0_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the module */</span></div><div class="line">    (void) <a class="code" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gaba0c9a99fae3a271c5a80e75a7acc747">RM_MOTOR_SENSE_ENCODER_Close</a>(&amp;g_mtr_angle0_ctrl);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga097a3e4d56782f1a93939d5673d526e4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga097a3e4d56782f1a93939d5673d526e4">e_motor_sense_encoder_loop</a> </td></tr>
+<tr class="separator:ga097a3e4d56782f1a93939d5673d526e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga097a3e4d56782f1a93939d5673d526e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga097a3e4d56782f1a93939d5673d526e4">&#9670;&nbsp;</a></span>e_motor_sense_encoder_loop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga097a3e4d56782f1a93939d5673d526e4">e_motor_sense_encoder_loop</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga097a3e4d56782f1a93939d5673d526e4acf34473471c7fccd014b7127a9543aed"></a>MOTOR_SENSE_ENCODER_LOOP_SPEED&#160;</td><td class="fielddoc"><p>Speed control mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga097a3e4d56782f1a93939d5673d526e4ac61fd1b61f3b98e8e8a3ff779f830d7c"></a>MOTOR_SENSE_ENCODER_LOOP_POSITION&#160;</td><td class="fielddoc"><p>Position control mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga872e1083c53f27b82a0c1e6140b77916"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga872e1083c53f27b82a0c1e6140b77916">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the Angle Encoder module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a3f2c7a6910c5842bc709f6f83848e24a">motor_angle_api_t::open</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Angle Encoder module successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="gaba0c9a99fae3a271c5a80e75a7acc747"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba0c9a99fae3a271c5a80e75a7acc747">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables specified Angle Encoder module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a81a9a9ac44e41dfb621e866af9bbdd31">motor_angle_api_t::close</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="gadae598aac0a4cf1924e9abb98aa22340"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadae598aac0a4cf1924e9abb98aa22340">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset variables of Angle Encoder module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab587a766d9a1af4c6cd6e3c53ddd79c3">motor_angle_api_t::reset</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="ga5fdccb46cbbb87404c66be9476619569"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5fdccb46cbbb87404c66be9476619569">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_InternalCalculate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_InternalCalculate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculate internal parameters. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad8c35d7fe9117282136e9526ecf98894">motor_angle_api_t::internalCalculate</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabfdb1bac4344e5839477a7190240bca7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabfdb1bac4344e5839477a7190240bca7">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_AngleSpeedGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_AngleSpeedGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_angle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_speed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_phase_err</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets the current rotor's angle and rotation speed. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#af652b7ebc684dad50f93a4ef954b536c">motor_angle_api_t::angleSpeedGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data calculated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa8d9fbed3f6a00c577f1bf245ec22950"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa8d9fbed3f6a00c577f1bf245ec22950">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_AngleAdjust()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_AngleAdjust </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Angle Adjustment Process. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a456d5b097f1c1bac212aa98715820db6">motor_angle_api_t::angleAdjust</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data calculated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2f090bf0e113cf9cb539cb03d718394c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2f090bf0e113cf9cb539cb03d718394c">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_EncoderCyclic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_EncoderCyclic </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encoder Cyclic Process (Call in cyclic timer). Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a1077736b16f4e61a6204e75cde011ca7">motor_angle_api_t::encoderCyclic</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Motor sense encoder software encoderCyclic is not supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4df75c639320b2b404307b06aa663bef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4df75c639320b2b404307b06aa663bef">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_CyclicProcess()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_CyclicProcess </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Perform cyclic process. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a5b6f251eeac87a62941d0c5e2f8115d2">motor_angle_api_t::cyclicProcess</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data calculated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad59eec5ae3ec9e350a7c14bb497c1e44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad59eec5ae3ec9e350a7c14bb497c1e44">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_InfoGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_InfoGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gab8f52c0c73bef6a7ce32984aed2ffbc7">motor_angle_encoder_info_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets information of Encoder Angle Module. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa8a682372876fe94ff0013cad29941c9">motor_angle_api_t::infoGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data calculated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac4f6ccff0fa9d5c770545deacae169b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac4f6ccff0fa9d5c770545deacae169b5">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga79bfb7d96d7de48152ace7da8957699c">motor_angle_cfg_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of Angle&amp;Speed calculation with an encoder. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a188c25bf8640f817a6acb4c63611a979">motor_angle_api_t::parameterUpdate</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is update. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaccdf1dc37bd74676ad140595d17c702f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaccdf1dc37bd74676ad140595d17c702f">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_CurrentSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_CurrentSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gaaadf3ada6eb6e89e5ab56934a699f4b2">motor_angle_current_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_st_current</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga66189aa9f5421b6ccf343309fb6b6724">motor_angle_voltage_reference_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_st_voltage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set d/q-axis Current Data &amp; Voltage Reference. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a978a69f203cfffd51e187f169755eaa4">motor_angle_api_t::currentSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Motor sense encoder software currentSet is not supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga19d69547a77cf49e6a06079715c49e13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga19d69547a77cf49e6a06079715c49e13">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_SpeedSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_SpeedSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>speed_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>damp_speed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set Speed Information. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a4ecd49f995ddc614685a9fbd4c9d251c">motor_angle_api_t::speedSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Motor sense encoder software speedSet is not supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga990617d4a8f9afc689ec3a2c66f6755c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga990617d4a8f9afc689ec3a2c66f6755c">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_FlagPiCtrlSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_FlagPiCtrlSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>flag_pi</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the flag of PI Control runs. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aee8cf65798c25121a03318c5170e0971">motor_angle_api_t::flagPiCtrlSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Motor sense encoder software flagPiCtrlSet is not supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac6288e2d4ee07e4d81d09e79769196ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac6288e2d4ee07e4d81d09e79769196ce">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_EstimatedComponentGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_EstimatedComponentGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_ed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const&#160;</td>
+          <td class="paramname"><em>p_eq</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets estimated d/q-axis component. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa60cfd1a8fbd82009732c6862a859c43">motor_angle_api_t::estimatedComponentGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Motor sense encoder software estimatedComponentGet is not supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3af6a806c1ff7032c46431e2737385f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3af6a806c1ff7032c46431e2737385f6">&#9670;&nbsp;</a></span>RM_MOTOR_SENSE_ENCODER_SensorDataSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_MOTOR_SENSE_ENCODER_SensorDataSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e">motor_angle_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga9e96f550e3b3633e59a35813eca7ec96">motor_angle_ad_data_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ad_data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set sensor data. Implements <a class="el" href="group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa00d765d970ce5661053e424fd4f83b9">motor_angle_api_t::sensorDataSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

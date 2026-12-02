@@ -1,0 +1,852 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Motor position Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Motor position Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___i_n_t_e_r_f_a_c_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for motor position functions. </p>
+<h1><a class="anchor" id="MOTOR_POSITION_API_Summary"></a>
+Summary</h1>
+<p>The Motor position interface for getting the speed references from Encoder Sensor </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structe__motor__position__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structe__motor__position__info">e_motor_position_info</a></td></tr>
+<tr class="separator:structe__motor__position__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__position__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__cfg">st_motor_position_cfg</a></td></tr>
+<tr class="separator:structst__motor__position__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__position__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__api">st_motor_position_api</a></td></tr>
+<tr class="separator:structst__motor__position__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__position__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__instance">st_motor_position_instance</a></td></tr>
+<tr class="separator:structst__motor__position__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga781e556e2eff1becdaf326bb5851a5f6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga7dc7c1130bf0a9e0256ad278c59f5e6f">e_motor_position_ctrl_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga781e556e2eff1becdaf326bb5851a5f6">motor_position_ctrl_mode_t</a></td></tr>
+<tr class="separator:ga781e556e2eff1becdaf326bb5851a5f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab3ef3265b3edb81420dbc67694b7f918"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structe__motor__position__info">e_motor_position_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab3ef3265b3edb81420dbc67694b7f918">motor_position_info_t</a></td></tr>
+<tr class="separator:gab3ef3265b3edb81420dbc67694b7f918"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga60795718f3f7f3d44938aa6079186576"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a></td></tr>
+<tr class="separator:ga60795718f3f7f3d44938aa6079186576"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab6ac7fd49da6420ac11c0db8c9afc7a3"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__cfg">st_motor_position_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab6ac7fd49da6420ac11c0db8c9afc7a3">motor_position_cfg_t</a></td></tr>
+<tr class="separator:gab6ac7fd49da6420ac11c0db8c9afc7a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafdfa73276cfffe83af9e3e03abd78377"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__api">st_motor_position_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gafdfa73276cfffe83af9e3e03abd78377">motor_position_api_t</a></td></tr>
+<tr class="separator:gafdfa73276cfffe83af9e3e03abd78377"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga86d350f52a2eb9da661d39b590a85650"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__instance">st_motor_position_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga86d350f52a2eb9da661d39b590a85650">motor_position_instance_t</a></td></tr>
+<tr class="separator:ga86d350f52a2eb9da661d39b590a85650"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga7dc7c1130bf0a9e0256ad278c59f5e6f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga7dc7c1130bf0a9e0256ad278c59f5e6f">e_motor_position_ctrl_mode</a> </td></tr>
+<tr class="separator:ga7dc7c1130bf0a9e0256ad278c59f5e6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structe__motor__position__info" id="structe__motor__position__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structe__motor__position__info">&#9670;&nbsp;</a></span>e_motor_position_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct e_motor_position_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Position information </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a80e69fd6f81a7b58b4d0d5a9a2886e38"></a>uint8_t</td>
+<td class="fieldname">
+u1_state_position_profile</td>
+<td class="fielddoc">
+Position control profile state. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa438f9ccef3641f4d53d9bd3239889e0"></a>int16_t</td>
+<td class="fieldname">
+s2_position_degree</td>
+<td class="fielddoc">
+Position data [degree]. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__position__cfg" id="structst__motor__position__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__position__cfg">&#9670;&nbsp;</a></span>st_motor_position_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_position_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration parameters. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="af5669f6066aa235fb57b24596ddb2e6b"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Placeholder for user data. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad2306b2aa2328d4538b784a3e9ae96fa"></a>void const  *</td>
+<td class="fieldname">
+p_extend</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__position__api" id="structst__motor__position__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__position__api">&#9670;&nbsp;</a></span>st_motor_position_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_position_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Functions implemented at the HAL layer will follow these APIs. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a507332b5aa4c476205c63bd69ab0999d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a507332b5aa4c476205c63bd69ab0999d">open</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab6ac7fd49da6420ac11c0db8c9afc7a3">motor_position_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a507332b5aa4c476205c63bd69ab0999d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6262430c63f153aca90af6b39dc9f788"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a6262430c63f153aca90af6b39dc9f788">close</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a6262430c63f153aca90af6b39dc9f788"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a930244f952c2d8177dd1d1b8a8de4723"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a930244f952c2d8177dd1d1b8a8de4723">reset</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a930244f952c2d8177dd1d1b8a8de4723"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3988cd19edcea5086dc37868f8c88343"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a3988cd19edcea5086dc37868f8c88343">positionGet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, int16_t *const p_position)</td></tr>
+<tr class="separator:a3988cd19edcea5086dc37868f8c88343"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ac90bd94ba974a7d42fbaac6dcd40f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a5ac90bd94ba974a7d42fbaac6dcd40f1">positionSet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float const position_rad)</td></tr>
+<tr class="separator:a5ac90bd94ba974a7d42fbaac6dcd40f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac071976eabac74a8b3222e210bd8c33f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ac071976eabac74a8b3222e210bd8c33f">positionReferenceSet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, int16_t const position_reference_deg)</td></tr>
+<tr class="separator:ac071976eabac74a8b3222e210bd8c33f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a629f262c2f226b4c925d1d31dc2deef2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a629f262c2f226b4c925d1d31dc2deef2">controlModeSet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga781e556e2eff1becdaf326bb5851a5f6">motor_position_ctrl_mode_t</a> const mode)</td></tr>
+<tr class="separator:a629f262c2f226b4c925d1d31dc2deef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04f3d611d39095ca8cc4430ffcd66002"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a04f3d611d39095ca8cc4430ffcd66002">positionControl</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a04f3d611d39095ca8cc4430ffcd66002"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6759a5769eb125337a51b5d2bb8ae0cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a6759a5769eb125337a51b5d2bb8ae0cf">ipdSpeedPControl</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float const ref_speed_rad, float const speed_rad, float *const p_iq_ref)</td></tr>
+<tr class="separator:a6759a5769eb125337a51b5d2bb8ae0cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59cadc2cccc4c4b45961a22c35032c05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a59cadc2cccc4c4b45961a22c35032c05">speedReferencePControlGet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float *const p_speed_ref)</td></tr>
+<tr class="separator:a59cadc2cccc4c4b45961a22c35032c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d637f7c5d18e51231d824b139a5b9da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a8d637f7c5d18e51231d824b139a5b9da">speedReferenceIpdControlGet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float const max_speed_rad, float *const p_speed_ref)</td></tr>
+<tr class="separator:a8d637f7c5d18e51231d824b139a5b9da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5b9c531c85932b525a031866b2672ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#aa5b9c531c85932b525a031866b2672ac">speedReferenceFeedforwardGet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float *const p_speed_ref)</td></tr>
+<tr class="separator:aa5b9c531c85932b525a031866b2672ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d86b28ea2ea6dfcd41733a5b26008b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a7d86b28ea2ea6dfcd41733a5b26008b3">infoGet</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab3ef3265b3edb81420dbc67694b7f918">motor_position_info_t</a> *const p_info)</td></tr>
+<tr class="separator:a7d86b28ea2ea6dfcd41733a5b26008b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4f09fa5ab8c73d083d5dc345c4728e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#aa4f09fa5ab8c73d083d5dc345c4728e6">parameterUpdate</a> )(<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab6ac7fd49da6420ac11c0db8c9afc7a3">motor_position_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:aa4f09fa5ab8c73d083d5dc345c4728e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a507332b5aa4c476205c63bd69ab0999d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a507332b5aa4c476205c63bd69ab0999d">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::open) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab6ac7fd49da6420ac11c0db8c9afc7a3">motor_position_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize the Motor Position Module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6262430c63f153aca90af6b39dc9f788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6262430c63f153aca90af6b39dc9f788">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::close) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close (Finish) the Motor Position Module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a930244f952c2d8177dd1d1b8a8de4723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a930244f952c2d8177dd1d1b8a8de4723">&#9670;&nbsp;</a></span>reset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::reset) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset(Stop) the Motor Position Module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3988cd19edcea5086dc37868f8c88343"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3988cd19edcea5086dc37868f8c88343">&#9670;&nbsp;</a></span>positionGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::positionGet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, int16_t *const p_position)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Position data.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_position</td><td>Pointer to get position data </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5ac90bd94ba974a7d42fbaac6dcd40f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ac90bd94ba974a7d42fbaac6dcd40f1">&#9670;&nbsp;</a></span>positionSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::positionSet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float const position_rad)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set Position data from Encoder.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">position_rad</td><td>Position data [radian] </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac071976eabac74a8b3222e210bd8c33f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac071976eabac74a8b3222e210bd8c33f">&#9670;&nbsp;</a></span>positionReferenceSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::positionReferenceSet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, int16_t const position_reference_deg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set (Input) Position reference into the Motor Position Module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">position_reference_deg</td><td>Position reference [degree] </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a629f262c2f226b4c925d1d31dc2deef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a629f262c2f226b4c925d1d31dc2deef2">&#9670;&nbsp;</a></span>controlModeSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::controlModeSet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga781e556e2eff1becdaf326bb5851a5f6">motor_position_ctrl_mode_t</a> const mode)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set (Input) Position Control Mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>Position Control Mode </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a04f3d611d39095ca8cc4430ffcd66002"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04f3d611d39095ca8cc4430ffcd66002">&#9670;&nbsp;</a></span>positionControl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::positionControl) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculate internal position reference</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6759a5769eb125337a51b5d2bb8ae0cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6759a5769eb125337a51b5d2bb8ae0cf">&#9670;&nbsp;</a></span>ipdSpeedPControl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::ipdSpeedPControl) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float const ref_speed_rad, float const speed_rad, float *const p_iq_ref)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculate iq reference</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ref_speed_rad</td><td>Speed Reference [rad/sec] </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">speed_rad</td><td>Current Speed [rad/sec] </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_iq_ref</td><td>Pointer to get iq reference </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a59cadc2cccc4c4b45961a22c35032c05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59cadc2cccc4c4b45961a22c35032c05">&#9670;&nbsp;</a></span>speedReferencePControlGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::speedReferencePControlGet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float *const p_speed_ref)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Speed Reference by P Control</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_speed_ref</td><td>Pointer to get speed reference </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8d637f7c5d18e51231d824b139a5b9da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d637f7c5d18e51231d824b139a5b9da">&#9670;&nbsp;</a></span>speedReferenceIpdControlGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::speedReferenceIpdControlGet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float const max_speed_rad, float *const p_speed_ref)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Speed Reference by IPD Control</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_speed_ref</td><td>Pointer to get speed reference </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa5b9c531c85932b525a031866b2672ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5b9c531c85932b525a031866b2672ac">&#9670;&nbsp;</a></span>speedReferenceFeedforwardGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::speedReferenceFeedforwardGet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, float *const p_speed_ref)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Speed Reference by Speed Feedforward</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_speed_ref</td><td>Pointer to get speed reference </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7d86b28ea2ea6dfcd41733a5b26008b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d86b28ea2ea6dfcd41733a5b26008b3">&#9670;&nbsp;</a></span>infoGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::infoGet) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab3ef3265b3edb81420dbc67694b7f918">motor_position_info_t</a> *const p_info)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Position information.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_info</td><td>Pointer to get information </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa4f09fa5ab8c73d083d5dc345c4728e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4f09fa5ab8c73d083d5dc345c4728e6">&#9670;&nbsp;</a></span>parameterUpdate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_position_api::parameterUpdate) (<a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab6ac7fd49da6420ac11c0db8c9afc7a3">motor_position_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Update Parameters for the calculation in the Motor Position Module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure include update parameters. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__motor__position__instance" id="structst__motor__position__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__position__instance">&#9670;&nbsp;</a></span>st_motor_position_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_position_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a18b74044ec77977b0907e9273e441aa8"></a><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="abdd230b0d8c7396af4b89232bbc501d7"></a><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab6ac7fd49da6420ac11c0db8c9afc7a3">motor_position_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a27ef46eccccdf607910a731dc4afc609"></a><a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gafdfa73276cfffe83af9e3e03abd78377">motor_position_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga781e556e2eff1becdaf326bb5851a5f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga781e556e2eff1becdaf326bb5851a5f6">&#9670;&nbsp;</a></span>motor_position_ctrl_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga7dc7c1130bf0a9e0256ad278c59f5e6f">e_motor_position_ctrl_mode</a>  <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga781e556e2eff1becdaf326bb5851a5f6">motor_position_ctrl_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Position Control Mode </p>
+
+</div>
+</div>
+<a id="gab3ef3265b3edb81420dbc67694b7f918"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3ef3265b3edb81420dbc67694b7f918">&#9670;&nbsp;</a></span>motor_position_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structe__motor__position__info">e_motor_position_info</a>  <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab3ef3265b3edb81420dbc67694b7f918">motor_position_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Position information </p>
+
+</div>
+</div>
+<a id="ga60795718f3f7f3d44938aa6079186576"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga60795718f3f7f3d44938aa6079186576">&#9670;&nbsp;</a></span>motor_position_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576">motor_position_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Control block. Allocate an instance specific control block to pass into the API calls. </p>
+
+</div>
+</div>
+<a id="gab6ac7fd49da6420ac11c0db8c9afc7a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6ac7fd49da6420ac11c0db8c9afc7a3">&#9670;&nbsp;</a></span>motor_position_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__cfg">st_motor_position_cfg</a>  <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gab6ac7fd49da6420ac11c0db8c9afc7a3">motor_position_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration parameters. </p>
+
+</div>
+</div>
+<a id="gafdfa73276cfffe83af9e3e03abd78377"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafdfa73276cfffe83af9e3e03abd78377">&#9670;&nbsp;</a></span>motor_position_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__api">st_motor_position_api</a>  <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gafdfa73276cfffe83af9e3e03abd78377">motor_position_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Functions implemented at the HAL layer will follow these APIs. </p>
+
+</div>
+</div>
+<a id="ga86d350f52a2eb9da661d39b590a85650"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga86d350f52a2eb9da661d39b590a85650">&#9670;&nbsp;</a></span>motor_position_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structst__motor__position__instance">st_motor_position_instance</a>  <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga86d350f52a2eb9da661d39b590a85650">motor_position_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga7dc7c1130bf0a9e0256ad278c59f5e6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7dc7c1130bf0a9e0256ad278c59f5e6f">&#9670;&nbsp;</a></span>e_motor_position_ctrl_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga7dc7c1130bf0a9e0256ad278c59f5e6f">e_motor_position_ctrl_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Position Control Mode </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

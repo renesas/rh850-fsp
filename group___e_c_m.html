@@ -1,0 +1,1172 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Error Control Module (r_ecm)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___e_c_m.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
+  <div class="headertitle">
+<div class="title">Error Control Module (r_ecm)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_n_i_t_o_r_i_n_g___m_o_d_u_l_e_s.html">Monitoring</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga8b53b9e83e0902806dd3811667587b33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl, <a class="el" href="group___e_c_m___a_p_i.html#ga9c6011ceecd178f799f3b5d922e05432">ecm_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga8b53b9e83e0902806dd3811667587b33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga71dd0ee19b0012fbb1477cb6b74c9934"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga71dd0ee19b0012fbb1477cb6b74c9934">R_ECM_Close</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl)</td></tr>
+<tr class="separator:ga71dd0ee19b0012fbb1477cb6b74c9934"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad25c4807bbdc2bcb8c47c922e0729de4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#gad25c4807bbdc2bcb8c47c922e0729de4">R_ECM_ErrorOutClear</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl, <a class="el" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> err_source)</td></tr>
+<tr class="separator:gad25c4807bbdc2bcb8c47c922e0729de4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0098c0e5fb4a7cc9f410c6a83b15cf2e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga0098c0e5fb4a7cc9f410c6a83b15cf2e">R_ECM_PseudoErrorGenerate</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl, <a class="el" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> err_source)</td></tr>
+<tr class="separator:ga0098c0e5fb4a7cc9f410c6a83b15cf2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf1720e4feaf1a61e982e0bc4dc32cffa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#gaf1720e4feaf1a61e982e0bc4dc32cffa">R_ECM_CallbackSet</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl, void(*p_callback)(<a class="el" href="group___e_c_m___a_p_i.html#ga61733d67b8e140b090703ff1a37cf4d4">ecm_callback_args_t</a> *), void const *const p_context, <a class="el" href="group___e_c_m___a_p_i.html#ga61733d67b8e140b090703ff1a37cf4d4">ecm_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:gaf1720e4feaf1a61e982e0bc4dc32cffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa0631cd48eb0d0ed985282b05988573f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#gaa0631cd48eb0d0ed985282b05988573f">R_ECM_DelayTimerStart</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl)</td></tr>
+<tr class="separator:gaa0631cd48eb0d0ed985282b05988573f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab6936081666d03824db7a8898000dfda"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#gab6936081666d03824db7a8898000dfda">R_ECM_DelayTimerStop</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl)</td></tr>
+<tr class="separator:gab6936081666d03824db7a8898000dfda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga53a3b13141a2b390a7f78f3ba94afb71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga53a3b13141a2b390a7f78f3ba94afb71">R_ECM_InternalResetCheck</a> (<a class="el" href="group___e_c_m___a_p_i.html#ga38f2c640ff3e12d4522d8c300eed26d1">ecm_event_t</a> *event)</td></tr>
+<tr class="separator:ga53a3b13141a2b390a7f78f3ba94afb71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga592e40e8d1c5abceeaff83395514bcea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga592e40e8d1c5abceeaff83395514bcea">R_ECM_LoopbackExecute</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl)</td></tr>
+<tr class="separator:ga592e40e8d1c5abceeaff83395514bcea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga93e8bb5c79ee43104c04c86332627999"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga93e8bb5c79ee43104c04c86332627999">R_ECM_ErrorStatusRead</a> (<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *p_api_ctrl, <a class="el" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> err_source, <a class="el" href="group___e_c_m___a_p_i.html#ga0f12ad56966e084b227ef3b3ad866b85">ecm_error_state_t</a> *p_err_state)</td></tr>
+<tr class="separator:ga93e8bb5c79ee43104c04c86332627999"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the ECM peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___e_c_m___a_p_i.html">ECM Interface</a>. </p>
+<h1><a class="anchor" id="r-ecm-overview"></a>
+Overview</h1>
+<p>ECM (Error Control Module) collects error signals coming from different error sources and monitoring circuits. It also outputs error signal from the error pin (ERROROUT) and generates interrupts and Error Control Module Reset signals</p>
+<h2><a class="anchor" id="r-ecm-features"></a>
+Features</h2>
+<p>The ECM interface for the Error Control (ECM) peripheral provides following features:</p><ul>
+<li>Pseudo Error Generation</li>
+<li>Operation for Error Output:<ul>
+<li>Dynamic Mode</li>
+<li>Non-dynamic mode</li>
+</ul>
+</li>
+<li>Interrupt type selection configuration</li>
+<li>Interrupt Notification configuration</li>
+<li>Internal Reset Configuration</li>
+<li>Error Output mask</li>
+<li>Error Source Status Clear</li>
+<li>Delay Function for Interrupt Processing</li>
+<li>Error Output Invalidation function</li>
+<li>Self-Diagnosis Procedure</li>
+<li>Loop-Back Test using PPR register</li>
+<li>Error output trigger</li>
+<li>Port safe state function</li>
+</ul>
+<h2><a class="anchor" id="r-ecm-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-ecm-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_ecm</h2>
+The following build time configurations are defined in fsp_cfg/r_ecm_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Monitoring &gt; Error Control Module on r_ecm</h2>
+This module can be added to the Stacks tab via New Stack &gt; Monitoring &gt; Error Control Module on r_ecm.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_ecm0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Maskable Interrupt  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Maskable Interrupt &gt; Interrupt Notification  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 0</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 1</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 2</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 3</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 4</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 5</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 6</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 7</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 8</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 9</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 10</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 11</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 12</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 13</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable interrupt notification. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Maskable Interrupt &gt; Interrupt type  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 0</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 1</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 2</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 3</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 4</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 5</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 6</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 7</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 8</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 9</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 10</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 11</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 12</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Instance 13</td><td>MCU Specific Options</td><td></td><td>Default is Maskable (EI level) interrupt, select to switch to Maskable (FE level) interrupt. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Internal reset source  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 0</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 1</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 2</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 3</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 4</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 5</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 6</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 7</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 8</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 9</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 10</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 11</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 12</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 13</td><td>MCU Specific Options</td><td></td><td>Select which error source to enable internal reset. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Delay function  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 0</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 1</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 2</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 3</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 4</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 5</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 6</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 7</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 8</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 9</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 10</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 11</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 12</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 13</td><td>MCU Specific Options</td><td></td><td>Interrupt and internal reset can only be raised after delay timer overflow. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Delay timer compare value</td><td>Must be a valid integer from 0 to 16777215</td><td>0 </td><td>Specify delay timer value to compare with delay counter value. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Error output mask function  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 0</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 1</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 2</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 3</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 4</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 5</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 6</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 7</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 8</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 9</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 10</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 11</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 12</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 13</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be masked at output pin </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Error output trigger  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 0</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 1</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 2</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 3</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 4</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 5</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 6</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 7</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 8</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 9</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 10</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 11</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 12</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Instance 13</td><td>MCU Specific Options</td><td></td><td>The occurrence of selected error will be triggered n Mask at output pin </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Error trigger signal</td><td>MCU Specific Options</td><td></td><td>Select error trigger number. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Clear invalidation function  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enable</li>
+<li>
+Disable</li>
+</ul>
+</td><td>Disable </td><td>Error output can't be cleared by SW request for specified clock cycles if enabled </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Clock cycles</td><td>Must be a valid integer from 0 to 16777215</td><td>0 </td><td>Specify clock cycles that is invalid to clear error output by Sofware request </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">ECM maskable interrupt (EI level)</td><td>MCU Specific Options</td><td></td><td>Select for ECM maskable interrupt (EI level). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DCLS error interrupt</td><td>MCU Specific Options</td><td></td><td>Select for DCLS error interrupt. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">ECM maskable interrupt (FE level)</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enable</li>
+<li>
+Disable</li>
+</ul>
+</td><td>Disable </td><td>Select for ECM maskable interrupt (FE level). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Interrupt Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function for maskable interrupt. If this callback function is provided, it is called from the interrupt service routine (ISR) each time any interrupt occurs. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> HW Configuration  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Output pulse configuration</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Dynamic</li>
+<li>
+Non Dynamic</li>
+</ul>
+</td><td>Non Dynamic </td><td>User should self implement OSTM0 if dynamic mode is used to make output pin to pulse during free error. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">ERROROUT Pin Selection</td><td>MCU Specific Options</td><td></td><td>Select pin for ERROROUT signal. Must follow the configuratuon of Pins/ERROROUT </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-ecm-usage_notes"></a>
+Usage Notes</h1>
+<h2>Features Description</h2>
+<h3>Error Output Behavior</h3>
+<p>After a reset release the error output pin outputs the low (error) level, so the error output must be cleared before the ECM is used. <a class="el" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a> clears every error source status and releases the error output on both the master and the checker unit. On return, the error output is at the inactive level while no error is present.</p>
+<p>The resulting levels in each operating mode are:</p>
+<table class="doxtable">
+<tr>
+<th>Error status </th><th>Non-dynamic mode </th><th>Dynamic mode  </th></tr>
+<tr>
+<td>No error present </td><td>HIGH (inactive) </td><td>Toggles according to the OSTM0 timer input </td></tr>
+<tr>
+<td>Error occurred </td><td>LOW (active) </td><td>LOW (active) </td></tr>
+</table>
+<p>The error trigger output stays HIGH while no error is present in either mode, and goes LOW when an error occurs.</p>
+<p>Clearing an error source status alone does not release the error output, so <a class="el" href="group___e_c_m.html#gad25c4807bbdc2bcb8c47c922e0729de4">R_ECM_ErrorOutClear</a> clears the requested error source and then releases the error output.</p>
+<p>The error output stays LOW after a clear request while either of the following holds:</p>
+<ul>
+<li>Another error source that is not masked at the output is still set.</li>
+<li>The error output clear invalidation counter is still running, which causes a software clear request to be ignored.</li>
+</ul>
+<p>The checker error output pin is multiplexed with a general-purpose port, so its function must be selected before the level is observable on the pin.</p>
+<h3>Automatic Error Clearing in the Interrupt Handler</h3>
+<p>The ECM maskable interrupts are edge-triggered. Therefore, an error source that is already set does not generate another interrupt. To prepare for the next error edge, both the maskable (EI level) and the maskable (FE level) handlers clear the error source status before invoking the user callback. The callback identifies the error using <a class="el" href="group___e_c_m___a_p_i.html#ae8ab8ad854546200adfe83bbd5198e0a">ecm_callback_args_t::error_source</a>. <a class="el" href="group___e_c_m.html#ga93e8bb5c79ee43104c04c86332627999">R_ECM_ErrorStatusRead</a> reports <a class="el" href="group___e_c_m___a_p_i.html#gga05b6b6dcc1572b84722b899709947893a59b5f742ee1284fd77420ae0deb52a08">ECM_ERROR_STATE_NOT_OCCURRED</a> when called from the callback, as the status is already cleared.</p>
+<p>This design has the following trade-offs:</p>
+<ul>
+<li>Only one error source is reported and cleared per interrupt. If multiple sources become set on the same edge, the additional sources are not reported. The application must clear them using <a class="el" href="group___e_c_m.html#gad25c4807bbdc2bcb8c47c922e0729de4">R_ECM_ErrorOutClear</a>.</li>
+<li>Clearing is unconditional. An error source that must remain asserted should be excluded from the Interrupt Notification Configuration. Its callback is then suppressed, and the application can monitor the source using <a class="el" href="group___e_c_m.html#ga93e8bb5c79ee43104c04c86332627999">R_ECM_ErrorStatusRead</a>.</li>
+</ul>
+<p>Error sources configured for Error Control Module Reset or the delay timer are not affected, as the hardware generates these responses when the error occurs.</p>
+<h3>Dynamic Configuration for Error Output</h3>
+<p>When Dynamic mode is configured, the error output toggles according to the OSTM0 timer input while no error is present, and is driven low when any error occurs. This lets an external monitor distinguish a healthy device, which toggles, from a captured error or a stuck device, which produce a static level.</p>
+<p>The hardware requires the error output to be released to the high level before dynamic mode is selected. <a class="el" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a> performs the register steps in that order. The OSTM0 timer is not owned by this module, so the application must:</p>
+<ol type="1">
+<li>Initialize the OSTM0 timer.</li>
+<li>Call <a class="el" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a> with the pulse configuration set to dynamic mode.</li>
+<li>Start the OSTM0 timer.</li>
+</ol>
+<p>Until the timer is started the pin remains at the level left by <a class="el" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a>.</p>
+<p>Returning to non-dynamic mode is not recommended, because the hardware can glitch the error output when the mode is changed in that direction. <a class="el" href="group___e_c_m.html#ga71dd0ee19b0012fbb1477cb6b74c9934">R_ECM_Close</a> leaves the module in non-dynamic mode; the application must stop the OSTM0 timer itself.</p>
+<p>Error clearing behaves identically in both modes, and a device in dynamic mode resumes toggling once the last unmasked error is cleared.</p>
+<h3>Interrupt Type Selection Configuration</h3>
+<p>Select maskable interrupt 1 (ECM maskable (FE level) interrupt) or maskable interrupt 2 (ECM maskable (EI level) interrupt) for each error source. Default is maskable interrupt 2</p>
+<h3>Interrupt Notification Configuration</h3>
+<p>To use the Maskable Interrupt feature, one must configure the corresponding bit of Interrupt Notification Configuration with desired error sources</p>
+<h3>Internal Reset Configuration</h3>
+<p>When errors configured with this feature occur, the program will restart to ResetHandler function</p>
+<h3>Loopback Function</h3>
+<p>The loopback test verifies the correct operation of the ECM module by controlling the ERROROUT pin and monitoring its state. The test procedure sets the ERROROUT pin to both high and low levels, checks the pin status using the PPR register, and clears error sources as needed. If any step in the sequence fails, the function returns an error code.</p>
+<h3>Mask Error Output Function</h3>
+<p>Selected errors will be masked at output pin</p>
+<h3>Mask Error Clear Trigger Function</h3>
+<p>Error output clear request will be masked and can't be cleared by software request until the counter of Error Output Clear Invalidation reaches the compare value configured in ECMEOCCFG register</p>
+<h3>Delay Function</h3>
+<p>ECM incorporates a function that generates an Error Output or Error Control Module Reset when the count value of the delay timer matches with the value of the Delay Timer Compare register. The delay timer can be started simultaneously with the occurrence of an interrupt request.</p>
+<p>When the count value reaches the value of the Delay Timer Compare register, an error of delay timer overflow also occurs</p>
+<p>If an error source configured with the Delay Timer feature occurs while Delay Timer function is operating, the counter value of Delay Timer is not reset and continues to count.</p>
+<h3>Pseudo Error Generation</h3>
+<p>ECM incorporates a function that can generate pseudo errors for test or debug purposes. Pseudo errors is identical to the occurrence of real errors including configuration of error masks, maskable interrupt, internal reset and delay timer applied to them.</p>
+<h3>Error Output trigger</h3>
+<p>Configuration of an error trigger, which can control the port output ERROROUTnZ.</p>
+<h3>Port safe state</h3>
+<p>Error triggers (ERROROUTnZ) connect to port safe state and ECM can control the state of general purpose I/O to a condition (Hi-Z) according to user configuration.</p>
+<h3>ERRORIN Noise Filter</h3>
+<p><a class="el" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a> configures and enables the noise filter of every ERRORIN input with the register reset values (2 samples, sampling clock not divided, edge detection disabled, filtered signal selected). Any noise filter setting made by the application for these inputs before <a class="el" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a> is overwritten.</p>
+<h1><a class="anchor" id="r-ecm-examples"></a>
+Examples</h1>
+<h2><a class="anchor" id="r-ecm-basic"></a>
+Basic Example</h2>
+<p>This is a basic example of minimal use of the ECM module in an application.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/* Variables to get the error source in callback function */</span></div><div class="line"><span class="keyword">static</span> <span class="keyword">volatile</span> <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> g_err_src_event1 = (<a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a>) 0;</div><div class="line"><span class="keyword">static</span> <span class="keyword">volatile</span> <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> g_err_src_event2 = (<a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a>) 0;</div><div class="line"></div><div class="line"><span class="comment">/* Example maskable interrupt source */</span></div><div class="line"><span class="keyword">static</span> <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> g_source_to_trigger_int_1 = <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ggad1c66d5a67d00cc8217fe27cd9333007a13556453e67cfd156c4fc56108a29ff5">ECM_ERROR_SOURCE_OS_TIMER_1_INTERRUPT</a>;</div><div class="line"><span class="preprocessor">#if (287U == BSP_FEATURE_ECM_ERROR_SOURCE_CHECK_VALID)</span></div><div class="line"><span class="keyword">static</span> <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> g_source_to_trigger_int_2 = <a class="code" href="group___b_s_p___e_c_m___u2_b6.html#ggaf0d4376a4e04404045ef66fb1982c65aac9590ccfb811dcc97753212c73731a7f">ECM_ERROR_SOURCE_CLK_SBUS_ICUM_CLOCK</a>;</div><div class="line"><span class="preprocessor">#else</span></div><div class="line"><span class="keyword">static</span> <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a> g_source_to_trigger_int_2 = <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ggad1c66d5a67d00cc8217fe27cd9333007a87d7e818848e43b16d90f09b4daca329">ECM_ERROR_SOURCE_OS_TIMER_2_INTERRUPT</a>;</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"><span class="keywordtype">void</span> ecm_minimal_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the ECM module */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a>(g_ecm.p_ctrl, g_ecm.p_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* This function will generate an error that is identical to real error for maskable interrupt 1 */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga0098c0e5fb4a7cc9f410c6a83b15cf2e">R_ECM_PseudoErrorGenerate</a>(g_ecm.p_ctrl, g_source_to_trigger_int_1);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (0 == g_err_src_event1)</div><div class="line">    {</div><div class="line">        ;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Generate an error that is identical to real error for maskable interrupt 2 */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga0098c0e5fb4a7cc9f410c6a83b15cf2e">R_ECM_PseudoErrorGenerate</a>(g_ecm.p_ctrl, g_source_to_trigger_int_2);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    <span class="keywordflow">while</span> (0 == g_err_src_event2)</div><div class="line">    {</div><div class="line">        ;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Close the ECM module */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga71dd0ee19b0012fbb1477cb6b74c9934">R_ECM_Close</a>(g_ecm.p_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keywordtype">void</span> user_ecm_callback (<a class="code" href="group___e_c_m___a_p_i.html#structst__ecm__callback__args">ecm_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    <span class="keywordflow">if</span> (<a class="code" href="group___e_c_m___a_p_i.html#ggacb9deb2f19c841b983538a5c75a322b9ad55eac6bc3a07607e2de3a0233c4d721">ECM_EVENT_INT_2</a> == p_args-&gt;<a class="code" href="group___e_c_m___a_p_i.html#a6dcac4fcaec458a1c78c02dbb8131555">interrupt_event</a>)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Do something when this interrupt happen */</span></div><div class="line">        g_err_src_event1 = (<a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a>) p_args-&gt;<a class="code" href="group___e_c_m___a_p_i.html#ae8ab8ad854546200adfe83bbd5198e0a">error_source</a>;</div><div class="line">        g_err_src_event2 = (<a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a>) p_args-&gt;<a class="code" href="group___e_c_m___a_p_i.html#ae8ab8ad854546200adfe83bbd5198e0a">error_source</a>;</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2><a class="anchor" id="r-ecm-internal-reset"></a>
+Internal Reset Example</h2>
+<p>This example will create an internal reset when with error source that configured Internal Reset enabled</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/* Example error source to trigger internal reset */</span></div><div class="line"></div><div class="line"><span class="keywordtype">void</span> ecm_internal_reset_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Begin to perform a Self-Diagnosis Procedure for testing internal reset */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a>(&amp;g_ecm_ctrl, &amp;g_ecm_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Generate a pseudo error in configured internal reset error source */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga0098c0e5fb4a7cc9f410c6a83b15cf2e">R_ECM_PseudoErrorGenerate</a>(&amp;g_ecm_ctrl, <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ggad1c66d5a67d00cc8217fe27cd9333007a13556453e67cfd156c4fc56108a29ff5">ECM_ERROR_SOURCE_OS_TIMER_1_INTERRUPT</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Clear error source */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#gad25c4807bbdc2bcb8c47c922e0729de4">R_ECM_ErrorOutClear</a>(&amp;g_ecm_ctrl, <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ggad1c66d5a67d00cc8217fe27cd9333007a13556453e67cfd156c4fc56108a29ff5">ECM_ERROR_SOURCE_OS_TIMER_1_INTERRUPT</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Close the ECM module */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga71dd0ee19b0012fbb1477cb6b74c9934">R_ECM_Close</a>(&amp;g_ecm_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2><a class="anchor" id="r-ecm-errorout-example"></a>
+Error Output Example</h2>
+<p>This example shows the error output level following the error state in non-dynamic mode: inactive after open, active when an error occurs, and inactive again after the error is cleared.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="keywordtype">void</span> ecm_errorout_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Config the target pin to ERROROUT pin */</span></div><div class="line">    err = <a class="code" href="group___i_o_p_o_r_t.html#ga24938047dccc62c4426ff543489454de">R_IOPORT_Open</a>(&amp;g_ioport_ctrl, &amp;g_bsp_pin_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Open releases the error output that is latched at reset release */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a>(&amp;g_ecm_ctrl, &amp;g_ecm_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* No error is present, so the error output is at the inactive HIGH level */</span></div><div class="line">    assert(<a class="code" href="group___b_s_p___i_o.html#ggaf6ef3654c5d2fc836307de93619259abacf9a28559b5a18ed9b8af4c2a7df10ef">BSP_IO_LEVEL_HIGH</a> == <a class="code" href="group___b_s_p___i_o.html#ga6764c3fac52569cadd44b83a6d3f432d">R_BSP_PinRead</a>(g_ecm_cfg.errorout_pin));</div><div class="line"></div><div class="line">    <span class="comment">/* Generate an error, the error output is driven to the active LOW level */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga0098c0e5fb4a7cc9f410c6a83b15cf2e">R_ECM_PseudoErrorGenerate</a>(&amp;g_ecm_ctrl, <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ggad1c66d5a67d00cc8217fe27cd9333007a13556453e67cfd156c4fc56108a29ff5">ECM_ERROR_SOURCE_OS_TIMER_1_INTERRUPT</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(<a class="code" href="group___b_s_p___i_o.html#ggaf6ef3654c5d2fc836307de93619259ababb31064742440cdbdd638330a1cf7a9f">BSP_IO_LEVEL_LOW</a> == <a class="code" href="group___b_s_p___i_o.html#ga6764c3fac52569cadd44b83a6d3f432d">R_BSP_PinRead</a>(g_ecm_cfg.errorout_pin));</div><div class="line"></div><div class="line">    <span class="comment">/* Clear the error source, the error output returns to the inactive HIGH level */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#gad25c4807bbdc2bcb8c47c922e0729de4">R_ECM_ErrorOutClear</a>(&amp;g_ecm_ctrl, <a class="code" href="group___b_s_p___e_c_m___u2_a16.html#ggad1c66d5a67d00cc8217fe27cd9333007a13556453e67cfd156c4fc56108a29ff5">ECM_ERROR_SOURCE_OS_TIMER_1_INTERRUPT</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(<a class="code" href="group___b_s_p___i_o.html#ggaf6ef3654c5d2fc836307de93619259abacf9a28559b5a18ed9b8af4c2a7df10ef">BSP_IO_LEVEL_HIGH</a> == <a class="code" href="group___b_s_p___i_o.html#ga6764c3fac52569cadd44b83a6d3f432d">R_BSP_PinRead</a>(g_ecm_cfg.errorout_pin));</div><div class="line"></div><div class="line">    <span class="comment">/* Close the ECM module */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga71dd0ee19b0012fbb1477cb6b74c9934">R_ECM_Close</a>(&amp;g_ecm_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2><a class="anchor" id="r-ecm-loopback-example"></a>
+Loopback Example</h2>
+<p>This example trigger ERROROUT signal when any error sources are triggered.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="keywordtype">void</span> ecm_loopback_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/*Config the target pin to ERROROUT pin*/</span></div><div class="line">    err = <a class="code" href="group___i_o_p_o_r_t.html#ga24938047dccc62c4426ff543489454de">R_IOPORT_Open</a>(&amp;g_ioport_ctrl, &amp;g_bsp_pin_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Initialization */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga8b53b9e83e0902806dd3811667587b33">R_ECM_Open</a>(&amp;g_ecm_ctrl, &amp;g_ecm_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Perform loopback test */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga592e40e8d1c5abceeaff83395514bcea">R_ECM_LoopbackExecute</a>(&amp;g_ecm_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close the ECM module */</span></div><div class="line">    err = <a class="code" href="group___e_c_m.html#ga71dd0ee19b0012fbb1477cb6b74c9934">R_ECM_Close</a>(&amp;g_ecm_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__ecm__err__src__int__type"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#structst__ecm__err__src__int__type">st_ecm_err_src_int_type</a></td></tr>
+<tr class="separator:structst__ecm__err__src__int__type"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__ecm__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#structst__ecm__extended__cfg">st_ecm_extended_cfg</a></td></tr>
+<tr class="separator:structst__ecm__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__ecm__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#structst__ecm__instance__ctrl">st_ecm_instance_ctrl</a></td></tr>
+<tr class="separator:structst__ecm__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga511b1d0348f20fbd6fdc2cb3d6ad4f7d"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___e_c_m.html#structst__ecm__err__src__int__type">st_ecm_err_src_int_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga511b1d0348f20fbd6fdc2cb3d6ad4f7d">ecm_err_src_int_type_t</a></td></tr>
+<tr class="separator:ga511b1d0348f20fbd6fdc2cb3d6ad4f7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaadf32e69c57123888446c8e6f168368b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___e_c_m.html#structst__ecm__extended__cfg">st_ecm_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#gaadf32e69c57123888446c8e6f168368b">ecm_extended_cfg_t</a></td></tr>
+<tr class="separator:gaadf32e69c57123888446c8e6f168368b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9551a85f9f16f8d674bd616ff3786ce9"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___e_c_m.html#structst__ecm__instance__ctrl">st_ecm_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#ga9551a85f9f16f8d674bd616ff3786ce9">ecm_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga9551a85f9f16f8d674bd616ff3786ce9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__ecm__err__src__int__type" id="structst__ecm__err__src__int__type"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__ecm__err__src__int__type">&#9670;&nbsp;</a></span>st_ecm_err_src_int_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_ecm_err_src_int_type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Struct to collect error source and interrupt type when interrupt occur </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="adc4fbd7f3c573b7ec8bc4cfa71229e5e"></a><a class="el" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a></td>
+<td class="fieldname">
+err_src</td>
+<td class="fielddoc">
+ECM error factor. </td></tr>
+<tr><td class="fieldtype">
+<a id="a75dd9081b51b61656ee1fe9a0e727b93"></a><a class="el" href="group___e_c_m___a_p_i.html#ga62700c41e3aa1759b5fead6bf206b16b">ecm_interrupt_type_t</a></td>
+<td class="fieldname">
+int_type</td>
+<td class="fielddoc">
+ECM interrupt type. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__ecm__extended__cfg" id="structst__ecm__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__ecm__extended__cfg">&#9670;&nbsp;</a></span>st_ecm_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_ecm_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Struct to collect instance of this IOPORT interface </p>
+</div>
+</div>
+</div>
+<a name="structst__ecm__instance__ctrl" id="structst__ecm__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__ecm__instance__ctrl">&#9670;&nbsp;</a></span>st_ecm_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_ecm_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Control block used by driver. DO NOT INITIALIZE </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a820ae5cdfcd2619663f95568589e077a"><td class="memItemLeft" align="right" valign="top"><a id="a820ae5cdfcd2619663f95568589e077a"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#a820ae5cdfcd2619663f95568589e077a">open</a></td></tr>
+<tr class="memdesc:a820ae5cdfcd2619663f95568589e077a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Driver ID. <br /></td></tr>
+<tr class="separator:a820ae5cdfcd2619663f95568589e077a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a848ccc7d9d0716fc72c606c4d4d0dc04"><td class="memItemLeft" align="right" valign="top"><a id="a848ccc7d9d0716fc72c606c4d4d0dc04"></a>
+<a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#a848ccc7d9d0716fc72c606c4d4d0dc04">p_ctrl</a></td></tr>
+<tr class="memdesc:a848ccc7d9d0716fc72c606c4d4d0dc04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to control block. <br /></td></tr>
+<tr class="separator:a848ccc7d9d0716fc72c606c4d4d0dc04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adde973baf4922c1bc0d2667ad780795d"><td class="memItemLeft" align="right" valign="top"><a id="adde973baf4922c1bc0d2667ad780795d"></a>
+R_ECM0_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#adde973baf4922c1bc0d2667ad780795d">p_reg_ecm0</a></td></tr>
+<tr class="memdesc:adde973baf4922c1bc0d2667ad780795d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to ECM Common unit register base address. <br /></td></tr>
+<tr class="separator:adde973baf4922c1bc0d2667ad780795d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30cea3dde36c5446b7ff746f5bdf5037"><td class="memItemLeft" align="right" valign="top"><a id="a30cea3dde36c5446b7ff746f5bdf5037"></a>
+R_ECMM0_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#a30cea3dde36c5446b7ff746f5bdf5037">p_reg_ecmm0</a></td></tr>
+<tr class="memdesc:a30cea3dde36c5446b7ff746f5bdf5037"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to ECM Master unit register base address. <br /></td></tr>
+<tr class="separator:a30cea3dde36c5446b7ff746f5bdf5037"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b3c542298448d6272f605533780fd4a"><td class="memItemLeft" align="right" valign="top"><a id="a7b3c542298448d6272f605533780fd4a"></a>
+R_ECMM0_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#a7b3c542298448d6272f605533780fd4a">p_reg_ecmc0</a></td></tr>
+<tr class="memdesc:a7b3c542298448d6272f605533780fd4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to ECM Checker unit register base address. <br /></td></tr>
+<tr class="separator:a7b3c542298448d6272f605533780fd4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17dc495136fffaa3e88472a295103498"><td class="memItemLeft" align="right" valign="top"><a id="a17dc495136fffaa3e88472a295103498"></a>
+<a class="el" href="group___e_c_m___a_p_i.html#ga9c6011ceecd178f799f3b5d922e05432">ecm_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#a17dc495136fffaa3e88472a295103498">p_cfg</a></td></tr>
+<tr class="memdesc:a17dc495136fffaa3e88472a295103498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to ECM configuration parameters. <br /></td></tr>
+<tr class="separator:a17dc495136fffaa3e88472a295103498"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a095ba8c5903ea4f5eb15b5ba373fcf68"><td class="memItemLeft" align="right" valign="top"><a id="a095ba8c5903ea4f5eb15b5ba373fcf68"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#a095ba8c5903ea4f5eb15b5ba373fcf68">p_callback</a> )(<a class="el" href="group___e_c_m___a_p_i.html#ga61733d67b8e140b090703ff1a37cf4d4">ecm_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a095ba8c5903ea4f5eb15b5ba373fcf68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback. <br /></td></tr>
+<tr class="separator:a095ba8c5903ea4f5eb15b5ba373fcf68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a324fc4fd971452f5d2dbef723f134cee"><td class="memItemLeft" align="right" valign="top"><a id="a324fc4fd971452f5d2dbef723f134cee"></a>
+<a class="el" href="group___e_c_m___a_p_i.html#ga61733d67b8e140b090703ff1a37cf4d4">ecm_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#a324fc4fd971452f5d2dbef723f134cee">p_callback_memory</a></td></tr>
+<tr class="memdesc:a324fc4fd971452f5d2dbef723f134cee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to optional callback argument memory. <br /></td></tr>
+<tr class="separator:a324fc4fd971452f5d2dbef723f134cee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0afc1142eeea2e0469b2126b1d340be"><td class="memItemLeft" align="right" valign="top"><a id="af0afc1142eeea2e0469b2126b1d340be"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___e_c_m.html#af0afc1142eeea2e0469b2126b1d340be">p_context</a></td></tr>
+<tr class="memdesc:af0afc1142eeea2e0469b2126b1d340be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context to be passed into callback function. <br /></td></tr>
+<tr class="separator:af0afc1142eeea2e0469b2126b1d340be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga511b1d0348f20fbd6fdc2cb3d6ad4f7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga511b1d0348f20fbd6fdc2cb3d6ad4f7d">&#9670;&nbsp;</a></span>ecm_err_src_int_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___e_c_m.html#structst__ecm__err__src__int__type">st_ecm_err_src_int_type</a>  <a class="el" href="group___e_c_m.html#ga511b1d0348f20fbd6fdc2cb3d6ad4f7d">ecm_err_src_int_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Struct to collect error source and interrupt type when interrupt occur </p>
+
+</div>
+</div>
+<a id="gaadf32e69c57123888446c8e6f168368b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaadf32e69c57123888446c8e6f168368b">&#9670;&nbsp;</a></span>ecm_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___e_c_m.html#structst__ecm__extended__cfg">st_ecm_extended_cfg</a>  <a class="el" href="group___e_c_m.html#gaadf32e69c57123888446c8e6f168368b">ecm_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Struct to collect instance of this IOPORT interface </p>
+
+</div>
+</div>
+<a id="ga9551a85f9f16f8d674bd616ff3786ce9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9551a85f9f16f8d674bd616ff3786ce9">&#9670;&nbsp;</a></span>ecm_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___e_c_m.html#structst__ecm__instance__ctrl">st_ecm_instance_ctrl</a>  <a class="el" href="group___e_c_m.html#ga9551a85f9f16f8d674bd616ff3786ce9">ecm_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Control block used by driver. DO NOT INITIALIZE </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga8b53b9e83e0902806dd3811667587b33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8b53b9e83e0902806dd3811667587b33">&#9670;&nbsp;</a></span>R_ECM_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#ga9c6011ceecd178f799f3b5d922e05432">ecm_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure ECM module. Implement <a class="el" href="group___e_c_m___a_p_i.html#a05f19c7904f7eb9f742ac392d60998f0">ecm_api_t::open</a></p>
+<p>Clears all error source status and releases the error output, which outputs the low (error) level after reset release. On return the error output is at the inactive level while no error is present.</p>
+<p>In dynamic mode the application must start the OSTM timer after this function returns.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IRQ_BSP_DISABLED</td><td>The IRQ associated with the activation source is not enabled in the BSP. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>The control structure is already opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga71dd0ee19b0012fbb1477cb6b74c9934"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga71dd0ee19b0012fbb1477cb6b74c9934">&#9670;&nbsp;</a></span>R_ECM_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clean up resource data, stop generating interrupt service routine . Implements <a class="el" href="group___e_c_m___a_p_i.html#af31cb16306a43b41752026fcf3893531">ecm_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful close. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_ECM_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad25c4807bbdc2bcb8c47c922e0729de4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad25c4807bbdc2bcb8c47c922e0729de4">&#9670;&nbsp;</a></span>R_ECM_ErrorOutClear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_ErrorOutClear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a>&#160;</td>
+          <td class="paramname"><em>err_source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clear error source of control block. Implement <a class="el" href="group___e_c_m___a_p_i.html#ad6f2cdfa44b2823c7a729f8202f1a79b">ecm_api_t::errorOutClear</a></p>
+<p>Clears the requested error source status and releases the error output. The error output returns to the inactive level once the last error source not masked at the output is cleared, and stays LOW while the error output clear invalidation counter is running.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>ECM output signal to error pin successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_ECM_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga0098c0e5fb4a7cc9f410c6a83b15cf2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0098c0e5fb4a7cc9f410c6a83b15cf2e">&#9670;&nbsp;</a></span>R_ECM_PseudoErrorGenerate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_PseudoErrorGenerate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a>&#160;</td>
+          <td class="paramname"><em>err_source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Generate an error is identical to a real error source. Implement <a class="el" href="group___e_c_m___a_p_i.html#a67ce8e729d54e6888dcc960e55a8cfa5">ecm_api_t::pseudoErrorGenerate</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>ECM output signal to error pin successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_ECM_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf1720e4feaf1a61e982e0bc4dc32cffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf1720e4feaf1a61e982e0bc4dc32cffa">&#9670;&nbsp;</a></span>R_ECM_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___e_c_m___a_p_i.html#ga61733d67b8e140b090703ff1a37cf4d4">ecm_callback_args_t</a> *)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#ga61733d67b8e140b090703ff1a37cf4d4">ecm_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback with the option to provide memory for the callback argument structure. Implement <a class="el" href="group___e_c_m___a_p_i.html#ad63fef0629b6b09f9c2975a984e945aa">ecm_api_t::callbackSet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa0631cd48eb0d0ed985282b05988573f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa0631cd48eb0d0ed985282b05988573f">&#9670;&nbsp;</a></span>R_ECM_DelayTimerStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_DelayTimerStart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Delay timer starts</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Start delay timer successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab6936081666d03824db7a8898000dfda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6936081666d03824db7a8898000dfda">&#9670;&nbsp;</a></span>R_ECM_DelayTimerStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_DelayTimerStop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stop request for delay timer is in progress</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Stop delay timer successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga53a3b13141a2b390a7f78f3ba94afb71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga53a3b13141a2b390a7f78f3ba94afb71">&#9670;&nbsp;</a></span>R_ECM_InternalResetCheck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_InternalResetCheck </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#ga38f2c640ff3e12d4522d8c300eed26d1">ecm_event_t</a> *&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Check internal reset event</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Get event successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga592e40e8d1c5abceeaff83395514bcea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga592e40e8d1c5abceeaff83395514bcea">&#9670;&nbsp;</a></span>R_ECM_LoopbackExecute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_LoopbackExecute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ECM Loopback Test using PPR register. Implement <a class="el" href="group___e_c_m___a_p_i.html#a6838c3dfe507b0a83867cd779b3e7dbb">ecm_api_t::loopbackExecute</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>ECM output signal to error pin successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_ECM_Open to initialize the control block. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ECM_LOOPBACK_TEST_FAIL</td><td>Loopback test failed, ERROROUT pin state is not as expected. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga93e8bb5c79ee43104c04c86332627999"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga93e8bb5c79ee43104c04c86332627999">&#9670;&nbsp;</a></span>R_ECM_ErrorStatusRead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ECM_ErrorStatusRead </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#gad833611b5dac45ee1f181cb98a38d695">ecm_ctrl_t</a> const *&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___e_c_m___u2_a16.html#ga3c401739822ca1543b45e7e6df276e41">ecm_error_source_t</a>&#160;</td>
+          <td class="paramname"><em>err_source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___e_c_m___a_p_i.html#ga0f12ad56966e084b227ef3b3ad866b85">ecm_error_state_t</a> *&#160;</td>
+          <td class="paramname"><em>p_err_state</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ECM incorporates error source status registers, which can be used to confirm the error status from the error flag. ECM can capture the error source without own clock. Implement <a class="el" href="group___e_c_m___a_p_i.html#a731ca3eea57ba8e68665be24c5375f89">ecm_api_t::errorStatusRead</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>ECM read error source status successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_ECM_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

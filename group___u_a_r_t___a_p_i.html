@@ -1,0 +1,1122 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: UART Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___u_a_r_t___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">UART Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___i_n_t_e_r_f_a_c_e_s.html">Connectivity</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for UART communications. </p>
+<h1><a class="anchor" id="UART_INTERFACE_SUMMARY"></a>
+Summary</h1>
+<p>The UART interface provides common APIs for UART HAL drivers. The UART interface supports the following features:</p><ul>
+<li>Full-duplex UART communication</li>
+<li>Interrupt driven transmit/receive processing</li>
+<li>Callback function with returned event code</li>
+<li>Runtime baud-rate change</li>
+<li>Hardware resource locking during a transaction</li>
+<li>CTS/RTS hardware flow control support (with an associated IOPORT pin) </li>
+</ul>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__uart__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__info">st_uart_info</a></td></tr>
+<tr class="separator:structst__uart__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__uart__callback__arg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__callback__arg">st_uart_callback_arg</a></td></tr>
+<tr class="separator:structst__uart__callback__arg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__uart__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__cfg">st_uart_cfg</a></td></tr>
+<tr class="separator:structst__uart__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__uart__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__api">st_uart_api</a></td></tr>
+<tr class="separator:structst__uart__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__uart__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__instance">st_uart_instance</a></td></tr>
+<tr class="separator:structst__uart__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga57b6735d50fef8373758f95552f68312"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#gaa0844000a3d5411f3f64d936a189cc35">e_sf_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga57b6735d50fef8373758f95552f68312">uart_event_t</a></td></tr>
+<tr class="separator:ga57b6735d50fef8373758f95552f68312"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafd25998d2fed2409e4b8eca2d51ac059"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga5319ee4853a55070e167ce641327704d">e_uart_data_bits</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gafd25998d2fed2409e4b8eca2d51ac059">uart_data_bits_t</a></td></tr>
+<tr class="separator:gafd25998d2fed2409e4b8eca2d51ac059"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa826898782fce94c7639f9794a6db434"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga01d71e1bb2c0b9229ddcfee4eb1878b4">e_uart_parity</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gaa826898782fce94c7639f9794a6db434">uart_parity_t</a></td></tr>
+<tr class="separator:gaa826898782fce94c7639f9794a6db434"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga520063b95a6d6e7bfbcade11cbceac6c"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga7ff2dc5a3cce9114e37aa70563ddb34a">e_uart_stop_bits</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga520063b95a6d6e7bfbcade11cbceac6c">uart_stop_bits_t</a></td></tr>
+<tr class="separator:ga520063b95a6d6e7bfbcade11cbceac6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaffd331f3d0756f03e112f69630f92e1c"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#gac56b62c24e70fc4c39a8d74d548348d8">e_uart_dir</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gaffd331f3d0756f03e112f69630f92e1c">uart_dir_t</a></td></tr>
+<tr class="separator:gaffd331f3d0756f03e112f69630f92e1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4d82dd68f9689185209ef287127427cf"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__info">st_uart_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga4d82dd68f9689185209ef287127427cf">uart_info_t</a></td></tr>
+<tr class="separator:ga4d82dd68f9689185209ef287127427cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga13bb3b1ccf463fbb36c821bb13481530"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__callback__arg">st_uart_callback_arg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a></td></tr>
+<tr class="separator:ga13bb3b1ccf463fbb36c821bb13481530"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7d5b4331e86e111cc239dd4bef763e36"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__cfg">st_uart_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga7d5b4331e86e111cc239dd4bef763e36">uart_cfg_t</a></td></tr>
+<tr class="separator:ga7d5b4331e86e111cc239dd4bef763e36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad04bd656a84140eaef1e8aa0f86564a8"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a></td></tr>
+<tr class="separator:gad04bd656a84140eaef1e8aa0f86564a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad98b5e76f5ec6e47ed4eedae669fb36f"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__api">st_uart_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gad98b5e76f5ec6e47ed4eedae669fb36f">uart_api_t</a></td></tr>
+<tr class="separator:gad98b5e76f5ec6e47ed4eedae669fb36f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae9319ed55700c1ab605f4743021cec12"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__instance">st_uart_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gae9319ed55700c1ab605f4743021cec12">uart_instance_t</a></td></tr>
+<tr class="separator:gae9319ed55700c1ab605f4743021cec12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaa0844000a3d5411f3f64d936a189cc35"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gaa0844000a3d5411f3f64d936a189cc35">e_sf_event</a> </td></tr>
+<tr class="separator:gaa0844000a3d5411f3f64d936a189cc35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5319ee4853a55070e167ce641327704d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga5319ee4853a55070e167ce641327704d">e_uart_data_bits</a> </td></tr>
+<tr class="separator:ga5319ee4853a55070e167ce641327704d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga01d71e1bb2c0b9229ddcfee4eb1878b4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga01d71e1bb2c0b9229ddcfee4eb1878b4">e_uart_parity</a> </td></tr>
+<tr class="separator:ga01d71e1bb2c0b9229ddcfee4eb1878b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7ff2dc5a3cce9114e37aa70563ddb34a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ga7ff2dc5a3cce9114e37aa70563ddb34a">e_uart_stop_bits</a> </td></tr>
+<tr class="separator:ga7ff2dc5a3cce9114e37aa70563ddb34a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac56b62c24e70fc4c39a8d74d548348d8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#gac56b62c24e70fc4c39a8d74d548348d8">e_uart_dir</a> </td></tr>
+<tr class="separator:gac56b62c24e70fc4c39a8d74d548348d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__uart__info" id="structst__uart__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__uart__info">&#9670;&nbsp;</a></span>st_uart_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_uart_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>UART driver specific information </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a620955e577e6cfb9c8fd30ea3e975a52"></a>uint32_t</td>
+<td class="fieldname">
+write_bytes_max</td>
+<td class="fielddoc">
+<p>Maximum bytes that can be written at this time. Only applies if <a class="el" href="group___u_a_r_t___a_p_i.html#a2e988e1629bf3f9f865e2fa8ac4f0dff">uart_cfg_t::p_transfer_tx</a> is not NULL. </p>
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a25264ccb27dfb53d9ca71de977d59fe5"></a>uint32_t</td>
+<td class="fieldname">
+read_bytes_max</td>
+<td class="fielddoc">
+<p>Maximum bytes that are available to read at one time. Only applies if <a class="el" href="group___u_a_r_t___a_p_i.html#a5d7b8dd1ea7b6de445f7f10087f5ae61">uart_cfg_t::p_transfer_rx</a> is not NULL. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__uart__callback__arg" id="structst__uart__callback__arg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__uart__callback__arg">&#9670;&nbsp;</a></span>st_uart_callback_arg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_uart_callback_arg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>UART Callback parameter definition </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="af9fc46aae4933d3d5acd66c74e396981"></a>uint32_t</td>
+<td class="fieldname">
+channel</td>
+<td class="fielddoc">
+Device channel number. </td></tr>
+<tr><td class="fieldtype">
+<a id="af5cde5b0bfa23111db6b65a654103e6b"></a><a class="el" href="group___u_a_r_t___a_p_i.html#ga57b6735d50fef8373758f95552f68312">uart_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+Event code. </td></tr>
+<tr><td class="fieldtype">
+<a id="af3b6a90a82588a2c718ac9f2780c92d6"></a>uint32_t</td>
+<td class="fieldname">
+data</td>
+<td class="fielddoc">
+<p>Contains the next character received for the events UART_EVENT_RX_CHAR, UART_EVENT_ERR_PARITY, UART_EVENT_ERR_FRAMING, or UART_EVENT_ERR_OVERFLOW. Otherwise unused. </p>
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ad193c290caf0ac275967d14db05110c1"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Context provided to user during callback. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__uart__cfg" id="structst__uart__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__uart__cfg">&#9670;&nbsp;</a></span>st_uart_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_uart_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>UART Configuration </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a3d78066f7f40cc9712509af64b06d1ea"><td class="memItemLeft" align="right" valign="top"><a id="a3d78066f7f40cc9712509af64b06d1ea"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a3d78066f7f40cc9712509af64b06d1ea">channel</a></td></tr>
+<tr class="memdesc:a3d78066f7f40cc9712509af64b06d1ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select a channel corresponding to the channel number of the hardware. <br /></td></tr>
+<tr class="separator:a3d78066f7f40cc9712509af64b06d1ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf06e454d39bbb30802a895372b780c6"><td class="memItemLeft" align="right" valign="top"><a id="adf06e454d39bbb30802a895372b780c6"></a>
+<a class="el" href="group___u_a_r_t___a_p_i.html#gafd25998d2fed2409e4b8eca2d51ac059">uart_data_bits_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#adf06e454d39bbb30802a895372b780c6">data_bits</a></td></tr>
+<tr class="memdesc:adf06e454d39bbb30802a895372b780c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data bit length (8 or 7 or 9) <br /></td></tr>
+<tr class="separator:adf06e454d39bbb30802a895372b780c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a504e120b1fe44cd8973b3132154e9264"><td class="memItemLeft" align="right" valign="top"><a id="a504e120b1fe44cd8973b3132154e9264"></a>
+<a class="el" href="group___u_a_r_t___a_p_i.html#gaa826898782fce94c7639f9794a6db434">uart_parity_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a504e120b1fe44cd8973b3132154e9264">parity</a></td></tr>
+<tr class="memdesc:a504e120b1fe44cd8973b3132154e9264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parity type (none or odd or even) <br /></td></tr>
+<tr class="separator:a504e120b1fe44cd8973b3132154e9264"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fd5a11969d85eb79a389c606f2ec07a"><td class="memItemLeft" align="right" valign="top"><a id="a0fd5a11969d85eb79a389c606f2ec07a"></a>
+<a class="el" href="group___u_a_r_t___a_p_i.html#ga520063b95a6d6e7bfbcade11cbceac6c">uart_stop_bits_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a0fd5a11969d85eb79a389c606f2ec07a">stop_bits</a></td></tr>
+<tr class="memdesc:a0fd5a11969d85eb79a389c606f2ec07a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop bit length (1 or 2) <br /></td></tr>
+<tr class="separator:a0fd5a11969d85eb79a389c606f2ec07a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65a1717c23863d32dd5eb787a7e331e4"><td class="memItemLeft" align="right" valign="top"><a id="a65a1717c23863d32dd5eb787a7e331e4"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a65a1717c23863d32dd5eb787a7e331e4">rxi_ipl</a></td></tr>
+<tr class="memdesc:a65a1717c23863d32dd5eb787a7e331e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receive interrupt priority. <br /></td></tr>
+<tr class="separator:a65a1717c23863d32dd5eb787a7e331e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaca0afbe4848a0a32bf354174b6e02b6"><td class="memItemLeft" align="right" valign="top"><a id="aaca0afbe4848a0a32bf354174b6e02b6"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#aaca0afbe4848a0a32bf354174b6e02b6">rxi_irq</a></td></tr>
+<tr class="memdesc:aaca0afbe4848a0a32bf354174b6e02b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receive interrupt IRQ number. <br /></td></tr>
+<tr class="separator:aaca0afbe4848a0a32bf354174b6e02b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e49af4a408d4819c730faf1f735b716"><td class="memItemLeft" align="right" valign="top"><a id="a1e49af4a408d4819c730faf1f735b716"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a1e49af4a408d4819c730faf1f735b716">txi_ipl</a></td></tr>
+<tr class="memdesc:a1e49af4a408d4819c730faf1f735b716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit interrupt priority. <br /></td></tr>
+<tr class="separator:a1e49af4a408d4819c730faf1f735b716"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73bd57492b388c0e4ab376950e7f6f32"><td class="memItemLeft" align="right" valign="top"><a id="a73bd57492b388c0e4ab376950e7f6f32"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a73bd57492b388c0e4ab376950e7f6f32">txi_irq</a></td></tr>
+<tr class="memdesc:a73bd57492b388c0e4ab376950e7f6f32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit interrupt IRQ number. <br /></td></tr>
+<tr class="separator:a73bd57492b388c0e4ab376950e7f6f32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc953597174e159a4e384cf6bc52729a"><td class="memItemLeft" align="right" valign="top"><a id="abc953597174e159a4e384cf6bc52729a"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#abc953597174e159a4e384cf6bc52729a">tei_ipl</a></td></tr>
+<tr class="memdesc:abc953597174e159a4e384cf6bc52729a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit end interrupt priority. <br /></td></tr>
+<tr class="separator:abc953597174e159a4e384cf6bc52729a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66ecbce869a2d951161b3de6a77fa508"><td class="memItemLeft" align="right" valign="top"><a id="a66ecbce869a2d951161b3de6a77fa508"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a66ecbce869a2d951161b3de6a77fa508">tei_irq</a></td></tr>
+<tr class="memdesc:a66ecbce869a2d951161b3de6a77fa508"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit end interrupt IRQ number. <br /></td></tr>
+<tr class="separator:a66ecbce869a2d951161b3de6a77fa508"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3eb8fe974224430ee72a437acc8c244"><td class="memItemLeft" align="right" valign="top"><a id="aa3eb8fe974224430ee72a437acc8c244"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#aa3eb8fe974224430ee72a437acc8c244">eri_ipl</a></td></tr>
+<tr class="memdesc:aa3eb8fe974224430ee72a437acc8c244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error interrupt priority. <br /></td></tr>
+<tr class="separator:aa3eb8fe974224430ee72a437acc8c244"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae765c4c426a72dfceab4f250994fb9f3"><td class="memItemLeft" align="right" valign="top"><a id="ae765c4c426a72dfceab4f250994fb9f3"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ae765c4c426a72dfceab4f250994fb9f3">eri_irq</a></td></tr>
+<tr class="memdesc:ae765c4c426a72dfceab4f250994fb9f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error interrupt IRQ number. <br /></td></tr>
+<tr class="separator:ae765c4c426a72dfceab4f250994fb9f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d7b8dd1ea7b6de445f7f10087f5ae61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a5d7b8dd1ea7b6de445f7f10087f5ae61">p_transfer_rx</a></td></tr>
+<tr class="separator:a5d7b8dd1ea7b6de445f7f10087f5ae61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e988e1629bf3f9f865e2fa8ac4f0dff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a2e988e1629bf3f9f865e2fa8ac4f0dff">p_transfer_tx</a></td></tr>
+<tr class="separator:a2e988e1629bf3f9f865e2fa8ac4f0dff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02dbcd7e94edc456023ccc3c492e0c6b"><td class="memItemLeft" align="right" valign="top"><a id="a02dbcd7e94edc456023ccc3c492e0c6b"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a02dbcd7e94edc456023ccc3c492e0c6b">p_callback</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a02dbcd7e94edc456023ccc3c492e0c6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback function. <br /></td></tr>
+<tr class="separator:a02dbcd7e94edc456023ccc3c492e0c6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61c9e0a0659435544608885c0ccd735a"><td class="memItemLeft" align="right" valign="top"><a id="a61c9e0a0659435544608885c0ccd735a"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a61c9e0a0659435544608885c0ccd735a">p_context</a></td></tr>
+<tr class="memdesc:a61c9e0a0659435544608885c0ccd735a"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined context passed into callback function. <br /></td></tr>
+<tr class="separator:a61c9e0a0659435544608885c0ccd735a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac04846cf615626095fb8c4cf54c69eca"><td class="memItemLeft" align="right" valign="top"><a id="ac04846cf615626095fb8c4cf54c69eca"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ac04846cf615626095fb8c4cf54c69eca">p_extend</a></td></tr>
+<tr class="memdesc:ac04846cf615626095fb8c4cf54c69eca"><td class="mdescLeft">&#160;</td><td class="mdescRight">UART hardware dependent configuration. <br /></td></tr>
+<tr class="separator:ac04846cf615626095fb8c4cf54c69eca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a5d7b8dd1ea7b6de445f7f10087f5ae61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d7b8dd1ea7b6de445f7f10087f5ae61">&#9670;&nbsp;</a></span>p_transfer_rx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const* st_uart_cfg::p_transfer_rx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional transfer instance used to receive multiple bytes without interrupts. Set to NULL if unused. If NULL, the number of bytes allowed in the read API is limited to one byte at a time. </p>
+
+</div>
+</div>
+<a id="a2e988e1629bf3f9f865e2fa8ac4f0dff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e988e1629bf3f9f865e2fa8ac4f0dff">&#9670;&nbsp;</a></span>p_transfer_tx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1f204e189e2c7990a52696746760421e">transfer_instance_t</a> const* st_uart_cfg::p_transfer_tx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional transfer instance used to send multiple bytes without interrupts. Set to NULL if unused. If NULL, the number of bytes allowed in the write APIs is limited to one byte at a time. </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__uart__api" id="structst__uart__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__uart__api">&#9670;&nbsp;</a></span>st_uart_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_uart_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Shared Interface definition for UART </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a4bd28ff5a5ff11fd55a2713fab4b8c07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a4bd28ff5a5ff11fd55a2713fab4b8c07">open</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#ga7d5b4331e86e111cc239dd4bef763e36">uart_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a4bd28ff5a5ff11fd55a2713fab4b8c07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac92eb87dc186a3779be2832b94bb633b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ac92eb87dc186a3779be2832b94bb633b">read</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td></tr>
+<tr class="separator:ac92eb87dc186a3779be2832b94bb633b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32c211cc326847c2a362df97c39576a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a32c211cc326847c2a362df97c39576a1">write</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, uint8_t const *const p_src, uint32_t const bytes)</td></tr>
+<tr class="separator:a32c211cc326847c2a362df97c39576a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08d524aeae6f3f879f5f0eb535e7d761"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a08d524aeae6f3f879f5f0eb535e7d761">baudSet</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, void const *const p_baudrate_info)</td></tr>
+<tr class="separator:a08d524aeae6f3f879f5f0eb535e7d761"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61cc7eddc68bfbd1b87eff113b5fea2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a61cc7eddc68bfbd1b87eff113b5fea2c">infoGet</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#ga4d82dd68f9689185209ef287127427cf">uart_info_t</a> *const p_info)</td></tr>
+<tr class="separator:a61cc7eddc68bfbd1b87eff113b5fea2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a585f1cd7ec16f70195d17c181ee8eec1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a585f1cd7ec16f70195d17c181ee8eec1">communicationAbort</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#gaffd331f3d0756f03e112f69630f92e1c">uart_dir_t</a> communication_to_abort)</td></tr>
+<tr class="separator:a585f1cd7ec16f70195d17c181ee8eec1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0b51dc193ba8d0f8dd914dbe69b7541"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#aa0b51dc193ba8d0f8dd914dbe69b7541">callbackSet</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *), void *const p_context, <a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:aa0b51dc193ba8d0f8dd914dbe69b7541"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7613a4cf9a23921b1c75f0a35670ca54"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a7613a4cf9a23921b1c75f0a35670ca54">close</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a7613a4cf9a23921b1c75f0a35670ca54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa18a67b0e854cd46e7f2d3ff7e670163"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#aa18a67b0e854cd46e7f2d3ff7e670163">readStop</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, uint32_t *remaining_bytes)</td></tr>
+<tr class="separator:aa18a67b0e854cd46e7f2d3ff7e670163"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3959c61f7c3a07f636c1c8c49e0ac5ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#a3959c61f7c3a07f636c1c8c49e0ac5ac">receiveSuspend</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a3959c61f7c3a07f636c1c8c49e0ac5ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7b888ec00c17ae720c529efcbe72121"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_a_r_t___a_p_i.html#ab7b888ec00c17ae720c529efcbe72121">receiveResume</a> )(<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ab7b888ec00c17ae720c529efcbe72121"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a4bd28ff5a5ff11fd55a2713fab4b8c07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bd28ff5a5ff11fd55a2713fab4b8c07">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::open) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#ga7d5b4331e86e111cc239dd4bef763e36">uart_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open UART device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. Must be declared by user. Value set here. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">uart_cfg_t</td><td>Pointer to UART configuration structure. All elements of this structure must be set by user. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac92eb87dc186a3779be2832b94bb633b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac92eb87dc186a3779be2832b94bb633b">&#9670;&nbsp;</a></span>read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::read) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read from UART device. The read buffer is used until the read is complete. When a transfer is complete, the callback is called with event UART_EVENT_RX_COMPLETE. Bytes received outside an active transfer are received in the callback function with event UART_EVENT_RX_CHAR. The maximum transfer size is reported by <a class="el" href="group___u_a_r_t___a_p_i.html#a61cc7eddc68bfbd1b87eff113b5fea2c">infoGet()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block for the channel. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_dest</td><td>Destination address to read data from. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Read data length. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a32c211cc326847c2a362df97c39576a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32c211cc326847c2a362df97c39576a1">&#9670;&nbsp;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::write) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, uint8_t const *const p_src, uint32_t const bytes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Write to UART device. The write buffer is used until write is complete. Do not overwrite write buffer contents until the write is finished. When the write is complete (all bytes are fully transmitted on the wire), the callback called with event UART_EVENT_TX_COMPLETE. The maximum transfer size is reported by <a class="el" href="group___u_a_r_t___a_p_i.html#a61cc7eddc68bfbd1b87eff113b5fea2c">infoGet()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_src</td><td>Source address to write data to. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Write data length. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a08d524aeae6f3f879f5f0eb535e7d761"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08d524aeae6f3f879f5f0eb535e7d761">&#9670;&nbsp;</a></span>baudSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::baudSet) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, void const *const p_baudrate_info)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Change baud rate. </p><dl class="section warning"><dt>Warning</dt><dd>Calling this API aborts any in-progress transmission and disables reception until the new baud settings have been applied.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_baudrate_info</td><td>Pointer to module specific information for configuring baud rate. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a61cc7eddc68bfbd1b87eff113b5fea2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61cc7eddc68bfbd1b87eff113b5fea2c">&#9670;&nbsp;</a></span>infoGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::infoGet) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#ga4d82dd68f9689185209ef287127427cf">uart_info_t</a> *const p_info)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the driver specific information.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_info</td><td>Pointer to UART information structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a585f1cd7ec16f70195d17c181ee8eec1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a585f1cd7ec16f70195d17c181ee8eec1">&#9670;&nbsp;</a></span>communicationAbort</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::communicationAbort) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, <a class="el" href="group___u_a_r_t___a_p_i.html#gaffd331f3d0756f03e112f69630f92e1c">uart_dir_t</a> communication_to_abort)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Abort ongoing transfer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">communication_to_abort</td><td>Type of abort request. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa0b51dc193ba8d0f8dd914dbe69b7541"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0b51dc193ba8d0f8dd914dbe69b7541">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::callbackSet) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *), void *const p_context, <a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a> *const p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_working_memory</td><td>Pointer to volatile memory where callback structure can be allocated. Callback arguments allocated here are only valid during the callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7613a4cf9a23921b1c75f0a35670ca54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7613a4cf9a23921b1c75f0a35670ca54">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::close) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close UART device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa18a67b0e854cd46e7f2d3ff7e670163"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa18a67b0e854cd46e7f2d3ff7e670163">&#9670;&nbsp;</a></span>readStop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::readStop) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl, uint32_t *remaining_bytes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stop ongoing read and return the number of bytes remaining in the read.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">remaining_bytes</td><td>Pointer to location to store remaining bytes for read. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3959c61f7c3a07f636c1c8c49e0ac5ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3959c61f7c3a07f636c1c8c49e0ac5ac">&#9670;&nbsp;</a></span>receiveSuspend</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::receiveSuspend) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Suspend RX operations for UART device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab7b888ec00c17ae720c529efcbe72121"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7b888ec00c17ae720c529efcbe72121">&#9670;&nbsp;</a></span>receiveResume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_uart_api::receiveResume) (<a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Resume RX operations for UART device.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the UART control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__uart__instance" id="structst__uart__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__uart__instance">&#9670;&nbsp;</a></span>st_uart_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_uart_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a22d62b3ce1337b4727de96d1a95fbdf3"></a><a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="acd5e7a84407cd1c78f327e271f6f226e"></a><a class="el" href="group___u_a_r_t___a_p_i.html#ga7d5b4331e86e111cc239dd4bef763e36">uart_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="af870b5710e122925d987dcf81cc41cc6"></a><a class="el" href="group___u_a_r_t___a_p_i.html#gad98b5e76f5ec6e47ed4eedae669fb36f">uart_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga57b6735d50fef8373758f95552f68312"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga57b6735d50fef8373758f95552f68312">&#9670;&nbsp;</a></span>uart_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#gaa0844000a3d5411f3f64d936a189cc35">e_sf_event</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#ga57b6735d50fef8373758f95552f68312">uart_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Event codes UART Event codes </p>
+
+</div>
+</div>
+<a id="gafd25998d2fed2409e4b8eca2d51ac059"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafd25998d2fed2409e4b8eca2d51ac059">&#9670;&nbsp;</a></span>uart_data_bits_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga5319ee4853a55070e167ce641327704d">e_uart_data_bits</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#gafd25998d2fed2409e4b8eca2d51ac059">uart_data_bits_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Data bit length definition </p>
+
+</div>
+</div>
+<a id="gaa826898782fce94c7639f9794a6db434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa826898782fce94c7639f9794a6db434">&#9670;&nbsp;</a></span>uart_parity_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga01d71e1bb2c0b9229ddcfee4eb1878b4">e_uart_parity</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#gaa826898782fce94c7639f9794a6db434">uart_parity_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Parity definition </p>
+
+</div>
+</div>
+<a id="ga520063b95a6d6e7bfbcade11cbceac6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga520063b95a6d6e7bfbcade11cbceac6c">&#9670;&nbsp;</a></span>uart_stop_bits_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga7ff2dc5a3cce9114e37aa70563ddb34a">e_uart_stop_bits</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#ga520063b95a6d6e7bfbcade11cbceac6c">uart_stop_bits_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Stop bits definition </p>
+
+</div>
+</div>
+<a id="gaffd331f3d0756f03e112f69630f92e1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaffd331f3d0756f03e112f69630f92e1c">&#9670;&nbsp;</a></span>uart_dir_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___u_a_r_t___a_p_i.html#gac56b62c24e70fc4c39a8d74d548348d8">e_uart_dir</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#gaffd331f3d0756f03e112f69630f92e1c">uart_dir_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART transaction definition </p>
+
+</div>
+</div>
+<a id="ga4d82dd68f9689185209ef287127427cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d82dd68f9689185209ef287127427cf">&#9670;&nbsp;</a></span>uart_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__info">st_uart_info</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#ga4d82dd68f9689185209ef287127427cf">uart_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART driver specific information </p>
+
+</div>
+</div>
+<a id="ga13bb3b1ccf463fbb36c821bb13481530"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga13bb3b1ccf463fbb36c821bb13481530">&#9670;&nbsp;</a></span>uart_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__callback__arg">st_uart_callback_arg</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#ga13bb3b1ccf463fbb36c821bb13481530">uart_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Callback parameter definition </p>
+
+</div>
+</div>
+<a id="ga7d5b4331e86e111cc239dd4bef763e36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7d5b4331e86e111cc239dd4bef763e36">&#9670;&nbsp;</a></span>uart_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__cfg">st_uart_cfg</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#ga7d5b4331e86e111cc239dd4bef763e36">uart_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Configuration </p>
+
+</div>
+</div>
+<a id="gad04bd656a84140eaef1e8aa0f86564a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad04bd656a84140eaef1e8aa0f86564a8">&#9670;&nbsp;</a></span>uart_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___u_a_r_t___a_p_i.html#gad04bd656a84140eaef1e8aa0f86564a8">uart_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART control block. Allocate an instance specific control block to pass into the UART API calls. </p>
+
+</div>
+</div>
+<a id="gad98b5e76f5ec6e47ed4eedae669fb36f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad98b5e76f5ec6e47ed4eedae669fb36f">&#9670;&nbsp;</a></span>uart_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__api">st_uart_api</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#gad98b5e76f5ec6e47ed4eedae669fb36f">uart_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Shared Interface definition for UART </p>
+
+</div>
+</div>
+<a id="gae9319ed55700c1ab605f4743021cec12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae9319ed55700c1ab605f4743021cec12">&#9670;&nbsp;</a></span>uart_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___u_a_r_t___a_p_i.html#structst__uart__instance">st_uart_instance</a>  <a class="el" href="group___u_a_r_t___a_p_i.html#gae9319ed55700c1ab605f4743021cec12">uart_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaa0844000a3d5411f3f64d936a189cc35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa0844000a3d5411f3f64d936a189cc35">&#9670;&nbsp;</a></span>e_sf_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___u_a_r_t___a_p_i.html#gaa0844000a3d5411f3f64d936a189cc35">e_sf_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Event codes UART Event codes </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35abe2b1428416bd300ee15a2608df30837"></a>UART_EVENT_RX_COMPLETE&#160;</td><td class="fielddoc"><p>Receive complete event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35a56867c1db03ea3ee2c704604ac94b767"></a>UART_EVENT_TX_COMPLETE&#160;</td><td class="fielddoc"><p>Transmit complete event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35a794925d1c74f16bde84152508e66a6bd"></a>UART_EVENT_RX_CHAR&#160;</td><td class="fielddoc"><p>Character received. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35a2ea6d7a4ff18bf123facf225a6954329"></a>UART_EVENT_ERR_PARITY&#160;</td><td class="fielddoc"><p>Parity error event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35a92ecf40776a80db956fb45b8a5ae02cb"></a>UART_EVENT_ERR_FRAMING&#160;</td><td class="fielddoc"><p>Mode fault error event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35ab21c836f6c9fa84f41fc41a8cf9c2d1e"></a>UART_EVENT_ERR_OVERFLOW&#160;</td><td class="fielddoc"><p>FIFO Overflow error event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35a089ae47ff2f451fdc369c8d04c50c8ea"></a>UART_EVENT_BREAK_DETECT&#160;</td><td class="fielddoc"><p>Break detect error event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa0844000a3d5411f3f64d936a189cc35a03e2fd44218712f18f3cceb0a0ad7442"></a>UART_EVENT_TX_DATA_EMPTY&#160;</td><td class="fielddoc"><p>Last byte is transmitting, ready for more data. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga5319ee4853a55070e167ce641327704d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5319ee4853a55070e167ce641327704d">&#9670;&nbsp;</a></span>e_uart_data_bits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga5319ee4853a55070e167ce641327704d">e_uart_data_bits</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Data bit length definition </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga5319ee4853a55070e167ce641327704da57a012c58e476a76ed8f54db28d94810"></a>UART_DATA_BITS_9&#160;</td><td class="fielddoc"><p>Data bits 9-bit. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5319ee4853a55070e167ce641327704dad768185f3773e2d5953b28f3345561db"></a>UART_DATA_BITS_8&#160;</td><td class="fielddoc"><p>Data bits 8-bit. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5319ee4853a55070e167ce641327704da317e473e32315f1632829d176fbfd545"></a>UART_DATA_BITS_7&#160;</td><td class="fielddoc"><p>Data bits 7-bit. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga01d71e1bb2c0b9229ddcfee4eb1878b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga01d71e1bb2c0b9229ddcfee4eb1878b4">&#9670;&nbsp;</a></span>e_uart_parity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga01d71e1bb2c0b9229ddcfee4eb1878b4">e_uart_parity</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Parity definition </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga01d71e1bb2c0b9229ddcfee4eb1878b4acdbc0c60cf74e4febad92afc44b88641"></a>UART_PARITY_OFF&#160;</td><td class="fielddoc"><p>No parity. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga01d71e1bb2c0b9229ddcfee4eb1878b4aa59d216d22b58e7d95e093c8e7ca1c84"></a>UART_PARITY_ZERO&#160;</td><td class="fielddoc"><p>Zero parity. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga01d71e1bb2c0b9229ddcfee4eb1878b4ad908a637b1dd23f93b149dd2d8bdfdb8"></a>UART_PARITY_EVEN&#160;</td><td class="fielddoc"><p>Even parity. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga01d71e1bb2c0b9229ddcfee4eb1878b4ad90cc425f5ba447773a44a75be6593e2"></a>UART_PARITY_ODD&#160;</td><td class="fielddoc"><p>Odd parity. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga7ff2dc5a3cce9114e37aa70563ddb34a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7ff2dc5a3cce9114e37aa70563ddb34a">&#9670;&nbsp;</a></span>e_uart_stop_bits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___u_a_r_t___a_p_i.html#ga7ff2dc5a3cce9114e37aa70563ddb34a">e_uart_stop_bits</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART Stop bits definition </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga7ff2dc5a3cce9114e37aa70563ddb34aa44b3bfbe90aebe2b23227f5c011f41cc"></a>UART_STOP_BITS_1&#160;</td><td class="fielddoc"><p>Stop bit 1-bit. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7ff2dc5a3cce9114e37aa70563ddb34aa00c73c92b3d624bc86cfa63636dd99b3"></a>UART_STOP_BITS_2&#160;</td><td class="fielddoc"><p>Stop bits 2-bit. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac56b62c24e70fc4c39a8d74d548348d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac56b62c24e70fc4c39a8d74d548348d8">&#9670;&nbsp;</a></span>e_uart_dir</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___u_a_r_t___a_p_i.html#gac56b62c24e70fc4c39a8d74d548348d8">e_uart_dir</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>UART transaction definition </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac56b62c24e70fc4c39a8d74d548348d8a91dcd653bcf1b052bd7bd9ee7210ad83"></a>UART_DIR_RX_TX&#160;</td><td class="fielddoc"><p>Both RX and TX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac56b62c24e70fc4c39a8d74d548348d8a01ae18be82be0fa74527fe8f23499895"></a>UART_DIR_RX&#160;</td><td class="fielddoc"><p>Only RX. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac56b62c24e70fc4c39a8d74d548348d8a915c39567f2bb1393e506373749767e1"></a>UART_DIR_TX&#160;</td><td class="fielddoc"><p>Only TX. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

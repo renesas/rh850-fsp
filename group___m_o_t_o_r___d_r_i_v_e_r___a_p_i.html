@@ -1,0 +1,857 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Motor driver Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Motor driver Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___i_n_t_e_r_f_a_c_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for motor driver functions. </p>
+<h1><a class="anchor" id="MOTOR_DRIVER_API_Summary"></a>
+Summary</h1>
+<p>The Motor driver interface for setting the PWM modulation duty </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__motor__driver__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__callback__args">st_motor_driver_callback_args</a></td></tr>
+<tr class="separator:structst__motor__driver__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__driver__current__get"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__current__get">st_motor_driver_current_get</a></td></tr>
+<tr class="separator:structst__motor__driver__current__get"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__driver__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__cfg">st_motor_driver_cfg</a></td></tr>
+<tr class="separator:structst__motor__driver__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__driver__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__api">st_motor_driver_api</a></td></tr>
+<tr class="separator:structst__motor__driver__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__motor__driver__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__instance">st_motor_driver_instance</a></td></tr>
+<tr class="separator:structst__motor__driver__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gac210f638212834cf8dd8739f3ba7002f"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga663ea504e0085d22367d347215b86856">e_motor_driver_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gac210f638212834cf8dd8739f3ba7002f">motor_driver_event_t</a></td></tr>
+<tr class="separator:gac210f638212834cf8dd8739f3ba7002f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae9cab0b926322aaa59b1177ebe9cb881"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafb87281f5cff30a294f7123b87f9286a">e_motor_driver_shunt_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gae9cab0b926322aaa59b1177ebe9cb881">motor_driver_shunt_type_t</a></td></tr>
+<tr class="separator:gae9cab0b926322aaa59b1177ebe9cb881"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafb55d5813e48fbd7768458e9ef9e6597"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__callback__args">st_motor_driver_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafb55d5813e48fbd7768458e9ef9e6597">motor_driver_callback_args_t</a></td></tr>
+<tr class="separator:gafb55d5813e48fbd7768458e9ef9e6597"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga640ba81358f1e949715d1f6e9eb1ebdf"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__current__get">st_motor_driver_current_get</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga640ba81358f1e949715d1f6e9eb1ebdf">motor_driver_current_get_t</a></td></tr>
+<tr class="separator:ga640ba81358f1e949715d1f6e9eb1ebdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafa26e3bdab89f248d2798b0d7f6c2e73"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a></td></tr>
+<tr class="separator:gafa26e3bdab89f248d2798b0d7f6c2e73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2cd1ec6df28649754b30f4519e2bea79"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__cfg">st_motor_driver_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga2cd1ec6df28649754b30f4519e2bea79">motor_driver_cfg_t</a></td></tr>
+<tr class="separator:ga2cd1ec6df28649754b30f4519e2bea79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad5fa75f13db020ec84c4497298193ab8"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__api">st_motor_driver_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gad5fa75f13db020ec84c4497298193ab8">motor_driver_api_t</a></td></tr>
+<tr class="separator:gad5fa75f13db020ec84c4497298193ab8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga33958520c8699f579abe822318952815"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__instance">st_motor_driver_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga33958520c8699f579abe822318952815">motor_driver_instance_t</a></td></tr>
+<tr class="separator:ga33958520c8699f579abe822318952815"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga663ea504e0085d22367d347215b86856"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga663ea504e0085d22367d347215b86856">e_motor_driver_event</a> </td></tr>
+<tr class="separator:ga663ea504e0085d22367d347215b86856"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafb87281f5cff30a294f7123b87f9286a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafb87281f5cff30a294f7123b87f9286a">e_motor_driver_shunt_type</a> </td></tr>
+<tr class="separator:gafb87281f5cff30a294f7123b87f9286a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__motor__driver__callback__args" id="structst__motor__driver__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__driver__callback__args">&#9670;&nbsp;</a></span>st_motor_driver_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_driver_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Callback function parameter data </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a502681c0358f93a7eb4093d7cb1441b1"></a><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gac210f638212834cf8dd8739f3ba7002f">motor_driver_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+Event trigger. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9454f045a0fc7f266dac40ef603088cf"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Placeholder for user data. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__driver__current__get" id="structst__motor__driver__current__get"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__driver__current__get">&#9670;&nbsp;</a></span>st_motor_driver_current_get</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_driver_current_get</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Current Data Get Structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="afe6f0771b5242e67abed8f7c07eaccbd"></a>float</td>
+<td class="fieldname">
+iu</td>
+<td class="fielddoc">
+U phase current [A]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9422a9fdaa2f23617736cdad06a9dc3c"></a>float</td>
+<td class="fieldname">
+iv</td>
+<td class="fielddoc">
+V phase current [A]. </td></tr>
+<tr><td class="fieldtype">
+<a id="acd82fcb80ddbfdb83ed53385bbfc89af"></a>float</td>
+<td class="fieldname">
+iw</td>
+<td class="fielddoc">
+W phase current [A]. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa27599667743e080dc3c48163af54dd1"></a>float</td>
+<td class="fieldname">
+vdc</td>
+<td class="fielddoc">
+Main Line Voltage [V]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a01f959b2faee4ae1803a0305516abb32"></a>float</td>
+<td class="fieldname">
+va_max</td>
+<td class="fielddoc">
+maximum magnitude of voltage vector </td></tr>
+<tr><td class="fieldtype">
+<a id="a2f1b8d9b6f7356557b1a90a5a291c02c"></a>float</td>
+<td class="fieldname">
+sin_ad</td>
+<td class="fielddoc">
+Induction sensor sin signal. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7ee5536eb2185b9c70103bb2b3bec764"></a>float</td>
+<td class="fieldname">
+cos_ad</td>
+<td class="fielddoc">
+Induction sensor cos signal. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__driver__cfg" id="structst__motor__driver__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__driver__cfg">&#9670;&nbsp;</a></span>st_motor_driver_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_driver_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration parameters. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a2f1ae0b57257751189bcacae371cf2d5"><td class="memItemLeft" align="right" valign="top"><a id="a2f1ae0b57257751189bcacae371cf2d5"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a2f1ae0b57257751189bcacae371cf2d5">iu_ad_ch</a></td></tr>
+<tr class="memdesc:a2f1ae0b57257751189bcacae371cf2d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">A/D Channel for U Phase Current. <br /></td></tr>
+<tr class="separator:a2f1ae0b57257751189bcacae371cf2d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2662edcf5ae28fb37d860b4c8b016dc"><td class="memItemLeft" align="right" valign="top"><a id="aa2662edcf5ae28fb37d860b4c8b016dc"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#aa2662edcf5ae28fb37d860b4c8b016dc">iv_ad_ch</a></td></tr>
+<tr class="memdesc:aa2662edcf5ae28fb37d860b4c8b016dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">A/D Channel for V Phase Current. <br /></td></tr>
+<tr class="separator:aa2662edcf5ae28fb37d860b4c8b016dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f9c811935f50afede13b12df75b4511"><td class="memItemLeft" align="right" valign="top"><a id="a5f9c811935f50afede13b12df75b4511"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a5f9c811935f50afede13b12df75b4511">iw_ad_ch</a></td></tr>
+<tr class="memdesc:a5f9c811935f50afede13b12df75b4511"><td class="mdescLeft">&#160;</td><td class="mdescRight">A/D Channel for W Phase Current. <br /></td></tr>
+<tr class="separator:a5f9c811935f50afede13b12df75b4511"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8be76866ac79669d71de8fb7ea8feeaf"><td class="memItemLeft" align="right" valign="top"><a id="a8be76866ac79669d71de8fb7ea8feeaf"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a8be76866ac79669d71de8fb7ea8feeaf">vdc_ad_ch</a></td></tr>
+<tr class="memdesc:a8be76866ac79669d71de8fb7ea8feeaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">A/D Channel for Main Line Voltage. <br /></td></tr>
+<tr class="separator:a8be76866ac79669d71de8fb7ea8feeaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dff6f43899064188903038c0ba3e1fa"><td class="memItemLeft" align="right" valign="top"><a id="a8dff6f43899064188903038c0ba3e1fa"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a8dff6f43899064188903038c0ba3e1fa">sin_ad_ch</a></td></tr>
+<tr class="memdesc:a8dff6f43899064188903038c0ba3e1fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">A/D Channel for induction sensor sin signal. <br /></td></tr>
+<tr class="separator:a8dff6f43899064188903038c0ba3e1fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0254df022425f9e9a168126fc5c6853f"><td class="memItemLeft" align="right" valign="top"><a id="a0254df022425f9e9a168126fc5c6853f"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a0254df022425f9e9a168126fc5c6853f">cos_ad_ch</a></td></tr>
+<tr class="memdesc:a0254df022425f9e9a168126fc5c6853f"><td class="mdescLeft">&#160;</td><td class="mdescRight">A/D Channel for induction sensor cos signal. <br /></td></tr>
+<tr class="separator:a0254df022425f9e9a168126fc5c6853f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1c71c07d9958991d4299645e49bcb4f"><td class="memItemLeft" align="right" valign="top"><a id="af1c71c07d9958991d4299645e49bcb4f"></a>
+<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gae9cab0b926322aaa59b1177ebe9cb881">motor_driver_shunt_type_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#af1c71c07d9958991d4299645e49bcb4f">shunt</a></td></tr>
+<tr class="memdesc:af1c71c07d9958991d4299645e49bcb4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selection of shunt type. <br /></td></tr>
+<tr class="separator:af1c71c07d9958991d4299645e49bcb4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2df2dfc1a6adf214efd786d3bb6258bf"><td class="memItemLeft" align="right" valign="top"><a id="a2df2dfc1a6adf214efd786d3bb6258bf"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a2df2dfc1a6adf214efd786d3bb6258bf">p_context</a></td></tr>
+<tr class="memdesc:a2df2dfc1a6adf214efd786d3bb6258bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Placeholder for user data. <br /></td></tr>
+<tr class="separator:a2df2dfc1a6adf214efd786d3bb6258bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__motor__driver__api" id="structst__motor__driver__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__driver__api">&#9670;&nbsp;</a></span>st_motor_driver_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_driver_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Functions implemented at the HAL layer will follow these APIs. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:ac50a88cf054ddfcb915f45b0d4676fdd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ac50a88cf054ddfcb915f45b0d4676fdd">open</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga2cd1ec6df28649754b30f4519e2bea79">motor_driver_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ac50a88cf054ddfcb915f45b0d4676fdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a128273277a985d87365e07752a0bdab6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a128273277a985d87365e07752a0bdab6">close</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a128273277a985d87365e07752a0bdab6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47c342881eca74a9281a0106fae49842"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a47c342881eca74a9281a0106fae49842">reset</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a47c342881eca74a9281a0106fae49842"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2a25a3381f685f7cd7363187ae3202a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ae2a25a3381f685f7cd7363187ae3202a">phaseVoltageSet</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, float const u_voltage, float const v_voltage, float const w_voltage)</td></tr>
+<tr class="separator:ae2a25a3381f685f7cd7363187ae3202a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa15b37736652626ebcd262fa94a64e04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#aa15b37736652626ebcd262fa94a64e04">currentGet</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga640ba81358f1e949715d1f6e9eb1ebdf">motor_driver_current_get_t</a> *const p_current_get)</td></tr>
+<tr class="separator:aa15b37736652626ebcd262fa94a64e04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9e0fd061e4221ba9d3a744f836fdbee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ad9e0fd061e4221ba9d3a744f836fdbee">flagCurrentOffsetGet</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, uint8_t *const p_flag_offset)</td></tr>
+<tr class="separator:ad9e0fd061e4221ba9d3a744f836fdbee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4964d388a265551846cc6a839fa45dc5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a4964d388a265551846cc6a839fa45dc5">currentOffsetRestart</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a4964d388a265551846cc6a839fa45dc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12ef1a0fec972c10ab122756e777b88c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a12ef1a0fec972c10ab122756e777b88c">parameterUpdate</a> )(<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga2cd1ec6df28649754b30f4519e2bea79">motor_driver_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a12ef1a0fec972c10ab122756e777b88c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="ac50a88cf054ddfcb915f45b0d4676fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac50a88cf054ddfcb915f45b0d4676fdd">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::open) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga2cd1ec6df28649754b30f4519e2bea79">motor_driver_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize the Motor Driver Module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a128273277a985d87365e07752a0bdab6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a128273277a985d87365e07752a0bdab6">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::close) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the Motor Driver Module</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a47c342881eca74a9281a0106fae49842"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47c342881eca74a9281a0106fae49842">&#9670;&nbsp;</a></span>reset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::reset) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset variables of the Motor Driver Module</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae2a25a3381f685f7cd7363187ae3202a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2a25a3381f685f7cd7363187ae3202a">&#9670;&nbsp;</a></span>phaseVoltageSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::phaseVoltageSet) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, float const u_voltage, float const v_voltage, float const w_voltage)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set (Input) Phase Voltage data into the Motor Driver Module</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">u_voltage</td><td>U phase voltage [V] </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v_voltage</td><td>V phase voltage [V] </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">w_voltage</td><td>W phase voltage [V] </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa15b37736652626ebcd262fa94a64e04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa15b37736652626ebcd262fa94a64e04">&#9670;&nbsp;</a></span>currentGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::currentGet) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga640ba81358f1e949715d1f6e9eb1ebdf">motor_driver_current_get_t</a> *const p_current_get)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Phase current, Vdc and Va_max data from the Motor Driver Module</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_current_get</td><td>Pointer to get data structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad9e0fd061e4221ba9d3a744f836fdbee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9e0fd061e4221ba9d3a744f836fdbee">&#9670;&nbsp;</a></span>flagCurrentOffsetGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::flagCurrentOffsetGet) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, uint8_t *const p_flag_offset)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the flag of finish current offset detection from the Motor Driver Module</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_flag_offset</td><td>Flag of finish current offset detection </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4964d388a265551846cc6a839fa45dc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4964d388a265551846cc6a839fa45dc5">&#9670;&nbsp;</a></span>currentOffsetRestart</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::currentOffsetRestart) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Restart current offset detection</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a12ef1a0fec972c10ab122756e777b88c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12ef1a0fec972c10ab122756e777b88c">&#9670;&nbsp;</a></span>parameterUpdate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_motor_driver_api::parameterUpdate) (<a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga2cd1ec6df28649754b30f4519e2bea79">motor_driver_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Update Configuration Parameters for the calculation in the Motor Driver Module</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to configuration structure include update parameters. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__motor__driver__instance" id="structst__motor__driver__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__motor__driver__instance">&#9670;&nbsp;</a></span>st_motor_driver_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_motor_driver_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ac25186f5f83801dcdb6fed916213e275"></a><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac1f8b5abce73a226f0926450780cd7f0"></a><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga2cd1ec6df28649754b30f4519e2bea79">motor_driver_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a42025b24315b407900fd4ed46b0a4fdf"></a><a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gad5fa75f13db020ec84c4497298193ab8">motor_driver_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gac210f638212834cf8dd8739f3ba7002f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac210f638212834cf8dd8739f3ba7002f">&#9670;&nbsp;</a></span>motor_driver_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga663ea504e0085d22367d347215b86856">e_motor_driver_event</a>  <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gac210f638212834cf8dd8739f3ba7002f">motor_driver_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+
+</div>
+</div>
+<a id="gae9cab0b926322aaa59b1177ebe9cb881"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae9cab0b926322aaa59b1177ebe9cb881">&#9670;&nbsp;</a></span>motor_driver_shunt_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafb87281f5cff30a294f7123b87f9286a">e_motor_driver_shunt_type</a>  <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gae9cab0b926322aaa59b1177ebe9cb881">motor_driver_shunt_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Selection of shunt type </p>
+
+</div>
+</div>
+<a id="gafb55d5813e48fbd7768458e9ef9e6597"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafb55d5813e48fbd7768458e9ef9e6597">&#9670;&nbsp;</a></span>motor_driver_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__callback__args">st_motor_driver_callback_args</a>  <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafb55d5813e48fbd7768458e9ef9e6597">motor_driver_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback function parameter data </p>
+
+</div>
+</div>
+<a id="ga640ba81358f1e949715d1f6e9eb1ebdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga640ba81358f1e949715d1f6e9eb1ebdf">&#9670;&nbsp;</a></span>motor_driver_current_get_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__current__get">st_motor_driver_current_get</a>  <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga640ba81358f1e949715d1f6e9eb1ebdf">motor_driver_current_get_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Current Data Get Structure </p>
+
+</div>
+</div>
+<a id="gafa26e3bdab89f248d2798b0d7f6c2e73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa26e3bdab89f248d2798b0d7f6c2e73">&#9670;&nbsp;</a></span>motor_driver_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73">motor_driver_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Control block. Allocate an instance specific control block to pass into the API calls. </p>
+
+</div>
+</div>
+<a id="ga2cd1ec6df28649754b30f4519e2bea79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2cd1ec6df28649754b30f4519e2bea79">&#9670;&nbsp;</a></span>motor_driver_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__cfg">st_motor_driver_cfg</a>  <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga2cd1ec6df28649754b30f4519e2bea79">motor_driver_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration parameters. </p>
+
+</div>
+</div>
+<a id="gad5fa75f13db020ec84c4497298193ab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad5fa75f13db020ec84c4497298193ab8">&#9670;&nbsp;</a></span>motor_driver_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__api">st_motor_driver_api</a>  <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gad5fa75f13db020ec84c4497298193ab8">motor_driver_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Functions implemented at the HAL layer will follow these APIs. </p>
+
+</div>
+</div>
+<a id="ga33958520c8699f579abe822318952815"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga33958520c8699f579abe822318952815">&#9670;&nbsp;</a></span>motor_driver_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structst__motor__driver__instance">st_motor_driver_instance</a>  <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga33958520c8699f579abe822318952815">motor_driver_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga663ea504e0085d22367d347215b86856"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga663ea504e0085d22367d347215b86856">&#9670;&nbsp;</a></span>e_motor_driver_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga663ea504e0085d22367d347215b86856">e_motor_driver_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga663ea504e0085d22367d347215b86856ae8d6cca33ef2d6fc2b69b38b1e0bf219"></a>MOTOR_DRIVER_EVENT_FORWARD&#160;</td><td class="fielddoc"><p>Event before Motor Driver Process (before Current Control timing) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga663ea504e0085d22367d347215b86856abf35122854395b839fbacb6b76eebf77"></a>MOTOR_DRIVER_EVENT_CURRENT&#160;</td><td class="fielddoc"><p>Event Current Control timing. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga663ea504e0085d22367d347215b86856a6d541c33edd62f2174b02e158be943c8"></a>MOTOR_DRIVER_EVENT_BACKWARD&#160;</td><td class="fielddoc"><p>Event after Motor Driver Process (after PWM duty setting) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gafb87281f5cff30a294f7123b87f9286a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafb87281f5cff30a294f7123b87f9286a">&#9670;&nbsp;</a></span>e_motor_driver_shunt_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafb87281f5cff30a294f7123b87f9286a">e_motor_driver_shunt_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Selection of shunt type </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggafb87281f5cff30a294f7123b87f9286aa83ae177e5b2507ca1a793ed821010481"></a>MOTOR_DRIVER_SHUNT_TYPE_1_SHUNT&#160;</td><td class="fielddoc"><p>Only use U phase current. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafb87281f5cff30a294f7123b87f9286aa2331b8424af0228a5acc6e469103d5fd"></a>MOTOR_DRIVER_SHUNT_TYPE_2_SHUNT&#160;</td><td class="fielddoc"><p>Use U and W phase current. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafb87281f5cff30a294f7123b87f9286aae48d2c30dd52b3a8dbf103eb892870e9"></a>MOTOR_DRIVER_SHUNT_TYPE_3_SHUNT&#160;</td><td class="fielddoc"><p>Use all phase current. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

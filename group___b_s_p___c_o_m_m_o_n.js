@@ -1,0 +1,88 @@
+var group___b_s_p___c_o_m_m_o_n =
+[
+    [ "st_fsp_version", "group___b_s_p___c_o_m_m_o_n.html#structst__fsp__version", [
+      [ "code_version_minor", "group___b_s_p___c_o_m_m_o_n.html#aa3787d7a9b05652883d0c3739d75dd7b", null ],
+      [ "code_version_major", "group___b_s_p___c_o_m_m_o_n.html#a4c0412e518de92490037098e04da9a76", null ],
+      [ "api_version_minor", "group___b_s_p___c_o_m_m_o_n.html#a36f3028a4468d2c4fedff6e81c845669", null ],
+      [ "api_version_major", "group___b_s_p___c_o_m_m_o_n.html#abb0a427ae9200890e0b07b5ae6dacff5", null ]
+    ] ],
+    [ "st_bsp_unique_id", "group___b_s_p___c_o_m_m_o_n.html#structst__bsp__unique__id", null ],
+    [ "st_bsp_part_number", "group___b_s_p___c_o_m_m_o_n.html#structst__bsp__part__number", null ],
+    [ "st_fsp_pack_version", "group___b_s_p___c_o_m_m_o_n.html#unionst__fsp__pack__version", [
+      [ "version_id_b_s", "group___b_s_p___c_o_m_m_o_n.html#structst__fsp__pack__version_1_1version__id__b__s", [
+        [ "build", "group___b_s_p___c_o_m_m_o_n.html#a012f74f20923f032b04d456a95239512", null ],
+        [ "patch", "group___b_s_p___c_o_m_m_o_n.html#a457c596eda2942865d6555b9f1bf1830", null ],
+        [ "minor", "group___b_s_p___c_o_m_m_o_n.html#a484ef5b5f3b1bf3c47b17662390db56b", null ],
+        [ "major", "group___b_s_p___c_o_m_m_o_n.html#aa235d8e6a881ad413c15af16c71efbe3", null ]
+      ] ],
+      [ "version_id", "group___b_s_p___c_o_m_m_o_n.html#aa08b8c72fb55568dd88039e248b725d7", null ]
+    ] ],
+    [ "BSP_STACK_ALIGNMENT", "group___b_s_p___c_o_m_m_o_n.html#gadecec24d538312129b60def6152f5992", null ],
+    [ "BSP_PRAGMA_HELPER", "group___b_s_p___c_o_m_m_o_n.html#gac090a7f57d09495466715e6a3451dfd6", null ],
+    [ "DI", "group___b_s_p___c_o_m_m_o_n.html#ga087fe5231de92285218140559b5b7886", null ],
+    [ "EI", "group___b_s_p___c_o_m_m_o_n.html#ga54322f0fb4209b096e8e3b5864b46875", null ],
+    [ "HALT", "group___b_s_p___c_o_m_m_o_n.html#ga597f2881b60f9b4f9ae6451abaaa1b7c", null ],
+    [ "NOP", "group___b_s_p___c_o_m_m_o_n.html#gad99fda6bb7696991797c925f968234b9", null ],
+    [ "SYNCP", "group___b_s_p___c_o_m_m_o_n.html#gae4766adef0381db98d0786082bd814fc", null ],
+    [ "SCH1R", "group___b_s_p___c_o_m_m_o_n.html#ga679154e5232da91ecdaa3a5eb01c2582", null ],
+    [ "LDSR", "group___b_s_p___c_o_m_m_o_n.html#ga46b702bc35fb9cad4c44fa6df7ed5762", null ],
+    [ "STSR", "group___b_s_p___c_o_m_m_o_n.html#gacd0faa439ac7062fb6c212b26f886645", null ],
+    [ "STSR_REGSEL", "group___b_s_p___c_o_m_m_o_n.html#ga6730670efe82f8095b0e1cf1ed985523", null ],
+    [ "BSP_DELAY_LOOP_CYCLES", "group___b_s_p___c_o_m_m_o_n.html#gadeb78b739578f1a5637dd940830a150e", null ],
+    [ "BSP_IRQ_DISABLED", "group___b_s_p___c_o_m_m_o_n.html#gae685ec20bc3579295878f1586478b54c", null ],
+    [ "FSP_LOG_PRINT", "group___b_s_p___c_o_m_m_o_n.html#ga0f428b0e243466083b74ab49b25bea8c", null ],
+    [ "FSP_RETURN", "group___b_s_p___c_o_m_m_o_n.html#ga8c791e904efc648fb8b69b56d7dd37ba", null ],
+    [ "FSP_ERROR_LOG", "group___b_s_p___c_o_m_m_o_n.html#ga960f46c44b67ba8ad5377cfc8e4e6a75", null ],
+    [ "FSP_ASSERT", "group___b_s_p___c_o_m_m_o_n.html#gaa4fa8ae9390afa996af2dabee6552732", null ],
+    [ "FSP_ERROR_RETURN", "group___b_s_p___c_o_m_m_o_n.html#ga577e9b015e1b0794934fa4f2b229e52f", null ],
+    [ "FSP_INVALID_VECTOR", "group___b_s_p___c_o_m_m_o_n.html#ga4e36b09bee515ff1b813e7ba0412e60d", null ],
+    [ "FSP_CRITICAL_SECTION_ENTER", "group___b_s_p___c_o_m_m_o_n.html#gaddc2260c1ce320f3aa1f1cb05b9a5620", null ],
+    [ "FSP_CRITICAL_SECTION_EXIT", "group___b_s_p___c_o_m_m_o_n.html#ga23338e06b1e1537017ef4f3f94cda354", null ],
+    [ "BSP_SECTION_EARLY_INIT", "group___b_s_p___c_o_m_m_o_n.html#ga22dd9b638e2b6dcb70ca15d0f0511c8d", null ],
+    [ "FSP_VERSION_MAJOR", "group___b_s_p___c_o_m_m_o_n.html#ga790070b6104a40ce96c57f21ff3146c4", null ],
+    [ "FSP_VERSION_MINOR", "group___b_s_p___c_o_m_m_o_n.html#gaae3916d7763a27427478d0f63e5c7428", null ],
+    [ "FSP_VERSION_PATCH", "group___b_s_p___c_o_m_m_o_n.html#ga76ff1de6269e865d79cef73dff4cfd7d", null ],
+    [ "FSP_VERSION_BUILD", "group___b_s_p___c_o_m_m_o_n.html#ga6e7b87c8da88649d8760d1d6336da667", null ],
+    [ "FSP_VERSION_STRING", "group___b_s_p___c_o_m_m_o_n.html#gaec6a87a6b154fa720455c22bd39eebe5", null ],
+    [ "FSP_VERSION_BUILD_STRING", "group___b_s_p___c_o_m_m_o_n.html#gae557c5332b1c3c628d6cd2bd71b252d8", null ],
+    [ "bsp_delay_units_t", "group___b_s_p___c_o_m_m_o_n.html#ga4c5fd958818b6e55b068e281c281ec0d", null ],
+    [ "fsp_version_t", "group___b_s_p___c_o_m_m_o_n.html#ga47ab9235e9c4da501ed5aff0775e0263", null ],
+    [ "bsp_unique_id_t", "group___b_s_p___c_o_m_m_o_n.html#ga1cc05df222a3c40801d87bc62167bc11", null ],
+    [ "bsp_part_number_t", "group___b_s_p___c_o_m_m_o_n.html#ga6b63ff2e4654944fd35389047ec68777", null ],
+    [ "bsp_warm_start_event_t", "group___b_s_p___c_o_m_m_o_n.html#ga0584c2de519ca9f6fdb8e5ae4988310c", null ],
+    [ "fsp_ip_t", "group___b_s_p___c_o_m_m_o_n.html#gab30f02e29b51254706d07a34dd91caa1", null ],
+    [ "fsp_signal_t", "group___b_s_p___c_o_m_m_o_n.html#ga273f3205d968a4f937aacaea6d245607", null ],
+    [ "fsp_pack_version_t", "group___b_s_p___c_o_m_m_o_n.html#gac864bf4936ad564e5bf9bd7c03a27d05", null ],
+    [ "e_bsp_delay_units", "group___b_s_p___c_o_m_m_o_n.html#gaceee38ec48043b249b5612dc413ed536", [
+      [ "BSP_DELAY_UNITS_MICROSECONDS", "group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536aa0312618f2508347a9a815b5887c12ae", null ],
+      [ "BSP_DELAY_UNITS_MILLISECONDS", "group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536a59fcc4e8d51046d4a1bd63c87ac64913", null ],
+      [ "BSP_DELAY_UNITS_SECONDS", "group___b_s_p___c_o_m_m_o_n.html#ggaceee38ec48043b249b5612dc413ed536acc709da08ef4acc99bf6e2e84946be5d", null ]
+    ] ],
+    [ "e_bsp_warm_start_event", "group___b_s_p___c_o_m_m_o_n.html#ga4cdecf584acc5093b4aa58aeade91613", [
+      [ "BSP_WARM_START_RESET", "group___b_s_p___c_o_m_m_o_n.html#gga4cdecf584acc5093b4aa58aeade91613a682d5dad980652c1acbc5b04531f6da2", null ],
+      [ "BSP_WARM_START_POST_CLOCK", "group___b_s_p___c_o_m_m_o_n.html#gga4cdecf584acc5093b4aa58aeade91613a0ac1a271ef413302af1558941563f3e7", null ],
+      [ "BSP_WARM_START_POST_C", "group___b_s_p___c_o_m_m_o_n.html#gga4cdecf584acc5093b4aa58aeade91613af322ff0740a8d31f831b98ff042f0811", null ]
+    ] ],
+    [ "e_fsp_ip", "group___b_s_p___c_o_m_m_o_n.html#ga23af21140bda3c42e6fbee8d36e64070", [
+      [ "FSP_IP_CANFD", "group___b_s_p___c_o_m_m_o_n.html#gga23af21140bda3c42e6fbee8d36e64070aacbead3e070986a6c40c32d2485d5c4e", null ]
+    ] ],
+    [ "e_fsp_signal", "group___b_s_p___c_o_m_m_o_n.html#ga53fa7fc0ee1d7738d330fa7cd8afd258", null ],
+    [ "R_FSP_VersionGet", "group___b_s_p___c_o_m_m_o_n.html#gaf3ee66233fc75acfcc21a97d7a767aa1", null ],
+    [ "R_BSP_GroupIrqWrite", "group___b_s_p___c_o_m_m_o_n.html#gaed27ea47f0c85a1af9bb515600d5e2ba", null ],
+    [ "bsp_irq_cfg", "group___b_s_p___c_o_m_m_o_n.html#ga0beb7a302384f9446d360efd5e595e6c", null ],
+    [ "DummyIsr", "group___b_s_p___c_o_m_m_o_n.html#ga5483bd6d00a132402b3ece3fa54c1190", null ],
+    [ "INTP_Default_Handler", "group___b_s_p___c_o_m_m_o_n.html#ga05f5edd1cee11fba93afa470fd2a504d", null ],
+    [ "R_BSP_UniqueIdGet", "group___b_s_p___c_o_m_m_o_n.html#gad20937316e0d5052a5c15f465a88a79e", null ],
+    [ "R_BSP_PartNumberGet", "group___b_s_p___c_o_m_m_o_n.html#ga18928f748ba80b2546461eb9a0bbafac", null ],
+    [ "R_BSP_SpinLockRelease", "group___b_s_p___c_o_m_m_o_n.html#gae1f7adea00276131b6743c5df97619c9", null ],
+    [ "R_BSP_SpinlockGet", "group___b_s_p___c_o_m_m_o_n.html#gae491cb8d5e9f1e6331d0ce87657acc4d", null ],
+    [ "R_BSP_SoftwareDelay", "group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b", null ],
+    [ "R_FSP_IsrContextGet", "group___b_s_p___c_o_m_m_o_n.html#ga52760d5d7a8ac818ad0dcdd9006e6d55", null ],
+    [ "R_FSP_IsrContextSet", "group___b_s_p___c_o_m_m_o_n.html#ga748ada5dc62c546996ef994906339e2a", null ],
+    [ "R_BSP_IrqEnable", "group___b_s_p___c_o_m_m_o_n.html#gab0d17b02ff55fa9f7984750ea7f0c923", null ],
+    [ "R_BSP_IrqDisable", "group___b_s_p___c_o_m_m_o_n.html#ga5775c188d28c2f23e8c45fd07c10e400", null ],
+    [ "R_BSP_IrqCfg", "group___b_s_p___c_o_m_m_o_n.html#ga6ccf3aab32add894e75732d9de1f8471", null ],
+    [ "R_BSP_IrqCfgEnable", "group___b_s_p___c_o_m_m_o_n.html#ga1e1f72efa697f61d146a95ec13f14a61", null ],
+    [ "R_FSP_CurrentIrqGet", "group___b_s_p___c_o_m_m_o_n.html#ga50cae0c65c54074c32d30eb4108d9a09", null ],
+    [ "R_BSP_IrqStatusClear", "group___b_s_p___c_o_m_m_o_n.html#gaed25bff4af23b133cdcfe4a10cfcb6d7", null ]
+];

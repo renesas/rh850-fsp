@@ -1,0 +1,1650 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: RTC Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___r_t_c___a_p_i.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">RTC Interface<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___i_n_t_e_r_f_a_c_e_s.html">Interfaces</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___t_i_m_e_r_s___i_n_t_e_r_f_a_c_e_s.html">Timers</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Interface for accessing the Realtime Clock. </p>
+<h1><a class="anchor" id="RTC_API_Summary"></a>
+Summary</h1>
+<p>The RTC Interface is for configuring Real Time Clock (RTC) functionality including alarm, periodic notification and error adjustment. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__rtc__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__callback__args">st_rtc_callback_args</a></td></tr>
+<tr class="separator:structst__rtc__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__rtc__error__adjustment__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__error__adjustment__cfg">st_rtc_error_adjustment_cfg</a></td></tr>
+<tr class="separator:structst__rtc__error__adjustment__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__rtc__alarm__time"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__alarm__time">st_rtc_alarm_time</a></td></tr>
+<tr class="separator:structst__rtc__alarm__time"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__rtc__time__capture"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__time__capture">st_rtc_time_capture</a></td></tr>
+<tr class="separator:structst__rtc__time__capture"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__rtc__info"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__info">st_rtc_info</a></td></tr>
+<tr class="separator:structst__rtc__info"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__rtc__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__cfg">st_rtc_cfg</a></td></tr>
+<tr class="separator:structst__rtc__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__rtc__api"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__api">st_rtc_api</a></td></tr>
+<tr class="separator:structst__rtc__api"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__rtc__instance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__instance">st_rtc_instance</a></td></tr>
+<tr class="separator:structst__rtc__instance"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gafca419f26c5e6e17a19e13dc22342c0a"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gafe2d2917f1cced1ca6340d23b0c13b61">e_rtc_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gafca419f26c5e6e17a19e13dc22342c0a">rtc_event_t</a></td></tr>
+<tr class="separator:gafca419f26c5e6e17a19e13dc22342c0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga82b5a7bc1dc23a5f202ec5b32c0dae5b"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga0b0429260bf98cb538fbfd55e61c5054">e_rtc_alarm_channel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga82b5a7bc1dc23a5f202ec5b32c0dae5b">rtc_alarm_channel_t</a></td></tr>
+<tr class="separator:ga82b5a7bc1dc23a5f202ec5b32c0dae5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7ed952f5bb78798f4a1d89f8b8de5425"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__callback__args">st_rtc_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga7ed952f5bb78798f4a1d89f8b8de5425">rtc_callback_args_t</a></td></tr>
+<tr class="separator:ga7ed952f5bb78798f4a1d89f8b8de5425"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadb4ad83d89d81f4aefa07ab32c7a5059"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga20c22dac29e242c28697982f3da461c1">e_rtc_count_source</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gadb4ad83d89d81f4aefa07ab32c7a5059">rtc_clock_source_t</a></td></tr>
+<tr class="separator:gadb4ad83d89d81f4aefa07ab32c7a5059"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad8bd8c95eb38427441106bf81879db17"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga979e9191d09f660e9c33a391db0abc3e">e_rtc_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gad8bd8c95eb38427441106bf81879db17">rtc_status_t</a></td></tr>
+<tr class="separator:gad8bd8c95eb38427441106bf81879db17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa1fd4a28857ec59c1852237c1ad9590e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gac909d599a3ecf797e560b511af86df87">e_rtc_error_adjustment</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gaa1fd4a28857ec59c1852237c1ad9590e">rtc_error_adjustment_t</a></td></tr>
+<tr class="separator:gaa1fd4a28857ec59c1852237c1ad9590e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga831db23dde8771af9313535ce7409577"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gae1872fc0cb016cfa3dd728150e1a806d">e_rtc_error_adjustment_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga831db23dde8771af9313535ce7409577">rtc_error_adjustment_mode_t</a></td></tr>
+<tr class="separator:ga831db23dde8771af9313535ce7409577"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae5addcc7395701bc9d42f02ae485097e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gaaf23ff9e8b037bdf0fe2b0267aec7f19">e_rtc_error_adjustment_period</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gae5addcc7395701bc9d42f02ae485097e">rtc_error_adjustment_period_t</a></td></tr>
+<tr class="separator:gae5addcc7395701bc9d42f02ae485097e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga09e3c271f5acd83aa30c1fd06bdbc10a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__error__adjustment__cfg">st_rtc_error_adjustment_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga09e3c271f5acd83aa30c1fd06bdbc10a">rtc_error_adjustment_cfg_t</a></td></tr>
+<tr class="separator:ga09e3c271f5acd83aa30c1fd06bdbc10a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga099f8663a88fcfdb6cce8bcd555fd6da"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gaf90af219f858ab5e48195453615f20b1">e_rtc_periodic_irq_select</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga099f8663a88fcfdb6cce8bcd555fd6da">rtc_periodic_irq_select_t</a></td></tr>
+<tr class="separator:ga099f8663a88fcfdb6cce8bcd555fd6da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga05d1e1efc38e2411c17bd55ad0006888"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gaede76338f10bc80014ae5ceacdb36cbb">e_rtc_time_capture_source</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga05d1e1efc38e2411c17bd55ad0006888">rtc_time_capture_source_t</a></td></tr>
+<tr class="separator:ga05d1e1efc38e2411c17bd55ad0006888"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2bd8b3257938de9c70e31d6e6ddde56a"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga4122e19449f25850f8ff1ffca889a81a">e_rtc_time_capture_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga2bd8b3257938de9c70e31d6e6ddde56a">rtc_time_capture_mode_t</a></td></tr>
+<tr class="separator:ga2bd8b3257938de9c70e31d6e6ddde56a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga93bed0f8914fbe12b3dab3a45221a7c3"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga29b68a515d0d66b5f55fa2b65b84f57b">e_rtc_time_capture_noise_filter</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga93bed0f8914fbe12b3dab3a45221a7c3">rtc_time_capture_noise_filter_t</a></td></tr>
+<tr class="separator:ga93bed0f8914fbe12b3dab3a45221a7c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf7de6d99d4c7fd767ebeaabf873fe56d"><td class="memItemLeft" align="right" valign="top">typedef struct tm&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a></td></tr>
+<tr class="separator:gaf7de6d99d4c7fd767ebeaabf873fe56d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac40364ae268a78a2c59d5eaa70b6ba3e"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__alarm__time">st_rtc_alarm_time</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gac40364ae268a78a2c59d5eaa70b6ba3e">rtc_alarm_time_t</a></td></tr>
+<tr class="separator:gac40364ae268a78a2c59d5eaa70b6ba3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga73cf79c6081ccde18c96b2afaf8f1ed0"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__time__capture">st_rtc_time_capture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga73cf79c6081ccde18c96b2afaf8f1ed0">rtc_time_capture_t</a></td></tr>
+<tr class="separator:ga73cf79c6081ccde18c96b2afaf8f1ed0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga843007e27365b60c00a105bfe15b5e5b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__info">st_rtc_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga843007e27365b60c00a105bfe15b5e5b">rtc_info_t</a></td></tr>
+<tr class="separator:ga843007e27365b60c00a105bfe15b5e5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga130597c6b50897a449f615b67416578c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__cfg">st_rtc_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga130597c6b50897a449f615b67416578c">rtc_cfg_t</a></td></tr>
+<tr class="separator:ga130597c6b50897a449f615b67416578c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga324429d0f16e2a72abae17610d776f0e"><td class="memItemLeft" align="right" valign="top">typedef void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a></td></tr>
+<tr class="separator:ga324429d0f16e2a72abae17610d776f0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1f451bd63abeb0d2953be5cfb08b1813"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__api">st_rtc_api</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga1f451bd63abeb0d2953be5cfb08b1813">rtc_api_t</a></td></tr>
+<tr class="separator:ga1f451bd63abeb0d2953be5cfb08b1813"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaad2e31d62480f883a643290912760224"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__instance">st_rtc_instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gaad2e31d62480f883a643290912760224">rtc_instance_t</a></td></tr>
+<tr class="separator:gaad2e31d62480f883a643290912760224"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gafe2d2917f1cced1ca6340d23b0c13b61"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gafe2d2917f1cced1ca6340d23b0c13b61">e_rtc_event</a> </td></tr>
+<tr class="separator:gafe2d2917f1cced1ca6340d23b0c13b61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0b0429260bf98cb538fbfd55e61c5054"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga0b0429260bf98cb538fbfd55e61c5054">e_rtc_alarm_channel</a> </td></tr>
+<tr class="separator:ga0b0429260bf98cb538fbfd55e61c5054"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga20c22dac29e242c28697982f3da461c1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga20c22dac29e242c28697982f3da461c1">e_rtc_count_source</a> </td></tr>
+<tr class="separator:ga20c22dac29e242c28697982f3da461c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga979e9191d09f660e9c33a391db0abc3e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga979e9191d09f660e9c33a391db0abc3e">e_rtc_status</a> </td></tr>
+<tr class="separator:ga979e9191d09f660e9c33a391db0abc3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac909d599a3ecf797e560b511af86df87"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gac909d599a3ecf797e560b511af86df87">e_rtc_error_adjustment</a> </td></tr>
+<tr class="separator:gac909d599a3ecf797e560b511af86df87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae1872fc0cb016cfa3dd728150e1a806d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gae1872fc0cb016cfa3dd728150e1a806d">e_rtc_error_adjustment_mode</a> </td></tr>
+<tr class="separator:gae1872fc0cb016cfa3dd728150e1a806d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaf23ff9e8b037bdf0fe2b0267aec7f19"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gaaf23ff9e8b037bdf0fe2b0267aec7f19">e_rtc_error_adjustment_period</a> </td></tr>
+<tr class="separator:gaaf23ff9e8b037bdf0fe2b0267aec7f19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf90af219f858ab5e48195453615f20b1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gaf90af219f858ab5e48195453615f20b1">e_rtc_periodic_irq_select</a> </td></tr>
+<tr class="separator:gaf90af219f858ab5e48195453615f20b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaede76338f10bc80014ae5ceacdb36cbb"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#gaede76338f10bc80014ae5ceacdb36cbb">e_rtc_time_capture_source</a> </td></tr>
+<tr class="separator:gaede76338f10bc80014ae5ceacdb36cbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4122e19449f25850f8ff1ffca889a81a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga4122e19449f25850f8ff1ffca889a81a">e_rtc_time_capture_mode</a> </td></tr>
+<tr class="separator:ga4122e19449f25850f8ff1ffca889a81a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga29b68a515d0d66b5f55fa2b65b84f57b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ga29b68a515d0d66b5f55fa2b65b84f57b">e_rtc_time_capture_noise_filter</a> </td></tr>
+<tr class="separator:ga29b68a515d0d66b5f55fa2b65b84f57b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__rtc__callback__args" id="structst__rtc__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__callback__args">&#9670;&nbsp;</a></span>st_rtc_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Callback function parameter data </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aee953d0e825e49ce31f062c66d775d3b"></a><a class="el" href="group___r_t_c___a_p_i.html#gafca419f26c5e6e17a19e13dc22342c0a">rtc_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+The event can be used to identify what caused the callback (compare match or error). </td></tr>
+<tr><td class="fieldtype">
+<a id="ab96f7ee4807616bf9af2753d8d93e6ab"></a>void *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Placeholder for user data. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__rtc__error__adjustment__cfg" id="structst__rtc__error__adjustment__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__error__adjustment__cfg">&#9670;&nbsp;</a></span>st_rtc_error_adjustment_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_error_adjustment_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Time error adjustment value configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ad917464de0accbdf8c45b7e25424024f"></a><a class="el" href="group___r_t_c___a_p_i.html#ga831db23dde8771af9313535ce7409577">rtc_error_adjustment_mode_t</a></td>
+<td class="fieldname">
+adjustment_mode</td>
+<td class="fielddoc">
+Automatic Adjustment Enable/Disable. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac1049602dbb412e4b8618f9da10713d9"></a><a class="el" href="group___r_t_c___a_p_i.html#gae5addcc7395701bc9d42f02ae485097e">rtc_error_adjustment_period_t</a></td>
+<td class="fieldname">
+adjustment_period</td>
+<td class="fielddoc">
+Error Adjustment period. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac24103b29f0f552483da924442eb4d9d"></a><a class="el" href="group___r_t_c___a_p_i.html#gaa1fd4a28857ec59c1852237c1ad9590e">rtc_error_adjustment_t</a></td>
+<td class="fieldname">
+adjustment_type</td>
+<td class="fielddoc">
+Time error adjustment setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="a201f83609233a78555175e32adcedcb9"></a>uint32_t</td>
+<td class="fieldname">
+adjustment_value</td>
+<td class="fielddoc">
+Value of the prescaler for error adjustment. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__rtc__alarm__time" id="structst__rtc__alarm__time"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__alarm__time">&#9670;&nbsp;</a></span>st_rtc_alarm_time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_alarm_time</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Alarm time setting structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="af555651b132ddeb326c133460220135e"></a><a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a></td>
+<td class="fieldname">
+time</td>
+<td class="fielddoc">
+Time structure. </td></tr>
+<tr><td class="fieldtype">
+<a id="acb7bc57eaf4b7be591dd83857db0c66b"></a>bool</td>
+<td class="fieldname">
+sec_match</td>
+<td class="fielddoc">
+Enable the alarm based on a match of the seconds field. </td></tr>
+<tr><td class="fieldtype">
+<a id="a42af18bad0d756ff46f9289b92857671"></a>bool</td>
+<td class="fieldname">
+min_match</td>
+<td class="fielddoc">
+Enable the alarm based on a match of the minutes field. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8154747715ca33b65e25f300f7a48fbd"></a>bool</td>
+<td class="fieldname">
+hour_match</td>
+<td class="fielddoc">
+Enable the alarm based on a match of the hours field. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa75631e1254833db382201b45a24a7a0"></a>bool</td>
+<td class="fieldname">
+mday_match</td>
+<td class="fielddoc">
+Enable the alarm based on a match of the days field. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad6908a775d006772bbf406c6d98d8a84"></a>bool</td>
+<td class="fieldname">
+mon_match</td>
+<td class="fielddoc">
+Enable the alarm based on a match of the months field. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab2190ee56f7dba30138471a92943607d"></a>bool</td>
+<td class="fieldname">
+year_match</td>
+<td class="fielddoc">
+Enable the alarm based on a match of the years field. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8899276306b5110ce618d9844c0d9b56"></a>bool</td>
+<td class="fieldname">
+dayofweek_match</td>
+<td class="fielddoc">
+Enable the alarm based on a match of the dayofweek field. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab705536a3774e428f3c282e3c54ebd94"></a>bool</td>
+<td class="fieldname">
+sunday_match</td>
+<td class="fielddoc">
+Enable the alarm on Sunday. </td></tr>
+<tr><td class="fieldtype">
+<a id="aab3df946e7561a2184782ea0d3b652fa"></a>bool</td>
+<td class="fieldname">
+monday_match</td>
+<td class="fielddoc">
+Enable the alarm on Monday. </td></tr>
+<tr><td class="fieldtype">
+<a id="a79f8c60e0e7cde0f34cf459765f40ca7"></a>bool</td>
+<td class="fieldname">
+tuesday_match</td>
+<td class="fielddoc">
+Enable the alarm on Tuesday. </td></tr>
+<tr><td class="fieldtype">
+<a id="a98b64c5e76a0357812aeb687b4753f1c"></a>bool</td>
+<td class="fieldname">
+wednesday_match</td>
+<td class="fielddoc">
+Enable the alarm on Wednesday. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac1be462e4e9d60d11221d72d436c2786"></a>bool</td>
+<td class="fieldname">
+thursday_match</td>
+<td class="fielddoc">
+Enable the alarm on Thursday. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae84b2d6fe85c249e2f27de28eedb5af6"></a>bool</td>
+<td class="fieldname">
+friday_match</td>
+<td class="fielddoc">
+Enable the alarm on Friday. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4d8012a9d010b2bd0ea0ba8a1a14231a"></a>bool</td>
+<td class="fieldname">
+saturday_match</td>
+<td class="fielddoc">
+Enable the alarm on Saturday. </td></tr>
+<tr><td class="fieldtype">
+<a id="a06ba76fbb6ecf1cef8bdf49493d99cd2"></a><a class="el" href="group___r_t_c___a_p_i.html#ga82b5a7bc1dc23a5f202ec5b32c0dae5b">rtc_alarm_channel_t</a></td>
+<td class="fieldname">
+channel</td>
+<td class="fielddoc">
+Select alarm 0 or alarm 1. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__rtc__time__capture" id="structst__rtc__time__capture"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__time__capture">&#9670;&nbsp;</a></span>st_rtc_time_capture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_time_capture</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Time capture configuration structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="abac463292135e3160b7a292069a458e4"></a><a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a></td>
+<td class="fieldname">
+time</td>
+<td class="fielddoc">
+Time structure. </td></tr>
+<tr><td class="fieldtype">
+<a id="ade838b852e482e58560f4c8c1bae5996"></a>uint8_t</td>
+<td class="fieldname">
+channel</td>
+<td class="fielddoc">
+Capture channel. </td></tr>
+<tr><td class="fieldtype">
+<a id="a769c5b351e3a16cc99189af582b60c11"></a><a class="el" href="group___r_t_c___a_p_i.html#ga05d1e1efc38e2411c17bd55ad0006888">rtc_time_capture_source_t</a></td>
+<td class="fieldname">
+source</td>
+<td class="fielddoc">
+Trigger source. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6cef88e5de608e6cf4f63523fd66bf96"></a><a class="el" href="group___r_t_c___a_p_i.html#ga93bed0f8914fbe12b3dab3a45221a7c3">rtc_time_capture_noise_filter_t</a></td>
+<td class="fieldname">
+noise_filter</td>
+<td class="fielddoc">
+Noise filter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7f9c39c1380afc358650bdbbbf87cdfb"></a><a class="el" href="group___r_t_c___a_p_i.html#ga2bd8b3257938de9c70e31d6e6ddde56a">rtc_time_capture_mode_t</a></td>
+<td class="fieldname">
+mode</td>
+<td class="fielddoc">
+Capture mode. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__rtc__info" id="structst__rtc__info"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__info">&#9670;&nbsp;</a></span>st_rtc_info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>RTC Information Structure for information returned by infoGet() </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a609a09b5848858098e393b94150e8a25"></a><a class="el" href="group___r_t_c___a_p_i.html#gadb4ad83d89d81f4aefa07ab32c7a5059">rtc_clock_source_t</a></td>
+<td class="fieldname">
+clock_source</td>
+<td class="fielddoc">
+Clock source for the RTC block. </td></tr>
+<tr><td class="fieldtype">
+<a id="af9003d9a797ad7ce187f68be31a9a4c7"></a><a class="el" href="group___r_t_c___a_p_i.html#gad8bd8c95eb38427441106bf81879db17">rtc_status_t</a></td>
+<td class="fieldname">
+status</td>
+<td class="fielddoc">
+RTC run status. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__rtc__cfg" id="structst__rtc__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__cfg">&#9670;&nbsp;</a></span>st_rtc_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>User configuration structure, used in open function </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a6bffe2610d2c216c52842c31f258e72a"><td class="memItemLeft" align="right" valign="top"><a id="a6bffe2610d2c216c52842c31f258e72a"></a>
+<a class="el" href="group___r_t_c___a_p_i.html#gadb4ad83d89d81f4aefa07ab32c7a5059">rtc_clock_source_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a6bffe2610d2c216c52842c31f258e72a">clock_source</a></td></tr>
+<tr class="memdesc:a6bffe2610d2c216c52842c31f258e72a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clock source for the RTC block. <br /></td></tr>
+<tr class="separator:a6bffe2610d2c216c52842c31f258e72a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a895c673990b7bce09127a19480c2b663"><td class="memItemLeft" align="right" valign="top"><a id="a895c673990b7bce09127a19480c2b663"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a895c673990b7bce09127a19480c2b663">freq_compare_value</a></td></tr>
+<tr class="memdesc:a895c673990b7bce09127a19480c2b663"><td class="mdescLeft">&#160;</td><td class="mdescRight">The frequency comparison value. <br /></td></tr>
+<tr class="separator:a895c673990b7bce09127a19480c2b663"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f0c4b11879d8884f8ea61d43e6ca82b"><td class="memItemLeft" align="right" valign="top"><a id="a2f0c4b11879d8884f8ea61d43e6ca82b"></a>
+<a class="el" href="group___r_t_c___a_p_i.html#ga09e3c271f5acd83aa30c1fd06bdbc10a">rtc_error_adjustment_cfg_t</a> const  *const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a2f0c4b11879d8884f8ea61d43e6ca82b">p_err_cfg</a></td></tr>
+<tr class="memdesc:a2f0c4b11879d8884f8ea61d43e6ca82b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to Error Adjustment configuration. <br /></td></tr>
+<tr class="separator:a2f0c4b11879d8884f8ea61d43e6ca82b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa237bbc448bd04e42cc3a91c94e5706d"><td class="memItemLeft" align="right" valign="top"><a id="aa237bbc448bd04e42cc3a91c94e5706d"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#aa237bbc448bd04e42cc3a91c94e5706d">alarm_ipl</a></td></tr>
+<tr class="memdesc:aa237bbc448bd04e42cc3a91c94e5706d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alarm interrupt priority. <br /></td></tr>
+<tr class="separator:aa237bbc448bd04e42cc3a91c94e5706d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7e00009a4fa68ad1c7d49284b2ba1f9"><td class="memItemLeft" align="right" valign="top"><a id="ae7e00009a4fa68ad1c7d49284b2ba1f9"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ae7e00009a4fa68ad1c7d49284b2ba1f9">alarm_irq</a></td></tr>
+<tr class="memdesc:ae7e00009a4fa68ad1c7d49284b2ba1f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alarm interrupt vector. <br /></td></tr>
+<tr class="separator:ae7e00009a4fa68ad1c7d49284b2ba1f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60514964821a60c6ce5e218b1525a8a6"><td class="memItemLeft" align="right" valign="top"><a id="a60514964821a60c6ce5e218b1525a8a6"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a60514964821a60c6ce5e218b1525a8a6">periodic_ipl</a></td></tr>
+<tr class="memdesc:a60514964821a60c6ce5e218b1525a8a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periodic interrupt priority. <br /></td></tr>
+<tr class="separator:a60514964821a60c6ce5e218b1525a8a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c412b0fc4d7b9576ba69d5ca782610e"><td class="memItemLeft" align="right" valign="top"><a id="a2c412b0fc4d7b9576ba69d5ca782610e"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a2c412b0fc4d7b9576ba69d5ca782610e">periodic_irq</a></td></tr>
+<tr class="memdesc:a2c412b0fc4d7b9576ba69d5ca782610e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periodic interrupt vector. <br /></td></tr>
+<tr class="separator:a2c412b0fc4d7b9576ba69d5ca782610e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a704968c4d3f8cf4f8561046567226376"><td class="memItemLeft" align="right" valign="top"><a id="a704968c4d3f8cf4f8561046567226376"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a704968c4d3f8cf4f8561046567226376">carry_ipl</a></td></tr>
+<tr class="memdesc:a704968c4d3f8cf4f8561046567226376"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carry interrupt priority. <br /></td></tr>
+<tr class="separator:a704968c4d3f8cf4f8561046567226376"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb10e197e2680299436215f67140187b"><td class="memItemLeft" align="right" valign="top"><a id="abb10e197e2680299436215f67140187b"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#abb10e197e2680299436215f67140187b">carry_irq</a></td></tr>
+<tr class="memdesc:abb10e197e2680299436215f67140187b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carry interrupt vector. <br /></td></tr>
+<tr class="separator:abb10e197e2680299436215f67140187b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf3d74cf46808b5f8adaa35bf891942d"><td class="memItemLeft" align="right" valign="top"><a id="acf3d74cf46808b5f8adaa35bf891942d"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#acf3d74cf46808b5f8adaa35bf891942d">one_second_ipl</a></td></tr>
+<tr class="memdesc:acf3d74cf46808b5f8adaa35bf891942d"><td class="mdescLeft">&#160;</td><td class="mdescRight">One_second interrupt priority. <br /></td></tr>
+<tr class="separator:acf3d74cf46808b5f8adaa35bf891942d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81fd3e55538da91e6c4900c7b9eb8dc3"><td class="memItemLeft" align="right" valign="top"><a id="a81fd3e55538da91e6c4900c7b9eb8dc3"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a81fd3e55538da91e6c4900c7b9eb8dc3">one_second_irq</a></td></tr>
+<tr class="memdesc:a81fd3e55538da91e6c4900c7b9eb8dc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">One_second interrupt vector. <br /></td></tr>
+<tr class="separator:a81fd3e55538da91e6c4900c7b9eb8dc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae442d1a6da72013617844becc20f73e2"><td class="memItemLeft" align="right" valign="top"><a id="ae442d1a6da72013617844becc20f73e2"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ae442d1a6da72013617844becc20f73e2">p_callback</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga7ed952f5bb78798f4a1d89f8b8de5425">rtc_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:ae442d1a6da72013617844becc20f73e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called from the ISR. <br /></td></tr>
+<tr class="separator:ae442d1a6da72013617844becc20f73e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a192d71bb426fe8f53bfa4f82964326f1"><td class="memItemLeft" align="right" valign="top"><a id="a192d71bb426fe8f53bfa4f82964326f1"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a192d71bb426fe8f53bfa4f82964326f1">p_context</a></td></tr>
+<tr class="memdesc:a192d71bb426fe8f53bfa4f82964326f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined context passed into callback function. <br /></td></tr>
+<tr class="separator:a192d71bb426fe8f53bfa4f82964326f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85dbae4c8d423b613d1fdfb9e82f593a"><td class="memItemLeft" align="right" valign="top"><a id="a85dbae4c8d423b613d1fdfb9e82f593a"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a85dbae4c8d423b613d1fdfb9e82f593a">p_extend</a></td></tr>
+<tr class="memdesc:a85dbae4c8d423b613d1fdfb9e82f593a"><td class="mdescLeft">&#160;</td><td class="mdescRight">RTC hardware dependant configuration. <br /></td></tr>
+<tr class="separator:a85dbae4c8d423b613d1fdfb9e82f593a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__rtc__api" id="structst__rtc__api"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__api">&#9670;&nbsp;</a></span>st_rtc_api</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_api</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>RTC driver structure. General RTC functions implemented at the HAL layer follow this API. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a3f630ba7affde1962980dd23180f43b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a3f630ba7affde1962980dd23180f43b8">open</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga130597c6b50897a449f615b67416578c">rtc_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:a3f630ba7affde1962980dd23180f43b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a022849c07ea5679df080b9eb250b62dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a022849c07ea5679df080b9eb250b62dd">close</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:a022849c07ea5679df080b9eb250b62dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab296bcfe82b15652a4b5815b3a8fc78"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#aab296bcfe82b15652a4b5815b3a8fc78">clockSourceSet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:aab296bcfe82b15652a4b5815b3a8fc78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34a3af14cbf1728427125efbf7c21916"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a34a3af14cbf1728427125efbf7c21916">calendarTimeSet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a> *const p_time)</td></tr>
+<tr class="separator:a34a3af14cbf1728427125efbf7c21916"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdcccedafd27aef035a9c1ed61af9117"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#afdcccedafd27aef035a9c1ed61af9117">calendarTimeGet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a> *const p_time)</td></tr>
+<tr class="separator:afdcccedafd27aef035a9c1ed61af9117"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1ef1ef06c1e556e834c34efec5aa91c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#ac1ef1ef06c1e556e834c34efec5aa91c">calendarAlarmSet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gac40364ae268a78a2c59d5eaa70b6ba3e">rtc_alarm_time_t</a> *const p_alarm)</td></tr>
+<tr class="separator:ac1ef1ef06c1e556e834c34efec5aa91c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8de61edbee7a2ed12333bad74cc516bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a8de61edbee7a2ed12333bad74cc516bf">calendarAlarmGet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gac40364ae268a78a2c59d5eaa70b6ba3e">rtc_alarm_time_t</a> *const p_alarm)</td></tr>
+<tr class="separator:a8de61edbee7a2ed12333bad74cc516bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a245d8b4175329e198b7e46278e50a214"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a245d8b4175329e198b7e46278e50a214">periodicIrqRateSet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga099f8663a88fcfdb6cce8bcd555fd6da">rtc_periodic_irq_select_t</a> const rate)</td></tr>
+<tr class="separator:a245d8b4175329e198b7e46278e50a214"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d095d4d194421bdaacfd69e31280cd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a7d095d4d194421bdaacfd69e31280cd2">errorAdjustmentSet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga09e3c271f5acd83aa30c1fd06bdbc10a">rtc_error_adjustment_cfg_t</a> const *const p_err_adj_cfg)</td></tr>
+<tr class="separator:a7d095d4d194421bdaacfd69e31280cd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98762b6f2bea2639b0d362c379e020d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a98762b6f2bea2639b0d362c379e020d0">callbackSet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___r_t_c___a_p_i.html#ga7ed952f5bb78798f4a1d89f8b8de5425">rtc_callback_args_t</a> *), void *const p_context, <a class="el" href="group___r_t_c___a_p_i.html#ga7ed952f5bb78798f4a1d89f8b8de5425">rtc_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:a98762b6f2bea2639b0d362c379e020d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a752bd605d87d04e247b81cb6d06d1a2b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a752bd605d87d04e247b81cb6d06d1a2b">infoGet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga843007e27365b60c00a105bfe15b5e5b">rtc_info_t</a> *const p_rtc_info)</td></tr>
+<tr class="separator:a752bd605d87d04e247b81cb6d06d1a2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a098976c15dd603c6dd00bb4b1d6d7107"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a098976c15dd603c6dd00bb4b1d6d7107">timeCaptureSet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga73cf79c6081ccde18c96b2afaf8f1ed0">rtc_time_capture_t</a> *const p_time_capture)</td></tr>
+<tr class="separator:a098976c15dd603c6dd00bb4b1d6d7107"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02632d53b33ddabb9b233e57a86088c5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_t_c___a_p_i.html#a02632d53b33ddabb9b233e57a86088c5">timeCaptureGet</a> )(<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga73cf79c6081ccde18c96b2afaf8f1ed0">rtc_time_capture_t</a> *const p_time_capture)</td></tr>
+<tr class="separator:a02632d53b33ddabb9b233e57a86088c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a3f630ba7affde1962980dd23180f43b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f630ba7affde1962980dd23180f43b8">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::open) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga130597c6b50897a449f615b67416578c">rtc_cfg_t</a> const *const p_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Open the RTC driver.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to the configuration structure </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a022849c07ea5679df080b9eb250b62dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a022849c07ea5679df080b9eb250b62dd">&#9670;&nbsp;</a></span>close</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::close) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the RTC driver.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aab296bcfe82b15652a4b5815b3a8fc78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab296bcfe82b15652a4b5815b3a8fc78">&#9670;&nbsp;</a></span>clockSourceSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::clockSourceSet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sets the RTC clock source.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a34a3af14cbf1728427125efbf7c21916"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34a3af14cbf1728427125efbf7c21916">&#9670;&nbsp;</a></span>calendarTimeSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::calendarTimeSet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a> *const p_time)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the calendar time and start the calendar counter</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_time</td><td>Pointer to a time structure that contains the time to set </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afdcccedafd27aef035a9c1ed61af9117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdcccedafd27aef035a9c1ed61af9117">&#9670;&nbsp;</a></span>calendarTimeGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::calendarTimeGet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a> *const p_time)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the calendar time.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_time</td><td>Pointer to a time structure that contains the time to get </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac1ef1ef06c1e556e834c34efec5aa91c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1ef1ef06c1e556e834c34efec5aa91c">&#9670;&nbsp;</a></span>calendarAlarmSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::calendarAlarmSet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gac40364ae268a78a2c59d5eaa70b6ba3e">rtc_alarm_time_t</a> *const p_alarm)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the calendar alarm time and enable the alarm interrupt.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_alarm</td><td>Pointer to an alarm structure that contains the alarm time to set </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8de61edbee7a2ed12333bad74cc516bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8de61edbee7a2ed12333bad74cc516bf">&#9670;&nbsp;</a></span>calendarAlarmGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::calendarAlarmGet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#gac40364ae268a78a2c59d5eaa70b6ba3e">rtc_alarm_time_t</a> *const p_alarm)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the calendar alarm time.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_alarm</td><td>Pointer to an alarm structure to fill up with the alarm time </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a245d8b4175329e198b7e46278e50a214"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a245d8b4175329e198b7e46278e50a214">&#9670;&nbsp;</a></span>periodicIrqRateSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::periodicIrqRateSet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga099f8663a88fcfdb6cce8bcd555fd6da">rtc_periodic_irq_select_t</a> const rate)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the periodic irq rate</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rate</td><td>Rate of periodic interrupts </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7d095d4d194421bdaacfd69e31280cd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d095d4d194421bdaacfd69e31280cd2">&#9670;&nbsp;</a></span>errorAdjustmentSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::errorAdjustmentSet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga09e3c271f5acd83aa30c1fd06bdbc10a">rtc_error_adjustment_cfg_t</a> const *const p_err_adj_cfg)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set time error adjustment.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control handle structure </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_err_adj_cfg</td><td>Pointer to the Error Adjustment Config </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a98762b6f2bea2639b0d362c379e020d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98762b6f2bea2639b0d362c379e020d0">&#9670;&nbsp;</a></span>callbackSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::callbackSet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___r_t_c___a_p_i.html#ga7ed952f5bb78798f4a1d89f8b8de5425">rtc_callback_args_t</a> *), void *const p_context, <a class="el" href="group___r_t_c___a_p_i.html#ga7ed952f5bb78798f4a1d89f8b8de5425">rtc_callback_args_t</a> *const p_callback_memory)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Specify callback function and optional context pointer and working memory pointer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the RTC control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>Pointer to send to callback function </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_working_memory</td><td>Pointer to volatile memory where callback structure can be allocated </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a752bd605d87d04e247b81cb6d06d1a2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a752bd605d87d04e247b81cb6d06d1a2b">&#9670;&nbsp;</a></span>infoGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::infoGet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga843007e27365b60c00a105bfe15b5e5b">rtc_info_t</a> *const p_rtc_info)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return the currently configure clock source for the RTC</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to control handle structure </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_rtc_info</td><td>Pointer to RTC information structure </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a098976c15dd603c6dd00bb4b1d6d7107"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a098976c15dd603c6dd00bb4b1d6d7107">&#9670;&nbsp;</a></span>timeCaptureSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::timeCaptureSet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga73cf79c6081ccde18c96b2afaf8f1ed0">rtc_time_capture_t</a> *const p_time_capture)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Config Time capture</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_time_capture</td><td>Pointer to a time capture structure that contains the configuration </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a02632d53b33ddabb9b233e57a86088c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02632d53b33ddabb9b233e57a86088c5">&#9670;&nbsp;</a></span>timeCaptureGet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>(*  st_rtc_api::timeCaptureGet) (<a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___r_t_c___a_p_i.html#ga73cf79c6081ccde18c96b2afaf8f1ed0">rtc_time_capture_t</a> *const p_time_capture)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the capture time and clear bit status.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to RTC device handle </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_time_capture</td><td>Pointer to a time capture structure to fill up with the time capture </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+
+</div>
+</div>
+<a name="structst__rtc__instance" id="structst__rtc__instance"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__rtc__instance">&#9670;&nbsp;</a></span>st_rtc_instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_rtc_instance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="af7042cd391f5f8aa18e01f84490a0aae"></a><a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a> *</td>
+<td class="fieldname">
+p_ctrl</td>
+<td class="fielddoc">
+Pointer to the control structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="aff22b5bd350db56492aba5f9d0da27cb"></a><a class="el" href="group___r_t_c___a_p_i.html#ga130597c6b50897a449f615b67416578c">rtc_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_cfg</td>
+<td class="fielddoc">
+Pointer to the configuration structure for this instance. </td></tr>
+<tr><td class="fieldtype">
+<a id="a103d2eed41b5e974efe3234adb394f9a"></a><a class="el" href="group___r_t_c___a_p_i.html#ga1f451bd63abeb0d2953be5cfb08b1813">rtc_api_t</a> const  *</td>
+<td class="fieldname">
+p_api</td>
+<td class="fielddoc">
+Pointer to the API structure for this instance. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gafca419f26c5e6e17a19e13dc22342c0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafca419f26c5e6e17a19e13dc22342c0a">&#9670;&nbsp;</a></span>rtc_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gafe2d2917f1cced1ca6340d23b0c13b61">e_rtc_event</a>  <a class="el" href="group___r_t_c___a_p_i.html#gafca419f26c5e6e17a19e13dc22342c0a">rtc_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+
+</div>
+</div>
+<a id="ga82b5a7bc1dc23a5f202ec5b32c0dae5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga82b5a7bc1dc23a5f202ec5b32c0dae5b">&#9670;&nbsp;</a></span>rtc_alarm_channel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga0b0429260bf98cb538fbfd55e61c5054">e_rtc_alarm_channel</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga82b5a7bc1dc23a5f202ec5b32c0dae5b">rtc_alarm_channel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTC alarm channel </p>
+
+</div>
+</div>
+<a id="ga7ed952f5bb78798f4a1d89f8b8de5425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7ed952f5bb78798f4a1d89f8b8de5425">&#9670;&nbsp;</a></span>rtc_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__callback__args">st_rtc_callback_args</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga7ed952f5bb78798f4a1d89f8b8de5425">rtc_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback function parameter data </p>
+
+</div>
+</div>
+<a id="gadb4ad83d89d81f4aefa07ab32c7a5059"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadb4ad83d89d81f4aefa07ab32c7a5059">&#9670;&nbsp;</a></span>rtc_clock_source_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga20c22dac29e242c28697982f3da461c1">e_rtc_count_source</a>  <a class="el" href="group___r_t_c___a_p_i.html#gadb4ad83d89d81f4aefa07ab32c7a5059">rtc_clock_source_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clock source for the RTC block </p>
+
+</div>
+</div>
+<a id="gad8bd8c95eb38427441106bf81879db17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad8bd8c95eb38427441106bf81879db17">&#9670;&nbsp;</a></span>rtc_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga979e9191d09f660e9c33a391db0abc3e">e_rtc_status</a>  <a class="el" href="group___r_t_c___a_p_i.html#gad8bd8c95eb38427441106bf81879db17">rtc_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTC run state </p>
+
+</div>
+</div>
+<a id="gaa1fd4a28857ec59c1852237c1ad9590e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa1fd4a28857ec59c1852237c1ad9590e">&#9670;&nbsp;</a></span>rtc_error_adjustment_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gac909d599a3ecf797e560b511af86df87">e_rtc_error_adjustment</a>  <a class="el" href="group___r_t_c___a_p_i.html#gaa1fd4a28857ec59c1852237c1ad9590e">rtc_error_adjustment_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time error adjustment settings </p>
+
+</div>
+</div>
+<a id="ga831db23dde8771af9313535ce7409577"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga831db23dde8771af9313535ce7409577">&#9670;&nbsp;</a></span>rtc_error_adjustment_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gae1872fc0cb016cfa3dd728150e1a806d">e_rtc_error_adjustment_mode</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga831db23dde8771af9313535ce7409577">rtc_error_adjustment_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time error adjustment mode settings </p>
+
+</div>
+</div>
+<a id="gae5addcc7395701bc9d42f02ae485097e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae5addcc7395701bc9d42f02ae485097e">&#9670;&nbsp;</a></span>rtc_error_adjustment_period_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gaaf23ff9e8b037bdf0fe2b0267aec7f19">e_rtc_error_adjustment_period</a>  <a class="el" href="group___r_t_c___a_p_i.html#gae5addcc7395701bc9d42f02ae485097e">rtc_error_adjustment_period_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time error adjustment period settings </p>
+
+</div>
+</div>
+<a id="ga09e3c271f5acd83aa30c1fd06bdbc10a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga09e3c271f5acd83aa30c1fd06bdbc10a">&#9670;&nbsp;</a></span>rtc_error_adjustment_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__error__adjustment__cfg">st_rtc_error_adjustment_cfg</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga09e3c271f5acd83aa30c1fd06bdbc10a">rtc_error_adjustment_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time error adjustment value configuration </p>
+
+</div>
+</div>
+<a id="ga099f8663a88fcfdb6cce8bcd555fd6da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga099f8663a88fcfdb6cce8bcd555fd6da">&#9670;&nbsp;</a></span>rtc_periodic_irq_select_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gaf90af219f858ab5e48195453615f20b1">e_rtc_periodic_irq_select</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga099f8663a88fcfdb6cce8bcd555fd6da">rtc_periodic_irq_select_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Periodic Interrupt select </p>
+
+</div>
+</div>
+<a id="ga05d1e1efc38e2411c17bd55ad0006888"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga05d1e1efc38e2411c17bd55ad0006888">&#9670;&nbsp;</a></span>rtc_time_capture_source_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#gaede76338f10bc80014ae5ceacdb36cbb">e_rtc_time_capture_source</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga05d1e1efc38e2411c17bd55ad0006888">rtc_time_capture_source_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time capture trigger source </p>
+
+</div>
+</div>
+<a id="ga2bd8b3257938de9c70e31d6e6ddde56a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2bd8b3257938de9c70e31d6e6ddde56a">&#9670;&nbsp;</a></span>rtc_time_capture_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga4122e19449f25850f8ff1ffca889a81a">e_rtc_time_capture_mode</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga2bd8b3257938de9c70e31d6e6ddde56a">rtc_time_capture_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time capture trigger mode </p>
+
+</div>
+</div>
+<a id="ga93bed0f8914fbe12b3dab3a45221a7c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga93bed0f8914fbe12b3dab3a45221a7c3">&#9670;&nbsp;</a></span>rtc_time_capture_noise_filter_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___r_t_c___a_p_i.html#ga29b68a515d0d66b5f55fa2b65b84f57b">e_rtc_time_capture_noise_filter</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga93bed0f8914fbe12b3dab3a45221a7c3">rtc_time_capture_noise_filter_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time capture noise filter control </p>
+
+</div>
+</div>
+<a id="gaf7de6d99d4c7fd767ebeaabf873fe56d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf7de6d99d4c7fd767ebeaabf873fe56d">&#9670;&nbsp;</a></span>rtc_time_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct tm <a class="el" href="group___r_t_c___a_p_i.html#gaf7de6d99d4c7fd767ebeaabf873fe56d">rtc_time_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Date and time structure defined in C standard library &lt;time.h&gt; </p>
+
+</div>
+</div>
+<a id="gac40364ae268a78a2c59d5eaa70b6ba3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac40364ae268a78a2c59d5eaa70b6ba3e">&#9670;&nbsp;</a></span>rtc_alarm_time_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__alarm__time">st_rtc_alarm_time</a>  <a class="el" href="group___r_t_c___a_p_i.html#gac40364ae268a78a2c59d5eaa70b6ba3e">rtc_alarm_time_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Alarm time setting structure </p>
+
+</div>
+</div>
+<a id="ga73cf79c6081ccde18c96b2afaf8f1ed0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga73cf79c6081ccde18c96b2afaf8f1ed0">&#9670;&nbsp;</a></span>rtc_time_capture_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__time__capture">st_rtc_time_capture</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga73cf79c6081ccde18c96b2afaf8f1ed0">rtc_time_capture_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time capture configuration structure </p>
+
+</div>
+</div>
+<a id="ga843007e27365b60c00a105bfe15b5e5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga843007e27365b60c00a105bfe15b5e5b">&#9670;&nbsp;</a></span>rtc_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__info">st_rtc_info</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga843007e27365b60c00a105bfe15b5e5b">rtc_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTC Information Structure for information returned by infoGet() </p>
+
+</div>
+</div>
+<a id="ga130597c6b50897a449f615b67416578c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga130597c6b50897a449f615b67416578c">&#9670;&nbsp;</a></span>rtc_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__cfg">st_rtc_cfg</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga130597c6b50897a449f615b67416578c">rtc_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>User configuration structure, used in open function </p>
+
+</div>
+</div>
+<a id="ga324429d0f16e2a72abae17610d776f0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga324429d0f16e2a72abae17610d776f0e">&#9670;&nbsp;</a></span>rtc_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void <a class="el" href="group___r_t_c___a_p_i.html#ga324429d0f16e2a72abae17610d776f0e">rtc_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTC control block. Allocate an instance specific control block to pass into the RTC API calls. </p>
+
+</div>
+</div>
+<a id="ga1f451bd63abeb0d2953be5cfb08b1813"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1f451bd63abeb0d2953be5cfb08b1813">&#9670;&nbsp;</a></span>rtc_api_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__api">st_rtc_api</a>  <a class="el" href="group___r_t_c___a_p_i.html#ga1f451bd63abeb0d2953be5cfb08b1813">rtc_api_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTC driver structure. General RTC functions implemented at the HAL layer follow this API. </p>
+
+</div>
+</div>
+<a id="gaad2e31d62480f883a643290912760224"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaad2e31d62480f883a643290912760224">&#9670;&nbsp;</a></span>rtc_instance_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___r_t_c___a_p_i.html#structst__rtc__instance">st_rtc_instance</a>  <a class="el" href="group___r_t_c___a_p_i.html#gaad2e31d62480f883a643290912760224">rtc_instance_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This structure encompasses everything that is needed to use an instance of this interface. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gafe2d2917f1cced1ca6340d23b0c13b61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafe2d2917f1cced1ca6340d23b0c13b61">&#9670;&nbsp;</a></span>e_rtc_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#gafe2d2917f1cced1ca6340d23b0c13b61">e_rtc_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggafe2d2917f1cced1ca6340d23b0c13b61ab2d201ffa3ef8219d41fec7009c5a3d4"></a>RTC_EVENT_ALARM_IRQ&#160;</td><td class="fielddoc"><p>Real Time Clock ALARM 0 IRQ. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafe2d2917f1cced1ca6340d23b0c13b61ad269f3ac02b4c6a8cd6b0be90b62ba30"></a>RTC_EVENT_ALARM1_IRQ&#160;</td><td class="fielddoc"><p>Real Time Clock ALARM 1 IRQ. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafe2d2917f1cced1ca6340d23b0c13b61a32818d089c15c50d17a13dce861db7d8"></a>RTC_EVENT_PERIODIC_IRQ&#160;</td><td class="fielddoc"><p>Real Time Clock PERIODIC IRQ. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafe2d2917f1cced1ca6340d23b0c13b61aed7f2da0682b99c9dd3dc93a9287425e"></a>RTC_EVENT_ONE_SECOND_IRQ&#160;</td><td class="fielddoc"><p>Real Time Clock 01-Second IRQ. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0b0429260bf98cb538fbfd55e61c5054"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0b0429260bf98cb538fbfd55e61c5054">&#9670;&nbsp;</a></span>e_rtc_alarm_channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#ga0b0429260bf98cb538fbfd55e61c5054">e_rtc_alarm_channel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTC alarm channel </p>
+
+</div>
+</div>
+<a id="ga20c22dac29e242c28697982f3da461c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga20c22dac29e242c28697982f3da461c1">&#9670;&nbsp;</a></span>e_rtc_count_source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#ga20c22dac29e242c28697982f3da461c1">e_rtc_count_source</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clock source for the RTC block </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga20c22dac29e242c28697982f3da461c1a7b64e5bbc3adc81add25128016631364"></a>RTC_CLOCK_SOURCE_SUBCLK&#160;</td><td class="fielddoc"><p>Sub-clock oscillator. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga20c22dac29e242c28697982f3da461c1abd7cdef56193166a8a680504e1f3f5fa"></a>RTC_CLOCK_SOURCE_LOCO&#160;</td><td class="fielddoc"><p>Low power On Chip Oscillator. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga20c22dac29e242c28697982f3da461c1abc748ba58158bd17eb835558a4a73066"></a>RTC_CLOCK_SOURCE_MAINCLK&#160;</td><td class="fielddoc"><p>Main clock oscillator. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga979e9191d09f660e9c33a391db0abc3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga979e9191d09f660e9c33a391db0abc3e">&#9670;&nbsp;</a></span>e_rtc_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#ga979e9191d09f660e9c33a391db0abc3e">e_rtc_status</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTC run state </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga979e9191d09f660e9c33a391db0abc3ea1f6935d0b857ca464bac48d0532b9b48"></a>RTC_STATUS_STOPPED&#160;</td><td class="fielddoc"><p>RTC counter is stopped. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga979e9191d09f660e9c33a391db0abc3ea894d35c1f934f700232ecd554c95b38d"></a>RTC_STATUS_RUNNING&#160;</td><td class="fielddoc"><p>RTC counter is running. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac909d599a3ecf797e560b511af86df87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac909d599a3ecf797e560b511af86df87">&#9670;&nbsp;</a></span>e_rtc_error_adjustment</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#gac909d599a3ecf797e560b511af86df87">e_rtc_error_adjustment</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time error adjustment settings </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac909d599a3ecf797e560b511af86df87af14f20829e9678dd1187c0213e474b39"></a>RTC_ERROR_ADJUSTMENT_NONE&#160;</td><td class="fielddoc"><p>Adjustment is not performed. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac909d599a3ecf797e560b511af86df87ac08633933a5c2a53ee1031ddd6247335"></a>RTC_ERROR_ADJUSTMENT_ADD_PRESCALER&#160;</td><td class="fielddoc"><p>Adjustment is performed by the addition to the prescaler. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac909d599a3ecf797e560b511af86df87a29f7a1f47e70b2bfc3050aad3459b366"></a>RTC_ERROR_ADJUSTMENT_SUBTRACT_PRESCALER&#160;</td><td class="fielddoc"><p>Adjustment is performed by the subtraction from the prescaler. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae1872fc0cb016cfa3dd728150e1a806d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae1872fc0cb016cfa3dd728150e1a806d">&#9670;&nbsp;</a></span>e_rtc_error_adjustment_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#gae1872fc0cb016cfa3dd728150e1a806d">e_rtc_error_adjustment_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time error adjustment mode settings </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae1872fc0cb016cfa3dd728150e1a806da7b90f3b3332c2ba8fffd0921fddf1888"></a>RTC_ERROR_ADJUSTMENT_MODE_MANUAL&#160;</td><td class="fielddoc"><p>Adjustment mode is set to manual. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae1872fc0cb016cfa3dd728150e1a806dae772455e50f01892e6dffabf509ae66c"></a>RTC_ERROR_ADJUSTMENT_MODE_AUTOMATIC&#160;</td><td class="fielddoc"><p>Adjustment mode is set to automatic. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaaf23ff9e8b037bdf0fe2b0267aec7f19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaf23ff9e8b037bdf0fe2b0267aec7f19">&#9670;&nbsp;</a></span>e_rtc_error_adjustment_period</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#gaaf23ff9e8b037bdf0fe2b0267aec7f19">e_rtc_error_adjustment_period</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time error adjustment period settings </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaaf23ff9e8b037bdf0fe2b0267aec7f19a4c96e106ab367f0a811813e6077c3a8c"></a>RTC_ERROR_ADJUSTMENT_PERIOD_1_MINUTE&#160;</td><td class="fielddoc"><p>Adjustment period is set to every one minute. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf23ff9e8b037bdf0fe2b0267aec7f19abb5d066f25aa8878ef57848e7a8a28aa"></a>RTC_ERROR_ADJUSTMENT_PERIOD_10_SECOND&#160;</td><td class="fielddoc"><p>Adjustment period is set to every ten second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf23ff9e8b037bdf0fe2b0267aec7f19afe53e47d736acd5bd710bc610d1fd8bc"></a>RTC_ERROR_ADJUSTMENT_PERIOD_NONE&#160;</td><td class="fielddoc"><p>Adjustment period not supported in manual mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaf23ff9e8b037bdf0fe2b0267aec7f19aa25e82c25bba38523c95895d68fba586"></a>RTC_ERROR_ADJUSTMENT_PERIOD_20_SECOND&#160;</td><td class="fielddoc"><p>Adjustment period is set to every twenty seconds. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaf90af219f858ab5e48195453615f20b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf90af219f858ab5e48195453615f20b1">&#9670;&nbsp;</a></span>e_rtc_periodic_irq_select</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#gaf90af219f858ab5e48195453615f20b1">e_rtc_periodic_irq_select</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Periodic Interrupt select </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a2f22d5de616b4249e26741a2d1af200d"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_256_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/256 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1ac5e572907bd22dee0bcc223b701be0c7"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_128_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/128 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a202eb83ad25aebbdd9c6cee8def4619b"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_64_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/64 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a61b490784dbe69ffd6740dfd21ba318c"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_32_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/32 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a19822146d83f4839005318b6ab299074"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_16_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/16 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a7d5fa9813737ea5f426a38c26349d244"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_8_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/8 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a2d83137f7be0a550f9e8533090186f17"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_4_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/4 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a5d684a2ff7ceabe98acb755095705f4e"></a>RTC_PERIODIC_IRQ_SELECT_1_DIV_BY_2_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1/2 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a35f83abe856065e723ec538a5e708a6d"></a>RTC_PERIODIC_IRQ_SELECT_1_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1 second. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1ac05b73777b54b84cc0ed8c6ee4013f33"></a>RTC_PERIODIC_IRQ_SELECT_2_SECOND&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 2 seconds. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1ac34dc974fe29c14a5629fe164e6f0cd3"></a>RTC_PERIODIC_IRQ_SELECT_1_MINUTE&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1 minute. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a9b69082088629007baba227606dabf7a"></a>RTC_PERIODIC_IRQ_SELECT_1_HOUR&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1 hour. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1a858efb3d6980d080ebdbd6d2d978f447"></a>RTC_PERIODIC_IRQ_SELECT_1_DAY&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1 day. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf90af219f858ab5e48195453615f20b1ada0ec080ff6e58e5bb1601cf6e5d198f"></a>RTC_PERIODIC_IRQ_SELECT_1_MONTH&#160;</td><td class="fielddoc"><p>A periodic irq is generated every 1 month. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaede76338f10bc80014ae5ceacdb36cbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaede76338f10bc80014ae5ceacdb36cbb">&#9670;&nbsp;</a></span>e_rtc_time_capture_source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#gaede76338f10bc80014ae5ceacdb36cbb">e_rtc_time_capture_source</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time capture trigger source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaede76338f10bc80014ae5ceacdb36cbbadab60261dd01089e692cf2773b2d600d"></a>RTC_TIME_CAPTURE_SOURCE_DISABLED&#160;</td><td class="fielddoc"><p>Disable trigger. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaede76338f10bc80014ae5ceacdb36cbbafea97857443fe80f89e2b32533005cd5"></a>RTC_TIME_CAPTURE_SOURCE_PIN_RISING&#160;</td><td class="fielddoc"><p>Rising edge pin trigger. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaede76338f10bc80014ae5ceacdb36cbba74b616ab24c70b286d37f1f01030823a"></a>RTC_TIME_CAPTURE_SOURCE_PIN_FALLING&#160;</td><td class="fielddoc"><p>Falling edge pin trigger. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaede76338f10bc80014ae5ceacdb36cbba3644f3972808104dc47b065116f3792e"></a>RTC_TIME_CAPTURE_SOURCE_PIN_BOTH&#160;</td><td class="fielddoc"><p>Both edges pin trigger. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaede76338f10bc80014ae5ceacdb36cbbab80f4151122f5c5305921cd45ab0a779"></a>RTC_TIME_CAPTURE_SOURCE_SOFTWARE&#160;</td><td class="fielddoc"><p>Software trigger. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaede76338f10bc80014ae5ceacdb36cbbaafff8e150784ffc05af8976ed5a226cc"></a>RTC_TIME_CAPTURE_SOURCE_ELC_EVENT&#160;</td><td class="fielddoc"><p>ELC event trigger. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4122e19449f25850f8ff1ffca889a81a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4122e19449f25850f8ff1ffca889a81a">&#9670;&nbsp;</a></span>e_rtc_time_capture_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#ga4122e19449f25850f8ff1ffca889a81a">e_rtc_time_capture_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time capture trigger mode </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga4122e19449f25850f8ff1ffca889a81aa74931ef77430d1ad3b84bc7d5d51f6ea"></a>RTC_TIME_CAPTURE_MODE_CONTINUOUS&#160;</td><td class="fielddoc"><p>Continuous capturing to all capturing channels. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4122e19449f25850f8ff1ffca889a81aad87199ee6c06279d6c78869cef6ca14c"></a>RTC_TIME_CAPTURE_MODE_ONE_SHOT&#160;</td><td class="fielddoc"><p>Single capture to a particular channel. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga29b68a515d0d66b5f55fa2b65b84f57b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga29b68a515d0d66b5f55fa2b65b84f57b">&#9670;&nbsp;</a></span>e_rtc_time_capture_noise_filter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___r_t_c___a_p_i.html#ga29b68a515d0d66b5f55fa2b65b84f57b">e_rtc_time_capture_noise_filter</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time capture noise filter control </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga29b68a515d0d66b5f55fa2b65b84f57ba14d8d0855f067c6c2b41884bfa5db7a6"></a>RTC_TIME_CAPTURE_NOISE_FILTER_OFF&#160;</td><td class="fielddoc"><p>Turn noise filter off. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga29b68a515d0d66b5f55fa2b65b84f57baaa2ceda3891f75b5a1a7ff8b1e175bc7"></a>RTC_TIME_CAPTURE_NOISE_FILTER_ON&#160;</td><td class="fielddoc"><p>Turn noise filter on (count source) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga29b68a515d0d66b5f55fa2b65b84f57ba7d817792d824cd55fb87845ae8fca1c7"></a>RTC_TIME_CAPTURE_NOISE_FILTER_ON_DIVIDER_32&#160;</td><td class="fielddoc"><p>Turn noise filter on (count source by divided by 32) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga29b68a515d0d66b5f55fa2b65b84f57ba1fb7318f5b0241583fb635d2e5bb7351"></a>RTC_TIME_CAPTURE_NOISE_FILTER_ON_DIVIDER_4096&#160;</td><td class="fielddoc"><p>Turn noise filter on (count source by divided by 4096) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga29b68a515d0d66b5f55fa2b65b84f57baadad6658307f55e6340493e93c7d48df"></a>RTC_TIME_CAPTURE_NOISE_FILTER_ON_DIVIDER_8192&#160;</td><td class="fielddoc"><p>Turn noise filter on (count source by divided by 8192) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

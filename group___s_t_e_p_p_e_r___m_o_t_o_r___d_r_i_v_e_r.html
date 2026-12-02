@@ -1,0 +1,1427 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Stepper Motor ADC and PWM Modulation (rm_stepper_motor_driver)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Stepper Motor ADC and PWM Modulation (rm_stepper_motor_driver)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gac0f39311934e2ec8e98baca0f0c02f97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gac0f39311934e2ec8e98baca0f0c02f97">RM_STEPPER_MOTOR_DRIVER_Open</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gae369f8fda6aebae0680e1e7d8ae603b9">stepper_motor_driver_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gac0f39311934e2ec8e98baca0f0c02f97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the Stepper Motor Driver module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#af1d130ad45746b26d22e32df5e8c8805">stepper_motor_driver_api_t::open</a>.  <a href="#gac0f39311934e2ec8e98baca0f0c02f97">More...</a><br /></td></tr>
+<tr class="separator:gac0f39311934e2ec8e98baca0f0c02f97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga880cd7679405a592572121a0286c9801"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga880cd7679405a592572121a0286c9801">RM_STEPPER_MOTOR_DRIVER_Close</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga880cd7679405a592572121a0286c9801"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables specified Stepper Motor Driver Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a2cea35f7478516421629d06099a1d2cd">stepper_motor_driver_api_t::close</a>.  <a href="#ga880cd7679405a592572121a0286c9801">More...</a><br /></td></tr>
+<tr class="separator:ga880cd7679405a592572121a0286c9801"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8ea05b1fa1451bf967f53526735ff89c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8ea05b1fa1451bf967f53526735ff89c">RM_STEPPER_MOTOR_DRIVER_Reset</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga8ea05b1fa1451bf967f53526735ff89c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset variables of Stepper Motor Driver Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ab006b28b76e03ea028a9f3535a8929df">stepper_motor_driver_api_t::reset</a>.  <a href="#ga8ea05b1fa1451bf967f53526735ff89c">More...</a><br /></td></tr>
+<tr class="separator:ga8ea05b1fa1451bf967f53526735ff89c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1453db44bc6d13144f8c812b9e3f2aaf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga1453db44bc6d13144f8c812b9e3f2aaf">RM_STEPPER_MOTOR_DRIVER_PhaseVoltageSet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl, float const a_voltage, float const b_voltage)</td></tr>
+<tr class="memdesc:ga1453db44bc6d13144f8c812b9e3f2aaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set Phase Voltage Data to calculate PWM duty. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a366675451ebfa91c08e68b4cf94ade9f">stepper_motor_driver_api_t::phaseVoltageSet</a>.  <a href="#ga1453db44bc6d13144f8c812b9e3f2aaf">More...</a><br /></td></tr>
+<tr class="separator:ga1453db44bc6d13144f8c812b9e3f2aaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga68d1ecd51ce6a36b7c7c629704b40807"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga68d1ecd51ce6a36b7c7c629704b40807">RM_STEPPER_MOTOR_DRIVER_CurrentGet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga13d2b7ea640efa66f19c47e2fe01e4fe">stepper_motor_driver_current_get_t</a> *const p_current_get)</td></tr>
+<tr class="memdesc:ga68d1ecd51ce6a36b7c7c629704b40807"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get calculated phase Current, Vdc &amp; Va_max data. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a98858b2402e7a08c36ab1d2bb33c3ac8">stepper_motor_driver_api_t::currentGet</a>.  <a href="#ga68d1ecd51ce6a36b7c7c629704b40807">More...</a><br /></td></tr>
+<tr class="separator:ga68d1ecd51ce6a36b7c7c629704b40807"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga45cd1ec577b63f1d7e30081849e3b401"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga45cd1ec577b63f1d7e30081849e3b401">RM_STEPPER_MOTOR_DRIVER_FlagCurrentOffsetGet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl, uint8_t *const p_flag_offset)</td></tr>
+<tr class="memdesc:ga45cd1ec577b63f1d7e30081849e3b401"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the flag of finish current offset detection. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#abca46a7101039a11ed7412d008a47a1d">stepper_motor_driver_api_t::flagCurrentOffsetGet</a>.  <a href="#ga45cd1ec577b63f1d7e30081849e3b401">More...</a><br /></td></tr>
+<tr class="separator:ga45cd1ec577b63f1d7e30081849e3b401"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6f33f196384d1acc69cb64575c3cf4c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga6f33f196384d1acc69cb64575c3cf4c7">RM_STEPPER_MOTOR_DRIVER_CurrentOffsetRestart</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga6f33f196384d1acc69cb64575c3cf4c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restart the current offset detection. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a80c86319ceb1077d8571ebf0dd1232ab">stepper_motor_driver_api_t::currentOffsetRestart</a>.  <a href="#ga6f33f196384d1acc69cb64575c3cf4c7">More...</a><br /></td></tr>
+<tr class="separator:ga6f33f196384d1acc69cb64575c3cf4c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga007df36e427e9605e9459291334a81fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga007df36e427e9605e9459291334a81fb">RM_STEPPER_MOTOR_DRIVER_ParameterUpdate</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl, <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gae369f8fda6aebae0680e1e7d8ae603b9">stepper_motor_driver_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga007df36e427e9605e9459291334a81fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of Stepper Driver Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#aa481a8afb9b651e76a81b2699eec43c3">stepper_motor_driver_api_t::parameterUpdate</a>.  <a href="#ga007df36e427e9605e9459291334a81fb">More...</a><br /></td></tr>
+<tr class="separator:ga007df36e427e9605e9459291334a81fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad3f7fc02d0f34005c9ecb2d004becfa9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gad3f7fc02d0f34005c9ecb2d004becfa9">RM_STEPPER_MOTOR_DRIVER_SpeedSet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl, float const speed_rpm)</td></tr>
+<tr class="memdesc:gad3f7fc02d0f34005c9ecb2d004becfa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set speed value. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a97c1b33fcaa62c49292e3cd71cb88006">stepper_motor_driver_api_t::speedSet</a>.  <a href="#gad3f7fc02d0f34005c9ecb2d004becfa9">More...</a><br /></td></tr>
+<tr class="separator:gad3f7fc02d0f34005c9ecb2d004becfa9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3b33409d81074ee56f9dd80e8b195840"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga3b33409d81074ee56f9dd80e8b195840">RM_STEPPER_MOTOR_DRIVER_StepSet</a> (<a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const p_ctrl, uint32_t step_num)</td></tr>
+<tr class="memdesc:ga3b33409d81074ee56f9dd80e8b195840"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the number of steps to move. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a8c6b2bea6a2020c0c148a23ba8f1d6de">stepper_motor_driver_api_t::stepSet</a>.  <a href="#ga3b33409d81074ee56f9dd80e8b195840">More...</a><br /></td></tr>
+<tr class="separator:ga3b33409d81074ee56f9dd80e8b195840"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Stepper motor driver processing for RH850 U2x MCUs. This module implements the <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html">Stepper Motor driver Interface</a>. </p>
+<h1><a class="anchor" id="rm-stepper_motor_driver-overview"></a>
+Overview</h1>
+<p>The Stepper Motor Driver module converts two-phase voltage references into PWM duty values, controls the phase A and phase B inverter outputs, and acquires the phase currents and DC bus voltage.</p>
+<p>The module supports the following control algorithms:</p><ul>
+<li>Field-oriented control (FOC), in which the application supplies phase A and phase B voltage references and the driver performs PWM modulation in the ADC conversion-complete cycle.</li>
+<li>Open-loop step control, in which the driver generates full-step or half-step excitation sequences at the interval configured by the step timer.</li>
+</ul>
+<p>The ADC conversion-complete callback performs current and DC bus voltage acquisition for both algorithms. For FOC, it also executes the callback sequence and PWM modulation. For open-loop control, a separate timer callback advances the excitation sequence.</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-features"></a>
+Features</h2>
+<p>The Stepper Motor Driver module provides the following features:</p><ul>
+<li>Supports FOC and open-loop control algorithms.</li>
+<li>Converts phase A and phase B voltage references to PWM duty values.</li>
+<li>Supports full-step and half-step excitation in open-loop control.</li>
+<li>Controls rotation direction from the sign of the speed command in open-loop control.</li>
+<li>Supports a finite step command and automatically stops the step timer after the commanded movement is completed.</li>
+<li>Measures phase A current, phase B current, and DC bus voltage through the ADC.</li>
+<li>Detects and compensates the phase-current ADC offsets.</li>
+<li>Supports PWM output using TSG3, GTM, or TAUD.</li>
+<li>Supports software-triggered ADC conversion synchronized with the selected PWM timer, or hardware-triggered ADC conversion when configured by the lower layers.</li>
+<li>Keeps PWM outputs disabled during initialization until the output modules and synchronization path are configured.</li>
+</ul>
+<h2><a class="anchor" id="rm-stepper-motor-driver-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FAFK-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="rm-stepper_motor_driver-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for rm_stepper_motor_driver</h2>
+The following build time configurations are defined in fsp_cfg/rm_stepper_motor_driver_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Control Algorithm Select  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Openloop Algorithm Select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Enable the stepper-motor control Open loop algorithm for full-step or half-step voltage drive. This selection must match the algorithm used by the upper motor stack. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">FOC Algorithm Select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Enable the stepper-motor control FOC algorithm for closed-loop field-oriented control with position sensor feedback. This selection must match the algorithm used by the upper motor stack. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> PWM Driver Select  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TSG3 PWM Output Select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Enables the TSG3 PWM output module used to drive the stepper-motor inverter. Enable only the one PWM peripheral (TSG3, TAUD, or GTM) that actually drives your inverter. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD PWM Output Select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Enables the TAUD PWM output module used to drive the stepper-motor inverter. Enable only the one PWM peripheral (TSG3, TAUD, or GTM) that actually drives your inverter. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">GTM PWM Output Select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Enables the GTM PWM output module used to drive the stepper-motor inverter. Enable only the one PWM peripheral (TSG3, TAUD, or GTM) that actually drives your inverter. </td></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>Enables runtime parameter checking. When enabled, APIs check for NULL pointers and invalid or out-of-range arguments. Disable only if the application guarantees all inputs are valid. Disabling reduces code size but removes runtime safety checks. </td></tr>
+</table>
+ <h2>Configurations for Motor &gt; Stepper Motor ADC and PWM Modulation (rm_stepper_motor_driver)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Motor &gt; Stepper Motor ADC and PWM Modulation (rm_stepper_motor_driver).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol.</td><td>g_stepper_motor_driver0 </td><td>Name used for this module instance. It is applied as the prefix of the generated control structures and API instance, so it must be a unique, valid C symbol. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Control Algorithm select</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+FOC</li>
+<li>
+Open loop</li>
+</ul>
+</td><td>FOC </td><td>Selects the control algorithm of the stepper motor driver: FOC (closed-loop field-oriented current control) or open loop (open-loop current/angle drive without feedback). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Counts for current offset measurement</td><td>Must be a valid non-negative value.</td><td>500 </td><td>Number of A/D conversion samples averaged to calculate the phase-current sensor offset during initialization. A larger value can improve offset accuracy and noise rejection but increases the initialization time. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Initial skip counts for current offset measurement</td><td>Must be a valid non-negative integer value.</td><td>200 </td><td>Number of initial A/D conversion samples ignored before current-offset measurement begins. Increase this value if the current-sensing circuit requires additional settling time after startup. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Input Voltage (V)</td><td>Must be a valid value</td><td>24.0F </td><td>Nominal DC-bus voltage supplied to the inverter, in volts. This value is used by PWM modulation to convert voltage commands into duty ratios. Enter a value representative of the actual power supply during operation. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Open-loop control  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Control mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Full-step mode</li>
+<li>
+Half-step mode</li>
+</ul>
+</td><td>Full-step mode </td><td>Selects the phase-excitation sequence used for open-loop control. Full-step mode provides one commanded position per full motor step. Half-step mode inserts intermediate excitation states to provide twice as many commanded positions per revolution. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Steps per revolution</td><td>Must be a valid positive integer value.</td><td>200 </td><td>Number of full steps required for one mechanical revolution of the motor shaft. Enter the value from the motor datasheet. For example, a motor with a 1.8-degree step angle has 200 full steps per revolution. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Phase A voltage output</td><td>Must be a valid positive value.</td><td>5 </td><td>Voltage command applied to motor phase A during open-loop control. Set this value according to the motor winding rating, DC-bus voltage, required torque, and allowable phase current. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Phase B voltage output</td><td>Must be a valid positive value.</td><td>5 </td><td>Voltage command applied to motor phase B during open-loop control. Set this value according to the motor winding rating, DC-bus voltage, required torque, and allowable phase current. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> A/D Conversion Parameter  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Reference voltage of A/D conversion</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+5V</li>
+<li>
+3.3V</li>
+</ul>
+</td><td>5V </td><td>Reference voltage used by the A/D converter. Select the value that matches the analog reference voltage of the target hardware. This value is used when converting raw A/D counts into current and voltage measurements. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Resolution of A/D conversion</td><td>Must be a valid Resolution of ADC.</td><td>0xFFF </td><td>Maximum raw A/D conversion count corresponding to full scale. Enter the value that matches the configured A/D resolution, such as 0xFFF for a 12-bit converter. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Conversion level of A/D conversion for voltage</td><td>Must be a valid value</td><td>1.0F </td><td>Scaling factor applied to the measured DC-bus voltage after A/D conversion. Use this value to account for the external voltage-sensing circuit or any additional application-specific conversion ratio. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for A Phase current</td><td>Value must be a supported channel number.</td><td>0 </td><td>A/D conversion channel connected to the phase A current-sensing signal. Enter the channel number configured for the attached ADC module and verify that it matches the target-board schematic. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for B Phase current</td><td>Value must be a supported channel number.</td><td>0 </td><td>A/D conversion channel connected to the phase B current-sensing signal. Enter the channel number configured for the attached ADC module and verify that it matches the target-board schematic. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">A/D conversion channel for main line voltage</td><td>Value must be a supported channel number.</td><td>0 </td><td>A/D conversion channel connected to the DC-bus voltage-sensing signal. Enter the channel number configured for the attached ADC module and verify that it matches the target-board schematic. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Using ADC Scan Group</td><td>Must be a valid value</td><td>0 </td><td>ADC scan-group number used to sample phase currents and DC-bus voltage. Select the scan group configured in the attached ADC module for the motor-control conversion sequence. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Modulation  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM Timer Frequency (MHz)</td><td>Must be a valid positive integer value.</td><td>80 </td><td>Clock frequency supplied to the PWM timer, in MHz. This value is used with the PWM period and dead-time settings. Enter the actual timer clock frequency configured for the selected device. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM Carrier Period (Microseconds)</td><td>Must be a valid non-negative value.</td><td>50 </td><td>PWM carrier period in microseconds (decimal values allowed, e.g. 62.5). A shorter period produces a higher switching frequency, which can reduce current ripple but increases switching loss, inverter heating, and processing load. This setting is passed to both TSG3, TAUD or GTM PWM instances. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Dead Time (Raw Counts)</td><td>Must be a valid non-negative integer value.</td><td>240 </td><td>Dead time inserted between complementary high-side and low-side PWM outputs, in raw timer counts. Set it according to the switching characteristics of the inverter power devices and gate driver. Too little dead time can cause shoot-through, while too much increases output-voltage distortion. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Minimum Duty</td><td>Must be a float value between 0 and 1.</td><td>0.05F </td><td>Minimum permitted PWM duty ratio, in the range 0.0 to 1.0. The driver limits each PWM output between this value and 1.0 minus this value. Increase it only when additional margin is required for bootstrap charging, current sampling, or inverter switching. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Voltage error ratio</td><td>Must be a float value between 0 and 1.</td><td>0.0F </td><td>Normalized inverter voltage-error compensation value, calculated as VoltageError divided by Vdc. Use a measured value for the actual inverter hardware. Set to 0.0 to apply no additional voltage-error ratio compensation. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> PWM Output Port Pin  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> PWM Output Port Pin &gt; Phase A  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">AP High</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>High-side PWM output pin for the positive terminal of motor phase A (AP High). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">AP Low</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>Low-side PWM output pin for the positive terminal of motor phase A (AP Low). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">AN High</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>High-side PWM output pin for the negative terminal of motor phase A (AN High). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">AN Low</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>Low-side PWM output pin for the negative terminal of motor phase A (AN Low). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> PWM Output Port Pin &gt; Phase B  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">BP High</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>High-side PWM output pin for the positive terminal of motor phase B (BP High). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">BP Low</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>Low-side PWM output pin for the positive terminal of motor phase B (BP Low). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">BN High</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>High-side PWM output pin for the negative terminal of motor phase B (BN High). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">BN Low</td><td>Pin must be in format BSP_IO_PORT_Pxx_PIN_x (e.g., BSP_IO_PORT_P02_PIN_2).</td><td>0 </td><td>Low-side PWM output pin for the negative terminal of motor phase B (BN Low). Enter the BSP I/O port pin that is physically connected to the corresponding inverter gate-driver input. Verify the pin assignment against the selected device and board schematic. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Inverter Parameter  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Current Detection Amplifier Gain</td><td>Must be a valid value</td><td>20.0F </td><td>Gain of the phase-current detection amplifier, in volts per volt. This value is combined with the shunt resistance, ADC reference voltage, and ADC resolution to convert raw A/D counts into phase current. Enter the actual hardware gain. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Shunt resistance (ohm)</td><td>Must be a valid value</td><td>0.025F </td><td>Resistance of the phase-current sensing shunt, in ohms. This value is used with the current-amplifier gain and ADC settings to convert raw A/D counts into amperes. Enter the actual shunt resistance from the inverter schematic or component specification. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol.</td><td>NULL </td><td>User callback function invoked from the A/D conversion-complete interrupt after motor current and voltage sampling. Use it for application processing synchronized with the PWM control cycle. Leave as NULL if no callback is required, and keep callback processing short because it runs in interrupt context. </td></tr>
+<tr class="tree_none">
+<td></td><td></td><td></td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-clock-configuration"></a>
+Clock Configuration</h2>
+<p>Configure the clocks required by the selected PWM output module and by the timer used for open-loop stepping:</p><ul>
+<li>TSG3: configure the TSG3 operating clock.</li>
+<li>GTM: configure the GTM operating clock.</li>
+<li>TAUD: configure the TAUD operating clock.</li>
+<li>Open-loop control: configure the step-timer clock. The driver uses the timer clock frequency, the configured steps per revolution, and the requested speed to calculate the timer period.</li>
+</ul>
+<h2><a class="anchor" id="rm-stepper_motor_driver-pin-configuration"></a>
+Pin Configuration</h2>
+<p>Configure the PWM output pins required by the selected TSG3, GTM, or TAUD lower layer, together with the ADC input pins for phase A current, phase B current, and DC bus voltage.</p>
+<p>On devices that require PWM output control through the I/O port, configure every stepper PWM pin as a peripheral pin in the generated pin configuration table. The driver stores the peripheral configuration during Open and switches the pins between peripheral-output mode and output-disabled GPIO mode when enabling or disabling the motor outputs.</p>
+<h1><a class="anchor" id="rm-stepper_motor_driver-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="rm-stepper_motor_driver-initialization"></a>
+Initialization and Current Offset Detection</h2>
+<p>Call <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gac0f39311934e2ec8e98baca0f0c02f97">RM_STEPPER_MOTOR_DRIVER_Open</a> before using any other API. The Open API performs the following processing:</p><ol type="1">
+<li>Loads the PWM pin configuration when I/O-port output control is enabled.</li>
+<li>Initializes the internal driver variables and modulation parameters.</li>
+<li>Opens and starts the initial ADC scan.</li>
+<li>Opens the step timer when open-loop control is selected.</li>
+<li>Opens the selected PWM output module and configures the ADC software-trigger callback when required.</li>
+<li>Writes neutral PWM duty values and disables the PWM outputs while initialization is incomplete.</li>
+<li>Opens the PIC instance when configured.</li>
+<li>Starts the GTM or TAUD master timer when applicable.</li>
+<li>Enables the PWM outputs for open-loop control and marks the driver as open.</li>
+</ol>
+<p>After Open, call <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga45cd1ec577b63f1d7e30081849e3b401">RM_STEPPER_MOTOR_DRIVER_FlagCurrentOffsetGet</a> cyclically until the returned offset-complete flag is set. While offset detection is in progress, the driver applies neutral PWM duty, skips the configured initial samples, averages the configured number of current samples, and stores the phase A and phase B offsets.</p>
+<p>Do not start normal motor excitation before current-offset detection is complete. Call <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga6f33f196384d1acc69cb64575c3cf4c7">RM_STEPPER_MOTOR_DRIVER_CurrentOffsetRestart</a> when a new offset measurement is required.</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-adc_processing"></a>
+ADC and Cyclic Processing</h2>
+<p>The ADC conversion-complete callback calls the driver cyclic processing. The driver reads the configured phase A current, phase B current, and DC bus voltage channels. After offset detection is complete, the current samples are offset-compensated and converted using the configured current-per-digit value. The DC bus voltage is converted using the configured voltage-per-digit value.</p>
+<p>For FOC, the cyclic processing order is:</p><ol type="1">
+<li>Read the ADC conversion results.</li>
+<li>Issue <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gga19f5db70936c74dccbea2807bcac00d7a2dc17ec26aeb2a8ecf2eaa018c3c99a8">STEPPER_MOTOR_DRIVER_EVENT_FORWARD</a> to the user callback.</li>
+<li>Issue <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gga19f5db70936c74dccbea2807bcac00d7a40063ae861bc88aff906a06668142807">STEPPER_MOTOR_DRIVER_EVENT_CURRENT</a> to the user callback so the current controller can update the phase-voltage references.</li>
+<li>Convert the phase A and phase B voltage references into bounded PWM duty values after current-offset detection is complete.</li>
+<li>Issue <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gga19f5db70936c74dccbea2807bcac00d7a54b9f8ea2c9fb095490b5dfce36b43a9">STEPPER_MOTOR_DRIVER_EVENT_BACKWARD</a> to the user callback.</li>
+</ol>
+<p>If the ADC scan group is configured for software triggering, the driver assigns an ADC-trigger callback to the selected PWM timing source. The callback checks the scan-group status, stops a pending scan when necessary, and starts a new scan. If hardware triggering is configured, the driver does not install this software-trigger callback.</p>
+<h1><a class="anchor" id="rm-stepper_motor_driver-simultaneous_start_tsg3"></a>
+Simultaneous Start for TSG3 Two-Phase Module</h1>
+<p><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html">Stepper Motor ADC and PWM Modulation (rm_stepper_motor_driver)</a> supports simultaneous triggering of two TSG3 channels exclusively through the <a class="el" href="group___p_i_c.html">PIC (r_pic)</a> module. To start the TSG3 channels correctly, the TSG Simultaneous Start Trigger Function of the <a class="el" href="group___p_i_c.html">PIC (r_pic)</a> module must be enabled. Once enabled, both TSG3 channels will be started simultaneously when the <a class="el" href="group___p_i_c.html">PIC (r_pic)</a> Open API is called.</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-foc_operation"></a>
+Field Oriented Control Operation</h2>
+<p>FOC operation uses <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga1453db44bc6d13144f8c812b9e3f2aaf">RM_STEPPER_MOTOR_DRIVER_PhaseVoltageSet</a> to store the phase A and phase B voltage references. The driver limits each positive reference to the measured DC bus voltage. During the ADC conversion-complete cycle, it converts each reference using the measured DC bus voltage and the configured neutral duty, then limits the result to the configured minimum and maximum duty values.</p>
+<p><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga1453db44bc6d13144f8c812b9e3f2aaf">RM_STEPPER_MOTOR_DRIVER_PhaseVoltageSet</a> returns <code>FSP_ERR_INVALID_STATE</code> while the driver is active and current-offset detection is complete. The speed and step APIs are not supported in FOC mode and return <code>FSP_ERR_UNSUPPORTED</code>.</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-open_loop"></a>
+Open-Loop Step Operation</h2>
+<p>For an open-loop movement:</p><ol type="1">
+<li>Call <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gad3f7fc02d0f34005c9ecb2d004becfa9">RM_STEPPER_MOTOR_DRIVER_SpeedSet</a> with a nonzero speed in revolutions per minute. A positive value selects clockwise rotation and a negative value selects counterclockwise rotation.</li>
+<li>Call <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga3b33409d81074ee56f9dd80e8b195840">RM_STEPPER_MOTOR_DRIVER_StepSet</a> with the required number of output steps.</li>
+<li>The step timer advances the configured full-step or half-step excitation sequence until the requested movement is completed.</li>
+<li>On the following timer callback, the driver writes neutral PWM duty, stops the step timer, and clears the active state.</li>
+</ol>
+<p>The speed API calculates the step-timer period as:</p>
+<p><code>timer_clock_frequency / (absolute_speed_rpm * effective_steps_per_revolution / 60)</code></p>
+<p>For half-step mode, the effective number of steps per revolution is twice the configured full-step value. A speed of zero clears the valid-speed state and does not start movement. Speed and step commands are rejected with <code>FSP_ERR_INVALID_STATE</code> while a movement is active.</p>
+<p>The open-loop sequence controls four bridge legs in the order AH, AL, BH, and BL:</p><ul>
+<li>Full-step mode uses four two-phase-on states: AP/BP, AN/BP, AN/BN, and AP/BN.</li>
+<li>Half-step mode uses eight alternating one-phase-on and two-phase-on states.</li>
+<li>Clockwise motion advances through the sequence; counterclockwise motion traverses it in reverse.</li>
+</ul>
+<p>The configured phase A and phase B voltage references are divided by the measured DC bus voltage to obtain the open-loop duty values. Each duty value is limited to the range from 0.0 to 1.0. If the measured DC bus voltage is not greater than zero, both duty values are set to zero.</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-pwm_output_processing"></a>
+PWM Output Processing</h2>
+<p>The module supports one selected PWM output type for each driver instance.</p>
+<ul>
+<li>TSG3:<ul>
+<li>Uses two TSG3 three-phase instances, one for phase A and one for phase B.</li>
+<li>Supports software ADC triggering from the configured TSG3 peak/valley timing callback or hardware triggering through the configured lower-layer path.</li>
+<li>Writes the phase-V compare value before phase U so the buffered values are ready when the phase-U write requests the reload.</li>
+<li>Can use the PIC TSG simultaneous-start function to start both TSG3 instances synchronously.</li>
+</ul>
+</li>
+<li>GTM:<ul>
+<li>Uses GTM, ATOM, and DTM instances for the four bridge legs.</li>
+<li>Uses the phase-A-high ATOM channel as the ADC software-trigger timing source when software triggering is selected.</li>
+<li>Enables or disables each bridge output by synchronously updating its DTM output mode.</li>
+</ul>
+</li>
+<li>TAUD:<ul>
+<li>Uses a TAUD master channel and four phase-output channels.</li>
+<li>Uses TAPA as the ADC software-trigger timing source when software triggering is selected.</li>
+<li>Starts the TAUD master after initialization and controls the PWM pins through the I/O-port output configuration.</li>
+</ul>
+</li>
+</ul>
+<p><b>Note:</b> Configure and use only one PWM output type for each Stepper Motor Driver instance.</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-reset_parameter_update_close"></a>
+Reset, Parameter Update, and Close</h2>
+<p><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8ea05b1fa1451bf967f53526735ff89c">RM_STEPPER_MOTOR_DRIVER_Reset</a> writes neutral PWM duty, stops the open-loop step timer when applicable, disables the PWM outputs, and resets the internal control variables. The module remains open.</p>
+<p><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga007df36e427e9605e9459291334a81fb">RM_STEPPER_MOTOR_DRIVER_ParameterUpdate</a> replaces the configuration pointer and updates the carrier count, dead-time count, and modulation parameters. It does not reopen or reconfigure the ADC, timer, PIC, PWM lower layers, or pin table. Use this API only for parameters that can be safely changed without rebuilding the lower-layer configuration.</p>
+<p><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga880cd7679405a592572121a0286c9801">RM_STEPPER_MOTOR_DRIVER_Close</a> disables the PWM outputs, resets the internal variables, and closes the configured lower-layer instances. The implementation stops at the first close error. If Close returns an error, the open flag remains set and some lower-layer instances may already be closed.</p>
+<h2><a class="anchor" id="rm-stepper_motor_driver-multiple_motor_configuration"></a>
+Multiple Motor Configuration</h2>
+<p>Only one Stepper Motor Driver instance is supported.</p>
+<h2>Limitations</h2>
+<ul>
+<li>Only one Stepper Motor Driver instance is supported.</li>
+<li>Only one PWM output type may be configured for an instance.</li>
+<li>Open-loop control supports full-step and half-step excitation only; microstepping is not implemented.</li>
+<li>Speed changes and new step commands are not accepted while an open-loop movement is active.</li>
+<li>FOC does not implement the speed and step APIs.</li>
+<li>The driver does not implement an acceleration or deceleration ramp for open-loop movement.</li>
+<li>The driver relies on the application and lower-layer configuration to provide valid pointers, compatible timer/PWM settings, and safe voltage, current, and duty parameters.</li>
+</ul>
+<h2><a class="anchor" id="rm-stepper_motor_driver-examples"></a>
+Examples</h2>
+<h2>Basic Example</h2>
+<p>These are basic examples of minimal use of the Stepper Motor Driver module in an application. </p><div class="fragment"><div class="line"><span class="keywordtype">void</span> stepper_motor_driver_foc_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gac0f39311934e2ec8e98baca0f0c02f97">RM_STEPPER_MOTOR_DRIVER_Open</a>(g_example_stepper_motor_driver0.p_ctrl, g_example_stepper_motor_driver0.p_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Basically run this module at cyclic interrupt. This implementation is an example. */</span></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get electric current, main line voltage and maximum voltage component */</span></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga68d1ecd51ce6a36b7c7c629704b40807">RM_STEPPER_MOTOR_DRIVER_CurrentGet</a>(g_example_stepper_motor_driver0.p_ctrl, &amp;test_current_get);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Get the flag of A/D converted current offset */</span></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga45cd1ec577b63f1d7e30081849e3b401">RM_STEPPER_MOTOR_DRIVER_FlagCurrentOffsetGet</a>(g_example_stepper_motor_driver0.p_ctrl, &amp;u1_get_flg_offset);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Perform current control process here */</span></div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set phase voltage */</span></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga1453db44bc6d13144f8c812b9e3f2aaf">RM_STEPPER_MOTOR_DRIVER_PhaseVoltageSet</a>(g_example_stepper_motor_driver0.p_ctrl, 5.0F, 5.0F);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga007df36e427e9605e9459291334a81fb">RM_STEPPER_MOTOR_DRIVER_ParameterUpdate</a>(g_example_stepper_motor_driver0.p_ctrl,</div><div class="line">                                                   g_example_stepper_motor_driver0.p_cfg);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8ea05b1fa1451bf967f53526735ff89c">RM_STEPPER_MOTOR_DRIVER_Reset</a>(g_example_stepper_motor_driver0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line">    (void) <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga880cd7679405a592572121a0286c9801">RM_STEPPER_MOTOR_DRIVER_Close</a>(g_example_stepper_motor_driver0.p_ctrl);</div><div class="line"></div><div class="line">}</div><div class="line"></div></div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">void</span> stepper_motor_driver_open_loop_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the module */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gac0f39311934e2ec8e98baca0f0c02f97">RM_STEPPER_MOTOR_DRIVER_Open</a>(g_example_stepper_motor_driver0.p_ctrl, g_example_stepper_motor_driver0.p_cfg);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set output phase voltage */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga1453db44bc6d13144f8c812b9e3f2aaf">RM_STEPPER_MOTOR_DRIVER_PhaseVoltageSet</a>(g_example_stepper_motor_driver0.p_ctrl,</div><div class="line">                                                  RM_STEPPER_MOTOR_DRIVER_VOLTAGE_PHASE_A_REF,</div><div class="line">                                                  RM_STEPPER_MOTOR_DRIVER_VOLTAGE_PHASE_B_REF);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set speed of motor */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gad3f7fc02d0f34005c9ecb2d004becfa9">RM_STEPPER_MOTOR_DRIVER_SpeedSet</a>(g_example_stepper_motor_driver0.p_ctrl, RM_STEPPER_MOTOR_DRIVER_SPEED_REF);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Set the number of motor steps */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga3b33409d81074ee56f9dd80e8b195840">RM_STEPPER_MOTOR_DRIVER_StepSet</a>(g_example_stepper_motor_driver0.p_ctrl, RM_STEPPER_MOTOR_DRIVER_STEP_REF);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Reset motor */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8ea05b1fa1451bf967f53526735ff89c">RM_STEPPER_MOTOR_DRIVER_Reset</a>(g_example_stepper_motor_driver0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Close module */</span></div><div class="line">    err = <a class="code" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga880cd7679405a592572121a0286c9801">RM_STEPPER_MOTOR_DRIVER_Close</a>(g_example_stepper_motor_driver0.p_ctrl);</div><div class="line"></div><div class="line"></div><div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__stepper__motor__driver__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#structst__stepper__motor__driver__extended__cfg">st_stepper_motor_driver_extended_cfg</a></td></tr>
+<tr class="separator:structst__stepper__motor__driver__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaaa55214f68b2347d68bbfa33270c07b7"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8027bc7a63663705250d5fcc2fe11cbe">e_stepper_motor_driver_gtm_submodule</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gaaa55214f68b2347d68bbfa33270c07b7">stepper_motor_driver_gtm_submodule_t</a></td></tr>
+<tr class="separator:gaaa55214f68b2347d68bbfa33270c07b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4bc4b6c35a98a661f65d7531d3e8a3ad"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gad7581e31f6ae5693a4fa1af1d5296f53">e_stepper_motor_driver_taud_submodule</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga4bc4b6c35a98a661f65d7531d3e8a3ad">stepper_motor_driver_taud_submodule_t</a></td></tr>
+<tr class="separator:ga4bc4b6c35a98a661f65d7531d3e8a3ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6ad770fa67ce36bd7ea6b89551fc64e4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#structst__stepper__motor__driver__extended__cfg">st_stepper_motor_driver_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga6ad770fa67ce36bd7ea6b89551fc64e4">stepper_motor_driver_extended_cfg_t</a></td></tr>
+<tr class="separator:ga6ad770fa67ce36bd7ea6b89551fc64e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga8027bc7a63663705250d5fcc2fe11cbe"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8027bc7a63663705250d5fcc2fe11cbe">e_stepper_motor_driver_gtm_submodule</a> </td></tr>
+<tr class="separator:ga8027bc7a63663705250d5fcc2fe11cbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad7581e31f6ae5693a4fa1af1d5296f53"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gad7581e31f6ae5693a4fa1af1d5296f53">e_stepper_motor_driver_taud_submodule</a> </td></tr>
+<tr class="separator:gad7581e31f6ae5693a4fa1af1d5296f53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga27980dccae6b1f2e7e47face64d2ae29"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga27980dccae6b1f2e7e47face64d2ae29">e_stepper_motor_driver_direction</a> </td></tr>
+<tr class="separator:ga27980dccae6b1f2e7e47face64d2ae29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf304eaf28cb5ef06b1f02b0b29f8d6ef"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gaf304eaf28cb5ef06b1f02b0b29f8d6ef">e_stepper_motor_driver_algorithm</a> </td></tr>
+<tr class="separator:gaf304eaf28cb5ef06b1f02b0b29f8d6ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabc0f98591b9b33d1795c51f9813a0182"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gabc0f98591b9b33d1795c51f9813a0182">e_stepper_motor_driver_control_mode</a> </td></tr>
+<tr class="separator:gabc0f98591b9b33d1795c51f9813a0182"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2e9b32014bfac9ffccf9efe074426883"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga2e9b32014bfac9ffccf9efe074426883">e_stepper_motor_driver_phase</a> </td></tr>
+<tr class="separator:ga2e9b32014bfac9ffccf9efe074426883"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga95504bcd3fe2dccbc7fe14dfdf57dae7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga95504bcd3fe2dccbc7fe14dfdf57dae7">e_stepper_motor_driver_pin_index</a> </td></tr>
+<tr class="separator:ga95504bcd3fe2dccbc7fe14dfdf57dae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__stepper__motor__driver__extended__cfg" id="structst__stepper__motor__driver__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__stepper__motor__driver__extended__cfg">&#9670;&nbsp;</a></span>st_stepper_motor_driver_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_stepper_motor_driver_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Optional Stepper motor driver extension data structure. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ac5176797665101c26d16785a141b0873"></a>uint16_t</td>
+<td class="fieldname">
+u2_pwm_timer_freq</td>
+<td class="fielddoc">
+PWM timer frequency [MHz]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6f3b098d1245d8be9b0db9ac51de4a54"></a>uint16_t</td>
+<td class="fieldname">
+u2_pwm_carrier_freq</td>
+<td class="fielddoc">
+PWM carrier frequency [kHz]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a981a57356f56434e6eb52b4b84071ebc"></a>uint16_t</td>
+<td class="fieldname">
+u2_deadtime</td>
+<td class="fielddoc">
+PWM deadtime [usec]. </td></tr>
+<tr><td class="fieldtype">
+<a id="a17877b964b73989b7757f613bdc76a47"></a>stepper_motor_driver_algorithm_t</td>
+<td class="fieldname">
+control_algorithm</td>
+<td class="fielddoc">
+Select control algorithm. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9101dcf372871593327060ab3f0cf0e8"></a>stepper_motor_driver_control_mode_t</td>
+<td class="fieldname">
+control_mode</td>
+<td class="fielddoc">
+Select mode control (full step or half step) </td></tr>
+<tr><td class="fieldtype">
+<a id="ac6df6fdc7d761dcf96bc3a6db85f882a"></a>uint16_t</td>
+<td class="fieldname">
+steps_per_rev</td>
+<td class="fielddoc">
+Number of steps per revolution. </td></tr>
+<tr><td class="fieldtype">
+<a id="a519da8533bbdcbfa96ed62e3cab4d48f"></a>float</td>
+<td class="fieldname">
+f_v_ref_a</td>
+<td class="fielddoc">
+Voltage reference phase A. </td></tr>
+<tr><td class="fieldtype">
+<a id="a118aaa540b90e93003c3b2eed92f7bed"></a>float</td>
+<td class="fieldname">
+f_v_ref_b</td>
+<td class="fielddoc">
+Voltage reference phase B. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac7325c324c082c9b5b3965bf979be335"></a>float</td>
+<td class="fieldname">
+f_ad_voltage_conversion</td>
+<td class="fielddoc">
+A/D conversion level. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9eca9a681d43b060f87a63776d07d1dd"></a>float</td>
+<td class="fieldname">
+f4_ad_volt_per_digit</td>
+<td class="fielddoc">
+The voltage[V] per ADC digit. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0c92a4ac869036ce63722c070e257e9e"></a>float</td>
+<td class="fieldname">
+f4_ad_crnt_per_digit</td>
+<td class="fielddoc">
+The current[A] per ADC digit. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0897f64c62e4276701a786facb0bc597"></a>uint16_t</td>
+<td class="fieldname">
+u2_offset_calc_count</td>
+<td class="fielddoc">
+Calculation counts for current offset. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad20b75df7630b5f174971bde80d1962c"></a>uint16_t</td>
+<td class="fieldname">
+u2_offset_initial_skip_count</td>
+<td class="fielddoc">
+Initial skip counts for current offset. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2a4bce1f8724329f24bdb58820aca95e"></a>stepper_motor_driver_modulation_t</td>
+<td class="fieldname">
+mod_param</td>
+<td class="fielddoc">
+Modulation parameters. </td></tr>
+<tr><td class="fieldtype">
+<a id="acc44e7784c2449d9cd3c8ddeafedd5a7"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_ap_h</td>
+<td class="fielddoc">
+AP High pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="aeba5f05b2cb2f761656a0906642fcb12"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_ap_l</td>
+<td class="fielddoc">
+AP Low pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa077a98e0a29baf48c57d11304f346fe"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_an_h</td>
+<td class="fielddoc">
+AN High pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="aed863e803a483d01ed4892f2febf800a"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_an_l</td>
+<td class="fielddoc">
+AN Low pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7fbce46c70a735f4a06542f9ad78deb3"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_bp_h</td>
+<td class="fielddoc">
+BP High pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="aaf9fd78ff8d2776245ca8580c127a098"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_bp_l</td>
+<td class="fielddoc">
+BP Low pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8d2f8dce32b87aefe18caa241e36ca76"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_bn_h</td>
+<td class="fielddoc">
+BN High pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7f1ac482ad053529ddb1fcbc78f73b26"></a><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a></td>
+<td class="fieldname">
+pin_bn_l</td>
+<td class="fielddoc">
+BN Low pin. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8a7ac426da4082287e5e34488789902f"></a><a class="el" href="group___i_o_p_o_r_t___a_p_i.html#gac77a673ac6b524c079bd7efe39191d37">ioport_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_pin_cfg</td>
+<td class="fielddoc">
+Pin table used to read peripheral function. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae8d3409a518eefb7c0f0c882d42d8ac0"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a> const  *</td>
+<td class="fieldname">
+p_timer_instance</td>
+<td class="fielddoc">
+Interrupt timer control speed. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7bb5c52479079690265785f636e87c0d"></a><a class="el" href="group___p_i_c___a_p_i.html#ga09f22e64b3e034ca72b8623ab5b55831">pic_instance_t</a> const  *</td>
+<td class="fieldname">
+p_pic_instance</td>
+<td class="fielddoc">
+Select PIC as internal signals trigger. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gaaa55214f68b2347d68bbfa33270c07b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaa55214f68b2347d68bbfa33270c07b7">&#9670;&nbsp;</a></span>stepper_motor_driver_gtm_submodule_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8027bc7a63663705250d5fcc2fe11cbe">e_stepper_motor_driver_gtm_submodule</a>  <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gaaa55214f68b2347d68bbfa33270c07b7">stepper_motor_driver_gtm_submodule_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>List of used GTM sub-modules </p>
+
+</div>
+</div>
+<a id="ga4bc4b6c35a98a661f65d7531d3e8a3ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4bc4b6c35a98a661f65d7531d3e8a3ad">&#9670;&nbsp;</a></span>stepper_motor_driver_taud_submodule_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gad7581e31f6ae5693a4fa1af1d5296f53">e_stepper_motor_driver_taud_submodule</a>  <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga4bc4b6c35a98a661f65d7531d3e8a3ad">stepper_motor_driver_taud_submodule_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>List of used TAUD sub-modules </p>
+
+</div>
+</div>
+<a id="ga6ad770fa67ce36bd7ea6b89551fc64e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6ad770fa67ce36bd7ea6b89551fc64e4">&#9670;&nbsp;</a></span>stepper_motor_driver_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#structst__stepper__motor__driver__extended__cfg">st_stepper_motor_driver_extended_cfg</a>  <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga6ad770fa67ce36bd7ea6b89551fc64e4">stepper_motor_driver_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional Stepper motor driver extension data structure. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga8027bc7a63663705250d5fcc2fe11cbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8027bc7a63663705250d5fcc2fe11cbe">&#9670;&nbsp;</a></span>e_stepper_motor_driver_gtm_submodule</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga8027bc7a63663705250d5fcc2fe11cbe">e_stepper_motor_driver_gtm_submodule</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>List of used GTM sub-modules </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbeab1ce433d48a60890b2e2280ab8569ff5"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_GTM&#160;</td><td class="fielddoc"><p>r_gtm stack </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbea4f8642fe7fb93b14fb62b2cb217d2677"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_ATOM_PHASE_AH&#160;</td><td class="fielddoc"><p>r_gtm_atom stack of AH phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbea27e89be5828c9046b75bf4477bfa37c9"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_DTM_PHASE_AH&#160;</td><td class="fielddoc"><p>r_gtm_dtm stack of AH phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbea4a55f311f9c5e96a23406aed712e8bb0"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_ATOM_PHASE_AL&#160;</td><td class="fielddoc"><p>r_gtm_atom stack of AL phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbea69dc95f8f64211d85172b0ef0c12669a"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_DTM_PHASE_AL&#160;</td><td class="fielddoc"><p>r_gtm_dtm stack of AL phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbeaf2428bbb65bb009f0d09f3ad0dd208d0"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_ATOM_PHASE_BH&#160;</td><td class="fielddoc"><p>r_gtm_atom stack of BH phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbeaefbff17b9b40e10988b198476e44f949"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_DTM_PHASE_BH&#160;</td><td class="fielddoc"><p>r_gtm_dtm stack of BH phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbea1ac9f6c29d63a50046638ff2d49abe76"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_ATOM_PHASE_BL&#160;</td><td class="fielddoc"><p>r_gtm_atom stack of BL phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbea45393181f12f8deec018c7bf35aa8b17"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_DTM_PHASE_BL&#160;</td><td class="fielddoc"><p>r_gtm_dtm stack of BL phase </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8027bc7a63663705250d5fcc2fe11cbea6bc99ab49775a8ab683744e35a2f2c2c"></a>STEPPER_MOTOR_DRIVER_GTM_SUBMODULE_NUMBER&#160;</td><td class="fielddoc"><p>Total number of GTM sub-modules. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gad7581e31f6ae5693a4fa1af1d5296f53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7581e31f6ae5693a4fa1af1d5296f53">&#9670;&nbsp;</a></span>e_stepper_motor_driver_taud_submodule</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gad7581e31f6ae5693a4fa1af1d5296f53">e_stepper_motor_driver_taud_submodule</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>List of used TAUD sub-modules </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53a498ef15e6ed7a67dc335b253e6ff4530"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_MASTER&#160;</td><td class="fielddoc"><p>TAUD Master stack. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53ae984c30ff84e07dde3ae12cdd065424b"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_AH&#160;</td><td class="fielddoc"><p>TAUD Slave even unit for AH phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53a4f22b787bf27e74c99bbc2d46b9c4d4b"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_AH_COMP&#160;</td><td class="fielddoc"><p>TAUD Slave odd unit for AH Complementary phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53a849baaa668c3eabef4378edf6d6d5cee"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_AL&#160;</td><td class="fielddoc"><p>TAUD Slave even unit for AL phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53af2cf5cd267a6473f71f24daed7f5bf0b"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_AL_COMP&#160;</td><td class="fielddoc"><p>TAUD Slave odd unit for AL Complementary phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53aa190888ecb9086bd1b9c9f106ffbb4c2"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_BH&#160;</td><td class="fielddoc"><p>TAUD Slave even unit for BH phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53a0ad679cda6b92485ca7016f1525102b0"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_BH_COMP&#160;</td><td class="fielddoc"><p>TAUD Slave odd unit for BH Complementary phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53a6da436d88f3ca7d53c864f4f34d17b00"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_BL&#160;</td><td class="fielddoc"><p>TAUD Slave even unit for BL phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53a3975d50b7d6e65f435afdd47d42b6c1a"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_TAUD_PHASE_BL_COMP&#160;</td><td class="fielddoc"><p>TAUD Slave odd unit for BL Complementary phase PWM Generation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad7581e31f6ae5693a4fa1af1d5296f53a30e6dba0837ba54b6f6f75bebd549493"></a>STEPPER_MOTOR_DRIVER_TAUD_SUBMODULE_NUMBER&#160;</td><td class="fielddoc"><p>Total number of TAUD sub-modules. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga27980dccae6b1f2e7e47face64d2ae29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga27980dccae6b1f2e7e47face64d2ae29">&#9670;&nbsp;</a></span>e_stepper_motor_driver_direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga27980dccae6b1f2e7e47face64d2ae29">e_stepper_motor_driver_direction</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga27980dccae6b1f2e7e47face64d2ae29a2a1536b38dcf3933ac5e5d103b2f2809"></a>STEPPER_MOTOR_DRIVER_DIRECTION_CW&#160;</td><td class="fielddoc"><p>Stepper CW rotation direction. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga27980dccae6b1f2e7e47face64d2ae29aa5201812ec587217913dd9c16683082f"></a>STEPPER_MOTOR_DRIVER_DIRECTION_CCW&#160;</td><td class="fielddoc"><p>Stepper CCW rotation direction. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaf304eaf28cb5ef06b1f02b0b29f8d6ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf304eaf28cb5ef06b1f02b0b29f8d6ef">&#9670;&nbsp;</a></span>e_stepper_motor_driver_algorithm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gaf304eaf28cb5ef06b1f02b0b29f8d6ef">e_stepper_motor_driver_algorithm</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf304eaf28cb5ef06b1f02b0b29f8d6efa9e21f5c3ec99428afa38a191cc7347f5"></a>STEPPER_MOTOR_DRIVER_ALGORITHM_FOC&#160;</td><td class="fielddoc"><p>Field-Oriented Control algorithm. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf304eaf28cb5ef06b1f02b0b29f8d6efa456863042ec2d18255c4be6dc856b8b9"></a>STEPPER_MOTOR_DRIVER_ALGORITHM_OPEN_LOOP&#160;</td><td class="fielddoc"><p>Open-loop Control algorithm. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gabc0f98591b9b33d1795c51f9813a0182"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc0f98591b9b33d1795c51f9813a0182">&#9670;&nbsp;</a></span>e_stepper_motor_driver_control_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#gabc0f98591b9b33d1795c51f9813a0182">e_stepper_motor_driver_control_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggabc0f98591b9b33d1795c51f9813a0182ab9f4ae7deb90da794881ea631eaf705e"></a>STEPPER_MOTOR_DRIVER_MODE_FULLSTEP&#160;</td><td class="fielddoc"><p>Stepper full step control mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabc0f98591b9b33d1795c51f9813a0182a15af76ae27fc29b5ac7f612bb470dcf2"></a>STEPPER_MOTOR_DRIVER_MODE_HALFSTEP&#160;</td><td class="fielddoc"><p>Stepper half step control mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2e9b32014bfac9ffccf9efe074426883"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2e9b32014bfac9ffccf9efe074426883">&#9670;&nbsp;</a></span>e_stepper_motor_driver_phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga2e9b32014bfac9ffccf9efe074426883">e_stepper_motor_driver_phase</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2e9b32014bfac9ffccf9efe074426883a65304f5e7b0baf68068c9bb7f206488c"></a>STEPPER_MOTOR_DRIVER_PHASE_A_HIGH&#160;</td><td class="fielddoc"><p>Stepper phase A high. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2e9b32014bfac9ffccf9efe074426883aae20e1d3e0d62ce891a3f24e8beeb9ec"></a>STEPPER_MOTOR_DRIVER_PHASE_A_LOW&#160;</td><td class="fielddoc"><p>Stepper phase A low. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2e9b32014bfac9ffccf9efe074426883a543c365f358463122bc8a483801bd577"></a>STEPPER_MOTOR_DRIVER_PHASE_B_HIGH&#160;</td><td class="fielddoc"><p>Stepper phase B high. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2e9b32014bfac9ffccf9efe074426883a8799f0f543dc68223045bbaf6a61af07"></a>STEPPER_MOTOR_DRIVER_PHASE_B_LOW&#160;</td><td class="fielddoc"><p>Stepper phase B low. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga95504bcd3fe2dccbc7fe14dfdf57dae7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga95504bcd3fe2dccbc7fe14dfdf57dae7">&#9670;&nbsp;</a></span>e_stepper_motor_driver_pin_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r.html#ga95504bcd3fe2dccbc7fe14dfdf57dae7">e_stepper_motor_driver_pin_index</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a0057c06fcd59dd80eb7562c99124d388"></a>STEPPER_MOTOR_DRIVER_PIN_AP&#160;</td><td class="fielddoc"><p>Stepper pin for AH phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a280ca9f26cebb6ce17fbd386c0f1d6d4"></a>STEPPER_MOTOR_DRIVER_PIN_AP_COMP&#160;</td><td class="fielddoc"><p>Stepper pin for AH Complementary phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a7f3d2c2b5beda6234b86e2f64c1e2d74"></a>STEPPER_MOTOR_DRIVER_PIN_AN&#160;</td><td class="fielddoc"><p>Stepper pin for AL phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a2e2906820e981b2541e4d771bd3f214f"></a>STEPPER_MOTOR_DRIVER_PIN_AN_COMP&#160;</td><td class="fielddoc"><p>Stepper pin for AL Complementary phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a2008135e22084b0c3e4c6430b989bdc3"></a>STEPPER_MOTOR_DRIVER_PIN_BP&#160;</td><td class="fielddoc"><p>Stepper pin for BH phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a421a48d3ee02a47c9fb8fbfde6cae5c2"></a>STEPPER_MOTOR_DRIVER_PIN_BP_COMP&#160;</td><td class="fielddoc"><p>Stepper pin for BH Complementary phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a8038098cea65372ad436d24f019f803e"></a>STEPPER_MOTOR_DRIVER_PIN_BN&#160;</td><td class="fielddoc"><p>Stepper pin for BL phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a03f2e9aa7f22330b50beebf9e8dd470a"></a>STEPPER_MOTOR_DRIVER_PIN_BN_COMP&#160;</td><td class="fielddoc"><p>Stepper pin for BL Complementary phase. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga95504bcd3fe2dccbc7fe14dfdf57dae7a177a9053c222b0a1433d3b81ca9a27ea"></a>STEPPER_MOTOR_DRIVER_PIN_NUM&#160;</td><td class="fielddoc"><p>Number of pin use to control stepper motor. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gac0f39311934e2ec8e98baca0f0c02f97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac0f39311934e2ec8e98baca0f0c02f97">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gae369f8fda6aebae0680e1e7d8ae603b9">stepper_motor_driver_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the Stepper Motor Driver module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#af1d130ad45746b26d22e32df5e8c8805">stepper_motor_driver_api_t::open</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Stepper Motor Driver successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="ga880cd7679405a592572121a0286c9801"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga880cd7679405a592572121a0286c9801">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables specified Stepper Motor Driver Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a2cea35f7478516421629d06099a1d2cd">stepper_motor_driver_api_t::close</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="ga8ea05b1fa1451bf967f53526735ff89c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8ea05b1fa1451bf967f53526735ff89c">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset variables of Stepper Motor Driver Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ab006b28b76e03ea028a9f3535a8929df">stepper_motor_driver_api_t::reset</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Also returns any error propagated from the underlying driver or middleware instances. </dd></dl>
+
+</div>
+</div>
+<a id="ga1453db44bc6d13144f8c812b9e3f2aaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1453db44bc6d13144f8c812b9e3f2aaf">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_PhaseVoltageSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_PhaseVoltageSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>a_voltage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>b_voltage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set Phase Voltage Data to calculate PWM duty. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a366675451ebfa91c08e68b4cf94ade9f">stepper_motor_driver_api_t::phaseVoltageSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is set. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_STATE</td><td>API not valid in the current state. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga68d1ecd51ce6a36b7c7c629704b40807"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga68d1ecd51ce6a36b7c7c629704b40807">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_CurrentGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_CurrentGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga13d2b7ea640efa66f19c47e2fe01e4fe">stepper_motor_driver_current_get_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_current_get</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get calculated phase Current, Vdc &amp; Va_max data. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a98858b2402e7a08c36ab1d2bb33c3ac8">stepper_motor_driver_api_t::currentGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful data get. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga45cd1ec577b63f1d7e30081849e3b401"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga45cd1ec577b63f1d7e30081849e3b401">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_FlagCurrentOffsetGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_FlagCurrentOffsetGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_flag_offset</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the flag of finish current offset detection. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#abca46a7101039a11ed7412d008a47a1d">stepper_motor_driver_api_t::flagCurrentOffsetGet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful data get. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6f33f196384d1acc69cb64575c3cf4c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6f33f196384d1acc69cb64575c3cf4c7">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_CurrentOffsetRestart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_CurrentOffsetRestart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restart the current offset detection. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a80c86319ceb1077d8571ebf0dd1232ab">stepper_motor_driver_api_t::currentOffsetRestart</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully restarted. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga007df36e427e9605e9459291334a81fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga007df36e427e9605e9459291334a81fb">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gae369f8fda6aebae0680e1e7d8ae603b9">stepper_motor_driver_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of Stepper Driver Module. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#aa481a8afb9b651e76a81b2699eec43c3">stepper_motor_driver_api_t::parameterUpdate</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data was updated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad3f7fc02d0f34005c9ecb2d004becfa9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad3f7fc02d0f34005c9ecb2d004becfa9">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_SpeedSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_SpeedSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float const&#160;</td>
+          <td class="paramname"><em>speed_rpm</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set speed value. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a97c1b33fcaa62c49292e3cd71cb88006">stepper_motor_driver_api_t::speedSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully set speed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_STATE</td><td>API not valid in the current state. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in current operation mode. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3b33409d81074ee56f9dd80e8b195840"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3b33409d81074ee56f9dd80e8b195840">&#9670;&nbsp;</a></span>RM_STEPPER_MOTOR_DRIVER_StepSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> RM_STEPPER_MOTOR_DRIVER_StepSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ga26c8a9ddb015acfa5d4a75fe1de6ef73">stepper_motor_driver_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>step_num</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the number of steps to move. Implements <a class="el" href="group___s_t_e_p_p_e_r___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a8c6b2bea6a2020c0c148a23ba8f1d6de">stepper_motor_driver_api_t::stepSet</a>. </p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully set the number of steps. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_STATE</td><td>API not valid in the current state. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in current operation mode. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,1428 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: BSP MCU Standby Mode - Cyclic RUN mode</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle">
+<div class="title">BSP MCU Standby Mode - Cyclic RUN mode<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html">BSP</a> &raquo; <a class="el" href="group___b_s_p___m_c_u.html">MCU Board Support Package</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga6c889028bf453b121b20210d29418b5b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga6c889028bf453b121b20210d29418b5b">R_BSP_CyclicRunFPUInit</a> (void)</td></tr>
+<tr class="separator:ga6c889028bf453b121b20210d29418b5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad50deaed9c412e0d2a0fcd0663697552"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gad50deaed9c412e0d2a0fcd0663697552">R_BSP_CyclicRunFXUInit</a> (void)</td></tr>
+<tr class="separator:gad50deaed9c412e0d2a0fcd0663697552"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga053125d52caef5bb998ed9dc5cf21a2a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga053125d52caef5bb998ed9dc5cf21a2a">CRUN_SystemInit</a> (void)</td></tr>
+<tr class="separator:ga053125d52caef5bb998ed9dc5cf21a2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae16ee647bdc8988970adbd7107f0717c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gae16ee647bdc8988970adbd7107f0717c">BSP_PRAGMA_PLACE_IN_SECTION</a> (BSP_PRAGMA_SECTION_CRUN_BSS, BSP_PRAGMA_SECTION_CRUN_CODE_BSS BSP_PRAGMA_MEMORY_ATTRIBUTE_LARGE) uint32_t g_cyclicrun_opbt_value[BSP_OPBT_NUMBER_OF_OPBT_REGS]</td></tr>
+<tr class="separator:gae16ee647bdc8988970adbd7107f0717c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9bc17377e17ba568461673331fb743e7"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga9bc17377e17ba568461673331fb743e7">R_FSP_CyclicRunIsrContextGet</a> (<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const irq)</td></tr>
+<tr class="memdesc:ga9bc17377e17ba568461673331fb743e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the ISR context associated with the requested IRQ. Can only used in Cyclic RUN Mode.  <a href="#ga9bc17377e17ba568461673331fb743e7">More...</a><br /></td></tr>
+<tr class="separator:ga9bc17377e17ba568461673331fb743e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3ea75bb294300e452af0a8441cd66c2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga3ea75bb294300e452af0a8441cd66c2b">R_FSP_CyclicRunIsrContextSet</a> (<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const irq, void *p_context)</td></tr>
+<tr class="memdesc:ga3ea75bb294300e452af0a8441cd66c2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the ISR context associated with the requested IRQ. Can only used in Cyclic RUN Mode.  <a href="#ga3ea75bb294300e452af0a8441cd66c2b">More...</a><br /></td></tr>
+<tr class="separator:ga3ea75bb294300e452af0a8441cd66c2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8dc082d68dc2fd85f27436e8639d20ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga8dc082d68dc2fd85f27436e8639d20ab">R_BSP_CyclicRunIrqEnable</a> (<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const irq)</td></tr>
+<tr class="separator:ga8dc082d68dc2fd85f27436e8639d20ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0e3007c1767c1d3127bdae1ee5cb4388"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga0e3007c1767c1d3127bdae1ee5cb4388">R_BSP_CyclicRunIrqDisable</a> (<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const irq)</td></tr>
+<tr class="separator:ga0e3007c1767c1d3127bdae1ee5cb4388"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa483088059ebb6f6da46e865d7be8a73"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaa483088059ebb6f6da46e865d7be8a73">R_BSP_CyclicRunIrqCfg</a> (<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const irq, uint32_t priority, void *p_context)</td></tr>
+<tr class="separator:gaa483088059ebb6f6da46e865d7be8a73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga15c6825a7c0130906a6680b0e829f7e4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga15c6825a7c0130906a6680b0e829f7e4">R_BSP_CyclicRunIrqCfgEnable</a> (<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const irq, uint16_t priority, void *p_context)</td></tr>
+<tr class="separator:ga15c6825a7c0130906a6680b0e829f7e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3be6e5190c74c968bfcbf1e1e60b6b84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga3be6e5190c74c968bfcbf1e1e60b6b84">R_FSP_CyclicRunCurrentIrqGet</a> (void)</td></tr>
+<tr class="separator:ga3be6e5190c74c968bfcbf1e1e60b6b84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaeb3f8b9134ece64703a7182ed46f6104"><td class="memItemLeft" align="right" valign="top">BSP_FENMI_INTERRUPT_ATTRIBUTE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaeb3f8b9134ece64703a7182ed46f6104">BSP_PLACE_IN_SECTION</a> (BSP_SECTION_CRUN_CODE_TEXT)</td></tr>
+<tr class="separator:gaeb3f8b9134ece64703a7182ed46f6104"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga81f583c7a1bef5cb1a9e4f0bf1dbfbf4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga81f583c7a1bef5cb1a9e4f0bf1dbfbf4">R_BSP_CyclicRunGroupIrqWrite</a> (<a class="el" href="group___b_s_p___m_c_u___r_h850_u2_a_x.html#gac5eaa5ee6755172ddc1f9ab080f60b3a">bsp_grp_irq_t</a> irq, void(*p_callback)(<a class="el" href="group___b_s_p___m_c_u___r_h850_u2_a_x.html#gac5eaa5ee6755172ddc1f9ab080f60b3a">bsp_grp_irq_t</a> irq))</td></tr>
+<tr class="separator:ga81f583c7a1bef5cb1a9e4f0bf1dbfbf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabc787662470f1eff58ebb0c05860f176"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gabc787662470f1eff58ebb0c05860f176">R_BSP_CyclicRunInitClock</a> (void)</td></tr>
+<tr class="separator:gabc787662470f1eff58ebb0c05860f176"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0707b69854cf501855ecd04441ab029f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga0707b69854cf501855ecd04441ab029f">R_FSP_CyclicRunSystemClockHzGet</a> (<a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n___u2_ax.html#gad70b126e69a0439796ece38ce0bb65bb">fsp_priv_clock_cyclicrun_t</a> clock)</td></tr>
+<tr class="separator:ga0707b69854cf501855ecd04441ab029f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacd27df5db6cc0106283f779723670fe1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gacd27df5db6cc0106283f779723670fe1">R_BSP_CyclicRunPortWriteEnable</a> (<a class="el" href="group___b_s_p___i_o___u2_a16.html#gadc21bdc959aafbb6d697cf240a0135a4">bsp_io_port_t</a> port)</td></tr>
+<tr class="separator:gacd27df5db6cc0106283f779723670fe1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad348275fbac7059ca87fd1a2da85b65c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gad348275fbac7059ca87fd1a2da85b65c">R_BSP_CyclicRunPortWriteDisable</a> (<a class="el" href="group___b_s_p___i_o___u2_a16.html#gadc21bdc959aafbb6d697cf240a0135a4">bsp_io_port_t</a> port)</td></tr>
+<tr class="separator:gad348275fbac7059ca87fd1a2da85b65c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8b055d031a8a5be71208734e1f602358"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga8b055d031a8a5be71208734e1f602358">R_BSP_CyclicRunPinAccessEnable</a> ()</td></tr>
+<tr class="separator:ga8b055d031a8a5be71208734e1f602358"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5d251bdbe5be205d71d5dee76613dd3c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga5d251bdbe5be205d71d5dee76613dd3c">R_BSP_CyclicRunPinAccessDisable</a> ()</td></tr>
+<tr class="separator:ga5d251bdbe5be205d71d5dee76613dd3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf0bb4b9e8de180af6604f8f3bac1d68c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaf0bb4b9e8de180af6604f8f3bac1d68c">R_BSP_CyclicRunPinRead</a> (<a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a> pin)</td></tr>
+<tr class="separator:gaf0bb4b9e8de180af6604f8f3bac1d68c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga695d6a29cd92db2882414767960e3c98"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga695d6a29cd92db2882414767960e3c98">R_BSP_CyclicRunPinWrite</a> (<a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a> pin, <a class="el" href="group___b_s_p___i_o.html#gafd4e085ebbc9b2a0bc48e106b30c90d5">bsp_io_level_t</a> level)</td></tr>
+<tr class="separator:ga695d6a29cd92db2882414767960e3c98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7567b3e6a0d8b45b45eba05a10ea37a9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga7567b3e6a0d8b45b45eba05a10ea37a9">R_BSP_CyclicRunPinToggle</a> (<a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a> pin)</td></tr>
+<tr class="separator:ga7567b3e6a0d8b45b45eba05a10ea37a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf840dd1e75d57f7c298b289cfcdbafea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaf840dd1e75d57f7c298b289cfcdbafea">R_BSP_CyclicRunPinCfg</a> (<a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a> pin, uint32_t cfg)</td></tr>
+<tr class="separator:gaf840dd1e75d57f7c298b289cfcdbafea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5b523a5d42475cc3280131c3c5f73f9e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga5b523a5d42475cc3280131c3c5f73f9e">R_BSP_CyclicRunModuleStandbyEnableAll</a> (void)</td></tr>
+<tr class="separator:ga5b523a5d42475cc3280131c3c5f73f9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga00c23603949abaa3e29b032d3fd029c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga00c23603949abaa3e29b032d3fd029c6">R_BSP_CyclicRunModuleStandbyDisableAll</a> (void)</td></tr>
+<tr class="separator:ga00c23603949abaa3e29b032d3fd029c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1a260a183a47f93b18110a41cc453cae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga1a260a183a47f93b18110a41cc453cae">R_BSP_CyclicRunModuleStandbyEnable</a> (<a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#ga2e03cccd5e5a3d9c052507a770fa937e">bsp_module_standby_t</a> module, uint32_t channel)</td></tr>
+<tr class="separator:ga1a260a183a47f93b18110a41cc453cae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga983aca761dd4f9a83e5bba449518e52b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga983aca761dd4f9a83e5bba449518e52b">R_BSP_CyclicRunModuleStandbyDisable</a> (<a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#ga2e03cccd5e5a3d9c052507a770fa937e">bsp_module_standby_t</a> module, uint32_t channel)</td></tr>
+<tr class="separator:ga983aca761dd4f9a83e5bba449518e52b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1522410f31fb4636c457e45dcd637711"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga1522410f31fb4636c457e45dcd637711">R_BSP_CyclicRunMcuStandbyModeSet</a> (<a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y.html#ga8987ea262aac93c745ece9632921e730">bsp_mcu_standby_mode_t</a> mode)</td></tr>
+<tr class="separator:ga1522410f31fb4636c457e45dcd637711"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6cc377d9c2f2b12c734a6707b3b62f60"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga6cc377d9c2f2b12c734a6707b3b62f60">R_BSP_CyclicRunWakeupFactorClearAndSet</a> (<a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#structst__bsp__wk__factor__cfg">bsp_wk_factor_cfg_t</a> wake_src)</td></tr>
+<tr class="separator:ga6cc377d9c2f2b12c734a6707b3b62f60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8feadcbbbc2ed93e3f04517ad95d7ac5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#gad4e703b6c88ebf2d2b4e7178b3e910fd">bsp_wk_factor_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga8feadcbbbc2ed93e3f04517ad95d7ac5">R_BSP_CyclicRunWakeUpFactorGetAndClear</a> (void)</td></tr>
+<tr class="separator:ga8feadcbbbc2ed93e3f04517ad95d7ac5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabda7ec193336ecbe4baea12a1f0417fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gabda7ec193336ecbe4baea12a1f0417fe">R_BSP_CyclicRunSetIOBufferHold</a> (<a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#ga6810ceea4bf9e715a7a1d047808b6a6d">bsp_io_hold_t</a> io_buffer)</td></tr>
+<tr class="separator:gabda7ec193336ecbe4baea12a1f0417fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4b500455d2e44fd654319d47e01333f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga4b500455d2e44fd654319d47e01333f7">R_BSP_CyclicRunMPUInstructionCacheEnable</a> (void)</td></tr>
+<tr class="separator:ga4b500455d2e44fd654319d47e01333f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf3e205239e04a54b1f3d2ca6bc5de44b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaf3e205239e04a54b1f3d2ca6bc5de44b">R_BSP_CyclicRunMPUInstructionCacheDisable</a> (void)</td></tr>
+<tr class="separator:gaf3e205239e04a54b1f3d2ca6bc5de44b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad6dcf69d56740c7da9745fd30597fe7f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gad6dcf69d56740c7da9745fd30597fe7f">bsp_cyclicrun_irq_cfg</a> (void)</td></tr>
+<tr class="separator:gad6dcf69d56740c7da9745fd30597fe7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>This section provides basic function that required in Cyclic Run Mode for the MCU to behave normally. They are Software Delay, Io Port, Interrupt, Clock controller, Standby controller, FPU/FXU initialize and Instruction cache. </p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gaac2b05c71ec1b7af26e7dd15cd00ea9a"><td class="memItemLeft" align="right" valign="top"><a id="gaac2b05c71ec1b7af26e7dd15cd00ea9a"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaac2b05c71ec1b7af26e7dd15cd00ea9a">BSP_MODULE_STANDBY_MSR_MAX_CHANNEL</a></td></tr>
+<tr class="memdesc:gaac2b05c71ec1b7af26e7dd15cd00ea9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum value of MSR register's channel. <br /></td></tr>
+<tr class="separator:gaac2b05c71ec1b7af26e7dd15cd00ea9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga456283b6307bc204937fe09e49360d3c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga456283b6307bc204937fe09e49360d3c">BSP_IO_PORT_GROUP_POS</a></td></tr>
+<tr class="memdesc:ga456283b6307bc204937fe09e49360d3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit position of port group field within packed IO value.  <a href="#ga456283b6307bc204937fe09e49360d3c">More...</a><br /></td></tr>
+<tr class="separator:ga456283b6307bc204937fe09e49360d3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga19ef3c5d6084458785e3cda93df41d10"><td class="memItemLeft" align="right" valign="top"><a id="ga19ef3c5d6084458785e3cda93df41d10"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga19ef3c5d6084458785e3cda93df41d10">BSP_IO_PORT_TYPE_POS</a></td></tr>
+<tr class="memdesc:ga19ef3c5d6084458785e3cda93df41d10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit position of port type field within packed IO value. <br /></td></tr>
+<tr class="separator:ga19ef3c5d6084458785e3cda93df41d10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaab9bc7b9fb49c8800a6c1d0a7e602e91"><td class="memItemLeft" align="right" valign="top"><a id="gaab9bc7b9fb49c8800a6c1d0a7e602e91"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaab9bc7b9fb49c8800a6c1d0a7e602e91">BSP_IO_PORT_PWE_POS</a></td></tr>
+<tr class="memdesc:gaab9bc7b9fb49c8800a6c1d0a7e602e91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit position of PWE (Port Write Enable) field within packed IO value. <br /></td></tr>
+<tr class="separator:gaab9bc7b9fb49c8800a6c1d0a7e602e91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga689603f4b4cf68e3a59ecec52180c91a"><td class="memItemLeft" align="right" valign="top"><a id="ga689603f4b4cf68e3a59ecec52180c91a"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga689603f4b4cf68e3a59ecec52180c91a">BSP_IO_PORT_PWE_MASK</a></td></tr>
+<tr class="memdesc:ga689603f4b4cf68e3a59ecec52180c91a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for PWE (bits 31..24) <br /></td></tr>
+<tr class="separator:ga689603f4b4cf68e3a59ecec52180c91a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1f6644552e54d4031bac1e89913b588d"><td class="memItemLeft" align="right" valign="top"><a id="ga1f6644552e54d4031bac1e89913b588d"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga1f6644552e54d4031bac1e89913b588d">BSP_IO_PORT_TYPE_MASK</a></td></tr>
+<tr class="memdesc:ga1f6644552e54d4031bac1e89913b588d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for port type (bits 23..16) <br /></td></tr>
+<tr class="separator:ga1f6644552e54d4031bac1e89913b588d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafc8ff852b1404c18afc0a9a7d218a625"><td class="memItemLeft" align="right" valign="top"><a id="gafc8ff852b1404c18afc0a9a7d218a625"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gafc8ff852b1404c18afc0a9a7d218a625">BSP_IO_PORT_GROUP_MASK</a></td></tr>
+<tr class="memdesc:gafc8ff852b1404c18afc0a9a7d218a625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for port group/index (bits 15..8) <br /></td></tr>
+<tr class="separator:gafc8ff852b1404c18afc0a9a7d218a625"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad20438a0f94c8af8f20b53413511df3f"><td class="memItemLeft" align="right" valign="top"><a id="gad20438a0f94c8af8f20b53413511df3f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gad20438a0f94c8af8f20b53413511df3f">BSP_IO_PORT_PIN_MASK</a></td></tr>
+<tr class="memdesc:gad20438a0f94c8af8f20b53413511df3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mask for pin number within the group (bits 7..0) <br /></td></tr>
+<tr class="separator:gad20438a0f94c8af8f20b53413511df3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabfd9b15d3363ec62fb6adab0b32ca90a"><td class="memItemLeft" align="right" valign="top"><a id="gabfd9b15d3363ec62fb6adab0b32ca90a"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gabfd9b15d3363ec62fb6adab0b32ca90a">BSP_IO_SR_MASK_POS</a></td></tr>
+<tr class="memdesc:gabfd9b15d3363ec62fb6adab0b32ca90a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit position used when forming SR (set/reset) masks. <br /></td></tr>
+<tr class="separator:gabfd9b15d3363ec62fb6adab0b32ca90a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga69dfcf539e086616051c285a8c2f75ef"><td class="memItemLeft" align="right" valign="top"><a id="ga69dfcf539e086616051c285a8c2f75ef"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga69dfcf539e086616051c285a8c2f75ef">BSP_IO_PORT_PWE_UNSED</a></td></tr>
+<tr class="memdesc:ga69dfcf539e086616051c285a8c2f75ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWE value when not used / all-subfields set (as provided) <br /></td></tr>
+<tr class="separator:ga69dfcf539e086616051c285a8c2f75ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac0c8fcb1e12e0b8717291001a7bbd5b8"><td class="memItemLeft" align="right" valign="top"><a id="gac0c8fcb1e12e0b8717291001a7bbd5b8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gac0c8fcb1e12e0b8717291001a7bbd5b8">BSP_IO_PORT_KEYCODE_ENABLE</a></td></tr>
+<tr class="memdesc:gac0c8fcb1e12e0b8717291001a7bbd5b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keycode required to enable protected port write access. <br /></td></tr>
+<tr class="separator:gac0c8fcb1e12e0b8717291001a7bbd5b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabb3c7060b857171590add9033bbba62b"><td class="memItemLeft" align="right" valign="top"><a id="gabb3c7060b857171590add9033bbba62b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gabb3c7060b857171590add9033bbba62b">BSP_IO_PORT_KEYCODE_DISABLE</a></td></tr>
+<tr class="memdesc:gabb3c7060b857171590add9033bbba62b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keycode required to disable protected port write access. <br /></td></tr>
+<tr class="separator:gabb3c7060b857171590add9033bbba62b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaf9df426021e8e3f7fa5cda0fd797db9"><td class="memItemLeft" align="right" valign="top"><a id="gaaf9df426021e8e3f7fa5cda0fd797db9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gaaf9df426021e8e3f7fa5cda0fd797db9">R_BSP_PORT</a></td></tr>
+<tr class="memdesc:gaaf9df426021e8e3f7fa5cda0fd797db9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias to the hardware PORT instance for BSP usage. <br /></td></tr>
+<tr class="separator:gaaf9df426021e8e3f7fa5cda0fd797db9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae1d3955123d293953fe2fe87efb3aec8"><td class="memItemLeft" align="right" valign="top"><a id="gae1d3955123d293953fe2fe87efb3aec8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gae1d3955123d293953fe2fe87efb3aec8">BSP_CYCLICRUN_DELAY_NS_PER_US</a></td></tr>
+<tr class="memdesc:gae1d3955123d293953fe2fe87efb3aec8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of nanoseconds in one microsecond. <br /></td></tr>
+<tr class="separator:gae1d3955123d293953fe2fe87efb3aec8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5f524939c36538cb0dc8b63a2eb61cbb"><td class="memItemLeft" align="right" valign="top"><a id="ga5f524939c36538cb0dc8b63a2eb61cbb"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga5f524939c36538cb0dc8b63a2eb61cbb">BSP_CYCLICRUN_DELAY_NS_PER_SECOND</a></td></tr>
+<tr class="memdesc:ga5f524939c36538cb0dc8b63a2eb61cbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of nanoseconds in one second. <br /></td></tr>
+<tr class="separator:ga5f524939c36538cb0dc8b63a2eb61cbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga083c0788c6bb9916fc5619d2b86bad3d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gafddca2f3355b7bd4ac1b79ea3c77a9ce">e_bsp_cyclicrun_delay_units</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga083c0788c6bb9916fc5619d2b86bad3d">bsp_cyclicrun_delay_units_t</a></td></tr>
+<tr class="separator:ga083c0788c6bb9916fc5619d2b86bad3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gafddca2f3355b7bd4ac1b79ea3c77a9ce"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gafddca2f3355b7bd4ac1b79ea3c77a9ce">e_bsp_cyclicrun_delay_units</a> </td></tr>
+<tr class="separator:gafddca2f3355b7bd4ac1b79ea3c77a9ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga7e32e5b16b5e71284a9bd3f9dd9656fc"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga7e32e5b16b5e71284a9bd3f9dd9656fc">r_bsp_run_mode_wakeup_reg</a> []</td></tr>
+<tr class="separator:ga7e32e5b16b5e71284a9bd3f9dd9656fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3c1e6739edd06c06c41cb26a157f9dab"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga3c1e6739edd06c06c41cb26a157f9dab">r_bsp_cyclicrun_mode_wakeup_reg</a> []</td></tr>
+<tr class="separator:ga3c1e6739edd06c06c41cb26a157f9dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga82d700c7dd5955faa3595bea1ce50d3d"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga82d700c7dd5955faa3595bea1ce50d3d">r_bsp_cyclicrun_mcu_standby_mode_funcs</a> [<a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y.html#ggab708b169a951f037dc40a2e81e979839a3ba94373115ce663ba9dc07ef684ecf1">BSP_MCU_STANDBY_MODE_INDEX_END</a>])(void)</td></tr>
+<tr class="separator:ga82d700c7dd5955faa3595bea1ce50d3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8e03b3570819a6a484f1b3fe781c8550"><td class="memItemLeft" align="right" valign="top">bsp_grp_irq_cb_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga8e03b3570819a6a484f1b3fe781c8550">g_bsp_cyclicrun_group_isr_sources</a> [BSP_GRP_IRQ_MAX_INDEX]</td></tr>
+<tr class="separator:ga8e03b3570819a6a484f1b3fe781c8550"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ga456283b6307bc204937fe09e49360d3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga456283b6307bc204937fe09e49360d3c">&#9670;&nbsp;</a></span>BSP_IO_PORT_GROUP_POS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BSP_IO_PORT_GROUP_POS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bit position of port group field within packed IO value. </p>
+<p>Shift to get port in bsp_io_port_t and bsp_io_port_pin_t enums. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga083c0788c6bb9916fc5619d2b86bad3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga083c0788c6bb9916fc5619d2b86bad3d">&#9670;&nbsp;</a></span>bsp_cyclicrun_delay_units_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gafddca2f3355b7bd4ac1b79ea3c77a9ce">e_bsp_cyclicrun_delay_units</a>  <a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#ga083c0788c6bb9916fc5619d2b86bad3d">bsp_cyclicrun_delay_units_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. Available delay units for <a class="el" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay()</a>. These are ultimately used to calculate a total # of microseconds </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gafddca2f3355b7bd4ac1b79ea3c77a9ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafddca2f3355b7bd4ac1b79ea3c77a9ce">&#9670;&nbsp;</a></span>e_bsp_cyclicrun_delay_units</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n.html#gafddca2f3355b7bd4ac1b79ea3c77a9ce">e_bsp_cyclicrun_delay_units</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. Available delay units for <a class="el" href="group___b_s_p___c_o_m_m_o_n.html#gaf3219448adfd1531cf69f68697ab184b">R_BSP_SoftwareDelay()</a>. These are ultimately used to calculate a total # of microseconds </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggafddca2f3355b7bd4ac1b79ea3c77a9cea96046ba1e752120fbf2c677babd8c0fe"></a>BSP_CYCLIC_DELAY_UNITS_MICROSECONDS&#160;</td><td class="fielddoc"><p>Requested delay amount is in microseconds. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafddca2f3355b7bd4ac1b79ea3c77a9ceaea2c48fe798c75b0a18903860d350ab7"></a>BSP_CYCLIC_DELAY_UNITS_MILLISECONDS&#160;</td><td class="fielddoc"><p>Requested delay amount is in milliseconds. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafddca2f3355b7bd4ac1b79ea3c77a9ceaddb4b3fce2d1a84a67de7bd1ee512791"></a>BSP_CYCLIC_DELAY_UNITS_SECONDS&#160;</td><td class="fielddoc"><p>Requested delay amount is in seconds. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga6c889028bf453b121b20210d29418b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c889028bf453b121b20210d29418b5b">&#9670;&nbsp;</a></span>R_BSP_CyclicRunFPUInit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunFPUInit </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize FPU. Can only be used in Cyclic Run Mode. </p>
+
+</div>
+</div>
+<a id="gad50deaed9c412e0d2a0fcd0663697552"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad50deaed9c412e0d2a0fcd0663697552">&#9670;&nbsp;</a></span>R_BSP_CyclicRunFXUInit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunFXUInit </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize FXU. Can only be used in Cyclic Run Mode. </p>
+
+</div>
+</div>
+<a id="ga053125d52caef5bb998ed9dc5cf21a2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga053125d52caef5bb998ed9dc5cf21a2a">&#9670;&nbsp;</a></span>CRUN_SystemInit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CRUN_SystemInit </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initialize the MCU and the runtime environment. </p>
+
+</div>
+</div>
+<a id="gae16ee647bdc8988970adbd7107f0717c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae16ee647bdc8988970adbd7107f0717c">&#9670;&nbsp;</a></span>BSP_PRAGMA_PLACE_IN_SECTION()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BSP_PRAGMA_PLACE_IN_SECTION </td>
+          <td>(</td>
+          <td class="paramtype">BSP_PRAGMA_SECTION_CRUN_BSS&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BSP_PRAGMA_SECTION_CRUN_CODE_BSS&#160;</td>
+          <td class="paramname"><em>BSP_PRAGMA_MEMORY_ATTRIBUTE_LARGE</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This array holds the value of OPBT to support reading OPBT in Cyclic RUN mode since data flash memory is not available in Cyclic RUN mode. </p>
+
+</div>
+</div>
+<a id="ga9bc17377e17ba568461673331fb743e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9bc17377e17ba568461673331fb743e7">&#9670;&nbsp;</a></span>R_FSP_CyclicRunIsrContextGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * R_FSP_CyclicRunIsrContextGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const&#160;</td>
+          <td class="paramname"><em>irq</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the ISR context associated with the requested IRQ. Can only used in Cyclic RUN Mode. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">irq</td><td>IRQ number (parameter checking must ensure the IRQ number is valid before calling this function. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>ISR context for IRQ. </dd></dl>
+
+</div>
+</div>
+<a id="ga3ea75bb294300e452af0a8441cd66c2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3ea75bb294300e452af0a8441cd66c2b">&#9670;&nbsp;</a></span>R_FSP_CyclicRunIsrContextSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_FSP_CyclicRunIsrContextSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const&#160;</td>
+          <td class="paramname"><em>irq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>p_context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the ISR context associated with the requested IRQ. Can only used in Cyclic RUN Mode. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">irq</td><td>IRQ number (parameter checking must ensure the IRQ number is valid before calling this function. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>ISR context for IRQ. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga8dc082d68dc2fd85f27436e8639d20ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8dc082d68dc2fd85f27436e8639d20ab">&#9670;&nbsp;</a></span>R_BSP_CyclicRunIrqEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunIrqEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const&#160;</td>
+          <td class="paramname"><em>irq</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clears pending interrupts in INTC1, INTC2 and FEINT, then enables the interrupt. Can only used in Cyclic RUN Mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">irq</td><td>Interrupt for which to clear the IR bit and enable in the INTC1, INTC2 and FEINT. Note that the enums listed for IRQn_Type are only those for the G3KH Processor Exceptions Numbers.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>Warning</dt><dd>Do not call this function for system exceptions where the IRQn_Type value is &lt; 0. </dd></dl>
+
+</div>
+</div>
+<a id="ga0e3007c1767c1d3127bdae1ee5cb4388"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0e3007c1767c1d3127bdae1ee5cb4388">&#9670;&nbsp;</a></span>R_BSP_CyclicRunIrqDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunIrqDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const&#160;</td>
+          <td class="paramname"><em>irq</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disables interrupts in the INTC1, INTC2 and FEINT. Can only used in Cyclic RUN Mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">irq</td><td>The IRQ to disable in the INTC1, INTC2 and FEINT. Note that the enums listed for IRQn_Type are only those for the G3KH Processor Exceptions Numbers.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>Warning</dt><dd>Do not call this function for system exceptions where the IRQn_Type value is &lt; 0. </dd></dl>
+
+</div>
+</div>
+<a id="gaa483088059ebb6f6da46e865d7be8a73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa483088059ebb6f6da46e865d7be8a73">&#9670;&nbsp;</a></span>R_BSP_CyclicRunIrqCfg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunIrqCfg </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const&#160;</td>
+          <td class="paramname"><em>irq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>priority</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>p_context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sets the interrupt priority and context. Can only used in Cyclic RUN Mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">irq</td><td>The IRQ number to configure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">priority</td><td>GIC priority of the interrupt </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>The interrupt context is a pointer to data required in the ISR.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>Warning</dt><dd>Do not call this function for system exceptions where the IRQn_Type value is &lt; 0. </dd></dl>
+
+</div>
+</div>
+<a id="ga15c6825a7c0130906a6680b0e829f7e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga15c6825a7c0130906a6680b0e829f7e4">&#9670;&nbsp;</a></span>R_BSP_CyclicRunIrqCfgEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunIrqCfgEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> const&#160;</td>
+          <td class="paramname"><em>irq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>priority</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>p_context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sets the interrupt priority and context, clears pending interrupts, then enables the interrupt. Can only used in Cyclic RUN Mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">irq</td><td>Interrupt number. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">priority</td><td>GIC priority of the interrupt </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_context</td><td>The interrupt context is a pointer to data required in the ISR.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>Warning</dt><dd>Do not call this function for system exceptions where the IRQn_Type value is &lt; 0. </dd></dl>
+
+</div>
+</div>
+<a id="ga3be6e5190c74c968bfcbf1e1e60b6b84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3be6e5190c74c968bfcbf1e1e60b6b84">&#9670;&nbsp;</a></span>R_FSP_CyclicRunCurrentIrqGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a> R_FSP_CyclicRunCurrentIrqGet </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return active interrupt vector number value. Can only used in Cyclic RUN Mode.</p>
+<dl class="section return"><dt>Returns</dt><dd>Active interrupt vector number value </dd></dl>
+
+</div>
+</div>
+<a id="gaeb3f8b9134ece64703a7182ed46f6104"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeb3f8b9134ece64703a7182ed46f6104">&#9670;&nbsp;</a></span>BSP_PLACE_IN_SECTION()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BSP_INTERRUPT_ATTRIBUTE void BSP_PLACE_IN_SECTION </td>
+          <td>(</td>
+          <td class="paramtype">BSP_SECTION_CRUN_CODE_TEXT&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>FENMI function. Used in Cyclic RUN Mode</p>
+<p>FEINT function. Used in Cyclic RUN Mode</p>
+<p>Dummy ISR. Used in Cyclic RUN Mode </p>
+
+</div>
+</div>
+<a id="ga81f583c7a1bef5cb1a9e4f0bf1dbfbf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga81f583c7a1bef5cb1a9e4f0bf1dbfbf4">&#9670;&nbsp;</a></span>R_BSP_CyclicRunGroupIrqWrite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_BSP_CyclicRunGroupIrqWrite </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u___r_h850_u2_a_x.html#gac5eaa5ee6755172ddc1f9ab080f60b3a">bsp_grp_irq_t</a>&#160;</td>
+          <td class="paramname"><em>irq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___b_s_p___m_c_u___r_h850_u2_a_x.html#gac5eaa5ee6755172ddc1f9ab080f60b3a">bsp_grp_irq_t</a> irq)&#160;</td>
+          <td class="paramname"><em>p_callback</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Register a callback function for supported interrupts. If NULL is passed for the callback argument then any previously registered callbacks are unregistered. Used in Cyclic RUN Mode</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">irq</td><td>Interrupt for which to register a callback. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_callback</td><td>Pointer to function to call when interrupt occurs.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback registered </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Callback pointer is NULL </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gabc787662470f1eff58ebb0c05860f176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc787662470f1eff58ebb0c05860f176">&#9670;&nbsp;</a></span>R_BSP_CyclicRunInitClock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunInitClock </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initializes system clocks. Makes no assumptions about current register settings. This function can only be used in Cyclic RUN mode. </p>
+
+</div>
+</div>
+<a id="ga0707b69854cf501855ecd04441ab029f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0707b69854cf501855ecd04441ab029f">&#9670;&nbsp;</a></span>R_FSP_CyclicRunSystemClockHzGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t R_FSP_CyclicRunSystemClockHzGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___s_t_a_n_d_b_y___c_r_u_n___u2_ax.html#gad70b126e69a0439796ece38ce0bb65bb">fsp_priv_clock_cyclicrun_t</a>&#160;</td>
+          <td class="paramname"><em>clock</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get a clock frequency. This function can only be used in Cyclic RUN Mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">clock</td><td>Element number of the array that defines the frequency of each clock.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">Clock</td><td>frequency.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Frequency of requested clock in Hertz. </dd></dl>
+
+</div>
+</div>
+<a id="gacd27df5db6cc0106283f779723670fe1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd27df5db6cc0106283f779723670fe1">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPortWriteEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunPortWriteEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_o___u2_a16.html#gadc21bdc959aafbb6d697cf240a0135a4">bsp_io_port_t</a>&#160;</td>
+          <td class="paramname"><em>port</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable access to the selected port registers. Unlock PWE register protect by using R_BSP_PinAccessEnable before calling this function. </p>
+
+</div>
+</div>
+<a id="gad348275fbac7059ca87fd1a2da85b65c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad348275fbac7059ca87fd1a2da85b65c">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPortWriteDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunPortWriteDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_o___u2_a16.html#gadc21bdc959aafbb6d697cf240a0135a4">bsp_io_port_t</a>&#160;</td>
+          <td class="paramname"><em>port</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable writing to the PWE registers. Unlock PWE register protect by using R_BSP_PinAccessEnable before calling this function. </p>
+
+</div>
+</div>
+<a id="ga8b055d031a8a5be71208734e1f602358"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8b055d031a8a5be71208734e1f602358">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPinAccessEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunPinAccessEnable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable access to the PWE registers. </p>
+
+</div>
+</div>
+<a id="ga5d251bdbe5be205d71d5dee76613dd3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5d251bdbe5be205d71d5dee76613dd3c">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPinAccessDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunPinAccessDisable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable access to the PWE registers. </p>
+
+</div>
+</div>
+<a id="gaf0bb4b9e8de180af6604f8f3bac1d68c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf0bb4b9e8de180af6604f8f3bac1d68c">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPinRead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t R_BSP_CyclicRunPinRead </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a>&#160;</td>
+          <td class="paramname"><em>pin</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Read the current input level of the pin. Pin must be a valid pin before calling this function</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pin</td><td>The pin</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">Current</td><td>input level </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga695d6a29cd92db2882414767960e3c98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga695d6a29cd92db2882414767960e3c98">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPinWrite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunPinWrite </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a>&#160;</td>
+          <td class="paramname"><em>pin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_o.html#gafd4e085ebbc9b2a0bc48e106b30c90d5">bsp_io_level_t</a>&#160;</td>
+          <td class="paramname"><em>level</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the output level to the level provided. Disable port write protection using <a class="el" href="group___b_s_p___i_o.html#gacb68d779685b012228170028ce5680f1">R_BSP_PortWriteEnable()</a> before calling this function.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pin</td><td>The pin to write </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">level</td><td>The level </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7567b3e6a0d8b45b45eba05a10ea37a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7567b3e6a0d8b45b45eba05a10ea37a9">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPinToggle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunPinToggle </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a>&#160;</td>
+          <td class="paramname"><em>pin</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Toggle the level of the provided pin. Disable port write protection using <a class="el" href="group___b_s_p___i_o.html#gacb68d779685b012228170028ce5680f1">R_BSP_PortWriteEnable()</a> before calling this function.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pin</td><td>The pin to write </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf840dd1e75d57f7c298b289cfcdbafea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf840dd1e75d57f7c298b289cfcdbafea">&#9670;&nbsp;</a></span>R_BSP_CyclicRunPinCfg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunPinCfg </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___i_o___u2_a16.html#ga9f0a59a8500db9dbf59c2d79ad430861">bsp_io_port_pin_t</a>&#160;</td>
+          <td class="paramname"><em>pin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure a pin. Disable port write protection by using <a class="el" href="group___b_s_p___i_o.html#gacb68d779685b012228170028ce5680f1">R_BSP_PortWriteEnable()</a> before calling this function.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pin</td><td>The pin to be configured </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cfg</td><td>Configuration for the pin (PCRm_n register setting) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5b523a5d42475cc3280131c3c5f73f9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5b523a5d42475cc3280131c3c5f73f9e">&#9670;&nbsp;</a></span>R_BSP_CyclicRunModuleStandbyEnableAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunModuleStandbyEnableAll </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable supply clock of configured Module standby available in Cyclic RUN Mode that is enabled on BSP MDF. </p>
+
+</div>
+</div>
+<a id="ga00c23603949abaa3e29b032d3fd029c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga00c23603949abaa3e29b032d3fd029c6">&#9670;&nbsp;</a></span>R_BSP_CyclicRunModuleStandbyDisableAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunModuleStandbyDisableAll </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable all Clock supply available in Cyclic RUN Mode. </p>
+
+</div>
+</div>
+<a id="ga1a260a183a47f93b18110a41cc453cae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1a260a183a47f93b18110a41cc453cae">&#9670;&nbsp;</a></span>R_BSP_CyclicRunModuleStandbyEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunModuleStandbyEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#ga2e03cccd5e5a3d9c052507a770fa937e">bsp_module_standby_t</a>&#160;</td>
+          <td class="paramname"><em>module</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>channel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable clock supply for input module. Module Standby Register for target module MSR_&lt;module name&gt; in Cyclic RUN mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">module</td><td>Module to enable supply clock </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">channel</td><td>The channel belongs to the target module </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga983aca761dd4f9a83e5bba449518e52b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga983aca761dd4f9a83e5bba449518e52b">&#9670;&nbsp;</a></span>R_BSP_CyclicRunModuleStandbyDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunModuleStandbyDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#ga2e03cccd5e5a3d9c052507a770fa937e">bsp_module_standby_t</a>&#160;</td>
+          <td class="paramname"><em>module</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>channel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable clock supply for input module. Module Standby Register for target module MSR_&lt;module name&gt; in Cyclic RUN mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">module</td><td>Module to disable supply clock. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">channel</td><td>The channel belongs to the target module </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1522410f31fb4636c457e45dcd637711"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1522410f31fb4636c457e45dcd637711">&#9670;&nbsp;</a></span>R_BSP_CyclicRunMcuStandbyModeSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunMcuStandbyModeSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y.html#ga8987ea262aac93c745ece9632921e730">bsp_mcu_standby_mode_t</a>&#160;</td>
+          <td class="paramname"><em>mode</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Perform a MCU standby mode. This function can only be used in CYCLIC mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>Standby Mode to be performed </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6cc377d9c2f2b12c734a6707b3b62f60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6cc377d9c2f2b12c734a6707b3b62f60">&#9670;&nbsp;</a></span>R_BSP_CyclicRunWakeupFactorClearAndSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunWakeupFactorClearAndSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#structst__bsp__wk__factor__cfg">bsp_wk_factor_cfg_t</a>&#160;</td>
+          <td class="paramname"><em>wake_src</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Clear and set wake up source for MCU. This function can only be used in Cyclic mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">wake_src</td><td>Wake Up Factor. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga8feadcbbbc2ed93e3f04517ad95d7ac5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8feadcbbbc2ed93e3f04517ad95d7ac5">&#9670;&nbsp;</a></span>R_BSP_CyclicRunWakeUpFactorGetAndClear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#gad4e703b6c88ebf2d2b4e7178b3e910fd">bsp_wk_factor_t</a> R_BSP_CyclicRunWakeUpFactorGetAndClear </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get Wake Up Factor in DeepStop Mode and Stop Mode. This function can only be used in Cyclic RUN Mode.</p>
+<dl class="section return"><dt>Returns</dt><dd>Wake Up Factor. </dd></dl>
+
+</div>
+</div>
+<a id="gabda7ec193336ecbe4baea12a1f0417fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabda7ec193336ecbe4baea12a1f0417fe">&#9670;&nbsp;</a></span>R_BSP_CyclicRunSetIOBufferHold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunSetIOBufferHold </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y___u2_a_x.html#ga6810ceea4bf9e715a7a1d047808b6a6d">bsp_io_hold_t</a>&#160;</td>
+          <td class="paramname"><em>io_buffer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Hold I/O Port State before enter DeepStop. This function can only be used in Cyclic RUN Mode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">io_buffer</td><td>I/0 Port. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4b500455d2e44fd654319d47e01333f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b500455d2e44fd654319d47e01333f7">&#9670;&nbsp;</a></span>R_BSP_CyclicRunMPUInstructionCacheEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunMPUInstructionCacheEnable </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable Instruction cache. Can only be used in Cyclic Run Mode. </p>
+
+</div>
+</div>
+<a id="gaf3e205239e04a54b1f3d2ca6bc5de44b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf3e205239e04a54b1f3d2ca6bc5de44b">&#9670;&nbsp;</a></span>R_BSP_CyclicRunMPUInstructionCacheDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void R_BSP_CyclicRunMPUInstructionCacheDisable </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable Instruction cache. Can only be used in Cyclic Run Mode. </p>
+
+</div>
+</div>
+<a id="gad6dcf69d56740c7da9745fd30597fe7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad6dcf69d56740c7da9745fd30597fe7f">&#9670;&nbsp;</a></span>bsp_cyclicrun_irq_cfg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bsp_cyclicrun_irq_cfg </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Using the vector table information section that has been built by the linker and placed into ROM in the. vector_info. section, this function will initialize the INTC1, INTC2 and FEINT, so that configured interrupts will trigger interrupts in the INTC1, INTC2 and FEINT. Used in Cyclic RUN Mode </p>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ga7e32e5b16b5e71284a9bd3f9dd9656fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7e32e5b16b5e71284a9bd3f9dd9656fc">&#9670;&nbsp;</a></span>r_bsp_run_mode_wakeup_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t r_bsp_run_mode_wakeup_reg[]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Array contains all registers' address of WakeUp factor 0 </p>
+
+</div>
+</div>
+<a id="ga3c1e6739edd06c06c41cb26a157f9dab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3c1e6739edd06c06c41cb26a157f9dab">&#9670;&nbsp;</a></span>r_bsp_cyclicrun_mode_wakeup_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t r_bsp_cyclicrun_mode_wakeup_reg[]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Array contains all registers' address of WakeUp factor 1 </p>
+
+</div>
+</div>
+<a id="ga82d700c7dd5955faa3595bea1ce50d3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga82d700c7dd5955faa3595bea1ce50d3d">&#9670;&nbsp;</a></span>r_bsp_cyclicrun_mcu_standby_mode_funcs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(*  r_bsp_cyclicrun_mcu_standby_mode_funcs[<a class="el" href="group___b_s_p___m_o_d_u_l_e___s_t_a_n_d_b_y.html#ggab708b169a951f037dc40a2e81e979839a3ba94373115ce663ba9dc07ef684ecf1">BSP_MCU_STANDBY_MODE_INDEX_END</a>])(void)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Array contains all functions' pointer used in CYCLIC Mode </p>
+
+</div>
+</div>
+<a id="ga8e03b3570819a6a484f1b3fe781c8550"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8e03b3570819a6a484f1b3fe781c8550">&#9670;&nbsp;</a></span>g_bsp_cyclicrun_group_isr_sources</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bsp_grp_irq_cb_t g_bsp_cyclicrun_group_isr_sources[BSP_GRP_IRQ_MAX_INDEX]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This array holds callback functions. Used in Cyclic RUN Mode </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

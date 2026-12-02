@@ -1,0 +1,767 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: External IRQ (r_icu)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___i_c_u.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">External IRQ (r_icu)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___i_n_p_u_t___m_o_d_u_l_e_s.html">Input</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga036e85b235d213b257cae159b9eba0a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ga036e85b235d213b257cae159b9eba0a3">R_ICU_ExternalIrqOpen</a> (<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gafe6a6baa81656b5df769e5c9bffc0341">external_irq_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga036e85b235d213b257cae159b9eba0a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga56b7181d7a70a5b8655659d760993ad1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ga56b7181d7a70a5b8655659d760993ad1">R_ICU_ExternalIrqEnable</a> (<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga56b7181d7a70a5b8655659d760993ad1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae4dc732735794d378f56552b06f6c3a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#gae4dc732735794d378f56552b06f6c3a9">R_ICU_ExternalIrqDisable</a> (<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gae4dc732735794d378f56552b06f6c3a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2cf9484af6e0e5a49507e48e018daedf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ga2cf9484af6e0e5a49507e48e018daedf">R_ICU_ExternalIrqCallbackSet</a> (<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gae9be3e45e4cc398fe21632f1cff05f1d">external_irq_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gae9be3e45e4cc398fe21632f1cff05f1d">external_irq_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga2cf9484af6e0e5a49507e48e018daedf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad72351c30a832867210c310e1f718ca0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#gad72351c30a832867210c310e1f718ca0">R_ICU_ExternalIrqClose</a> (<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gad72351c30a832867210c310e1f718ca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the ICU peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html">External IRQ Interface</a>. </p>
+<h1><a class="anchor" id="r-icu-overview"></a>
+Overview</h1>
+<p>The Interrupt Controller Unit (ICU) controls which event signals are linked to the INTC. The R_ICU software module only implements the <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html">External IRQ Interface</a>. The external_irq interface configures interrupts to fire when a trigger condition is detected on an external IRQ pin. It also supports NMI external pins.</p>
+<dl class="section note"><dt>Note</dt><dd>Multiple instances are used when more than one external interrupt is needed. Configure each instance with different channels and properties as needed for the specific interrupt.</dd></dl>
+<h2><a class="anchor" id="r-icu-features"></a>
+Features</h2>
+<p><a class="anchor" id="um_icu_enable_external_irq"></a><a class="anchor" id="um_icu_disable_external_irq"></a><a class="anchor" id="um_icu_open_rising_edge"></a><a class="anchor" id="um_icu_open_falling_edge"></a><a class="anchor" id="um_icu_open_both_edge"></a><a class="anchor" id="um_icu_open_low_level"></a><a class="anchor" id="um_icu_open_high_level"></a><a class="anchor" id="um_icu_open_callback"></a></p><ul>
+<li>Supports configuring interrupts for IRQ pins and NMI pin on the target MCUs<ul>
+<li>Enabling and disabling interrupt generation.</li>
+<li>Configuring interrupt trigger on rising edge, falling edge, both edges, disable edge, low level or high level signal.</li>
+</ul>
+</li>
+<li>Supports configuring a user callback function, which will be invoked by the HAL module when an external pin interrupt is generated.</li>
+</ul>
+<h2><a class="anchor" id="r-icu-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-icu-configuration"></a>
+Configuration</h1>
+<p><a class="anchor" id="um_icu_open_channel"></a><a class="anchor" id="um_icu_open_priority"></a></p>
+<p><h2>Build Time Configurations for r_icu</h2>
+The following build time configurations are defined in fsp_cfg/r_icu_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Input &gt; External IRQ (r_icu)</h2>
+This module can be added to the Stacks tab via New Stack &gt; Input &gt; External IRQ (r_icu).<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Name</td><td>Name must be a valid C symbol</td><td>g_external_irq0 </td><td>Module name. </td></tr>
+<tr class="tree_none">
+<td>Channel</td><td>MCU Specific Options</td><td></td><td>Specify the hardware channel. </td></tr>
+<tr class="tree_none">
+<td>Trigger</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable Edge</li>
+<li>
+Rising Edge</li>
+<li>
+Falling Edge</li>
+<li>
+Both Edges</li>
+<li>
+Low Level</li>
+<li>
+High Level</li>
+</ul>
+</td><td>Rising Edge </td><td>Select the signal edge or state that triggers an interrupt. </td></tr>
+<tr class="tree_none">
+<td>Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback function can be provided here. If this callback function is provided, it is called from the interrupt service routine (ISR) each time the IRQn triggers </td></tr>
+<tr class="tree_none">
+<td>Pin Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the PIN interrupt priority. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-icu-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The ICU peripheral module doesn't require any specific clock settings.</p>
+<h2><a class="anchor" id="r-icu-pin-configuration"></a>
+Pin Configuration</h2>
+<p>The pin for the external interrupt channel must be configured as an input with IRQ Input Enabled.</p>
+<h1><a class="anchor" id="r-icu-usage_notes"></a>
+Usage Notes</h1>
+<h2>External NMI</h2>
+<p>ICU module support to configure Enable or Disable External NMI interrupt feature. The External NMI Interrupt shall be initialized automatically by invoking R_ICU_ExternalIrqOpen API when the parameter "Channel" is configured "NMI".</p>
+<h2>Digital Noise Filter</h2>
+<p>When the trigger is configured in the ICU module, the detection mode configured in the IOPORT module is ignored and overridden by the ICU trigger settings.</p>
+<h2><a class="anchor" id="r-icu-limitations"></a>
+Limitations</h2>
+<p>There is no limitation.</p>
+<h1><a class="anchor" id="r-icu-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the ICU in an application.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/* Called from icu_irq_isr */</span></div><div class="line"><span class="keywordtype">void</span> external_irq_callback (<a class="code" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#structst__external__irq__callback__args">external_irq_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    (void) p_args;</div><div class="line"></div><div class="line">    g_external_irq_complete = 1;</div><div class="line">}</div><div class="line"></div><div class="line"><span class="keywordtype">void</span> simple_example ()</div><div class="line">{</div><div class="line">    <span class="comment">/* Configure the external interrupt. */</span></div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___i_c_u.html#ga036e85b235d213b257cae159b9eba0a3">R_ICU_ExternalIrqOpen</a>(&amp;g_icu_ctrl, &amp;g_external_irq0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Enable the external interrupt. */</span></div><div class="line">    err = <a class="code" href="group___i_c_u.html#ga56b7181d7a70a5b8655659d760993ad1">R_ICU_ExternalIrqEnable</a>(&amp;g_icu_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (0 == g_external_irq_complete)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Wait for interrupt. */</span></div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__icu__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#structst__icu__instance__ctrl">st_icu_instance_ctrl</a></td></tr>
+<tr class="separator:structst__icu__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga2ba9f81cad1ce98b7100b983d2f70d6f"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___i_c_u.html#ga3cc60a588f8ebb1be483ac07048db136">e_icu_channel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ga2ba9f81cad1ce98b7100b983d2f70d6f">e_icu_channel_t</a></td></tr>
+<tr class="separator:ga2ba9f81cad1ce98b7100b983d2f70d6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga529ca852b01431d388e7b66013b4fa3a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___i_c_u.html#structst__icu__instance__ctrl">st_icu_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ga529ca852b01431d388e7b66013b4fa3a">icu_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga529ca852b01431d388e7b66013b4fa3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga3cc60a588f8ebb1be483ac07048db136"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ga3cc60a588f8ebb1be483ac07048db136">e_icu_channel</a> </td></tr>
+<tr class="separator:ga3cc60a588f8ebb1be483ac07048db136"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__icu__instance__ctrl" id="structst__icu__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__icu__instance__ctrl">&#9670;&nbsp;</a></span>st_icu_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_icu_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>ICU private control block. DO NOT MODIFY. Initialization occurs when R_ICU_ExternalIrqOpen is called. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:ad4d118abf33398eae3125dc38ecedfa1"><td class="memItemLeft" align="right" valign="top"><a id="ad4d118abf33398eae3125dc38ecedfa1"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ad4d118abf33398eae3125dc38ecedfa1">open</a></td></tr>
+<tr class="memdesc:ad4d118abf33398eae3125dc38ecedfa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to determine if channel control block is in use. <br /></td></tr>
+<tr class="separator:ad4d118abf33398eae3125dc38ecedfa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56fbf5ca5446f723c98a56a2a19f6f8c"><td class="memItemLeft" align="right" valign="top"><a id="a56fbf5ca5446f723c98a56a2a19f6f8c"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#a56fbf5ca5446f723c98a56a2a19f6f8c">irq</a></td></tr>
+<tr class="memdesc:a56fbf5ca5446f723c98a56a2a19f6f8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrupt request number. <br /></td></tr>
+<tr class="separator:a56fbf5ca5446f723c98a56a2a19f6f8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3ca4b1e19f37c87cf19f7950bed6d73"><td class="memItemLeft" align="right" valign="top"><a id="ad3ca4b1e19f37c87cf19f7950bed6d73"></a>
+<a class="el" href="group___i_c_u.html#ga2ba9f81cad1ce98b7100b983d2f70d6f">e_icu_channel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#ad3ca4b1e19f37c87cf19f7950bed6d73">channel</a></td></tr>
+<tr class="memdesc:ad3ca4b1e19f37c87cf19f7950bed6d73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channel. <br /></td></tr>
+<tr class="separator:ad3ca4b1e19f37c87cf19f7950bed6d73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84c0f363d718d65139a503824da8474b"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___i_c_u.html#a84c0f363d718d65139a503824da8474b">p_context</a></td></tr>
+<tr class="separator:a84c0f363d718d65139a503824da8474b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a84c0f363d718d65139a503824da8474b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84c0f363d718d65139a503824da8474b">&#9670;&nbsp;</a></span>p_context</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* st_icu_instance_ctrl::p_context</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Placeholder for user data. Passed to the user callback in <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gae9be3e45e4cc398fe21632f1cff05f1d">external_irq_callback_args_t</a>. </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga2ba9f81cad1ce98b7100b983d2f70d6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2ba9f81cad1ce98b7100b983d2f70d6f">&#9670;&nbsp;</a></span>e_icu_channel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___i_c_u.html#ga3cc60a588f8ebb1be483ac07048db136">e_icu_channel</a>  <a class="el" href="group___i_c_u.html#ga2ba9f81cad1ce98b7100b983d2f70d6f">e_icu_channel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Supported ICU channel </p>
+
+</div>
+</div>
+<a id="ga529ca852b01431d388e7b66013b4fa3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga529ca852b01431d388e7b66013b4fa3a">&#9670;&nbsp;</a></span>icu_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___i_c_u.html#structst__icu__instance__ctrl">st_icu_instance_ctrl</a>  <a class="el" href="group___i_c_u.html#ga529ca852b01431d388e7b66013b4fa3a">icu_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ICU private control block. DO NOT MODIFY. Initialization occurs when R_ICU_ExternalIrqOpen is called. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga3cc60a588f8ebb1be483ac07048db136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3cc60a588f8ebb1be483ac07048db136">&#9670;&nbsp;</a></span>e_icu_channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___i_c_u.html#ga3cc60a588f8ebb1be483ac07048db136">e_icu_channel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Supported ICU channel </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a1b89162802a43708d144d14aaeac4759"></a>ICU_CHANNEL_0&#160;</td><td class="fielddoc"><p>Port IRQ0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a4203342906aaeda4b15bfec3a76420fe"></a>ICU_CHANNEL_1&#160;</td><td class="fielddoc"><p>Port IRQ1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a07887bff3ee76a470974d3c445ef2671"></a>ICU_CHANNEL_2&#160;</td><td class="fielddoc"><p>Port IRQ2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ae302b0a9fb1c7d530ef34a1bc126ad54"></a>ICU_CHANNEL_3&#160;</td><td class="fielddoc"><p>Port IRQ3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a528d629d6f2b3de86513a3129095b4b5"></a>ICU_CHANNEL_4&#160;</td><td class="fielddoc"><p>Port IRQ4. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a0e9c5c1d52f21a221108a2d3e7cf538b"></a>ICU_CHANNEL_5&#160;</td><td class="fielddoc"><p>Port IRQ5. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136aaea9a6847752da000acf65a9cd87a8af"></a>ICU_CHANNEL_6&#160;</td><td class="fielddoc"><p>Port IRQ6. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136acbc1abaecf1ce7e2a4b4d7805fa1a6a8"></a>ICU_CHANNEL_7&#160;</td><td class="fielddoc"><p>Port IRQ7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a9c4131adcd65be3e08a0c09f000b00a7"></a>ICU_CHANNEL_8&#160;</td><td class="fielddoc"><p>Port IRQ8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a8bcffaa9fb7893e87e3266f81bf472eb"></a>ICU_CHANNEL_9&#160;</td><td class="fielddoc"><p>Port IRQ9. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ac263922279c3c557503697d909771683"></a>ICU_CHANNEL_10&#160;</td><td class="fielddoc"><p>Port IRQ10. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a0d5f62f51a4bd49daf40e424efd23d43"></a>ICU_CHANNEL_11&#160;</td><td class="fielddoc"><p>Port IRQ11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a1923e8582303f6ea392c2e47f6432e1a"></a>ICU_CHANNEL_12&#160;</td><td class="fielddoc"><p>Port IRQ12. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136afd95c374702a9836fec32e03397b64b7"></a>ICU_CHANNEL_13&#160;</td><td class="fielddoc"><p>Port IRQ13. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a8706dfacf24851c0985a97c80c777400"></a>ICU_CHANNEL_14&#160;</td><td class="fielddoc"><p>Port IRQ14. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136aeff2f953317131caca9a6ecbbead601e"></a>ICU_CHANNEL_15&#160;</td><td class="fielddoc"><p>Port IRQ15. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ab0cbbbe80dd6eb9c4f21a4e4dfac6d3b"></a>ICU_CHANNEL_16&#160;</td><td class="fielddoc"><p>Port IRQ16. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ae7f88e641f91a4bcc65c5ade66b43740"></a>ICU_CHANNEL_17&#160;</td><td class="fielddoc"><p>Port IRQ17. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a02f0ea388336823c6d1ea86144c91718"></a>ICU_CHANNEL_18&#160;</td><td class="fielddoc"><p>Port IRQ18. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a757f4195e149d0e5dac5b45a1b787550"></a>ICU_CHANNEL_19&#160;</td><td class="fielddoc"><p>Port IRQ19. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136aa79b04aca5bc372e793ed5483f0a5b7f"></a>ICU_CHANNEL_20&#160;</td><td class="fielddoc"><p>Port IRQ20. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a80fc94139595a349c260c9e5e771dd7c"></a>ICU_CHANNEL_21&#160;</td><td class="fielddoc"><p>Port IRQ21. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ad7ae31ac67c1cb2764f1dbde3970f115"></a>ICU_CHANNEL_22&#160;</td><td class="fielddoc"><p>Port IRQ22. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136adf1e2359007beaa86115844796ca5d58"></a>ICU_CHANNEL_23&#160;</td><td class="fielddoc"><p>Port IRQ23. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136abc9fcd63474d098f5c1b10b224948f25"></a>ICU_CHANNEL_24&#160;</td><td class="fielddoc"><p>Port IRQ24. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a5f6687f052c4bf27fce17884c7f5abd2"></a>ICU_CHANNEL_25&#160;</td><td class="fielddoc"><p>Port IRQ25. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a1d5153062cc03d9c07ec07e696ab0531"></a>ICU_CHANNEL_26&#160;</td><td class="fielddoc"><p>Port IRQ26. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a16883951313b4288281354ca966393f3"></a>ICU_CHANNEL_27&#160;</td><td class="fielddoc"><p>Port IRQ27. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a7bd38fa6039ca2eb70c2c8c4740e2315"></a>ICU_CHANNEL_28&#160;</td><td class="fielddoc"><p>Port IRQ28. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a55b43d05dcd4a46d914748db31452e20"></a>ICU_CHANNEL_29&#160;</td><td class="fielddoc"><p>Port IRQ29. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a01ec6ea04c49545fed3333ac062ca165"></a>ICU_CHANNEL_30&#160;</td><td class="fielddoc"><p>Port IRQ30. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136af50940770ee817412d1e95f08bc94c19"></a>ICU_CHANNEL_31&#160;</td><td class="fielddoc"><p>Port IRQ31. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ab40cbe5b1454b39d5ee872fe03721e9d"></a>ICU_CHANNEL_32&#160;</td><td class="fielddoc"><p>Port IRQ32. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a620360e71d0b6cf923b427da09fd6be8"></a>ICU_CHANNEL_33&#160;</td><td class="fielddoc"><p>Port IRQ33. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136afa53b0c8e4414d2cbf37dcb97fe72f70"></a>ICU_CHANNEL_34&#160;</td><td class="fielddoc"><p>Port IRQ34. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a2dd57f10ae43217cffbea206cce06935"></a>ICU_CHANNEL_35&#160;</td><td class="fielddoc"><p>Port IRQ35. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136aa307fa67fd7ad6a6aba41894b41e1bd8"></a>ICU_CHANNEL_36&#160;</td><td class="fielddoc"><p>Port IRQ36. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a434ee20ccd717c94b9aefc77a1612928"></a>ICU_CHANNEL_37&#160;</td><td class="fielddoc"><p>Port IRQ37. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a1df79fcdf24da5330840c23843e8b1d6"></a>ICU_CHANNEL_38&#160;</td><td class="fielddoc"><p>Port IRQ38. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a5492f5f5cc1a7e17888b5a999c560181"></a>ICU_CHANNEL_39&#160;</td><td class="fielddoc"><p>Port IRQ39. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a420288a406d9e463c4cffa766c90b0ef"></a>ICU_CHANNEL_40&#160;</td><td class="fielddoc"><p>Port IRQ40. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a8cdeb5a05e7c81cfafc4b86696d96598"></a>ICU_CHANNEL_41&#160;</td><td class="fielddoc"><p>Port IRQ41. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ae4a40dfb02dd2d5080df15d6eeaf7e20"></a>ICU_CHANNEL_42&#160;</td><td class="fielddoc"><p>Port IRQ42. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a16932ad7f825a970310c2b472021fbfe"></a>ICU_CHANNEL_43&#160;</td><td class="fielddoc"><p>Port IRQ43. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ada1a1f26c69e8d42f27ac61955392ab6"></a>ICU_CHANNEL_44&#160;</td><td class="fielddoc"><p>Port IRQ44. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136ac6fcee89eb83ab1fafa9767469cbed51"></a>ICU_CHANNEL_45&#160;</td><td class="fielddoc"><p>Port IRQ45. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cc60a588f8ebb1be483ac07048db136a98a3592229d23a8cf15e4f666061b65e"></a>ICU_CHANNEL_NMI&#160;</td><td class="fielddoc"><p>Port NMI. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga036e85b235d213b257cae159b9eba0a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga036e85b235d213b257cae159b9eba0a3">&#9670;&nbsp;</a></span>R_ICU_ExternalIrqOpen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ICU_ExternalIrqOpen </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gafe6a6baa81656b5df769e5c9bffc0341">external_irq_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure an IRQ input pin for use with the external interrupt interface. Implements <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#aef17d07869f1c37bc071f4498e0c0697">external_irq_api_t::open</a>.</p>
+<p>The Open function is responsible for preparing an external IRQ pin for operation.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Open successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>One of the following is invalid:<ul>
+<li>p_ctrl or p_cfg is NULL </li>
+</ul>
+</td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>The channel specified has already been opened. No configurations were changed. Call the associated Close function to reconfigure the channel. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_CHANNEL</td><td>The channel requested in p_cfg is not available on the device selected in r_bsp_cfg.h. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>p_cfg-&gt;p_callback is not NULL, but ISR is not enabled. ISR must be enabled to use callback function.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function is reentrant for different channels. It is not reentrant for the same channel. </dd></dl>
+
+</div>
+</div>
+<a id="ga56b7181d7a70a5b8655659d760993ad1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga56b7181d7a70a5b8655659d760993ad1">&#9670;&nbsp;</a></span>R_ICU_ExternalIrqEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ICU_ExternalIrqEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable external interrupt for specified channel. Implements <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ab780bae83529ad41ad974641e9d003af">external_irq_api_t::enable</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Interrupt Enabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The p_ctrl parameter was null. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IRQ_BSP_DISABLED</td><td>Requested IRQ is not defined in this system </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae4dc732735794d378f56552b06f6c3a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae4dc732735794d378f56552b06f6c3a9">&#9670;&nbsp;</a></span>R_ICU_ExternalIrqDisable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ICU_ExternalIrqDisable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable external interrupt for specified channel. Implements <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ac594364f4a98e740b5e7a0d2eae7965d">external_irq_api_t::disable</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Interrupt disabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The p_ctrl parameter was null. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IRQ_BSP_DISABLED</td><td>Requested IRQ is not defined in this system </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2cf9484af6e0e5a49507e48e018daedf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2cf9484af6e0e5a49507e48e018daedf">&#9670;&nbsp;</a></span>R_ICU_ExternalIrqCallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ICU_ExternalIrqCallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gae9be3e45e4cc398fe21632f1cff05f1d">external_irq_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gae9be3e45e4cc398fe21632f1cff05f1d">external_irq_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure. Implements <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ab21cca11164aa4bf8f5764dcff8b1b6b">external_irq_api_t::callbackSet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad72351c30a832867210c310e1f718ca0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad72351c30a832867210c310e1f718ca0">&#9670;&nbsp;</a></span>R_ICU_ExternalIrqClose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_ICU_ExternalIrqClose </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246">external_irq_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Close the external interrupt channel. Implements <a class="el" href="group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a923dbee67c6574e1d31a5c7c62a765db">external_irq_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>The parameter p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The channel is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

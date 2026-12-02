@@ -1,0 +1,186 @@
+var group___r_h_s_i_f___a_p_i =
+[
+    [ "st_rhsif_callback_args", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__callback__args", [
+      [ "event", "group___r_h_s_i_f___a_p_i.html#a3857a5521ebc3d9de9c9fc1efc5ba7ac", null ],
+      [ "error_mask", "group___r_h_s_i_f___a_p_i.html#aaafcee827acfcacfc971c8ceac8f5cbd", null ],
+      [ "p_context", "group___r_h_s_i_f___a_p_i.html#a554db6915f38d09c09ea2606d250c871", null ]
+    ] ],
+    [ "st_rhsif_data_write", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__data__write", [
+      [ "tx_data", "group___r_h_s_i_f___a_p_i.html#a3245ca27239b71c74ef20e9f4ec56250", null ],
+      [ "tx_address", "group___r_h_s_i_f___a_p_i.html#a39cb145287843b41df36060a93a19aca", null ],
+      [ "data_length", "group___r_h_s_i_f___a_p_i.html#a79aa617b28fd918d70fc628c1bceeec1", null ],
+      [ "offset", "group___r_h_s_i_f___a_p_i.html#a7ac66be7279f6ef54ba9eb1229bc6c62", null ],
+      [ "cct_cmd_write", "group___r_h_s_i_f___a_p_i.html#a6671380aa9976e13cebdf22bb5e639cf", null ]
+    ] ],
+    [ "st_rhsif_data_read", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__data__read", [
+      [ "rx_data", "group___r_h_s_i_f___a_p_i.html#a7d8965946a50d719f892d5801f0ce2f7", null ],
+      [ "rx_address", "group___r_h_s_i_f___a_p_i.html#a70819b8abfb3000b01fad68976e6fe96", null ],
+      [ "data_length", "group___r_h_s_i_f___a_p_i.html#a8225569290a6b0cc67dd71f0fb8c9cff", null ],
+      [ "offset", "group___r_h_s_i_f___a_p_i.html#a96e1e6240cc8603bd1aaf73af8f01704", null ],
+      [ "cct_cmd_read", "group___r_h_s_i_f___a_p_i.html#a11019240ac1306b76e509b11d5b7b5fb", null ]
+    ] ],
+    [ "st_rhsif_stream_data_write", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__stream__data__write", [
+      [ "tx_data", "group___r_h_s_i_f___a_p_i.html#ad097e2ee30a1ecf77a0a3d04c02c44bd", null ],
+      [ "tx_address", "group___r_h_s_i_f___a_p_i.html#ac0d75080b0bfa7fc94544c0a0dc2d638", null ],
+      [ "data_length", "group___r_h_s_i_f___a_p_i.html#a5ae6c5b5ea74f0669e3473e8ac0d7dd4", null ]
+    ] ],
+    [ "st_rhsif_stream_data_read", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__stream__data__read", [
+      [ "rx_data", "group___r_h_s_i_f___a_p_i.html#a8976b72dc1e4ada7c06c51dd58af74f4", null ],
+      [ "rx_address", "group___r_h_s_i_f___a_p_i.html#a6b5c4c57db2e96c9fb3ba3298088a36f", null ],
+      [ "data_length", "group___r_h_s_i_f___a_p_i.html#a29e773a8c6506344d801458e9800edfb", null ]
+    ] ],
+    [ "st_rhsif_cfg", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__cfg", [
+      [ "unit", "group___r_h_s_i_f___a_p_i.html#a5c96fe8e1af2004824e9e9d385e43b60", null ],
+      [ "channel", "group___r_h_s_i_f___a_p_i.html#a14e86c372f9ed9de0824415fb5ac4515", null ],
+      [ "txi_ipl", "group___r_h_s_i_f___a_p_i.html#aa4def59936e1402fb1035b8a8fe98d53", null ],
+      [ "txi_irq", "group___r_h_s_i_f___a_p_i.html#a14101dce66b76deb1724af461b983b09", null ],
+      [ "tei_ipl", "group___r_h_s_i_f___a_p_i.html#a7c30bc7cddbfdc7cc02ad58441d17545", null ],
+      [ "tei_irq", "group___r_h_s_i_f___a_p_i.html#a667be539dff070ee1bd2a3adf8496c8f", null ],
+      [ "rxi_ipl", "group___r_h_s_i_f___a_p_i.html#afeb46a8b0b5d8cb7b8acf5dd2a4e63ce", null ],
+      [ "rxi_irq", "group___r_h_s_i_f___a_p_i.html#afd37419640c159b7c58d3229200b0ccf", null ],
+      [ "rei_ipl", "group___r_h_s_i_f___a_p_i.html#ae2c929ee31f388913f83046e66488bba", null ],
+      [ "rei_irq", "group___r_h_s_i_f___a_p_i.html#af2a5608a501eb3ce17d08d388e1870f7", null ],
+      [ "iri_ipl", "group___r_h_s_i_f___a_p_i.html#a374a23a3cc2b3ccfd055511bb9853157", null ],
+      [ "iri_irq", "group___r_h_s_i_f___a_p_i.html#a7df5ef406e5c73539542873fd31abb78", null ],
+      [ "esi_ipl", "group___r_h_s_i_f___a_p_i.html#ae84e81c93cecc6806e328176e94f7dd0", null ],
+      [ "esi_irq", "group___r_h_s_i_f___a_p_i.html#a23ce4f1ee6c8e4e7648918634b9d53db", null ],
+      [ "chi_ipl", "group___r_h_s_i_f___a_p_i.html#a055b11532bf332a729513507f5249bad", null ],
+      [ "chi_irq", "group___r_h_s_i_f___a_p_i.html#a7a75d57cadefc5f540267f9e5a9a0a62", null ],
+      [ "str_ipl", "group___r_h_s_i_f___a_p_i.html#a328e34616fd747e901bb732e339e091d", null ],
+      [ "str_irq", "group___r_h_s_i_f___a_p_i.html#a7a1e60bf2e5ea171fa7cdd3c1d62c002", null ],
+      [ "p_callback", "group___r_h_s_i_f___a_p_i.html#adb81e46ca77020c7d5915d4ab0a9e968", null ],
+      [ "p_context", "group___r_h_s_i_f___a_p_i.html#aee07ebb4b1ca46920c1d479f1f71c134", null ],
+      [ "p_extend", "group___r_h_s_i_f___a_p_i.html#a0d16e1d774720acd4b3eb4147d715c49", null ]
+    ] ],
+    [ "st_rhsif_api", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__api", [
+      [ "open", "group___r_h_s_i_f___a_p_i.html#a34461a774a8e27f430690cac7dc4f59d", null ],
+      [ "selectSlaveSpeedMode", "group___r_h_s_i_f___a_p_i.html#a8292a271da05ec22732ec9de51eef241", null ],
+      [ "slaveTxDisable", "group___r_h_s_i_f___a_p_i.html#a5dbd08d237f7d4b001614dca543ffbbb", null ],
+      [ "testMode", "group___r_h_s_i_f___a_p_i.html#a8c926fcebcb86a2ee68c4a674029ad16", null ],
+      [ "write", "group___r_h_s_i_f___a_p_i.html#aa280ddf19fd53a251752c1e3afc21019", null ],
+      [ "read", "group___r_h_s_i_f___a_p_i.html#a2aefab6f39e8600ca3cb7510914ec89e", null ],
+      [ "streamWrite", "group___r_h_s_i_f___a_p_i.html#aa195ff535df3831c36995c6b3b3602e2", null ],
+      [ "streamRead", "group___r_h_s_i_f___a_p_i.html#a9c29c70ede31faed25d806a47d9d7d5d", null ],
+      [ "eventCommand", "group___r_h_s_i_f___a_p_i.html#abb0b31e4b7de9adac7e54083a0d954c7", null ],
+      [ "callbackSet", "group___r_h_s_i_f___a_p_i.html#a5cf14a68904ec545a4d6d1a7d63915af", null ],
+      [ "windowReconfig", "group___r_h_s_i_f___a_p_i.html#a2e573019c9c7dfdb9a58e0b7f8dffb34", null ],
+      [ "close", "group___r_h_s_i_f___a_p_i.html#a3fdcbbff9bff5a890fda0e0fbc76ebec", null ]
+    ] ],
+    [ "st_rhsif_instance", "group___r_h_s_i_f___a_p_i.html#structst__rhsif__instance", [
+      [ "p_ctrl", "group___r_h_s_i_f___a_p_i.html#a509fb0aaa3cbc955118347988171e9b5", null ],
+      [ "p_cfg", "group___r_h_s_i_f___a_p_i.html#a02d29a968ba85ce40d3b913449a1689e", null ],
+      [ "p_api", "group___r_h_s_i_f___a_p_i.html#aff724472c009eaf3e6df55195667f5c6", null ]
+    ] ],
+    [ "rhsif_cct_cmd_write_t", "group___r_h_s_i_f___a_p_i.html#gacbdb60292f5f628060fd575f3dcd4573", null ],
+    [ "rhsif_cct_cmd_read_t", "group___r_h_s_i_f___a_p_i.html#gabaefa18b1e0f7ebac3def42599a72911", null ],
+    [ "rhsif_event_t", "group___r_h_s_i_f___a_p_i.html#ga9660629a1428cbdfeda899c3ce0d28b1", null ],
+    [ "rhsif_iclc_cmd_t", "group___r_h_s_i_f___a_p_i.html#ga1c1ac9f1860a20c2d51363240b5c79f5", null ],
+    [ "rhsif_speed_select_t", "group___r_h_s_i_f___a_p_i.html#ga5fa40c4eda895109a520ded7c39c17a3", null ],
+    [ "rhsif_window_id_t", "group___r_h_s_i_f___a_p_i.html#gaead9d06586fe2046caa4c39a84eb2d47", null ],
+    [ "rhsif_mws_size_t", "group___r_h_s_i_f___a_p_i.html#gae542c374f0322bbf6d4b2c08302fcdb0", null ],
+    [ "rhsif_window_perm_t", "group___r_h_s_i_f___a_p_i.html#gab8a6e6ef25d84297ee1d451ede205956", null ],
+    [ "rhsif_callback_args_t", "group___r_h_s_i_f___a_p_i.html#gad68507b04aef065b4c3cc2d57e87a507", null ],
+    [ "rhsif_data_write_t", "group___r_h_s_i_f___a_p_i.html#ga88948d731ba0e66c5be7f84d12f0461e", null ],
+    [ "rhsif_data_read_t", "group___r_h_s_i_f___a_p_i.html#ga255d143ab93f5d3b7550289162295c3b", null ],
+    [ "rhsif_stream_data_write_t", "group___r_h_s_i_f___a_p_i.html#gae677feaf82521df335eedb359266f01b", null ],
+    [ "rhsif_stream_data_read_t", "group___r_h_s_i_f___a_p_i.html#gae6163a71b5709bdfee34b49d4404c594", null ],
+    [ "rhsif_cfg_t", "group___r_h_s_i_f___a_p_i.html#gad3a7a0d44c02d6d7eb9e7db1440a478a", null ],
+    [ "rhsif_ctrl_t", "group___r_h_s_i_f___a_p_i.html#ga6ba27e71c7aaa43509e8128c9a4794f0", null ],
+    [ "rhsif_api_t", "group___r_h_s_i_f___a_p_i.html#ga22e780470de7b2c12436a56917cfd4f3", null ],
+    [ "rhsif_instance_t", "group___r_h_s_i_f___a_p_i.html#ga2a1fd961270edd502f718be86096755b", null ],
+    [ "e_rhsif_cct_cmd_write", "group___r_h_s_i_f___a_p_i.html#ga4cdb3ee395c777c8802dfad60337670c", [
+      [ "RHSIF_CCT_CMD_WRITE_8BIT", "group___r_h_s_i_f___a_p_i.html#gga4cdb3ee395c777c8802dfad60337670cacea1ecfaf985017adcc4415e913a3932", null ],
+      [ "RHSIF_CCT_CMD_WRITE_16BIT", "group___r_h_s_i_f___a_p_i.html#gga4cdb3ee395c777c8802dfad60337670ca5de0f219e058c14f921f44ab4d9b91d0", null ],
+      [ "RHSIF_CCT_CMD_WRITE_32BIT", "group___r_h_s_i_f___a_p_i.html#gga4cdb3ee395c777c8802dfad60337670cab481a67286fc4c51be1a2422ad589bfe", null ]
+    ] ],
+    [ "e_rhsif_cct_cmd_read", "group___r_h_s_i_f___a_p_i.html#gaa93360b339befda549b4f859a786a326", [
+      [ "RHSIF_CCT_CMD_READ_8BIT", "group___r_h_s_i_f___a_p_i.html#ggaa93360b339befda549b4f859a786a326ae0d22d8ab9ba87e59f1ada3b6352e6d4", null ],
+      [ "RHSIF_CCT_CMD_READ_16BIT", "group___r_h_s_i_f___a_p_i.html#ggaa93360b339befda549b4f859a786a326a72d2c2a6fefbb8750093820e5948bab6", null ],
+      [ "RHSIF_CCT_CMD_READ_32BIT", "group___r_h_s_i_f___a_p_i.html#ggaa93360b339befda549b4f859a786a326aaf4dfa7efc2db01f65d70c7d32a224ca", null ]
+    ] ],
+    [ "e_rhsif_event", "group___r_h_s_i_f___a_p_i.html#gac8124ddc5fcb8626c08abd7a183ddd8e", [
+      [ "RHSIF_EVENT_TX_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea92b162783fd98de53bd3fee35307b42c", null ],
+      [ "RHSIF_EVENT_RX_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea959cdf3eb74aec649bb6d8b97bba0884", null ],
+      [ "RHSIF_EVENT_TX_ITCL2_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea1a2fef0d8205225e0deae7ed4b169c97", null ],
+      [ "RHSIF_EVENT_TX_TCCT_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eac2848f52c9d5f6c169a1651952fafee9", null ],
+      [ "RHSIF_EVENT_TX_TCIC_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea090656d0b0ea127d1078e0b747ec96ff", null ],
+      [ "RHSIF_EVENT_RX_ITCL2_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea4be47d8eea28c42a496b241150f78db2", null ],
+      [ "RHSIF_EVENT_RX_TCCT_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea20c78bca2f37a0197b81bc56ac78b821", null ],
+      [ "RHSIF_EVENT_RX_TCIC_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea9c84352c71012d58574c92e7a4d91fda", null ],
+      [ "RHSIF_EVENT_CHANNEL_WRITE_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea8cc712adf0ada569cc691e1ab5823357", null ],
+      [ "RHSIF_EVENT_CHANNEL_READ_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea0cd5b4356e6300d747888b6f1c6da28a", null ],
+      [ "RHSIF_EVENT_CHANNEL_EVENT", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eaa565112569a4b8de70ca81240301e51e", null ],
+      [ "RHSIF_EVENT_NACK_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea3e3c7b1cbef43b3d1987f5672e2420dc", null ],
+      [ "RHSIF_EVENT_REPLY_TIMEOUT", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eab07e68dc9ad75f8b9f1f636e594a8ff9", null ],
+      [ "RHSIF_EVENT_ID_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea4248020df2b4d7184573957a250bddf6", null ],
+      [ "RHSIF_EVENT_OTHERS_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eab93fdaea10b2afb17956780e9e94db0e", null ],
+      [ "RHSIF_EVENT_BUS_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea74f6c4dd4467a9c7114823358085c8d0", null ],
+      [ "RHSIF_EVENT_CRC_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea990490799d4f22de1f3518ac015c36ef", null ],
+      [ "RHSIF_EVENT_WRITE_WINDOW_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea7ed7395e6128df2becd42bbdf7d14ee3", null ],
+      [ "RHSIF_EVENT_READ_WINDOW_ERROR", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea7cf2dca08635839feaad621d99599ca9", null ],
+      [ "RHSIF_EVENT_PING_RECEIVE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eaf8802466d48be29b5549f9d7c1c4611b", null ],
+      [ "RHSIF_EVENT_PING_ANSWER_RECEIVE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eab4c3cf4a92b81078c2ae4d6f11f99c6a", null ],
+      [ "RHSIF_EVENT_MASTER_UNSUPPORTED", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eae9fdc6dfbcdd167510bc4041bdff6623", null ],
+      [ "RHSIF_EVENT_STREAM_TX_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea5873bd3c4326a792ecc937260a794069", null ],
+      [ "RHSIF_EVENT_STREAM_RX_COMPLETE", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8eace228e8b3a8046b0fce01ccd9523cded", null ],
+      [ "RHSIF_EVENT_STREAM_DATA_DISCARDED", "group___r_h_s_i_f___a_p_i.html#ggac8124ddc5fcb8626c08abd7a183ddd8ea051012a6b749282664382f8af68003e8", null ]
+    ] ],
+    [ "e_rhsif_iclc_cmd", "group___r_h_s_i_f___a_p_i.html#ga61227405a3ad658100d483a08d5a2d2c", [
+      [ "RHSIF_ICLC_CMD_SLAVE_PLL_START", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2cac36158db772d95a0c6d393c56134c20a", null ],
+      [ "RHSIF_ICLC_CMD_SLAVE_PLL_STOP", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2ca7476c8f598e87bee9af9af282892a616", null ],
+      [ "RHSIF_ICLC_CMD_RX_SPEED_SLOW", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2ca73a8a84114d97001605506c108ecd524", null ],
+      [ "RHSIF_ICLC_CMD_RX_SPEED_FAST", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2ca121311d9e436a5e6aaa23f32923a0f9e", null ],
+      [ "RHSIF_ICLC_CMD_TX_SPEED_SLOW", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2caed1ab058c46220ce66a735d9263b2c36", null ],
+      [ "RHSIF_ICLC_CMD_TX_SPEED_FAST", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2ca95a697301056451928afa909982a64ad", null ],
+      [ "RHSIF_ICLC_CMD_SLAVE_TX_ENABLE", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2caffed5a3549e7233a358b65468f8616e6", null ],
+      [ "RHSIF_ICLC_CMD_SLAVE_TX_DISABLE", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2cafcb63d359023861a21f759b7e13925df", null ],
+      [ "RHSIF_ICLC_CMD_PING", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2cacf0b5cb2943968874fe4c475e56d0e02", null ],
+      [ "RHSIF_ICLC_CMD_TEST_MODE_ON", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2ca1324743dc694c66dcba6411ffec387b2", null ],
+      [ "RHSIF_ICLC_CMD_TEST_MODE_OFF", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2caff4cd26109f3924924f0a3957e221133", null ],
+      [ "RHSIF_ICLC_CMD_PAYLOAD_LOOPBACK_ON", "group___r_h_s_i_f___a_p_i.html#gga61227405a3ad658100d483a08d5a2d2ca24ff27404996d0430a386215fcf57720", null ]
+    ] ],
+    [ "e_rhsif_speed_select", "group___r_h_s_i_f___a_p_i.html#ga5620a3a9715b84f710c38170a51cb3b6", [
+      [ "RHSIF_SPEED_SELECT_SLOW", "group___r_h_s_i_f___a_p_i.html#gga5620a3a9715b84f710c38170a51cb3b6a5aabd72f5ff735baa21f16b2e8b65568", null ],
+      [ "RHSIF_SPEED_SELECT_FAST", "group___r_h_s_i_f___a_p_i.html#gga5620a3a9715b84f710c38170a51cb3b6a2ba7055924e5acaf3f2b0675fa022bcd", null ]
+    ] ],
+    [ "e_rhsif_window_id", "group___r_h_s_i_f___a_p_i.html#ga8eacc8cf583ddc4ef5cab7dad4298431", [
+      [ "RHSIF_WINDOW_ID_A", "group___r_h_s_i_f___a_p_i.html#gga8eacc8cf583ddc4ef5cab7dad4298431a1372e447899f24dc5e4e0fd8311749aa", null ],
+      [ "RHSIF_WINDOW_ID_B", "group___r_h_s_i_f___a_p_i.html#gga8eacc8cf583ddc4ef5cab7dad4298431a0b6bec68f5b8b397f420fc97ab8ca2de", null ],
+      [ "RHSIF_WINDOW_ID_C", "group___r_h_s_i_f___a_p_i.html#gga8eacc8cf583ddc4ef5cab7dad4298431a5ddcff9de02a16385a2991cecaa5b362", null ],
+      [ "RHSIF_WINDOW_ID_D", "group___r_h_s_i_f___a_p_i.html#gga8eacc8cf583ddc4ef5cab7dad4298431abe0c60bf3aa013fd8dbee256bd32391a", null ]
+    ] ],
+    [ "e_rhsif_mws_size", "group___r_h_s_i_f___a_p_i.html#ga4e19dcab7022f6027e3233fc0e117d4c", [
+      [ "RHSIF_MWS_SIZE_128B", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca2c2a95cc5d9f796e8bc3e449a8213411", null ],
+      [ "RHSIF_MWS_SIZE_256B", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca87bc4b07f1518ba26042bde7682ae82a", null ],
+      [ "RHSIF_MWS_SIZE_512B", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4caec2c43ccd734f883725bf356b3167496", null ],
+      [ "RHSIF_MWS_SIZE_1KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca3ee83f4bc3ffc6972207745b69dec485", null ],
+      [ "RHSIF_MWS_SIZE_2KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca6e8d536403b2a0b5f987b0776c1d4f57", null ],
+      [ "RHSIF_MWS_SIZE_4KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca18c1c9a274ceaad4dfc3baa64eeafe59", null ],
+      [ "RHSIF_MWS_SIZE_8KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4cab0bd988c31a715613d7ee53c8eaedab9", null ],
+      [ "RHSIF_MWS_SIZE_16KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca49876b593b619b4a15cb4ddc4644c264", null ],
+      [ "RHSIF_MWS_SIZE_32KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca10df0d3d02efbec916f48f3180e0d482", null ],
+      [ "RHSIF_MWS_SIZE_64KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca8cd55824adc4bbd39a277dd48d0e3dae", null ],
+      [ "RHSIF_MWS_SIZE_128KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4cabe8d0b8ed7383f8dad654d25f42822b6", null ],
+      [ "RHSIF_MWS_SIZE_256KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4cab8cb4e980b1f12f91a97f5cb510a698f", null ],
+      [ "RHSIF_MWS_SIZE_512KB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4cad21e50c2c3235d2f90e40b4e7f92c42d", null ],
+      [ "RHSIF_MWS_SIZE_1MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca338922a0385ca5fb47d517eb03442b1b", null ],
+      [ "RHSIF_MWS_SIZE_2MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca8a644b991f9c0a98f515f22ded137356", null ],
+      [ "RHSIF_MWS_SIZE_4MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca74342336b38697f5dc8a1cdcd3276b63", null ],
+      [ "RHSIF_MWS_SIZE_8MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca29336da6d68c4739e65fc975025ad005", null ],
+      [ "RHSIF_MWS_SIZE_16MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca4a9ecb178c8cac2805335f1dc8a9fffd", null ],
+      [ "RHSIF_MWS_SIZE_32MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca731593b2f3c6bd3f2e6c55d57952736c", null ],
+      [ "RHSIF_MWS_SIZE_64MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca93a546e79014f2f1208911793781a3ae", null ],
+      [ "RHSIF_MWS_SIZE_128MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca2a07b0c481540412b010ebdcaebe07e5", null ],
+      [ "RHSIF_MWS_SIZE_256MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca1187f2d23c64efb3c8b892815d18b630", null ],
+      [ "RHSIF_MWS_SIZE_512MB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca7badd0bc0979d62df4ff2ec62c1a556b", null ],
+      [ "RHSIF_MWS_SIZE_1GB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4caf023c7f4a03eb194e911aee79e9cf6cd", null ],
+      [ "RHSIF_MWS_SIZE_2GB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4cab26dca23d7e94423e6d8059eb2ac7657", null ],
+      [ "RHSIF_MWS_SIZE_4GB", "group___r_h_s_i_f___a_p_i.html#gga4e19dcab7022f6027e3233fc0e117d4ca2b29ee9dffe9fa50f2af411ce1b402d6", null ]
+    ] ],
+    [ "e_rhsif_window_perm", "group___r_h_s_i_f___a_p_i.html#ga686ea9f4b155078f61ffab960e781f35", [
+      [ "RHSIF_WINDOW_PERM_NONE", "group___r_h_s_i_f___a_p_i.html#gga686ea9f4b155078f61ffab960e781f35a3bc0f3c1ac1f4dcd1b8d1effd1ac6bdc", null ],
+      [ "RHSIF_WINDOW_PERM_READ", "group___r_h_s_i_f___a_p_i.html#gga686ea9f4b155078f61ffab960e781f35aa1ab0e37caadd3af17a8edb45e49b370", null ],
+      [ "RHSIF_WINDOW_PERM_WRITE", "group___r_h_s_i_f___a_p_i.html#gga686ea9f4b155078f61ffab960e781f35a8c874cdcf4eef2cebc38b2b96e505f14", null ],
+      [ "RHSIF_WINDOW_PERM_RW", "group___r_h_s_i_f___a_p_i.html#gga686ea9f4b155078f61ffab960e781f35a8f57a8f0942761d89ed9332ed1dcc388", null ]
+    ] ]
+];

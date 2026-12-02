@@ -1,0 +1,1894 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Direct Memory Access Controller (r_dmac)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___d_m_a_c.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Direct Memory Access Controller (r_dmac)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___t_r_a_n_s_f_e_r___m_o_d_u_l_e_s.html">Transfer</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga448a013ad5b91097e45833313d5df354"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga448a013ad5b91097e45833313d5df354">R_DMAC_Open</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga4f5a8c4941b5197816781daa1a72b5c0">transfer_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga448a013ad5b91097e45833313d5df354"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5ecb4ad0414589e60ec2b8d45c88d9bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga5ecb4ad0414589e60ec2b8d45c88d9bf">R_DMAC_Reconfigure</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gae44ddb5d3c2f80fa7b7fa375d05ac20a">transfer_info_t</a> *p_info)</td></tr>
+<tr class="separator:ga5ecb4ad0414589e60ec2b8d45c88d9bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaac8f15eacf61325ad50ca0778cfc7ffd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gaac8f15eacf61325ad50ca0778cfc7ffd">R_DMAC_Reset</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl, void const *volatile p_src, void *volatile p_dest, uint16_t const num_transfers)</td></tr>
+<tr class="separator:gaac8f15eacf61325ad50ca0778cfc7ffd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga476c8ffd7c603f3c298a422e4f39b571"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga476c8ffd7c603f3c298a422e4f39b571">R_DMAC_SoftwareStart</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1e7a456b917ff9ceb6c5827a81f29cd1">transfer_start_mode_t</a> mode)</td></tr>
+<tr class="separator:ga476c8ffd7c603f3c298a422e4f39b571"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a306937010d51313cec844047e9d622"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga4a306937010d51313cec844047e9d622">R_DMAC_SoftwareStop</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga4a306937010d51313cec844047e9d622"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf72221183919d50cbd8ee1ca528aa20b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gaf72221183919d50cbd8ee1ca528aa20b">R_DMAC_Enable</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:gaf72221183919d50cbd8ee1ca528aa20b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6b64368039ad6617f091a20b5ac16206"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga6b64368039ad6617f091a20b5ac16206">R_DMAC_Disable</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga6b64368039ad6617f091a20b5ac16206"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gade7f6c387756ca9728194ac15f01fc43"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gade7f6c387756ca9728194ac15f01fc43">R_DMAC_InfoGet</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#gae29870df3e937bb498d6501fde31cc82">transfer_properties_t</a> *const p_info)</td></tr>
+<tr class="separator:gade7f6c387756ca9728194ac15f01fc43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf07e81510d90c1e4b8ff7c813f90ece2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gaf07e81510d90c1e4b8ff7c813f90ece2">R_DMAC_CallbackSet</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *), void *const p_context, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:gaf07e81510d90c1e4b8ff7c813f90ece2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3423bb11f0d76dbe760ed01cf03ccd45"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga3423bb11f0d76dbe760ed01cf03ccd45">R_DMAC_Close</a> (<a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="separator:ga3423bb11f0d76dbe760ed01cf03ccd45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the DMAC peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html">Transfer Interface</a>. </p>
+<h1><a class="anchor" id="r-dmac-overview"></a>
+Overview</h1>
+<p>The Smart Direct Memory Access Controller (sDMAC) enables high-speed data transfers between on-chip memories without CPU intervention.</p>
+<h2><a class="anchor" id="r-dmac-features"></a>
+Features</h2>
+<p>The sDMAC module currently supports the following features:</p><ul>
+<li>Supports bus modes:<ul>
+<li>Normal mode.</li>
+<li>Slow speed mode.</li>
+</ul>
+</li>
+<li>Transfer requests:<ul>
+<li>Auto request mode (software request mode).</li>
+<li>Hardware request mode.</li>
+</ul>
+</li>
+<li>Transfer data length (transaction size): 1, 2, 4, 8, 16, 32, 64 bytes data unit.</li>
+<li>The maximum transfer size (the number of transfer count): 4,294,967,295 bytes.</li>
+<li>Supports dual address mode with incremented, fixed, or offset address types.</li>
+<li>DMA transfer completion interrupt (transfer end interrupt).</li>
+<li>DMA transfer address error interrupt.</li>
+<li>Descriptor function.</li>
+<li>Scatter-gather transfer function.</li>
+<li>Reliability operation:<ul>
+<li>Master Information Inheritance Function.</li>
+<li>Switchable redundant operation by the combination of 2 channel controllers.</li>
+</ul>
+</li>
+<li>Channel Priority</li>
+</ul>
+<h2><a class="anchor" id="r-dmac-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-dmac-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_dmac</h2>
+The following build time configurations are defined in fsp_cfg/r_dmac_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Transfer &gt; Transfer Driver on r_dmac</h2>
+This module can be added to the Stacks tab via New Stack &gt; Transfer &gt; Transfer Driver on r_dmac.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_transfer0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Unit</td><td>Must be a valid integer 0 or 1</td><td>0 </td><td>Specify the hardware unit. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel</td><td>Must be a valid integer between 0 and 15.</td><td>0 </td><td>Specify the hardware channel. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Scheduling Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Fixed priority mode</li>
+<li>
+Round-robin mode</li>
+</ul>
+</td><td>Fixed priority mode </td><td>Select the channel scheduling. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Request Priority Setting</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Channel Request Priority Setting enable. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Request Priority Setting Number</td><td>Must be a valid integer between 0 and 7.</td><td>0 </td><td>Select the Channel Request Priority Setting number. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Request Priority Count Value</td><td>Must be a valid integer between 0 and 65535.</td><td>0 </td><td>Select the Channel Request Priority Count value. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer Completion Interrupt</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Selects whether to enable transfer completion interrupt. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer Completion Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the DMA transfer channel interrupt. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer Descriptor End Interrupt</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Selects whether to enable transfer descriptor end interrupt. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer Descriptor End Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the DMA transfer channel interrupt. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Address Error Interrupt</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Selects whether to enable address error interrupt. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Address Error Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the Address error interrupt INTSDMACERR. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>A user callback that is called at the end of the transfer. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Transfer Control  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA Transfer Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Normal mode</li>
+<li>
+Slow mode 256 clock cycles</li>
+<li>
+Slow mode 512 clock cycles</li>
+<li>
+Slow mode 1024 clock cycles</li>
+<li>
+Slow mode 2048 clock cycles</li>
+<li>
+Slow mode 4096 clock cycles</li>
+<li>
+Slow mode 8192 clock cycles</li>
+<li>
+Slow mode 16384 clock cycles</li>
+<li>
+Slow mode 32768 clock cycles</li>
+</ul>
+</td><td>Normal mode </td><td>Select the DMA transfer mode. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA Number of Transfer</td><td>Must be a valid integer from 0 to 4,294,967,295</td><td>0 </td><td>Specify the number of transfer. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA destination transaction size</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+1 Byte</li>
+<li>
+2 Bytes</li>
+<li>
+4 Bytes</li>
+<li>
+8 Bytes</li>
+<li>
+16 Bytes</li>
+<li>
+32 Bytes</li>
+<li>
+64 Bytes</li>
+</ul>
+</td><td>1 Byte </td><td>Select the destination transaction size. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA source transaction size</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+1 Byte</li>
+<li>
+2 Bytes</li>
+<li>
+4 Bytes</li>
+<li>
+8 Bytes</li>
+<li>
+16 Bytes</li>
+<li>
+32 Bytes</li>
+<li>
+64 Bytes</li>
+</ul>
+</td><td>1 Byte </td><td>Select the source transaction size. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Source Address Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Incremented</li>
+<li>
+Fixed</li>
+</ul>
+</td><td>Fixed </td><td>Select the address mode for the source. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Destination Address Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Incremented</li>
+<li>
+Fixed</li>
+</ul>
+</td><td>Fixed </td><td>Select the address mode for the destination. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer First pre-load trigger</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Transfer First pre-load for Hardware request type. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer Pre-load function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Transfer Pre-load for Hardware request type. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">The limit of transfers per hardware request</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Transaction size indicated by Source Transaction Size * Transfer Count</li>
+<li>
+Transaction size indicated by Destination Transaction Size * Transfer Count</li>
+<li>
+Transaction size indicated by Transfer Size</li>
+<li>
+Until the Descriptor step end flag is asserted</li>
+<li>
+Until the Transfer end flag is asserted</li>
+</ul>
+</td><td>Transaction size indicated by Source Transaction Size * Transfer Count </td><td>The limit of transfers generated by a hardware request. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transfer count per HW request</td><td>Must be a valid integer from 1 to 65535</td><td>0 </td><td>Specify the transfer count. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Reliability Function  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Enable Redundant Operation</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+False</li>
+<li>
+True</li>
+</ul>
+</td><td>False </td><td>Enable feature reliability function </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Master SPID</td><td>Must be a valid integer between 0 and 31.</td><td>0 </td><td>Set the master region ID </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Master UM</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Supervisor mode</li>
+<li>
+User mode</li>
+</ul>
+</td><td>Supervisor mode </td><td>Selects the master UM information. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Trigger source setting  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Activation Source</td><td>MCU Specific Options</td><td></td><td>Select the DMAC transfer start event. Other activation source is available when the user has added a module that uses DMA. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Gather Setting  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Request Gather Setting</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Gather Setting enable. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Gather Repeat Count Inner</td><td>Must be a valid integer from 0 to 65535</td><td>0 </td><td>Specify the gather repeat count inner. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Gather Inner Address</td><td>Must be a valid integer from 0 to 65535</td><td>0 </td><td>Specify the gather inner address. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Gather Outer Address</td><td>Must be a valid integer from 0 to 65535</td><td>0 </td><td>Specify the gather outer address. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Scatter Setting  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel Request Scatter Setting</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Scatter Setting enable. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Enable Zero Fill</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Zero fill enable. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Scatter Repeat Count Inner</td><td>Must be a valid integer from 0 to 65535</td><td>0 </td><td>Specify the scatter repeat count inner. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Scatter Inner Address</td><td>Must be a valid integer from 0 to 65535</td><td>0 </td><td>Specify the scatter inner address. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Scatter Outer Address</td><td>Must be a valid integer from 0 to 65535</td><td>0 </td><td>Specify the scatter outer address. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Descriptor Setting  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Descriptor Operations Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Descriptor Operations enable. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Descriptor Operation Support</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Normal Descriptor Operations with 4 steps</li>
+<li>
+Specific Order Operations with 4 steps</li>
+<li>
+Descriptor Step End Interrupt with 4 steps</li>
+<li>
+Double Buffer Operation with 2 steps</li>
+<li>
+Repeat Operation with 3 steps</li>
+<li>
+Hardware Request Operation with 3 steps</li>
+</ul>
+</td><td>Normal Descriptor Operations with 4 steps </td><td>Select the Descriptor Operation. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA Transfer size of descriptor 0</td><td>Must be a valid integer from 0 to 4,294,967,295</td><td>0 </td><td>Specify the transfer size of descriptor 0. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA Transfer size of descriptor 1</td><td>Must be a valid integer from 0 to 4,294,967,295</td><td>0 </td><td>Specify the transfer size of descriptor 1. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA Transfer size of descriptor 2</td><td>Must be a valid integer from 0 to 4,294,967,295</td><td>0 </td><td>Specify the transfer size of descriptor 2. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">DMA Transfer size of descriptor 3</td><td>Must be a valid integer from 0 to 4,294,967,295</td><td>0 </td><td>Specify the transfer size of descriptor 3 </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-dmac-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The DMAC peripheral module uses PCLK as the clock source. The PCLK frequency is set by using the <b>Clocks</b> tab of the rh850 Configuration editor prior to a build, or by using the CGC module at run-time.</p>
+<h2><a class="anchor" id="r-dmac-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins.</p>
+<h1><a class="anchor" id="r-dmac-usage_notes"></a>
+Usage Notes</h1>
+<h2>Transfer Modes</h2>
+<p>The DMAC Module supports two bus modes of operation.</p>
+<ul>
+<li><b>Normal mode</b> - One DMA cycle is executed when a DMA transfer request is accepted. A data unit can be 1-byte, 2-bytes, 4-bytes, 8-bytes, 16bytes, 32 bytes and 64 bytes.</li>
+<li><b>Slow speed mode</b> - In slow speed mode, there is a configurable delay between consecutive DMA transfers. A configurable inter-transfer delay may be applied between DMA transfers. Slow speed mode can be selected independently for each DMA channel. When one DMA channel operating in slow speed mode is waiting between DMA transfers, another DMA channel operating in slow speed mode can perform DMA transfer.</li>
+</ul>
+<p>A transfer count of 0 is rejected in every transfer mode when <code>DMAC_CFG_PARAM_CHECKING_ENABLE</code> is set - a zero-length transfer is never started.</p>
+<h2>DMA Reconfigure Channel State Behavior</h2>
+<p>When using <a class="el" href="group___d_m_a_c.html#ga5ecb4ad0414589e60ec2b8d45c88d9bf">R_DMAC_Reconfigure()</a> API, the DMA channel preserves its previous enable state after reconfiguration:</p><ul>
+<li>If the channel was enabled before calling the reconfigure function, it remains enabled.</li>
+<li>If the channel was disabled, it stays disabled after reconfiguration.</li>
+</ul>
+<h2>Starting a Transfer</h2>
+<p>DMA transfers can only occur when DMA Master operation is enabled for the DMAC unit (<code><a class="el" href="group___d_m_a_c.html#gaf72221183919d50cbd8ee1ca528aa20b">R_DMAC_Enable()</a></code>, <code><a class="el" href="group___d_m_a_c.html#gaac8f15eacf61325ad50ca0778cfc7ffd">R_DMAC_Reset()</a></code>, or <code><a class="el" href="group___d_m_a_c.html#ga5ecb4ad0414589e60ec2b8d45c88d9bf">R_DMAC_Reconfigure()</a></code> - see <b>DMA Reconfigure Channel State Behavior</b>). If DMA Master operation is disabled, DMA transfer requests are not processed on any channel in the unit.</p>
+<p><b>Hardware-triggered channel:</b></p>
+<ol type="1">
+<li><code><a class="el" href="group___d_m_a_c.html#ga448a013ad5b91097e45833313d5df354">R_DMAC_Open()</a></code></li>
+<li><code><a class="el" href="group___d_m_a_c.html#gaf72221183919d50cbd8ee1ca528aa20b">R_DMAC_Enable()</a></code> - the transfer starts automatically when the configured hardware trigger occurs.</li>
+</ol>
+<p><b>Software-triggered channel:</b></p>
+<ol type="1">
+<li><code><a class="el" href="group___d_m_a_c.html#ga448a013ad5b91097e45833313d5df354">R_DMAC_Open()</a></code></li>
+<li><code><a class="el" href="group___d_m_a_c.html#gaf72221183919d50cbd8ee1ca528aa20b">R_DMAC_Enable()</a></code> - enables DMA Master operation for the unit. No transfer starts yet.</li>
+<li><code><a class="el" href="group___d_m_a_c.html#ga476c8ffd7c603f3c298a422e4f39b571">R_DMAC_SoftwareStart()</a></code> - issues one transfer request. Call this once per transfer; calling it before <code><a class="el" href="group___d_m_a_c.html#gaf72221183919d50cbd8ee1ca528aa20b">R_DMAC_Enable()</a></code> returns <code>FSP_ERR_NOT_ENABLED</code>.</li>
+</ol>
+<h2>Descriptor function.</h2>
+<p>A descriptor contains all the necessary register bits that describe a single transfer task on a channel. A channel can execute multiple descriptors in a chain by reloading the register settings from the descriptor memory.</p>
+<h2>Scatter-gather transfer function.</h2>
+<p>The DMA module supports Scatter and gather transfer with 1-byte data unit.</p>
+<ul>
+<li><b>Scatter transfer</b> - DMA transmits data from a continuous source area to multiple discrete (non-contiguous) destination areas in memory.</li>
+<li><b>Gather transfer</b> - DMA retrieves data from multiple separate source regions (e.g., multiple small buffers located at different addresses), then combines them into a single seamless block at the destination region.</li>
+</ul>
+<h2>Channel Priority</h2>
+<p>The DMA module supports 2 mode channel priority: fixed and round-robin.</p>
+<ul>
+<li><b>Fixed Priority Mode</b> - In this mode, the priority levels among the channels remain fixed. CH0 &gt; CH1 &gt; ... &gt;CH14 &gt; CH15</li>
+<li><b>Round-Robin Mode</b> - In round-robin mode, each time data of one transfer unit (1 to 64 byte units) is transferred on one channel, the priority is rotated.</li>
+</ul>
+<h2>Selecting the DTC or DMAC</h2>
+<p>The Transfer API is implemented by both DTC and the DMAC so that applications can switch between the DTC and the DMAC. When selecting between them, consider these factors:</p>
+<table class="doxtable">
+<tr>
+<th></th><th>DMAC  </th></tr>
+<tr>
+<td>Transfer Size </td><td><ul>
+<li>
+Maximum transfer size is 4,294,967,295 bytes</li>
+</ul>
+</td></tr>
+<tr>
+<td>Unit </td><td><ul>
+<li>
+MCU specific (2 units or less)</li>
+</ul>
+</td></tr>
+<tr>
+<td>Channels </td><td><ul>
+<li>
+MCU specific (16 channels or less)</li>
+</ul>
+</td></tr>
+<tr>
+<td>Chained Function </td><td><ul>
+<li>
+Not Supported</li>
+</ul>
+</td></tr>
+<tr>
+<td>Software Trigger </td><td><ul>
+<li>
+Has support for software trigger </li>
+</ul>
+</td></tr>
+<tr>
+<td>Hardware Trigger </td><td><ul>
+<li>
+Supports enable hardware transfer request </li>
+</ul>
+</td></tr>
+<tr>
+<td>Reload function </td><td><ul>
+<li>
+Not Supported  </li>
+</ul>
+</td></tr>
+</table>
+<h3>Interrupts</h3>
+<p>The DMA's interrupts happen after the last transfer finish, as follows:</p><ul>
+<li>When the final transfer completes, the module signals transfer completion and disables the channel.</li>
+<li>If transfer completion interrupts are enabled, the callback is invoked.</li>
+</ul>
+<h1><a class="anchor" id="r-dmac-examples"></a>
+Examples</h1>
+<h2>Software Request Example</h2>
+<p>The source and destination addresses are pre-selected memory regions and transfer size by configuration.</p>
+<p>The first data transfer is started in Auto Request mode (similar to Software Request mode). Data is transferred from the source to the destination address, and once completed, the transfer is marked as finished.</p>
+<p>After that, the transfer settings (such as source/destination address and transfer size) are updated with new information. The second transfer then starts and continues in the same way as writing data to the updated destination address and completing the transfer.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> softwareRequest_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Configure source and destination buffers for the first DMA transfer. */</span></div><div class="line">    g_transfer0_cfg.p_info-&gt;p_src  = (<span class="keywordtype">void</span> *) src_buffer;</div><div class="line">    g_transfer0_cfg.p_info-&gt;p_dest = (<span class="keywordtype">void</span> *) dest_buffer;</div><div class="line"></div><div class="line">    <span class="comment">/* Open the transfer instance with initial configuration. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga448a013ad5b91097e45833313d5df354">R_DMAC_Open</a>(&amp;g_transfer0_ctrl, &amp;g_transfer0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Enable the DMAC channel before starting any transfer operation. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#gaf72221183919d50cbd8ee1ca528aa20b">R_DMAC_Enable</a>(&amp;g_transfer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start the first software-triggered DMA transfer. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga476c8ffd7c603f3c298a422e4f39b571">R_DMAC_SoftwareStart</a>(&amp;g_transfer0_ctrl, <a class="code" href="group___t_r_a_n_s_f_e_r___a_p_i.html#gga384c7c56869e323d95cc2083f5014c28aca210983d734307a694af55fbf11ed7e">TRANSFER_START_MODE_SINGLE</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait until the DMA transfer-complete callback sets the flag. */</span></div><div class="line">    <span class="keywordflow">while</span> (0 == g_dmac_transfer_complete)</div><div class="line">    {</div><div class="line">        ;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Clear the completion flag before starting the next transfer. */</span></div><div class="line">    g_dmac_transfer_complete = 0;</div><div class="line"></div><div class="line">    <span class="comment">/* Update source and destination buffers for the second transfer. */</span></div><div class="line">    g_transfer0_cfg.p_info-&gt;p_src  = (<span class="keywordtype">void</span> *) src_buffer_2;</div><div class="line">    g_transfer0_cfg.p_info-&gt;p_dest = (<span class="keywordtype">void</span> *) &amp;dest_buffer[2];</div><div class="line"></div><div class="line">    <span class="comment">/* Call R_DMAC_Reconfigure to update the DMA transfer settings using the new transfer information.*/</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga5ecb4ad0414589e60ec2b8d45c88d9bf">R_DMAC_Reconfigure</a>(&amp;g_transfer0_ctrl, g_transfer0_cfg.p_info);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start the second software-triggered DMA transfer. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga476c8ffd7c603f3c298a422e4f39b571">R_DMAC_SoftwareStart</a>(&amp;g_transfer0_ctrl, <a class="code" href="group___t_r_a_n_s_f_e_r___a_p_i.html#gga384c7c56869e323d95cc2083f5014c28aca210983d734307a694af55fbf11ed7e">TRANSFER_START_MODE_SINGLE</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait until the second transfer is completed. */</span></div><div class="line">    <span class="keywordflow">while</span> (0 == g_dmac_transfer_complete)</div><div class="line">    {</div><div class="line">        ;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Clear the completion flag for future transfers. */</span></div><div class="line">    g_dmac_transfer_complete = 0;</div><div class="line"></div><div class="line">    <span class="comment">/* Stop any pending software-triggered DMA operation. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga4a306937010d51313cec844047e9d622">R_DMAC_SoftwareStop</a>(&amp;g_transfer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Disable the DMAC channel when no further transfers are required. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga6b64368039ad6617f091a20b5ac16206">R_DMAC_Disable</a>(&amp;g_transfer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Close DMAC module*/</span></div><div class="line">    <a class="code" href="group___d_m_a_c.html#ga3423bb11f0d76dbe760ed01cf03ccd45">R_DMAC_Close</a>(g_transfer0.p_ctrl);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Hardware Request Example</h2>
+<p>In this example, data transfer using sDMAC is triggered by a hardware request signal from the OS Timer (OSTM).</p>
+<p>Once the OS Timer (OSTM) starts and generates a DMA request signal, sDMAC automatically begins transferring data from the predefined source address to the destination address.</p>
+<p>This transfer operates in Hardware Request mode, meaning that no software intervention is required once the initial configuration is done. Each DMA transfer is triggered by the OSTM hardware event interrupt.</p>
+<p>After the current transfer is completed, if there are more data blocks to process, the DMA settings (such as source/destination address and transfer size) can be updated accordingly, and subsequent transfers will continue to be triggered by OSTM events.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> hardwareRequest_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    __EI();</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Initializes the destination and source address for the Hardware transfer request.*/</span></div><div class="line">    g_transfer1_cfg.p_info-&gt;p_src  = (<span class="keywordtype">void</span> *) g_dmac_write;</div><div class="line">    g_transfer1_cfg.p_info-&gt;p_dest = (<span class="keywordtype">void</span> *) g_dmac_receive;</div><div class="line"></div><div class="line">    <span class="comment">/* Open the transfer instance with initial configuration. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga448a013ad5b91097e45833313d5df354">R_DMAC_Open</a>(&amp;g_transfer1_ctrl, &amp;g_transfer1_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Enable the DMAC so that it responds to transfer requests. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#gaf72221183919d50cbd8ee1ca528aa20b">R_DMAC_Enable</a>(&amp;g_transfer1_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Generate interrupt to trigger DMAC transaction, using OSTM OSTM0 interrupt. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_timer0_ctrl, &amp;g_timer0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gaff5702c7c4c2143a5f6a527cdab7e9bb">R_OSTM_Start</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Wait until the transfer is completed. */</span></div><div class="line">    <span class="keywordflow">while</span> (0 == g_dmac_transfer_complete)</div><div class="line">    {</div><div class="line">        ;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Clear the completion flag for future transfers. */</span></div><div class="line">    g_dmac_transfer_complete = 0;</div><div class="line"></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#gab7dd5f4aee46ec55648f294f268325ed">R_OSTM_Stop</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Disable the DMAC channel when no further transfers are required. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga6b64368039ad6617f091a20b5ac16206">R_DMAC_Disable</a>(&amp;g_transfer1_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Close DMAC module. */</span></div><div class="line">    err = <a class="code" href="group___d_m_a_c.html#ga3423bb11f0d76dbe760ed01cf03ccd45">R_DMAC_Close</a>(g_transfer1.p_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__dmac__callback__args"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#structst__dmac__callback__args">st_dmac_callback_args</a></td></tr>
+<tr class="separator:structst__dmac__callback__args"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dmac__gather__setting"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#structst__dmac__gather__setting">st_dmac_gather_setting</a></td></tr>
+<tr class="separator:structst__dmac__gather__setting"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dmac__scatter__setting"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#structst__dmac__scatter__setting">st_dmac_scatter_setting</a></td></tr>
+<tr class="separator:structst__dmac__scatter__setting"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dmac__descriptor__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#structst__dmac__descriptor__cfg">st_dmac_descriptor_cfg</a></td></tr>
+<tr class="separator:structst__dmac__descriptor__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dmac__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#structst__dmac__instance__ctrl">st_dmac_instance_ctrl</a></td></tr>
+<tr class="separator:structst__dmac__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dmac__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#structst__dmac__extended__cfg">st_dmac_extended_cfg</a></td></tr>
+<tr class="separator:structst__dmac__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gade545912140d97aa5f8e60655bc03af5"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_m_a_c.html#gaa1d7d626bdcb29d756d35455f1c55583">e_dmac_event</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gade545912140d97aa5f8e60655bc03af5">dmac_event_t</a></td></tr>
+<tr class="separator:gade545912140d97aa5f8e60655bc03af5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5e4e90994b8f7abc136079826e0f9cce"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_m_a_c.html#ga1b0543266dab3006c25c6fbb61800aa1">e_dmac_channel_scheduling</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga5e4e90994b8f7abc136079826e0f9cce">dmac_channel_scheduling_t</a></td></tr>
+<tr class="separator:ga5e4e90994b8f7abc136079826e0f9cce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga253d7e1167f0da3e1105f7cf96553659"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_m_a_c.html#gab8b3f28c1724b0755c3ac6411cd3a6d1">e_dmac_gather_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga253d7e1167f0da3e1105f7cf96553659">dmac_gather_mode_t</a></td></tr>
+<tr class="separator:ga253d7e1167f0da3e1105f7cf96553659"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga05705a4e2630ea845027582033720fa5"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_m_a_c.html#ga262ea329c394e98d5970eefd11f720c7">e_dmac_scatter_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga05705a4e2630ea845027582033720fa5">dmac_scatter_mode_t</a></td></tr>
+<tr class="separator:ga05705a4e2630ea845027582033720fa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga439f41ce1135f2d0309ce137d8bd354d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_m_a_c.html#gab2369a13760eeb9188b6bce9cc8114a4">e_dmac_zero_fill_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga439f41ce1135f2d0309ce137d8bd354d">dmac_zero_fill_mode_t</a></td></tr>
+<tr class="separator:ga439f41ce1135f2d0309ce137d8bd354d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga20c5e057c3b4f9b81a8eea81889624b1"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_m_a_c.html#ga689e3616c06ef189d808f4508d5f1043">e_dmac_support_operation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga20c5e057c3b4f9b81a8eea81889624b1">dmac_support_operation_t</a></td></tr>
+<tr class="separator:ga20c5e057c3b4f9b81a8eea81889624b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga93513b3581a866ac6a96fdba84588bca"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_m_a_c.html#ga19c48f51a1dea7b2e072057140638ef8">e_dmac_steps_operation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga93513b3581a866ac6a96fdba84588bca">dmac_steps_operation_t</a></td></tr>
+<tr class="separator:ga93513b3581a866ac6a96fdba84588bca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9093cd1d33dab989790fbe75f2022c82"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__callback__args">st_dmac_callback_args</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga9093cd1d33dab989790fbe75f2022c82">dmac_callback_args_t</a></td></tr>
+<tr class="separator:ga9093cd1d33dab989790fbe75f2022c82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab8c35b143f557f2a104becf7f68005a7"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__gather__setting">st_dmac_gather_setting</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gab8c35b143f557f2a104becf7f68005a7">dmac_gather_setting_t</a></td></tr>
+<tr class="separator:gab8c35b143f557f2a104becf7f68005a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6c18a3b37276ebe3cb03c6ada715dbc6"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__scatter__setting">st_dmac_scatter_setting</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga6c18a3b37276ebe3cb03c6ada715dbc6">dmac_scatter_setting_t</a></td></tr>
+<tr class="separator:ga6c18a3b37276ebe3cb03c6ada715dbc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac043b0ea4cc71f768e2f7a599995b04c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__descriptor__cfg">st_dmac_descriptor_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gac043b0ea4cc71f768e2f7a599995b04c">dmac_descriptor_cfg_t</a></td></tr>
+<tr class="separator:gac043b0ea4cc71f768e2f7a599995b04c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2288849a91c4e52d5c771faea0de4fa5"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__instance__ctrl">st_dmac_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga2288849a91c4e52d5c771faea0de4fa5">dmac_instance_ctrl_t</a></td></tr>
+<tr class="separator:ga2288849a91c4e52d5c771faea0de4fa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gada0f887e0746677210988e8d1643757c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__extended__cfg">st_dmac_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gada0f887e0746677210988e8d1643757c">dmac_extended_cfg_t</a></td></tr>
+<tr class="separator:gada0f887e0746677210988e8d1643757c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaa1d7d626bdcb29d756d35455f1c55583"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gaa1d7d626bdcb29d756d35455f1c55583">e_dmac_event</a> </td></tr>
+<tr class="separator:gaa1d7d626bdcb29d756d35455f1c55583"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1b0543266dab3006c25c6fbb61800aa1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga1b0543266dab3006c25c6fbb61800aa1">e_dmac_channel_scheduling</a> </td></tr>
+<tr class="separator:ga1b0543266dab3006c25c6fbb61800aa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab8b3f28c1724b0755c3ac6411cd3a6d1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gab8b3f28c1724b0755c3ac6411cd3a6d1">e_dmac_gather_mode</a> </td></tr>
+<tr class="separator:gab8b3f28c1724b0755c3ac6411cd3a6d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga262ea329c394e98d5970eefd11f720c7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga262ea329c394e98d5970eefd11f720c7">e_dmac_scatter_mode</a> </td></tr>
+<tr class="separator:ga262ea329c394e98d5970eefd11f720c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab2369a13760eeb9188b6bce9cc8114a4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#gab2369a13760eeb9188b6bce9cc8114a4">e_dmac_zero_fill_mode</a> </td></tr>
+<tr class="separator:gab2369a13760eeb9188b6bce9cc8114a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga689e3616c06ef189d808f4508d5f1043"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga689e3616c06ef189d808f4508d5f1043">e_dmac_support_operation</a> </td></tr>
+<tr class="separator:ga689e3616c06ef189d808f4508d5f1043"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga19c48f51a1dea7b2e072057140638ef8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ga19c48f51a1dea7b2e072057140638ef8">e_dmac_steps_operation</a> </td></tr>
+<tr class="separator:ga19c48f51a1dea7b2e072057140638ef8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__dmac__callback__args" id="structst__dmac__callback__args"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dmac__callback__args">&#9670;&nbsp;</a></span>st_dmac_callback_args</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dmac_callback_args</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Callback function parameter data. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="afcf915ba6804be04f02d10ee76145c21"></a><a class="el" href="group___d_m_a_c.html#gade545912140d97aa5f8e60655bc03af5">dmac_event_t</a></td>
+<td class="fieldname">
+event</td>
+<td class="fielddoc">
+Event code. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac1d13da78c7b1fa51e601bd27a1c2527"></a>void const  *</td>
+<td class="fieldname">
+p_context</td>
+<td class="fielddoc">
+Placeholder for user data. Set in r_transfer_t::open function in <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga4f5a8c4941b5197816781daa1a72b5c0">transfer_cfg_t</a>. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dmac__gather__setting" id="structst__dmac__gather__setting"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dmac__gather__setting">&#9670;&nbsp;</a></span>st_dmac_gather_setting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dmac_gather_setting</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Gather function parameter data. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="accf8b970e5a118309fa69e983ac8c366"></a><a class="el" href="group___d_m_a_c.html#ga253d7e1167f0da3e1105f7cf96553659">dmac_gather_mode_t</a></td>
+<td class="fieldname">
+gather_mode</td>
+<td class="fielddoc">
+Gather enable on destination side. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac64d24f1968957ca790bf6a5a1fbcd66"></a>uint32_t</td>
+<td class="fieldname">
+gather_repeat_count_inner</td>
+<td class="fielddoc">
+Repeat count of the inner DMA loop if gathering is enabled. </td></tr>
+<tr><td class="fieldtype">
+<a id="aff4257057641069183844d3df2892599"></a>uint32_t</td>
+<td class="fieldname">
+gather_inner_address</td>
+<td class="fielddoc">
+The source address increment for the inner loop of a gather transfer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4489be665b1fe886bf99abe3ceaa33e5"></a>uint32_t</td>
+<td class="fieldname">
+gather_outer_address</td>
+<td class="fielddoc">
+The source address increment for the outer loop of a gather transfer. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dmac__scatter__setting" id="structst__dmac__scatter__setting"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dmac__scatter__setting">&#9670;&nbsp;</a></span>st_dmac_scatter_setting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dmac_scatter_setting</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Scatter function parameter data. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="afb7e9b3968d62bd22d620887949a2063"></a><a class="el" href="group___d_m_a_c.html#ga05705a4e2630ea845027582033720fa5">dmac_scatter_mode_t</a></td>
+<td class="fieldname">
+scatter_mode</td>
+<td class="fielddoc">
+Scatter enable on source side. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0633a2348e914d2a2d843c13eb47c0b4"></a><a class="el" href="group___d_m_a_c.html#ga439f41ce1135f2d0309ce137d8bd354d">dmac_zero_fill_mode_t</a></td>
+<td class="fieldname">
+zero_fill_mode</td>
+<td class="fielddoc">
+Zero fill. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae7891ae2c7d4a04c195292b4651ff419"></a>uint32_t</td>
+<td class="fieldname">
+scatter_repeat_count_inner</td>
+<td class="fielddoc">
+Repeat count of the inner DMA loop if scattering is enabled. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab9b57b9401eceebfabf9748bf0bf4b41"></a>uint32_t</td>
+<td class="fieldname">
+scatter_inner_address</td>
+<td class="fielddoc">
+the destination address increment for the inner loop of a scatter transfer </td></tr>
+<tr><td class="fieldtype">
+<a id="ad6a0a210c10d95ebc2d8c939045110e7"></a>uint32_t</td>
+<td class="fieldname">
+scatter_outer_address</td>
+<td class="fielddoc">
+The destination address increment for the outer loop of a scatter transfer. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dmac__descriptor__cfg" id="structst__dmac__descriptor__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dmac__descriptor__cfg">&#9670;&nbsp;</a></span>st_dmac_descriptor_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dmac_descriptor_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Setting structure for descriptor transfer </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a4601df809ee534c15647f2839673faac"></a>void const  *volatile</td>
+<td class="fieldname">
+p_src</td>
+<td class="fielddoc">
+Source pointer. </td></tr>
+<tr><td class="fieldtype">
+<a id="a86dfde0870a5aaa046bacd773113b8f1"></a>void *volatile</td>
+<td class="fieldname">
+p_dest</td>
+<td class="fielddoc">
+Destination Address. </td></tr>
+<tr><td class="fieldtype">
+<a id="acedb8c6a3b84a9fc0543907249c83127"></a>uint32_t</td>
+<td class="fieldname">
+number_transfer</td>
+<td class="fielddoc">
+Transfer Size. </td></tr>
+<tr><td class="fieldtype">
+<a id="a41593131d7a36f9f96e123f2e8af2796"></a>union <a class="el" href="group___d_m_a_c.html#unionst__dmac__descriptor__cfg_8descriptor__pointer__cfg">st_dmac_descriptor_cfg</a></td>
+<td class="fieldname">
+descriptor_pointer_cfg</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dmac__instance__ctrl" id="structst__dmac__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dmac__instance__ctrl">&#9670;&nbsp;</a></span>st_dmac_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dmac_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Control block used by driver. DO NOT INITIALIZE - this structure will be initialized in <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#a02d082a35d44158e9f3ccdbc650c4639">transfer_api_t::open</a>. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:abbdae34b3f404b2b7614830760b9e21c"><td class="memItemLeft" align="right" valign="top"><a id="abbdae34b3f404b2b7614830760b9e21c"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#abbdae34b3f404b2b7614830760b9e21c">open</a></td></tr>
+<tr class="memdesc:abbdae34b3f404b2b7614830760b9e21c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Driver ID. <br /></td></tr>
+<tr class="separator:abbdae34b3f404b2b7614830760b9e21c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3766f4a41f4fe84aedba90033be9b3ca"><td class="memItemLeft" align="right" valign="top"><a id="a3766f4a41f4fe84aedba90033be9b3ca"></a>
+R_DMAC0_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a3766f4a41f4fe84aedba90033be9b3ca">p_reg</a></td></tr>
+<tr class="memdesc:a3766f4a41f4fe84aedba90033be9b3ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to DMAC unit register base address. <br /></td></tr>
+<tr class="separator:a3766f4a41f4fe84aedba90033be9b3ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81dcded51cd07a3c604f9c03792bf04d"><td class="memItemLeft" align="right" valign="top"><a id="a81dcded51cd07a3c604f9c03792bf04d"></a>
+R_DMATRGSEL_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a81dcded51cd07a3c604f9c03792bf04d">p_defsel</a></td></tr>
+<tr class="memdesc:a81dcded51cd07a3c604f9c03792bf04d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to DMAC selection source register base address. <br /></td></tr>
+<tr class="separator:a81dcded51cd07a3c604f9c03792bf04d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a185f06d45d1a998ddf1a280cfbb56cff"><td class="memItemLeft" align="right" valign="top"><a id="a185f06d45d1a998ddf1a280cfbb56cff"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a185f06d45d1a998ddf1a280cfbb56cff">count_last_descriptor</a></td></tr>
+<tr class="memdesc:a185f06d45d1a998ddf1a280cfbb56cff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counter last descriptor. <br /></td></tr>
+<tr class="separator:a185f06d45d1a998ddf1a280cfbb56cff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52ec460711043e96a61b9508b501d602"><td class="memItemLeft" align="right" valign="top"><a id="a52ec460711043e96a61b9508b501d602"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a52ec460711043e96a61b9508b501d602">p_callback</a> )(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a52ec460711043e96a61b9508b501d602"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback. <br /></td></tr>
+<tr class="separator:a52ec460711043e96a61b9508b501d602"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ec91c385a8ebd7a0b76f6a098140b34"><td class="memItemLeft" align="right" valign="top"><a id="a4ec91c385a8ebd7a0b76f6a098140b34"></a>
+<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a4ec91c385a8ebd7a0b76f6a098140b34">p_callback_memory</a></td></tr>
+<tr class="memdesc:a4ec91c385a8ebd7a0b76f6a098140b34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to optional callback argument memory. <br /></td></tr>
+<tr class="separator:a4ec91c385a8ebd7a0b76f6a098140b34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92d20684e99df01473f813b12d2bb251"><td class="memItemLeft" align="right" valign="top"><a id="a92d20684e99df01473f813b12d2bb251"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a92d20684e99df01473f813b12d2bb251">p_context</a></td></tr>
+<tr class="memdesc:a92d20684e99df01473f813b12d2bb251"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context to be passed into callback function. <br /></td></tr>
+<tr class="separator:a92d20684e99df01473f813b12d2bb251"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dmac__extended__cfg" id="structst__dmac__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dmac__extended__cfg">&#9670;&nbsp;</a></span>st_dmac_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dmac_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>DMAC transfer configuration extension. This extension is required. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:aab35608b0d199d85133022acd46b5279"><td class="memItemLeft" align="right" valign="top"><a id="aab35608b0d199d85133022acd46b5279"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#aab35608b0d199d85133022acd46b5279">unit</a></td></tr>
+<tr class="memdesc:aab35608b0d199d85133022acd46b5279"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unit number, does not apply to all HAL drivers. <br /></td></tr>
+<tr class="separator:aab35608b0d199d85133022acd46b5279"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a235c28a8403caa4703a57d47e3cab239"><td class="memItemLeft" align="right" valign="top"><a id="a235c28a8403caa4703a57d47e3cab239"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a235c28a8403caa4703a57d47e3cab239">channel</a></td></tr>
+<tr class="memdesc:a235c28a8403caa4703a57d47e3cab239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channel number, does not apply to all HAL drivers. <br /></td></tr>
+<tr class="separator:a235c28a8403caa4703a57d47e3cab239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ba5c10b85317116fa00cde818e8077b"><td class="memItemLeft" align="right" valign="top"><a id="a4ba5c10b85317116fa00cde818e8077b"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a4ba5c10b85317116fa00cde818e8077b">irq</a></td></tr>
+<tr class="memdesc:a4ba5c10b85317116fa00cde818e8077b"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMAC interrupt number. <br /></td></tr>
+<tr class="separator:a4ba5c10b85317116fa00cde818e8077b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc61d0fd66f7d868856612a80c536a14"><td class="memItemLeft" align="right" valign="top"><a id="abc61d0fd66f7d868856612a80c536a14"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#abc61d0fd66f7d868856612a80c536a14">irq_priority_level</a></td></tr>
+<tr class="memdesc:abc61d0fd66f7d868856612a80c536a14"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMAC interrupt priority level. <br /></td></tr>
+<tr class="separator:abc61d0fd66f7d868856612a80c536a14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af91c8f736f6e6d01e226d5234aa0db5a"><td class="memItemLeft" align="right" valign="top"><a id="af91c8f736f6e6d01e226d5234aa0db5a"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#af91c8f736f6e6d01e226d5234aa0db5a">irq_error</a></td></tr>
+<tr class="memdesc:af91c8f736f6e6d01e226d5234aa0db5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMAC interrupt error number. <br /></td></tr>
+<tr class="separator:af91c8f736f6e6d01e226d5234aa0db5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c1d07f0caa3cc4f92096b593a24b5d2"><td class="memItemLeft" align="right" valign="top"><a id="a5c1d07f0caa3cc4f92096b593a24b5d2"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a5c1d07f0caa3cc4f92096b593a24b5d2">irq_error_priority_level</a></td></tr>
+<tr class="memdesc:a5c1d07f0caa3cc4f92096b593a24b5d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMAC interrupt error priority level. <br /></td></tr>
+<tr class="separator:a5c1d07f0caa3cc4f92096b593a24b5d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc249272d7b6a2082c94ffa3f6605a01"><td class="memItemLeft" align="right" valign="top"><a id="adc249272d7b6a2082c94ffa3f6605a01"></a>
+<a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#adc249272d7b6a2082c94ffa3f6605a01">irq_descriptor</a></td></tr>
+<tr class="memdesc:adc249272d7b6a2082c94ffa3f6605a01"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMAC interrupt descriptor number. <br /></td></tr>
+<tr class="separator:adc249272d7b6a2082c94ffa3f6605a01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef2631c362992fd844e62e8d3c759de0"><td class="memItemLeft" align="right" valign="top"><a id="aef2631c362992fd844e62e8d3c759de0"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#aef2631c362992fd844e62e8d3c759de0">irq_descriptor_pri_level</a></td></tr>
+<tr class="memdesc:aef2631c362992fd844e62e8d3c759de0"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMAC interrupt descriptor priority level. <br /></td></tr>
+<tr class="separator:aef2631c362992fd844e62e8d3c759de0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58b6274a0f21d50f8c9632a686ff2a2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___b_s_p___d_m_a_c___u2_a16.html#gabb909aa6de53e2234eea35706450a25e">dmac_trigger_event_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a58b6274a0f21d50f8c9632a686ff2a2a">activation_source</a></td></tr>
+<tr class="memdesc:a58b6274a0f21d50f8c9632a686ff2a2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMAC hardware request activation source.  <a href="#a58b6274a0f21d50f8c9632a686ff2a2a">More...</a><br /></td></tr>
+<tr class="separator:a58b6274a0f21d50f8c9632a686ff2a2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8354b619b64f1d84503844f6cf987f57"><td class="memItemLeft" align="right" valign="top"><a id="a8354b619b64f1d84503844f6cf987f57"></a>
+<a class="el" href="group___d_m_a_c.html#ga5e4e90994b8f7abc136079826e0f9cce">dmac_channel_scheduling_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a8354b619b64f1d84503844f6cf987f57">channel_scheduling</a></td></tr>
+<tr class="memdesc:a8354b619b64f1d84503844f6cf987f57"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMA channel scheduling. <br /></td></tr>
+<tr class="separator:a8354b619b64f1d84503844f6cf987f57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18ae235c083f821d7b3d446fcc11e458"><td class="memItemLeft" align="right" valign="top"><a id="a18ae235c083f821d7b3d446fcc11e458"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a18ae235c083f821d7b3d446fcc11e458">ch_req_pri_en</a></td></tr>
+<tr class="memdesc:a18ae235c083f821d7b3d446fcc11e458"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channel Request Priority Setting enable. <br /></td></tr>
+<tr class="separator:a18ae235c083f821d7b3d446fcc11e458"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab45d227af84d204fed4deaa562d5818b"><td class="memItemLeft" align="right" valign="top"><a id="ab45d227af84d204fed4deaa562d5818b"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ab45d227af84d204fed4deaa562d5818b">ch_req_pri_num</a></td></tr>
+<tr class="memdesc:ab45d227af84d204fed4deaa562d5818b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channel Request Priority Setting number. <br /></td></tr>
+<tr class="separator:ab45d227af84d204fed4deaa562d5818b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a787da7b4fcb4790ef2c231320b29b22e"><td class="memItemLeft" align="right" valign="top"><a id="a787da7b4fcb4790ef2c231320b29b22e"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a787da7b4fcb4790ef2c231320b29b22e">ch_req_pri_cnt_val</a></td></tr>
+<tr class="memdesc:a787da7b4fcb4790ef2c231320b29b22e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channel Request Priority Count value. <br /></td></tr>
+<tr class="separator:a787da7b4fcb4790ef2c231320b29b22e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2bf86535665b93392724233ce0854da"><td class="memItemLeft" align="right" valign="top"><a id="ab2bf86535665b93392724233ce0854da"></a>
+<a class="el" href="group___d_m_a_c.html#gac043b0ea4cc71f768e2f7a599995b04c">dmac_descriptor_cfg_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ab2bf86535665b93392724233ce0854da">p_descriptor</a></td></tr>
+<tr class="memdesc:ab2bf86535665b93392724233ce0854da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descriptor Operations. <br /></td></tr>
+<tr class="separator:ab2bf86535665b93392724233ce0854da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9be1e8cbc6158a45cf29cfb4ed7a195"><td class="memItemLeft" align="right" valign="top"><a id="ac9be1e8cbc6158a45cf29cfb4ed7a195"></a>
+<a class="el" href="group___d_m_a_c.html#ga20c5e057c3b4f9b81a8eea81889624b1">dmac_support_operation_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ac9be1e8cbc6158a45cf29cfb4ed7a195">support_operation</a></td></tr>
+<tr class="memdesc:ac9be1e8cbc6158a45cf29cfb4ed7a195"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descriptor Support Operations. <br /></td></tr>
+<tr class="separator:ac9be1e8cbc6158a45cf29cfb4ed7a195"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeaf7f5f9e8d8b956c89f578ba11057f3"><td class="memItemLeft" align="right" valign="top"><a id="aeaf7f5f9e8d8b956c89f578ba11057f3"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#aeaf7f5f9e8d8b956c89f578ba11057f3">descriptor_enable</a></td></tr>
+<tr class="memdesc:aeaf7f5f9e8d8b956c89f578ba11057f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descriptor Operations enable. <br /></td></tr>
+<tr class="separator:aeaf7f5f9e8d8b956c89f578ba11057f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52ef2298f33d49e1218be2457dc6f6f0"><td class="memItemLeft" align="right" valign="top"><a id="a52ef2298f33d49e1218be2457dc6f6f0"></a>
+<a class="el" href="group___d_m_a_c.html#gab8c35b143f557f2a104becf7f68005a7">dmac_gather_setting_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a52ef2298f33d49e1218be2457dc6f6f0">gather_setting</a></td></tr>
+<tr class="memdesc:a52ef2298f33d49e1218be2457dc6f6f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gather function transfer. <br /></td></tr>
+<tr class="separator:a52ef2298f33d49e1218be2457dc6f6f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad178509602326aaf331f17a08d2fd70d"><td class="memItemLeft" align="right" valign="top"><a id="ad178509602326aaf331f17a08d2fd70d"></a>
+<a class="el" href="group___d_m_a_c.html#ga6c18a3b37276ebe3cb03c6ada715dbc6">dmac_scatter_setting_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ad178509602326aaf331f17a08d2fd70d">scatter_setting</a></td></tr>
+<tr class="memdesc:ad178509602326aaf331f17a08d2fd70d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scatter function transfer. <br /></td></tr>
+<tr class="separator:ad178509602326aaf331f17a08d2fd70d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adac712f19c1688c61f1f5ca25d85d31f"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#adac712f19c1688c61f1f5ca25d85d31f">p_callback</a> )(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *cb_data)</td></tr>
+<tr class="memdesc:adac712f19c1688c61f1f5ca25d85d31f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback that is called when an isr happen.  <a href="#adac712f19c1688c61f1f5ca25d85d31f">More...</a><br /></td></tr>
+<tr class="separator:adac712f19c1688c61f1f5ca25d85d31f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad64742c0f757bd19ee33546ed85c987c"><td class="memItemLeft" align="right" valign="top"><a id="ad64742c0f757bd19ee33546ed85c987c"></a>
+<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#ad64742c0f757bd19ee33546ed85c987c">p_callback_memory</a></td></tr>
+<tr class="memdesc:ad64742c0f757bd19ee33546ed85c987c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to non-secure memory that can be used to pass arguments to a callback in non-secure memory. <br /></td></tr>
+<tr class="separator:ad64742c0f757bd19ee33546ed85c987c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff7c6a30a051e9adc479e2af91c5076b"><td class="memItemLeft" align="right" valign="top">void const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#aff7c6a30a051e9adc479e2af91c5076b">p_context</a></td></tr>
+<tr class="memdesc:aff7c6a30a051e9adc479e2af91c5076b"><td class="mdescLeft">&#160;</td><td class="mdescRight">User defined context passed into callback function.  <a href="#aff7c6a30a051e9adc479e2af91c5076b">More...</a><br /></td></tr>
+<tr class="separator:aff7c6a30a051e9adc479e2af91c5076b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a5f6f5eafe2f7726aebfb501351ee0a"><td class="memItemLeft" align="right" valign="top"><a id="a0a5f6f5eafe2f7726aebfb501351ee0a"></a>
+<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga77f08068c58bf207b16b04c062e91dca">transfer_switchable_redundant_cfg_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_m_a_c.html#a0a5f6f5eafe2f7726aebfb501351ee0a">p_switchable_redundant_cfg</a></td></tr>
+<tr class="memdesc:a0a5f6f5eafe2f7726aebfb501351ee0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure for switchable redundant operation. <br /></td></tr>
+<tr class="separator:a0a5f6f5eafe2f7726aebfb501351ee0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h4 class="groupheader">Field Documentation</h4>
+<a id="a58b6274a0f21d50f8c9632a686ff2a2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58b6274a0f21d50f8c9632a686ff2a2a">&#9670;&nbsp;</a></span>activation_source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___b_s_p___d_m_a_c___u2_a16.html#gabb909aa6de53e2234eea35706450a25e">dmac_trigger_event_t</a> st_dmac_extended_cfg::activation_source</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>DMAC hardware request activation source. </p>
+<p>Select which event will trigger the transfer. </p>
+
+</div>
+</div>
+<a id="adac712f19c1688c61f1f5ca25d85d31f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adac712f19c1688c61f1f5ca25d85d31f">&#9670;&nbsp;</a></span>p_callback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(*  st_dmac_extended_cfg::p_callback) (<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *cb_data)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pointer to callback that is called when an isr happen. </p>
+<p>Callback for transfer end interrupt. </p>
+
+</div>
+</div>
+<a id="aff7c6a30a051e9adc479e2af91c5076b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff7c6a30a051e9adc479e2af91c5076b">&#9670;&nbsp;</a></span>p_context</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void const* st_dmac_extended_cfg::p_context</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>User defined context passed into callback function. </p>
+<p>Placeholder for user data. Passed to the user p_callback in <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga6736fd98febd2f60ab066fe1a491436f">transfer_callback_args_t</a>. </p>
+
+</div>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gade545912140d97aa5f8e60655bc03af5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade545912140d97aa5f8e60655bc03af5">&#9670;&nbsp;</a></span>dmac_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_m_a_c.html#gaa1d7d626bdcb29d756d35455f1c55583">e_dmac_event</a>  <a class="el" href="group___d_m_a_c.html#gade545912140d97aa5f8e60655bc03af5">dmac_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function. </p>
+
+</div>
+</div>
+<a id="ga5e4e90994b8f7abc136079826e0f9cce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5e4e90994b8f7abc136079826e0f9cce">&#9670;&nbsp;</a></span>dmac_channel_scheduling_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_m_a_c.html#ga1b0543266dab3006c25c6fbb61800aa1">e_dmac_channel_scheduling</a>  <a class="el" href="group___d_m_a_c.html#ga5e4e90994b8f7abc136079826e0f9cce">dmac_channel_scheduling_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DMAC channel scheduling. </p>
+
+</div>
+</div>
+<a id="ga253d7e1167f0da3e1105f7cf96553659"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga253d7e1167f0da3e1105f7cf96553659">&#9670;&nbsp;</a></span>dmac_gather_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_m_a_c.html#gab8b3f28c1724b0755c3ac6411cd3a6d1">e_dmac_gather_mode</a>  <a class="el" href="group___d_m_a_c.html#ga253d7e1167f0da3e1105f7cf96553659">dmac_gather_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gather function enable. </p>
+
+</div>
+</div>
+<a id="ga05705a4e2630ea845027582033720fa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga05705a4e2630ea845027582033720fa5">&#9670;&nbsp;</a></span>dmac_scatter_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_m_a_c.html#ga262ea329c394e98d5970eefd11f720c7">e_dmac_scatter_mode</a>  <a class="el" href="group___d_m_a_c.html#ga05705a4e2630ea845027582033720fa5">dmac_scatter_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Scatter function enable. </p>
+
+</div>
+</div>
+<a id="ga439f41ce1135f2d0309ce137d8bd354d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga439f41ce1135f2d0309ce137d8bd354d">&#9670;&nbsp;</a></span>dmac_zero_fill_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_m_a_c.html#gab2369a13760eeb9188b6bce9cc8114a4">e_dmac_zero_fill_mode</a>  <a class="el" href="group___d_m_a_c.html#ga439f41ce1135f2d0309ce137d8bd354d">dmac_zero_fill_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Zero fill enable. </p>
+
+</div>
+</div>
+<a id="ga20c5e057c3b4f9b81a8eea81889624b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga20c5e057c3b4f9b81a8eea81889624b1">&#9670;&nbsp;</a></span>dmac_support_operation_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_m_a_c.html#ga689e3616c06ef189d808f4508d5f1043">e_dmac_support_operation</a>  <a class="el" href="group___d_m_a_c.html#ga20c5e057c3b4f9b81a8eea81889624b1">dmac_support_operation_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Descriptor Support Operation. </p>
+
+</div>
+</div>
+<a id="ga93513b3581a866ac6a96fdba84588bca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga93513b3581a866ac6a96fdba84588bca">&#9670;&nbsp;</a></span>dmac_steps_operation_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_m_a_c.html#ga19c48f51a1dea7b2e072057140638ef8">e_dmac_steps_operation</a>  <a class="el" href="group___d_m_a_c.html#ga93513b3581a866ac6a96fdba84588bca">dmac_steps_operation_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Descriptor Steps Operation. </p>
+
+</div>
+</div>
+<a id="ga9093cd1d33dab989790fbe75f2022c82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9093cd1d33dab989790fbe75f2022c82">&#9670;&nbsp;</a></span>dmac_callback_args_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__callback__args">st_dmac_callback_args</a>  <a class="el" href="group___d_m_a_c.html#ga9093cd1d33dab989790fbe75f2022c82">dmac_callback_args_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback function parameter data. </p>
+
+</div>
+</div>
+<a id="gab8c35b143f557f2a104becf7f68005a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab8c35b143f557f2a104becf7f68005a7">&#9670;&nbsp;</a></span>dmac_gather_setting_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__gather__setting">st_dmac_gather_setting</a>  <a class="el" href="group___d_m_a_c.html#gab8c35b143f557f2a104becf7f68005a7">dmac_gather_setting_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gather function parameter data. </p>
+
+</div>
+</div>
+<a id="ga6c18a3b37276ebe3cb03c6ada715dbc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c18a3b37276ebe3cb03c6ada715dbc6">&#9670;&nbsp;</a></span>dmac_scatter_setting_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__scatter__setting">st_dmac_scatter_setting</a>  <a class="el" href="group___d_m_a_c.html#ga6c18a3b37276ebe3cb03c6ada715dbc6">dmac_scatter_setting_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Scatter function parameter data. </p>
+
+</div>
+</div>
+<a id="gac043b0ea4cc71f768e2f7a599995b04c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac043b0ea4cc71f768e2f7a599995b04c">&#9670;&nbsp;</a></span>dmac_descriptor_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__descriptor__cfg">st_dmac_descriptor_cfg</a>  <a class="el" href="group___d_m_a_c.html#gac043b0ea4cc71f768e2f7a599995b04c">dmac_descriptor_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setting structure for descriptor transfer </p>
+
+</div>
+</div>
+<a id="ga2288849a91c4e52d5c771faea0de4fa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2288849a91c4e52d5c771faea0de4fa5">&#9670;&nbsp;</a></span>dmac_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__instance__ctrl">st_dmac_instance_ctrl</a>  <a class="el" href="group___d_m_a_c.html#ga2288849a91c4e52d5c771faea0de4fa5">dmac_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Control block used by driver. DO NOT INITIALIZE - this structure will be initialized in <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#a02d082a35d44158e9f3ccdbc650c4639">transfer_api_t::open</a>. </p>
+
+</div>
+</div>
+<a id="gada0f887e0746677210988e8d1643757c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada0f887e0746677210988e8d1643757c">&#9670;&nbsp;</a></span>dmac_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_m_a_c.html#structst__dmac__extended__cfg">st_dmac_extended_cfg</a>  <a class="el" href="group___d_m_a_c.html#gada0f887e0746677210988e8d1643757c">dmac_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DMAC transfer configuration extension. This extension is required. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaa1d7d626bdcb29d756d35455f1c55583"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa1d7d626bdcb29d756d35455f1c55583">&#9670;&nbsp;</a></span>e_dmac_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_m_a_c.html#gaa1d7d626bdcb29d756d35455f1c55583">e_dmac_event</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Events that can trigger a callback function. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaa1d7d626bdcb29d756d35455f1c55583ab6161435e4cb6d12526d7affd5a26721"></a>DMAC_EVENT_SW_TRANS_RQ_FLAG&#160;</td><td class="fielddoc"><p>Software DMA transfer request. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa1d7d626bdcb29d756d35455f1c55583a8f3fffb0a6de99b4d8907a1d5cc7ecc1"></a>DMAC_EVENT_HW_TRANS_RQ_FLAG&#160;</td><td class="fielddoc"><p>Hardware DMA transfer request. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa1d7d626bdcb29d756d35455f1c55583a0f1f3321cdde7c188366177ce9cbe444"></a>DMAC_EVENT_TRANS_COMPLETION&#160;</td><td class="fielddoc"><p>Completion of the last transfer and shows whether the DMA transfer is complete. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa1d7d626bdcb29d756d35455f1c55583a77693a054c7061b10ed91e17bb4cc04b"></a>DMAC_EVENT_TRANS_COUNT_MATCH&#160;</td><td class="fielddoc"><p>Remaining transfer count is the same as the value set in transfer compare register. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa1d7d626bdcb29d756d35455f1c55583a6e130f060eb13fba7201752bd27445c3"></a>DMAC_EVENT_ERR_TRANS&#160;</td><td class="fielddoc"><p>DMA transfer error occurs. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa1d7d626bdcb29d756d35455f1c55583a201566517b8a47ee474028b76c00fdfe"></a>DMAC_EVENT_DMA_ON_GOING&#160;</td><td class="fielddoc"><p>DMA cycle is ongoing in this channel. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa1d7d626bdcb29d756d35455f1c55583a678cb0763b33c7c56b5f7d8e77361921"></a>DMAC_EVENT_ERR_TRANS_CYCLE&#160;</td><td class="fielddoc"><p>DMA transfer error has occurred at read cycle or at write cycle. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga1b0543266dab3006c25c6fbb61800aa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1b0543266dab3006c25c6fbb61800aa1">&#9670;&nbsp;</a></span>e_dmac_channel_scheduling</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_m_a_c.html#ga1b0543266dab3006c25c6fbb61800aa1">e_dmac_channel_scheduling</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DMAC channel scheduling. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1b0543266dab3006c25c6fbb61800aa1a31321e8bdb5deb117614b6e1f4c45269"></a>DMAC_CHANNEL_SCHEDULING_FIXED&#160;</td><td class="fielddoc"><p>Fixed priority mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1b0543266dab3006c25c6fbb61800aa1ad80560a675c08f023fa9f625c7d30396"></a>DMAC_CHANNEL_SCHEDULING_ROUND_ROBIN&#160;</td><td class="fielddoc"><p>Round-robin mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gab8b3f28c1724b0755c3ac6411cd3a6d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab8b3f28c1724b0755c3ac6411cd3a6d1">&#9670;&nbsp;</a></span>e_dmac_gather_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_m_a_c.html#gab8b3f28c1724b0755c3ac6411cd3a6d1">e_dmac_gather_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gather function enable. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggab8b3f28c1724b0755c3ac6411cd3a6d1a9ef5a1abe4efa64a4633f032d7d7ae1d"></a>DMAC_GATHER_MODE_DISABLE&#160;</td><td class="fielddoc"><p>Gathering is disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab8b3f28c1724b0755c3ac6411cd3a6d1a8fe20aa01f57a0167ff0334e8b888c57"></a>DMAC_GATHER_MODE_ENABLE&#160;</td><td class="fielddoc"><p>Gathering is enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga262ea329c394e98d5970eefd11f720c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga262ea329c394e98d5970eefd11f720c7">&#9670;&nbsp;</a></span>e_dmac_scatter_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_m_a_c.html#ga262ea329c394e98d5970eefd11f720c7">e_dmac_scatter_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Scatter function enable. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga262ea329c394e98d5970eefd11f720c7a4176bf658f075b92c767fe6851e936b0"></a>DMAC_SCATTER_MODE_DISABLE&#160;</td><td class="fielddoc"><p>Scattering is disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga262ea329c394e98d5970eefd11f720c7aff8a142bea006733ff75a4635ab88c9b"></a>DMAC_SCATTER_MODE_ENABLE&#160;</td><td class="fielddoc"><p>Scattering is enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gab2369a13760eeb9188b6bce9cc8114a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab2369a13760eeb9188b6bce9cc8114a4">&#9670;&nbsp;</a></span>e_dmac_zero_fill_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_m_a_c.html#gab2369a13760eeb9188b6bce9cc8114a4">e_dmac_zero_fill_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Zero fill enable. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggab2369a13760eeb9188b6bce9cc8114a4a76ad02bbf52a6f3c81ea5d976b6bb29d"></a>DMAC_ZERO_FILL_MODE_DISABLE&#160;</td><td class="fielddoc"><p>Zero fill is disabled. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab2369a13760eeb9188b6bce9cc8114a4a117ef215bf485ee8d74a3411ccc16177"></a>DMAC_ZERO_FILL_MODE_ENABLE&#160;</td><td class="fielddoc"><p>Zero fill is enabled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga689e3616c06ef189d808f4508d5f1043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga689e3616c06ef189d808f4508d5f1043">&#9670;&nbsp;</a></span>e_dmac_support_operation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_m_a_c.html#ga689e3616c06ef189d808f4508d5f1043">e_dmac_support_operation</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Descriptor Support Operation. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga689e3616c06ef189d808f4508d5f1043ac0c0c3efe12a20ad0f05e6698ca27a74"></a>DMAC_SUPPORT_OPERATION_NORMAL&#160;</td><td class="fielddoc"><p>Normal Descriptor Operations. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga689e3616c06ef189d808f4508d5f1043a2e1c57fbb48a008568ab014fd0a847af"></a>DMAC_SUPPORT_OPERATION_SPECIFIC&#160;</td><td class="fielddoc"><p>Specific Order Operations. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga689e3616c06ef189d808f4508d5f1043a973a369d8641d4b606d09573f1a6f198"></a>DMAC_SUPPORT_OPERATION_STEP_END_INTERRUPT&#160;</td><td class="fielddoc"><p>Descriptor Step End Interrupt. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga689e3616c06ef189d808f4508d5f1043a3534ed46d585008566cea6a50f562022"></a>DMAC_SUPPORT_OPERATION_DOUBLE_BUFFER&#160;</td><td class="fielddoc"><p>Double Buffer Operation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga689e3616c06ef189d808f4508d5f1043a2936ebafb448a86d0a2af84da8e3aa95"></a>DMAC_SUPPORT_OPERATION_REPEAT&#160;</td><td class="fielddoc"><p>Repeat Operation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga689e3616c06ef189d808f4508d5f1043ae8c122c8a5ddfa09998f3ad51bdd633b"></a>DMAC_SUPPORT_OPERATION_HARDWARE_REQUEST&#160;</td><td class="fielddoc"><p>Hardware Request Operation. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga19c48f51a1dea7b2e072057140638ef8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga19c48f51a1dea7b2e072057140638ef8">&#9670;&nbsp;</a></span>e_dmac_steps_operation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_m_a_c.html#ga19c48f51a1dea7b2e072057140638ef8">e_dmac_steps_operation</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Descriptor Steps Operation. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga19c48f51a1dea7b2e072057140638ef8a4ac3e39b18aabe0bf1058c942d335924"></a>DMAC_STEPS_OPERATION_2&#160;</td><td class="fielddoc"><p>Descriptor 2 steps Operation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga19c48f51a1dea7b2e072057140638ef8a1c0aaa662a671cb30e5ab289c9af9698"></a>DMAC_STEPS_OPERATION_3&#160;</td><td class="fielddoc"><p>Descriptor 3 steps Operation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga19c48f51a1dea7b2e072057140638ef8a5eda977e2752c23995f0f0f7dc412ff6"></a>DMAC_STEPS_OPERATION_4&#160;</td><td class="fielddoc"><p>Descriptor 4 steps Operation. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga448a013ad5b91097e45833313d5df354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga448a013ad5b91097e45833313d5df354">&#9670;&nbsp;</a></span>R_DMAC_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga4f5a8c4941b5197816781daa1a72b5c0">transfer_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configure a DMAC channel.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IP_CHANNEL_NOT_PRESENT</td><td>The configured channel is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IRQ_BSP_DISABLED</td><td>Callback is set but no DMAC interrupt is enabled. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>The control structure is already opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5ecb4ad0414589e60ec2b8d45c88d9bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5ecb4ad0414589e60ec2b8d45c88d9bf">&#9670;&nbsp;</a></span>R_DMAC_Reconfigure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_Reconfigure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gae44ddb5d3c2f80fa7b7fa375d05ac20a">transfer_info_t</a> *&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reconfigure the transfer with new transfer info.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transfer is configured and will start when trigger occurs. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_DMAC_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaac8f15eacf61325ad50ca0778cfc7ffd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaac8f15eacf61325ad50ca0778cfc7ffd">&#9670;&nbsp;</a></span>R_DMAC_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *volatile&#160;</td>
+          <td class="paramname"><em>p_src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *volatile&#160;</td>
+          <td class="paramname"><em>p_dest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t const&#160;</td>
+          <td class="paramname"><em>num_transfers</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset transfer source, destination, transaction size and number of transfers.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transfer reset successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_DMAC_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga476c8ffd7c603f3c298a422e4f39b571"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga476c8ffd7c603f3c298a422e4f39b571">&#9670;&nbsp;</a></span>R_DMAC_SoftwareStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_SoftwareStart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga1e7a456b917ff9ceb6c5827a81f29cd1">transfer_start_mode_t</a>&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Starts a software-triggered DMA transfer.</p>
+<p>For software-triggered channels, the DMA master operation must already be enabled. This API issues a software transfer request on an enabled DMA channel.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Software transfer request issued successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call <a class="el" href="group___d_m_a_c.html#ga448a013ad5b91097e45833313d5df354">R_DMAC_Open()</a> to initialize the control block. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_ENABLED</td><td>DMA master operation is not enabled. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Handle was not configured for software activation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4a306937010d51313cec844047e9d622"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a306937010d51313cec844047e9d622">&#9670;&nbsp;</a></span>R_DMAC_SoftwareStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_SoftwareStop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The transfer is stopped immediately, regardless of the request type (software or hardware).</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transfer stopped written successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_DMAC_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf72221183919d50cbd8ee1ca528aa20b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf72221183919d50cbd8ee1ca528aa20b">&#9670;&nbsp;</a></span>R_DMAC_Enable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_Enable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enables the DMAC channel.</p>
+<p>For hardware-triggered channels, enabling the channel allows transfers to begin when the configured activation source occurs. For software-triggered channels, enabling the channel is required before calling <a class="el" href="group___d_m_a_c.html#ga476c8ffd7c603f3c298a422e4f39b571">R_DMAC_SoftwareStart()</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>DMAC channel enabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6b64368039ad6617f091a20b5ac16206"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6b64368039ad6617f091a20b5ac16206">&#9670;&nbsp;</a></span>R_DMAC_Disable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_Disable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable transfers so that they are no longer triggered by the activation source.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Counter value written successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_DMAC_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gade7f6c387756ca9728194ac15f01fc43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade7f6c387756ca9728194ac15f01fc43">&#9670;&nbsp;</a></span>R_DMAC_InfoGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_InfoGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#gae29870df3e937bb498d6501fde31cc82">transfer_properties_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set driver specific information in provided pointer.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Information has been written to p_info. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_DMAC_Open to initialize the control block. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf07e81510d90c1e4b8ff7c813f90ece2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf07e81510d90c1e4b8ff7c813f90ece2">&#9670;&nbsp;</a></span>R_DMAC_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga1deb6414a2e5e08dc270b498a1779ec6">transfer_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback with the option to provide memory for the callback argument structure.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3423bb11f0d76dbe760ed01cf03ccd45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3423bb11f0d76dbe760ed01cf03ccd45">&#9670;&nbsp;</a></span>R_DMAC_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DMAC_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98">transfer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Disable transfer and clean up internal data. Implements <a class="el" href="group___t_r_a_n_s_f_e_r___a_p_i.html#abf1e3ec054f39827ec86a61ac0b8bd65">transfer_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful close. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Handle is not initialized. Call R_DMAC_Open to initialize the control block. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

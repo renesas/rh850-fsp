@@ -1,0 +1,833 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Three-Phase PWM (r_taud_three_phase)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
+  <div class="headertitle">
+<div class="title">Three-Phase PWM (r_taud_three_phase)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___t_i_m_e_r_s___m_o_d_u_l_e_s.html">Timers</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga0041c0df98696daa8e38225c3136c1db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga0041c0df98696daa8e38225c3136c1db">R_TAUD_THREE_PHASE_Open</a> (<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#gaa148a747d4499320628d2512c1c3afb6">three_phase_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga0041c0df98696daa8e38225c3136c1db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2022cc4e16450ba5e004a81661d15d1c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga2022cc4e16450ba5e004a81661d15d1c">R_TAUD_THREE_PHASE_Start</a> (<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga2022cc4e16450ba5e004a81661d15d1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga64073ab57b30ae8d100164c82be8a196"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga64073ab57b30ae8d100164c82be8a196">R_TAUD_THREE_PHASE_Stop</a> (<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga64073ab57b30ae8d100164c82be8a196"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga560e336c5b518b4e5099aa043eb29bba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga560e336c5b518b4e5099aa043eb29bba">R_TAUD_THREE_PHASE_Reset</a> (<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga560e336c5b518b4e5099aa043eb29bba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1879b7274f68f59da65b08c4f3aa3e75"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga1879b7274f68f59da65b08c4f3aa3e75">R_TAUD_THREE_PHASE_DutyCycleSet</a> (<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga05f26cab521569ad5e9105b49fed8920">three_phase_duty_cycle_t</a> *const p_duty_cycle)</td></tr>
+<tr class="separator:ga1879b7274f68f59da65b08c4f3aa3e75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9c446bf35735cd2b0ed6087fbbb96176"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga9c446bf35735cd2b0ed6087fbbb96176">R_TAUD_THREE_PHASE_CallbackSet</a> (<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *), void *const p_context, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga9c446bf35735cd2b0ed6087fbbb96176"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga813849720e4e9511718e431766ebda96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga813849720e4e9511718e431766ebda96">R_TAUD_THREE_PHASE_Close</a> (<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga813849720e4e9511718e431766ebda96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for 3-phase motor control using the TAUD peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html">Three-Phase Interface</a>. </p>
+<h1><a class="anchor" id="r-taud-three_phase-overview"></a>
+Overview</h1>
+<p>The TAUD Three-Phase driver provides basic functionality for synchronously starting and stopping three-phase High Accuracy Triangle Wave PWM output with dead time for use in 3-phase motor control applications. A function is additionally provided to allow setting duty cycle values for all three channels.</p>
+<h2><a class="anchor" id="r-taud-three_phase-features"></a>
+Features</h2>
+<p>The TAUD Three-Phase driver provides the following functions:</p>
+<ul>
+<li>Synchronize configuration of TAUD channels.</li>
+<li>Synchronously start, stop and reset all three phase channels (U, V. W).</li>
+<li>Set duty cycle on all three phase channels (U, V, W) with one function.</li>
+</ul>
+<h2><a class="anchor" id="r-taud-three-phase-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+<tr>
+<td rowspan="3">RH850U2C</td><td>RH850U2C2</td><td>R7F702608AFAFD-C, R7F702615AFAFB-C, R7F702615AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C4</td><td>R7F702606AFABB-C, R7F702606AFAFB-C, R7F702606AFAFD-C, R7F702606AFAFM-C, R7F702613AFABB-C, R7F702613AFAFD-C, R7F702614AFAFB-C, R7F702614AFAFM-C, R7F702616AFABB-C, R7F702616AFAFB-C, R7F702616AFAFD-C, R7F702616AFAFM-C </td></tr>
+<tr>
+<td>RH850U2C8</td><td>R7F702600AFABB-C, R7F702Z32AFDBF-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-taud-three_phase-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_taud_three_phase</h2>
+The following build time configurations are defined in fsp_cfg/r_taud_three_phase_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Timers &gt; Three-Phase PWM Driver on r_taud_three_phase</h2>
+This module can be added to the Stacks tab via New Stack &gt; Timers &gt; Three-Phase PWM Driver on r_taud_three_phase.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Module Name</td><td>Name must be a valid C symbol</td><td>g_taud_three_phase0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Three-Phase Unit</td><td>MCU Specific Options</td><td></td><td>Specify the TAUD unit is used to generate PWM Output and PWM Output Complementary. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Operation Clock</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+CK0</li>
+<li>
+CK1</li>
+<li>
+CK2</li>
+<li>
+CK3</li>
+</ul>
+</td><td>CK0 </td><td>Specify the operation clock is used to generate PWM Output and PWM Output Complementary. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Clock Prescaler</td><td>Refer to the RH850 Configuration tool for available options.</td><td>PCLK/0 </td><td>Select clock prescaler is used to generate PWM Output and PWM Output Complementary. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Output  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Output Level</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Positive</li>
+<li>
+Negative</li>
+</ul>
+</td><td>Positive </td><td>Specifies the output level for TAUD channel 11, 13, 15:<br />
+ Select 'Positive' for active high.<br />
+ Select 'Negative' for active low.<br />
+<br />
+Note:<br />
+ + With the 120-degree motor control algorithm, should use the 'Positive' option.<br />
+ + With the vector motor control algorithm, should use the 'Negative' option. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Period (Microseconds)</td><td>Value must be between 0 and 65535</td><td>50 </td><td>TAUD PWM carrier period. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Dead time (Raw counts)</td><td>Value must be between 0 and 65535</td><td>10 </td><td>TAUD PWM dead time. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Duty Cycle for U-Channel</td><td>Value must be between 0 and 100.</td><td>50 </td><td>Specify Duty Cycle count the TAUD channel for U signal output. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Duty Cycle for V-Channel</td><td>Value must be between 0 and 100.</td><td>50 </td><td>Specify Duty Cycle count the TAUD channel for V signal output. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Duty Cycle for W-Channel</td><td>Value must be between 0 and 100.</td><td>50 </td><td>Specify Duty Cycle count the TAUD channel for W signal output. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> PWM Channels  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Master Channel</td><td>Channel 2</td><td>Channel 2 </td><td>Specify the TAUD master channel for PWM output </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave Channel Triangle PWM Output U phase</td><td>Channel 4</td><td>Channel 4 </td><td>Specify the TAUD slave (U phase) channel for Triangle PWM output with dead time. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave Channel Triangle PWM Output UB phase</td><td>Channel 5</td><td>Channel 5 </td><td>Specify the TAUD slave (UB phase) channel for Triangle PWM output with dead time. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave Channel Triangle PWM Output V phase</td><td>Channel 6</td><td>Channel 6 </td><td>Specify the TAUD slave even channel for Triangle PWM output with dead time (V phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave Channel Triangle PWM Output VB phase</td><td>Channel 7</td><td>Channel 7 </td><td>Specify the TAUD slave odd channel for Triangle PWM output with dead time (VB phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave Channel Triangle PWM Output W phase</td><td>Channel 8</td><td>Channel 8 </td><td>Specify the TAUD slave even channel for Triangle PWM output with dead time (W phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave Channel Triangle PWM Output WB phase</td><td>Channel 9</td><td>Channel 9 </td><td>Specify the TAUD slave odd channel for Triangle PWM output with dead time (WB phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Master channel with One-shot Pulse Output for U/UB phase</td><td>Channel 10</td><td>Channel 10 </td><td>Specify the TAUD master channel reduced dead time pulse (U/UB phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave channel with One-shot Pulse Output for U/UB phase</td><td>Channel 11</td><td>Channel 11 </td><td>Specify the TAUD slave channel reduced dead time pulse (U/UB phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Master channel with One-shot Pulse Output for V/VB phase</td><td>Channel 12</td><td>Channel 12 </td><td>Specify the TAUD master channel reduced dead time pulse (V/VB phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave channel with One-shot Pulse Output for V/VB phase</td><td>Channel 13</td><td>Channel 13 </td><td>Specify the TAUD slave channel reduced dead time pulse (V/VB phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Master channel with One-shot Pulse Output for W/WB phase</td><td>Channel 14</td><td>Channel 14 </td><td>Specify the TAUD master channel reduced dead time pulse (W/WB phase). </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">TAUD Slave channel with One-shot Pulse Output for W/WB phase</td><td>Channel 15</td><td>Channel 15 </td><td>Specify the TAUD slave channel reduced dead time pulse (W/WB phase). </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-taud-three_phase-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The TAUD clock is based on the PCLK clock frequency. You can set the PCLK clock frequency using the Clocks tab of the Configuration editor.</p>
+<h2><a class="anchor" id="r-taud-three_phase-pin-configuration"></a>
+Pin Configuration</h2>
+<p>TAUD uses several pins, as below example.</p>
+<table class="doxtable">
+<tr>
+<th>Unit Signal Name</th><th>Description </th><th>Alternative Port Pin Signal  </th></tr>
+<tr>
+<td>TOPnU</td><td>Motor control output U phase (positive)</td><td>TAUD0O4 </td></tr>
+<tr>
+<td>TOPnUB</td><td>Motor control output U phase (negative)</td><td>TAUD0O5 </td></tr>
+<tr>
+<td>TOPnV</td><td>Motor control output V phase (positive)</td><td>TAUD0O6 </td></tr>
+<tr>
+<td>TOPnVB</td><td>Motor control output V phase (negative)</td><td>TAUD0O7 </td></tr>
+<tr>
+<td>TOPnW</td><td>Motor control output W phase (positive)</td><td>TAUD0O8 </td></tr>
+<tr>
+<td>TOPnWB</td><td>Motor control output W phase (negative)</td><td>TAUD0O9 </td></tr>
+</table>
+<h1><a class="anchor" id="r-taud-three_phase-usage_notes"></a>
+Usage Notes</h1>
+<dl class="section warning"><dt>Warning</dt><dd>Be sure the dead time value are set appropriately for your application before attempting to drive a motor. Failure to do so may result in damage to the motor drive circuitry and/or the motor itself if the timer is stopped by software.</dd></dl>
+<h2><a class="anchor" id="r-taud-three_phase-setup"></a>
+Initial Setup</h2>
+<p>The following should be configured once The TAUD Three-Phase module has been added to a project:</p>
+<ol type="1">
+<li>Configure pins for The TAUD Slave module.</li>
+<li>Configure common settings in The TAUD Three-Phase module properties.</li>
+<li>Set the Period value for the master channel, deadtime value, and duty cycle for slave channels.</li>
+<li>Set the Priority value and the callback function's name for the interrupt.</li>
+<li>Configure the Output Level for TAUD channel 11, channel 13, channel 15 as Positive (active-high control signal) or Negative (active-low control signal) depending on the inverter hardware.</li>
+</ol>
+<h1><a class="anchor" id="r-taud-three_phase-examples"></a>
+Examples</h1>
+<h2>TAUD Three-Phase Basic Operation Example</h2>
+<p>This is a basic example of minimal use of The TAUD Three-Phase module in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> taud_three_phase_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>                err_result;</div><div class="line">    <a class="code" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#structst__three__phase__duty__cycle">three_phase_duty_cycle_t</a> g_duty_cycle;</div><div class="line"></div><div class="line">    <span class="comment">/* The duty cycle values will be used by DutyCycleSet API */</span></div><div class="line">    g_duty_cycle.<a class="code" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#acbc06dfdc2242a130bf5227b1ad45a4b">duty</a>[<a class="code" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ggae3f5b0df60546f3fd104041a2a9f43e5adbd8e756792980f936cba835004f9657">THREE_PHASE_CHANNEL_U</a>] = 30;</div><div class="line">    g_duty_cycle.<a class="code" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#acbc06dfdc2242a130bf5227b1ad45a4b">duty</a>[<a class="code" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ggae3f5b0df60546f3fd104041a2a9f43e5af0f00883ade0daa8e4d71bf1e4eb853b">THREE_PHASE_CHANNEL_V</a>] = 60;</div><div class="line">    g_duty_cycle.<a class="code" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#acbc06dfdc2242a130bf5227b1ad45a4b">duty</a>[<a class="code" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ggae3f5b0df60546f3fd104041a2a9f43e5a74977f349b0be1427d0c38602575e473">THREE_PHASE_CHANNEL_W</a>] = 90;</div><div class="line"></div><div class="line">    <span class="comment">/* Open the PIC module for applying PIC configurations */</span></div><div class="line">    <a class="code" href="group___p_i_c.html#gaf2382b537c1ec3f5d03b2c6fffd75a88">R_PIC_Open</a>(&amp;g_pic_ctrl, &amp;g_pic_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Open the instance with initial configuration */</span></div><div class="line">    err_result = <a class="code" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga0041c0df98696daa8e38225c3136c1db">R_TAUD_THREE_PHASE_Open</a>(&amp;g_taud_three_phase_ctrl, &amp;g_taud_three_phase_cfg);</div><div class="line"></div><div class="line">    <span class="comment">/* Error checking, confirms the API is working probably */</span></div><div class="line">    assert(FSP_SUCCESS == err_result);</div><div class="line"></div><div class="line">    <span class="comment">/* Start the TAUD Three Phase module */</span></div><div class="line">    err_result = <a class="code" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga2022cc4e16450ba5e004a81661d15d1c">R_TAUD_THREE_PHASE_Start</a>(&amp;g_taud_three_phase_ctrl);</div><div class="line"></div><div class="line">    <span class="comment">/* Error checking, confirms the API is working probably */</span></div><div class="line">    assert(FSP_SUCCESS == err_result);</div><div class="line"></div><div class="line">    <span class="comment">/* Note: set a breakpoint here and check the output waveforms with duty values set in the configuration. */</span></div><div class="line">    <span class="comment">/* Update duty cycle values */</span></div><div class="line">    err_result = <a class="code" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga1879b7274f68f59da65b08c4f3aa3e75">R_TAUD_THREE_PHASE_DutyCycleSet</a>(&amp;g_taud_three_phase_ctrl, &amp;g_duty_cycle);</div><div class="line"></div><div class="line">    <span class="comment">/* Error checking, confirms the API is working probably */</span></div><div class="line">    assert(FSP_SUCCESS == err_result);</div><div class="line"></div><div class="line">    <span class="comment">/* Note: set a breakpoint here and check the output waveforms with duty values passed in the DutyCycleSet API. */</span></div><div class="line">    <span class="comment">/* Stop the TAUD Three Phase module */</span></div><div class="line">    err_result = <a class="code" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga64073ab57b30ae8d100164c82be8a196">R_TAUD_THREE_PHASE_Stop</a>(&amp;g_taud_three_phase_ctrl);</div><div class="line"></div><div class="line">    <span class="comment">/* Error checking, confirms the API is working probably */</span></div><div class="line">    assert(FSP_SUCCESS == err_result);</div><div class="line"></div><div class="line">    <span class="comment">/* Close the TAUD Three Phase module */</span></div><div class="line">    err_result = <a class="code" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#ga813849720e4e9511718e431766ebda96">R_TAUD_THREE_PHASE_Close</a>(&amp;g_taud_three_phase_ctrl);</div><div class="line"></div><div class="line">    <span class="comment">/* Error checking, confirms the API is working probably */</span></div><div class="line">    assert(FSP_SUCCESS == err_result);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__taud__three__phase__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#structst__taud__three__phase__instance__ctrl">st_taud_three_phase_instance_ctrl</a></td></tr>
+<tr class="separator:structst__taud__three__phase__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__taud__three__phase__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#structst__taud__three__phase__extended__cfg">st_taud_three_phase_extended_cfg</a></td></tr>
+<tr class="separator:structst__taud__three__phase__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaa1ee6415d65cbfb079180ce1e2a741e6"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#structst__taud__three__phase__instance__ctrl">st_taud_three_phase_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#gaa1ee6415d65cbfb079180ce1e2a741e6">taud_three_phase_instance_ctrl_t</a></td></tr>
+<tr class="separator:gaa1ee6415d65cbfb079180ce1e2a741e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaec58502753364a39ae224fc45ac5acd4"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#structst__taud__three__phase__extended__cfg">st_taud_three_phase_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#gaec58502753364a39ae224fc45ac5acd4">taud_three_phase_extended_cfg_t</a></td></tr>
+<tr class="separator:gaec58502753364a39ae224fc45ac5acd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__taud__three__phase__instance__ctrl" id="structst__taud__three__phase__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__taud__three__phase__instance__ctrl">&#9670;&nbsp;</a></span>st_taud_three_phase_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_taud_three_phase_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#a49864fda1be54375fd79f32245dc9993">three_phase_api_t::open</a> is called. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a2696d64e534ccb8ea45db43c5eeec84e"><td class="memItemLeft" align="right" valign="top"><a id="a2696d64e534ccb8ea45db43c5eeec84e"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#a2696d64e534ccb8ea45db43c5eeec84e">open</a></td></tr>
+<tr class="memdesc:a2696d64e534ccb8ea45db43c5eeec84e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether or not channel is open. <br /></td></tr>
+<tr class="separator:a2696d64e534ccb8ea45db43c5eeec84e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4752a39f61b1d11abbada8d8307785df"><td class="memItemLeft" align="right" valign="top"><a id="a4752a39f61b1d11abbada8d8307785df"></a>
+<a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#gaa148a747d4499320628d2512c1c3afb6">three_phase_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#a4752a39f61b1d11abbada8d8307785df">p_cfg</a></td></tr>
+<tr class="memdesc:a4752a39f61b1d11abbada8d8307785df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to initial configurations. <br /></td></tr>
+<tr class="separator:a4752a39f61b1d11abbada8d8307785df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba21087ace9631580d981f3488cc73ca"><td class="memItemLeft" align="right" valign="top"><a id="aba21087ace9631580d981f3488cc73ca"></a>
+R_TAUD_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#aba21087ace9631580d981f3488cc73ca">p_taud_reg</a></td></tr>
+<tr class="memdesc:aba21087ace9631580d981f3488cc73ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base register for TAUD. <br /></td></tr>
+<tr class="separator:aba21087ace9631580d981f3488cc73ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af48dce3f039cd4b838dc2956526296e9"><td class="memItemLeft" align="right" valign="top"><a id="af48dce3f039cd4b838dc2956526296e9"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#af48dce3f039cd4b838dc2956526296e9">p_callback</a> )(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *p_arg)</td></tr>
+<tr class="memdesc:af48dce3f039cd4b838dc2956526296e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback. <br /></td></tr>
+<tr class="separator:af48dce3f039cd4b838dc2956526296e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33302272a7cff2ded34ad58c4bd44f2d"><td class="memItemLeft" align="right" valign="top"><a id="a33302272a7cff2ded34ad58c4bd44f2d"></a>
+<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#a33302272a7cff2ded34ad58c4bd44f2d">p_callback_memory</a></td></tr>
+<tr class="memdesc:a33302272a7cff2ded34ad58c4bd44f2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to pre-allocated callback argument. <br /></td></tr>
+<tr class="separator:a33302272a7cff2ded34ad58c4bd44f2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa497cd8e341212fd6691b710a96498b1"><td class="memItemLeft" align="right" valign="top"><a id="aa497cd8e341212fd6691b710a96498b1"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#aa497cd8e341212fd6691b710a96498b1">p_context</a></td></tr>
+<tr class="memdesc:aa497cd8e341212fd6691b710a96498b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context to be passed into callback function. <br /></td></tr>
+<tr class="separator:aa497cd8e341212fd6691b710a96498b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__taud__three__phase__extended__cfg" id="structst__taud__three__phase__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__taud__three__phase__extended__cfg">&#9670;&nbsp;</a></span>st_taud_three_phase_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_taud_three_phase_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Optional TAUD extension data structure </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a0dedcc5e6b4d204b1f4099bba4211c58"></a>uint8_t</td>
+<td class="fieldname">
+taud_unit</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a3ef046ae553c71f11ead9bd2401aba84"></a>uint32_t</td>
+<td class="fieldname">
+duty_cycle[3]</td>
+<td class="fielddoc">
+Duty cycle of TAUD channels U, V, W. </td></tr>
+<tr><td class="fieldtype">
+<a id="a07dfe22a4a7e91e439e73f99987c04d5"></a><a class="el" href="group___t_a_p_a___a_p_i.html#ga336eb7b9453ee6b87fbee5aa8d7f953e">tapa_instance_t</a> const  *const</td>
+<td class="fieldname">
+p_tapa_taud</td>
+<td class="fielddoc">
+TAPA - TAUD input selector. </td></tr>
+<tr><td class="fieldtype">
+<a id="a38148e337b0f8d522d22ee625ce93e60"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a> const  *const</td>
+<td class="fieldname">
+p_taud_master_pwm</td>
+<td class="fielddoc">
+Master channel for Triangle PWM with Dead Time. </td></tr>
+<tr><td class="fieldtype">
+<a id="a45b885c28ff7841477a1d29cc6eb221b"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a> const  *const</td>
+<td class="fieldname">
+p_taud_slave_pwm[6]</td>
+<td class="fielddoc">
+Slave channels for Triangle PWM with Dead Time. </td></tr>
+<tr><td class="fieldtype">
+<a id="abbbb04b6bdee975ebc4eaf24b506547a"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a> const  *const</td>
+<td class="fieldname">
+p_taud_master_oneshot[3]</td>
+<td class="fielddoc">
+Master channels for One-shot Pulse. </td></tr>
+<tr><td class="fieldtype">
+<a id="a13524e2734c2c0f444b2186c95e01b49"></a><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga3761e8a7152182534fad063c2fe98863">timer_instance_t</a> const  *const</td>
+<td class="fieldname">
+p_taud_slave_oneshot[3]</td>
+<td class="fielddoc">
+Slave channels for One-shot Pulse. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gaa1ee6415d65cbfb079180ce1e2a741e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa1ee6415d65cbfb079180ce1e2a741e6">&#9670;&nbsp;</a></span>taud_three_phase_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#structst__taud__three__phase__instance__ctrl">st_taud_three_phase_instance_ctrl</a>  <a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#gaa1ee6415d65cbfb079180ce1e2a741e6">taud_three_phase_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#a49864fda1be54375fd79f32245dc9993">three_phase_api_t::open</a> is called. </p>
+
+</div>
+</div>
+<a id="gaec58502753364a39ae224fc45ac5acd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec58502753364a39ae224fc45ac5acd4">&#9670;&nbsp;</a></span>taud_three_phase_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#structst__taud__three__phase__extended__cfg">st_taud_three_phase_extended_cfg</a>  <a class="el" href="group___t_a_u_d___t_h_r_e_e___p_h_a_s_e.html#gaec58502753364a39ae224fc45ac5acd4">taud_three_phase_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional TAUD extension data structure </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga0041c0df98696daa8e38225c3136c1db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0041c0df98696daa8e38225c3136c1db">&#9670;&nbsp;</a></span>R_TAUD_THREE_PHASE_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TAUD_THREE_PHASE_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#gaa148a747d4499320628d2512c1c3afb6">three_phase_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initializes the 3-phase timer module (and associated timers) and applies configurations. Implements <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#a49864fda1be54375fd79f32245dc9993">three_phase_api_t::open</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Initialization was successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2022cc4e16450ba5e004a81661d15d1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2022cc4e16450ba5e004a81661d15d1c">&#9670;&nbsp;</a></span>R_TAUD_THREE_PHASE_Start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TAUD_THREE_PHASE_Start </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Starts all timers synchronously. Implements <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ae819ffadee4fa25cf409b6b5073b8694">three_phase_api_t::start</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Timers successfully started. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga64073ab57b30ae8d100164c82be8a196"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga64073ab57b30ae8d100164c82be8a196">&#9670;&nbsp;</a></span>R_TAUD_THREE_PHASE_Stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TAUD_THREE_PHASE_Stop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stops all timers synchronously. Implements <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#a04270d30f965c07b0134f8b5220dbdf4">three_phase_api_t::stop</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Timers successfully stopped. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga560e336c5b518b4e5099aa043eb29bba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga560e336c5b518b4e5099aa043eb29bba">&#9670;&nbsp;</a></span>R_TAUD_THREE_PHASE_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TAUD_THREE_PHASE_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Resets the counter values to 0. Implements <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#a600417a165085e46d862e5303b606be7">three_phase_api_t::reset</a>.</p>
+<dl class="section note"><dt>Note</dt><dd>This function can not reset the counter when counter is stopped.</dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Counters were reset successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1879b7274f68f59da65b08c4f3aa3e75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1879b7274f68f59da65b08c4f3aa3e75">&#9670;&nbsp;</a></span>R_TAUD_THREE_PHASE_DutyCycleSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TAUD_THREE_PHASE_DutyCycleSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga05f26cab521569ad5e9105b49fed8920">three_phase_duty_cycle_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_duty_cycle</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sets duty cycle for all three timers. Implements <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ad8ffb68bc815f61052351ee46ab4be7b">three_phase_api_t::dutyCycleSet</a>.</p>
+<dl class="section note"><dt>Note</dt><dd>It is recommended to call this function in a high-priority callback to ensure that it is not interrupted and that no TAUD events occur during setting that would result in a duty cycle buffer load operation.</dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Duty cycle updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl was NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>One or more duty cycle count values was outside the range 0..(period - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9c446bf35735cd2b0ed6087fbbb96176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9c446bf35735cd2b0ed6087fbbb96176">&#9670;&nbsp;</a></span>R_TAUD_THREE_PHASE_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TAUD_THREE_PHASE_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback for the TAUD U-channel with the option to provide memory for the callback argument structure. Implements <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#a8e1c1ca70d2b84dda94d50716b08f80b">three_phase_api_t::callbackSet</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga813849720e4e9511718e431766ebda96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga813849720e4e9511718e431766ebda96">&#9670;&nbsp;</a></span>R_TAUD_THREE_PHASE_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TAUD_THREE_PHASE_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga4743a00c79aa11107190e48e8bce7c10">three_phase_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stops counters, disables output pins, and clears internal driver data. Implements <a class="el" href="group___t_h_r_e_e___p_h_a_s_e___a_p_i.html#a4729ac046866f9bd23228ba72e9d8092">three_phase_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successful close. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The instance is not opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

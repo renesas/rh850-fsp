@@ -1,0 +1,2989 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Delta-Sigma Modulator Interface (r_dsmif)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___d_s_m_i_f.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Delta-Sigma Modulator Interface (r_dsmif)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___a_n_a_l_o_g___m_o_d_u_l_e_s.html">Analog</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga74d4453017c0f52214f7624872dbb9b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga74d4453017c0f52214f7624872dbb9b4">R_DSMIF_Open</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, <a class="el" href="group___a_d_c___a_p_i.html#gafa22457737b081782b0e10c811b29360">adc_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:ga74d4453017c0f52214f7624872dbb9b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6ab813d5df678af4f9a4045393966674"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga6ab813d5df678af4f9a4045393966674">R_DSMIF_ScanCfg</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, void const *const p_extend)</td></tr>
+<tr class="separator:ga6ab813d5df678af4f9a4045393966674"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1103d4ad1679f689179bafdda2aada04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga1103d4ad1679f689179bafdda2aada04">R_DSMIF_ScanStart</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl)</td></tr>
+<tr class="separator:ga1103d4ad1679f689179bafdda2aada04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5f217337a9da7e67a8192fa51ee86ab3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga5f217337a9da7e67a8192fa51ee86ab3">R_DSMIF_ScanGroupStart</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, adc_group_mask_t group_mask)</td></tr>
+<tr class="separator:ga5f217337a9da7e67a8192fa51ee86ab3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf03d6083c4c81193398f21a2f3978662"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gaf03d6083c4c81193398f21a2f3978662">R_DSMIF_ScanStop</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl)</td></tr>
+<tr class="separator:gaf03d6083c4c81193398f21a2f3978662"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafd05c0c487b24fa124d21fc02ff9ffda"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gafd05c0c487b24fa124d21fc02ff9ffda">R_DSMIF_ScanStatusGet</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, <a class="el" href="group___a_d_c___a_p_i.html#gad9fb16ddd1f2528d113b8de93abaed40">adc_status_t</a> *p_status)</td></tr>
+<tr class="separator:gafd05c0c487b24fa124d21fc02ff9ffda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab8eb4f41d746b40ac04e42efb67c3f55"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gab8eb4f41d746b40ac04e42efb67c3f55">R_DSMIF_Read</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, <a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a> const reg_id, uint16_t *const p_data)</td></tr>
+<tr class="separator:gab8eb4f41d746b40ac04e42efb67c3f55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad0c435ecd7419eb64f203d746002f172"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gad0c435ecd7419eb64f203d746002f172">R_DSMIF_Read32</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, <a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a> const reg_id, uint32_t *const p_data)</td></tr>
+<tr class="separator:gad0c435ecd7419eb64f203d746002f172"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaddcfcf600e52989c14a6ad785613a23e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gaddcfcf600e52989c14a6ad785613a23e">R_DSMIF_Calibrate</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, void const *p_extend)</td></tr>
+<tr class="separator:gaddcfcf600e52989c14a6ad785613a23e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4c10bf412590828b93e732b12f8d1692"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga4c10bf412590828b93e732b12f8d1692">R_DSMIF_OffsetSet</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a> const reg_id, int32_t const offset)</td></tr>
+<tr class="separator:ga4c10bf412590828b93e732b12f8d1692"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga31a151d9709dce7d4e13b1c509ba0e65"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga31a151d9709dce7d4e13b1c509ba0e65">R_DSMIF_CallbackSet</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *const p_ctrl, void(*p_callback)(<a class="el" href="group___a_d_c___a_p_i.html#ga026e14fefc287fa7976db2b6db0b4710">adc_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___a_d_c___a_p_i.html#ga026e14fefc287fa7976db2b6db0b4710">adc_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:ga31a151d9709dce7d4e13b1c509ba0e65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0291812ebf08c4fba5cb2a96b9bb4736"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga0291812ebf08c4fba5cb2a96b9bb4736">R_DSMIF_Close</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl)</td></tr>
+<tr class="separator:ga0291812ebf08c4fba5cb2a96b9bb4736"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7f03e6bf4903a0899fb834a23fbb3aa3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga7f03e6bf4903a0899fb834a23fbb3aa3">R_DSMIF_InfoGet</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *const p_ctrl, <a class="el" href="group___a_d_c___a_p_i.html#ga6cf9d0bbfc86b4d4e5945690ca76ff7b">adc_info_t</a> *const p_adc_info)</td></tr>
+<tr class="separator:ga7f03e6bf4903a0899fb834a23fbb3aa3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf4c92adf15725cac8dec286c364e410f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gaf4c92adf15725cac8dec286c364e410f">R_DSMIF_ErrorDetectionEnable</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl)</td></tr>
+<tr class="separator:gaf4c92adf15725cac8dec286c364e410f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga229d95cef2677fd1aa53112287ee4638"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga229d95cef2677fd1aa53112287ee4638">R_DSMIF_ErrorStatusGet</a> (<a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *p_ctrl, <a class="el" href="group___d_s_m_i_f.html#gab6912f60ad45989d64733f6309261a75">dsmif_error_status_t</a> *p_error_status)</td></tr>
+<tr class="separator:ga229d95cef2677fd1aa53112287ee4638"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the DSMIF peripheral on RH850 MCUs. This module implements the <a class="el" href="group___a_d_c___a_p_i.html">ADC Interface</a>. </p>
+<h1><a class="anchor" id="r-dsmif-overview"></a>
+Overview</h1>
+<p>The Delta-Sigma Modulator interface (DSMIF) functions similarly to a normal ADC, however, instead of sampling an analog signal directly, DSMIF samples a PDM signal that is generated by an externally connected 1-bit Delta-Sigma Modulator.</p>
+<p>![DSMIF Overview]</p>
+<p>Every instance of the DSMIF peripheral has 2 separate channels that can sample independent PDM signals. Each channel has a pair of sinc filters. One sinc filter is used for normal current measurement, and the other sinc filter is used for overcurrent detection. The sinc filter configuration will determine the sample resolution, and the final sample rate for each channel. There are three primary configuration settings for the sinc filters:</p><ul>
+<li>Sample Rate - The frequency that the PDM signal is sampled (DSMCLK).</li>
+<li>Decimation Count - Number of samples that are removed between the integration stage and the differentiation stage of the sinc filter.</li>
+<li>Filter order - The filter order of the sinc filter: [1st, 2nd, 3rd] order.</li>
+</ul>
+<p>Optionally, the DSMIF filter option (DSMOP) provides a post-filter (FIR0/FIR1), an extended (DDR) sampling method, additional port selection/inversion, an input offset, a DFE TAG output, and a channel-to-channel comparator for functional safety.</p>
+<h2><a class="anchor" id="r-dsmif-features"></a>
+Features</h2>
+<p>The DSMIF module supports the following features:</p><ul>
+<li>Two independent units (2 channels per unit)</li>
+<li><a class="anchor" id="um_dsmif_sinc_filter"></a>Configurable sinc filter (1<sup>st</sup>, 2<sup>nd</sup>, 3<sup>rd</sup> order)</li>
+<li>Configurable decimation ratio in the range [4, 256]</li>
+<li>Support for master and slave clock modes</li>
+<li>Channel synchronization</li>
+<li>Reading current, overcurrent, and overcurrent-capture data</li>
+<li>Configurable error detection (when <code>DSMIF_CFG_ERROR_DETECTION_SUPPORT</code> is enabled)<ul>
+<li>Overcurrent error detection (can trigger the common error interrupt)</li>
+</ul>
+</li>
+<li>DSMOP post-filter option (when <code>DSMIF_CFG_FILTER_SUPPORT</code> is enabled)<ul>
+<li>FIR0 / FIR1 post filter with per-filter bypass and decimation</li>
+<li>Extended (DDR) sampling mode</li>
+<li>Port group selection and input inversion</li>
+<li>Input offset for unsigned-to-signed conversion</li>
+<li>DFE TAG output to DFE / GTM</li>
+<li>Channel-to-channel comparator (compare error / timing error notification)</li>
+</ul>
+</li>
+</ul>
+<h2><a class="anchor" id="r-dsmif-api-support"></a>
+Supported / Unsupported API</h2>
+<p>This module maps onto the generic <a class="el" href="group___a_d_c___a_p_i.html">ADC Interface</a>. The following functions are implemented for DSMIF: <a class="el" href="group___d_s_m_i_f.html#ga74d4453017c0f52214f7624872dbb9b4">R_DSMIF_Open</a>, <a class="el" href="group___d_s_m_i_f.html#ga1103d4ad1679f689179bafdda2aada04">R_DSMIF_ScanStart</a>, <a class="el" href="group___d_s_m_i_f.html#gaf03d6083c4c81193398f21a2f3978662">R_DSMIF_ScanStop</a>, <a class="el" href="group___d_s_m_i_f.html#gafd05c0c487b24fa124d21fc02ff9ffda">R_DSMIF_ScanStatusGet</a>, <a class="el" href="group___d_s_m_i_f.html#gab8eb4f41d746b40ac04e42efb67c3f55">R_DSMIF_Read</a>, <a class="el" href="group___d_s_m_i_f.html#gad0c435ecd7419eb64f203d746002f172">R_DSMIF_Read32</a>, <a class="el" href="group___d_s_m_i_f.html#ga31a151d9709dce7d4e13b1c509ba0e65">R_DSMIF_CallbackSet</a>, <a class="el" href="group___d_s_m_i_f.html#ga0291812ebf08c4fba5cb2a96b9bb4736">R_DSMIF_Close</a>, plus the DSMIF-specific <a class="el" href="group___d_s_m_i_f.html#gaf4c92adf15725cac8dec286c364e410f">R_DSMIF_ErrorDetectionEnable</a> and <a class="el" href="group___d_s_m_i_f.html#ga229d95cef2677fd1aa53112287ee4638">R_DSMIF_ErrorStatusGet</a>.</p>
+<p>The following ADC_API functions are not applicable to DSMIF and return <code>FSP_ERR_UNSUPPORTED</code>: <a class="el" href="group___d_s_m_i_f.html#ga6ab813d5df678af4f9a4045393966674">R_DSMIF_ScanCfg</a>, <a class="el" href="group___d_s_m_i_f.html#ga5f217337a9da7e67a8192fa51ee86ab3">R_DSMIF_ScanGroupStart</a>, <a class="el" href="group___d_s_m_i_f.html#gaddcfcf600e52989c14a6ad785613a23e">R_DSMIF_Calibrate</a>, <a class="el" href="group___d_s_m_i_f.html#ga4c10bf412590828b93e732b12f8d1692">R_DSMIF_OffsetSet</a>, and <a class="el" href="group___d_s_m_i_f.html#ga7f03e6bf4903a0899fb834a23fbb3aa3">R_DSMIF_InfoGet</a>.</p>
+<h2><a class="anchor" id="r-dsmif-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="1">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-dsmif-configuration"></a>
+Configuration</h1>
+<p><a class="anchor" id="um_dsmif_alignment"></a> <h2>Build Time Configurations for r_dsmif</h2>
+The following build time configurations are defined in fsp_cfg/r_dsmif_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+<tr class="tree_none">
+<td>Error Detection Support</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>If selected code for parameter checking is included in the build. </td></tr>
+<tr class="tree_none">
+<td>Filter Support</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Analog &gt; DSMIF Driver on r_dsmif</h2>
+This module can be added to the Stacks tab via New Stack &gt; Analog &gt; DSMIF Driver on r_dsmif. Non-secure callable guard functions can be generated for this module by right clicking the module in the RH850 Configuration tool and checking the "Non-secure Callable" box.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_dsmif0 </td><td>Module name </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Unit</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Unit 0</li>
+<li>
+Unit 1</li>
+</ul>
+</td><td>Unit 0 </td><td>DSMIF unit number. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Callback for handling DSMIF interrupts. </td></tr>
+</table>
+ <h2>Configurations for Analog &gt; DSMIF Channel Configuration (r_dsmif)</h2>
+<table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_dsmif_channel0 </td><td>Module name </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> DSMIF  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Clock  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Clock Direction</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Slave Mode</li>
+<li>
+Master Mode</li>
+</ul>
+</td><td>Slave Mode </td><td>Select the conversion clock mode for the DSMIF channel. In master mode the clock is output from the DSMIF channel. In slave mode the clock is input to the DSMIF channel. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Clock Edge</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Negative Edge</li>
+<li>
+Positive Edge</li>
+</ul>
+</td><td>Negative Edge </td><td>Select the sampling edge of DSMCLKn for this channel. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">CKDIV Setting (Master Mode Only)</td><td>Must be an integer in the range [0,63].</td><td>0 </td><td>Set the 6-bit DSMIF clock divider field. This setting is used only in master mode. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">DSMCLK Frequency (Slave Mode Only)</td><td>Must be an integer in the range [0,20000000].</td><td>20000000 </td><td>If slave mode is selected, then manually enter the DSMCLK frequency. This setting is used to calculate the settling time of the DSMIF sinc filters. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Filter  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Filter Order</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+First Order</li>
+<li>
+Second Order</li>
+<li>
+Third Order</li>
+</ul>
+</td><td>Third Order </td><td>Select 1st, 2nd, or 3rd order sinc filter for current data. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Decimation Count</td><td>Must be an integer in the range [4,256].</td><td>256 </td><td>Decimation ratio of the current data sinc filter. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Filter  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Filter Order</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+First Order</li>
+<li>
+Second Order</li>
+<li>
+Third Order</li>
+</ul>
+</td><td>Third Order </td><td>Select 1st, 2nd, or 3rd order sinc filter for overcurrent detection. </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Decimation Count</td><td>Must be an integer in the range [4,256].</td><td>256 </td><td>Decimation ratio of the overcurrent detection filter. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection  </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection &gt; Upper Limit  </td></tr>
+<tr class="tree_lvl_4_item">
+<td class="tree_lvl_4_cell">Detection</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable or disable overcurrent upper limit. </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection &gt; Lower Limit  </td></tr>
+<tr class="tree_lvl_4_item">
+<td class="tree_lvl_4_cell">Detection</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable or disable overcurrent lower limit. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection 0  </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection 0 &gt; Upper Limit  </td></tr>
+<tr class="tree_lvl_4_item">
+<td class="tree_lvl_4_cell">Threshold</td><td>Must be an integer in the range [0,65535].</td><td>0xFFFF </td><td>Configure the overcurrent 0 upper limit. Valid settings are in the range [0,65535]. </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection 0 &gt; Lower Limit  </td></tr>
+<tr class="tree_lvl_4_item">
+<td class="tree_lvl_4_cell">Threshold</td><td>Must be an integer in the range [0,65535].</td><td>0 </td><td>Configure the overcurrent 0 lower limit. Valid settings are in the range [0,65535]. </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection 1  </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection 1 &gt; Upper Limit  </td></tr>
+<tr class="tree_lvl_4_item">
+<td class="tree_lvl_4_cell">Threshold</td><td>Must be an integer in the range [0,65535].</td><td>0xFFFF </td><td>Configure the overcurrent 1 upper limit. Valid settings are in the range [0,65535]. </td></tr>
+<tr class="tree_lvl_4">
+<td class="tree_lvl_4" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Error Detection &gt; Overcurrent Detection 1 &gt; Lower Limit  </td></tr>
+<tr class="tree_lvl_4_item">
+<td class="tree_lvl_4_cell">Threshold</td><td>Must be an integer in the range [0,65535].</td><td>0 </td><td>Configure the overcurrent 1 lower limit. Valid settings are in the range [0,65535]. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMIF &gt; Enable  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Filter</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disabled</li>
+<li>
+Enabled</li>
+</ul>
+</td><td>Enabled </td><td>Enable or disable filter. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> DSMOP  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Enable  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">DFE</td><td>Must be an integer in the range [0,65535].</td><td>0 </td><td>Configure the DFE tag associated with this channel output. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Input Offset</td><td>Must be an integer in the range [0,65535].</td><td>8000 </td><td>Configure the input offset applied before DSMIF filtering. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Filter And Input Data  </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Filter  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Normal Mode</li>
+<li>
+Ddr Mode</li>
+</ul>
+</td><td>Normal Mode </td><td>Rise edge and Fall edge selection provide by DSMIF. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Inversion</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Inversion Normal Mode</li>
+<li>
+Inversion Mode</li>
+</ul>
+</td><td>Inversion Normal Mode </td><td>Select input signal polarity inversion. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Port</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Port 0</li>
+<li>
+Port 1</li>
+</ul>
+</td><td>Port 0 </td><td>This unit provides an extended port. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Decimation 0</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+No Decimation 0</li>
+<li>
+Filter 0 Output Decimation</li>
+</ul>
+</td><td>Filter 0 Output Decimation </td><td>Select filter decimation 0 </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Decimation 1</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+No Decimation 1</li>
+<li>
+Filter 1 Output Decimation</li>
+</ul>
+</td><td>No Decimation 1 </td><td>Select filter decimation 1 </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Request Output</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Both Generate</li>
+<li>
+Interrupt Generate</li>
+<li>
+Interrupt Mask</li>
+<li>
+Request And Interrupt Mask</li>
+</ul>
+</td><td>Interrupt Generate </td><td>Provide data update flag output </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Test Data</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Test Data Disable</li>
+<li>
+Test Data Enable</li>
+</ul>
+</td><td>Test Data Disable </td><td>Test data injection enable/disable </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Filter Bypass 0</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Filter 0 Bypass Enable</li>
+<li>
+Filter 0 Bypass Disable</li>
+</ul>
+</td><td>Filter 0 Bypass Enable </td><td>Select the filter bypass 0 </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Filter Bypass 1</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Filter 1 Bypass Enable</li>
+<li>
+Filter 1 Bypass Disable</li>
+</ul>
+</td><td>Filter 1 Bypass Enable </td><td>Select the filter bypass 1 </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Comparator  </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Enable</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Comparator Disable</li>
+<li>
+Comparator Enable</li>
+</ul>
+</td><td>Comparator Disable </td><td>Enable or disable the comparator. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Normal Recovery Counter</td><td>Refer to the RH850 Configuration tool for available options.</td><td>Counter disable </td><td>Select counter setting of normal recovery. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Threshold Over Counter</td><td>Refer to the RH850 Configuration tool for available options.</td><td>Counter disable </td><td>Select counter setting for counting CTHV exceedances. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Comparator Differential Threshold</td><td>Must be an integer in the range [0,65535].</td><td>0 </td><td>Configure an error occurs when the absolute values of the difference between CH0 and CH1 exceed this value. Valid settings are in the range [0,65535]. </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Comparator Monitor</td><td>Must be an integer in the range [0,65535].</td><td>0 </td><td>Configure the peak value of the absolute values of the difference between CH0 and CH1 as determined by this unit. Valid settings are in the range [0,65535]. </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Interrupt  </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Interrupt &gt; Interrupt  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error interrupt enable/disable </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt 0</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error 0 interrupt enable/disable </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt 1</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error 1 interrupt enable/disable </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Interrupt &gt; Interrupt Mask  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt Mask</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error interrupt mask enable/disable </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt Mask 0</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error 0 interrupt mask enable/disable </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt Mask 1</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error 1 interrupt mask enable/disable </td></tr>
+<tr class="tree_lvl_3">
+<td class="tree_lvl_3" colspan="4"><span class="chevron-collapsed"></span> DSMOP &gt; Interrupt &gt; ECM  </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt Mask</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error ECM notification mask enable/disable </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt Mask 0</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error 0 ECM notification mask enable/disable </td></tr>
+<tr class="tree_lvl_3_item">
+<td class="tree_lvl_3_cell">Comparator Interrupt Mask 1</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Disable </td><td>Select timing error 1 ECM notification mask enable/disable </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Common Data Update Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>The Common Data Update Interrupt occurs when a conversion is completed on all synchronized channels. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Error Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>The Error Interrupt occurs when overcurrent on any channel. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-dsmif-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The DSMIF conversion rate is determined by the <b>DSMIF Core Clock</b>, the <b>A/D Conversion Division Ratio (CKDIV)</b>, and the configured sinc filter's <b>decimation ratio</b>.</p>
+<p>The <b>DSMIF Core Clock</b> is common to all channels and is supplied from the following clocks (see hardware manual Table 68.4):</p><ul>
+<li>PCLKB - DSMIF clock</li>
+<li>APBCLK_S - APB clock</li>
+<li>PCLKD - Interface clock</li>
+</ul>
+<p>The <b>A/D Conversion Division Ratio (CKDIV)</b> is a channel-specific setting (<code>DSMIFnDSCMCCRCHm.CKDIV[5:0]</code>) that is used in clock master mode to divide the core clock and produce the DSMCLKOUT frequency: </p><div class="fragment"><div class="line">DSMCLKOUT frequency = DSMIF Core Clock frequency / (division ratio)</div></div><!-- fragment --><p> Only the division ratios listed in the recommended table below are guaranteed for RH850/U2B (hardware manual Table 68.49). In clock slave mode the DSMCLKIN frequency is supplied externally (up to 20 MHz).</p>
+<p>The <b>decimation ratio (M)</b> is a channel-specific sinc filter setting derived from the configured decimation count: <code>M = CMDEC + 1</code>. It determines the final conversion rate of a DSMIF channel.</p>
+<dl class="section note"><dt>Note</dt><dd>1. The decimation ratio M must be set in the range [4, 256] (<code>CMDEC</code> = 0x03 to 0xFF). Values below M = 4 are prohibited.</dd></dl>
+<p><b>DSMIF Recommended Clock Configuration:</b> </p><table class="doxtable">
+<tr>
+<th>DSMIF Core Clock (MHz) </th><th>CKDIV </th><th>DSMCLKn (MHz)  </th></tr>
+<tr>
+<td>200 </td><td>0x04 </td><td>20 </td></tr>
+<tr>
+<td></td><td>0x05 </td><td>16.7 </td></tr>
+<tr>
+<td></td><td>0x09 </td><td>10 </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd>2. DDR sampling mode (DSMOP) can operate only at 10 MHz in master mode.</dd></dl>
+<h2><a class="anchor" id="r-dsmif-pin-configuration"></a>
+Pin Configuration</h2>
+<p>Each DSMIF channel has two pins:</p><ul>
+<li>DSMmCLKn - DSMIF Clock Input/Output. In master mode the clock pin is an output, in slave mode the clock is an input.</li>
+<li>DSMmDATn - DSMIF Data Input.</li>
+</ul>
+<p>When the DSMOP port-selection function is used, each channel can be routed to port group 0 or group 1 (<code>DSMIFnCFGm.PS</code>); refer to the hardware manual, Table 68.10.</p>
+<h1><a class="anchor" id="r-dsmif-usage_notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="r-dsmif-operation"></a>
+Operation Procedure</h2>
+<p>Follow the start / stop procedure defined in the hardware manual (Section 68.5.1):</p><ul>
+<li><b>Start</b>: configure the channel clock, sinc filter, overcurrent thresholds/filters, and (optionally) the DSMOP post-filter and comparator during <a class="el" href="group___d_s_m_i_f.html#ga74d4453017c0f52214f7624872dbb9b4">R_DSMIF_Open</a>, then start the configured channels with <a class="el" href="group___d_s_m_i_f.html#ga1103d4ad1679f689179bafdda2aada04">R_DSMIF_ScanStart</a>. After starting, wait for the filter settling time before relying on results or enabling overcurrent detection.</li>
+<li><b>Stop</b>: call <a class="el" href="group___d_s_m_i_f.html#gaf03d6083c4c81193398f21a2f3978662">R_DSMIF_ScanStop</a>. The driver requests the channels to stop, waits until they are stopped (<code>DSMIFnDSCSSR.CHSTATEm = 0</code>), disables overcurrent detection, and disables the post filter (waiting for <code>DSMIFnFERm.STS = 0</code>).</li>
+</ul>
+<dl class="section note"><dt>Note</dt><dd>1. When the comparator function is used, channel 0 and channel 1 must be started at the same time. The driver starts all configured channels simultaneously by writing the channel mask to <code>DSMIFnDSCSTRTR</code>.</dd></dl>
+<h2>Channel Synchronization</h2>
+<p><a class="anchor" id="um_dsmif_common_interrupts"></a>Multiple channels may be optionally synchronized in order to generate common interrupts in response to channel events. The driver reports channel events through the user callback with the following <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#ga4a0bf8cf08d0caa91195c59c1a7532a7">adc_event_t</a> values:</p><ul>
+<li><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#gga897c9659a7b3c880ab53e6efed651c29a5814b8d047cad5fe7f36ac7d88430ad6">ADC_EVENT_SCAN_COMPLETE_GROUP_0</a> - reported for a channel data-update interrupt (INT_DSMIFnUPDATEm).</li>
+<li><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#gga897c9659a7b3c880ab53e6efed651c29afb1e8861ebe91e82454cea574144fba7">ADC_EVENT_UPPER_LOWER_LIMIT_ERROR</a> - reported for the DSMIF common error / comparator interrupt (INT_DSMIFnCMPERR).</li>
+</ul>
+<p>The following sets of channels may be synchronized:</p><ul>
+<li>Channel 0 and Channel 1</li>
+</ul>
+<p>When synchronizing channels, each channel must use the same 'Clock', 'Filter', and 'Trigger' configuration settings. For convenience, channel configurations can be reused between channels of a DSMIF instance instead of creating new channel configurations for each channel.</p>
+<dl class="section note"><dt>Note</dt><dd>1. Channel configurations cannot be reused between different DSMIF instances. </dd>
+<dd>
+2. Channel configurations can only be reused between channels that are synchronized.</dd></dl>
+<h2>Reading Data</h2>
+<p>Conversion results are read with <a class="el" href="group___d_s_m_i_f.html#gab8eb4f41d746b40ac04e42efb67c3f55">R_DSMIF_Read</a> (16-bit) or <a class="el" href="group___d_s_m_i_f.html#gad0c435ecd7419eb64f203d746002f172">R_DSMIF_Read32</a> (32-bit). The <code>reg_id</code> parameter encodes both the channel (bits [1:0]) and the data type (bits [3:2]):</p><ul>
+<li>Current data (<code>DSMIFnDSCDRCHm</code>)</li>
+<li>Overcurrent data (<code>DSMIFnDSOCDRCHm</code>) - available when <code>DSMIF_CFG_ERROR_DETECTION_SUPPORT</code> is enabled</li>
+<li>Overcurrent capture data (<code>DSMIFnDSCOCDRCHm</code>) - available when <code>DSMIF_CFG_ERROR_DETECTION_SUPPORT</code> is enabled</li>
+</ul>
+<dl class="section note"><dt>Note</dt><dd>1. <a class="el" href="group___d_s_m_i_f.html#gad0c435ecd7419eb64f203d746002f172">R_DSMIF_Read32</a> formats the 16-bit result according to the configured <a class="el" href="group___a_d_c___a_p_i.html#gae7d1995374197d1a2efdac0eb99f1372">adc_alignment_t</a> (left/right).</dd></dl>
+<h2>Filter Settling Time</h2>
+<p>The filter settling time is the time required for the filter results to be valid after the DSMIF channels have been started. The settling time is determined by the DSMCLK period, decimation ratio, filter order, DSMIF Core Clock period, and peripheral clock period. When the DSMOP post filter is used, the FIR filter settling time must be added (hardware manual Section 68.5.3.1).</p>
+<p>The following macros are generated by the tooling in order to assist with determining the required settling time: </p><div class="fragment"><div class="line"><span class="comment">/* Calculated settling time required for DSMIF filters (See &quot;Settling Time&quot; section in the MCU user manual). */</span></div><div class="line"><span class="preprocessor">#define DSMIF0_FILTER_SETTLING_TIME_SYNCHRONOUS_US      (...)</span></div></div><!-- fragment --> <dl class="section note"><dt>Note</dt><dd>1. For more information on how to calculate the settling time refer to the MCU user manual.</dd></dl>
+<h2>Error Detection</h2>
+<p><a class="anchor" id="um_dsmif_error_detection"></a>The DSMIF peripheral can generate the following error notifications:</p><ul>
+<li><b>Overcurrent error detection</b> - Triggered when the overcurrent data exceeds a configured upper (<code>DSMIFnDSOCHTRCHm</code>) or falls below a configured lower (<code>DSMIFnDSOCLTRCHm</code>) limit on a particular channel.</li>
+<li><b>Comparator error / timing error</b> (DSMOP, when <code>DSMIF_CFG_FILTER_SUPPORT</code> is enabled) - the channel-to-channel comparator reports a compare error (CER) or timing error (TER0 / TER1) through the common error interrupt (INT_DSMIFnCMPERR).</li>
+</ul>
+<p>In order to enable overcurrent detection, the application must call <a class="el" href="group___d_s_m_i_f.html#gaf4c92adf15725cac8dec286c364e410f">R_DSMIF_ErrorDetectionEnable</a> after waiting for all DSMIF channel filters to stabilize. The amount of time required for a filter to stabilize is dependent on the filter parameters and clock settings. Refer to the MCU user manual for determining the filter stabilization time.</p>
+<p>Once error detection is enabled, <a class="el" href="group___d_s_m_i_f.html#ga229d95cef2677fd1aa53112287ee4638">R_DSMIF_ErrorStatusGet</a> can be called to read the overcurrent error status.</p>
+<p><a class="anchor" id="um_dsmif_scan_stop"></a></p><dl class="section note"><dt>Note</dt><dd>1. Error detection is disabled when channel operation is stopped via <a class="el" href="group___d_s_m_i_f.html#gaf03d6083c4c81193398f21a2f3978662">R_DSMIF_ScanStop</a>. When starting channel operation again, the same settling time is required before re-enabling error detection.</dd></dl>
+<h3>Error Interrupt</h3>
+<p>If the error interrupt is enabled, the following configured error factors generate an interrupt request:</p><ul>
+<li>Overcurrent error detection (upper / lower limit)</li>
+<li>Comparator compare error / timing error (DSMOP)</li>
+</ul>
+<dl class="section note"><dt>Note</dt><dd>1. Since the error interrupt is a level interrupt, <a class="el" href="group___d_s_m_i_f.html#ga229d95cef2677fd1aa53112287ee4638">R_DSMIF_ErrorStatusGet</a> must be called from the user callback in order to clear the associated overcurrent error status flags.</dd></dl>
+<h2>Limitations</h2>
+<p>Developers should be aware of the following limitations when using DSMIF:</p>
+<ul>
+<li>The DSMIF peripheral must be stopped prior to entering software standby mode.</li>
+<li>DSMIF is not supported on the U2B-FCC and U2B-EVA devices.</li>
+<li>Error-interrupt handling requires the application callback to read and clear the reported error status.</li>
+<li>Channel comparison is limited to comparing channel 0 against channel 1.</li>
+<li>Port inversion is available only when DSMOP filter support is enabled for the selected device.</li>
+<li>DDR sampling is available only when DSMOP filter support is enabled for the selected device.</li>
+<li>Upper- and lower-limit checking requires error-detection support to be enabled.</li>
+</ul>
+<h1><a class="anchor" id="r-dsmif-examples"></a>
+Examples</h1>
+<h2>Basic Example</h2>
+<p>This is a basic example of minimal use of the ADC in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> r_dsmif_basic_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err;</div><div class="line"></div><div class="line">    <span class="comment">/* Open the DSMIF driver with the common configuration. */</span></div><div class="line">    err = <a class="code" href="group___d_s_m_i_f.html#ga74d4453017c0f52214f7624872dbb9b4">R_DSMIF_Open</a>(&amp;g_dsmif_ctrl, &amp;g_dsmif_example_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    </div><div class="line">    <span class="comment">/* Start DSMIF conversion by software. */</span></div><div class="line">    err = <a class="code" href="group___d_s_m_i_f.html#ga1103d4ad1679f689179bafdda2aada04">R_DSMIF_ScanStart</a>(&amp;g_dsmif_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* The application must wait for the configured filters to stabilize. */</span></div><div class="line">    r_wait_for_filter_stabilization(DSMIF0_FILTER_SETTLING_TIME_SYNCHRONOUS_US);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___d_s_m_i_f.html#gaf4c92adf15725cac8dec286c364e410f">R_DSMIF_ErrorDetectionEnable</a>(&amp;g_dsmif_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Close the DSMIF driver. */</span></div><div class="line">    err = <a class="code" href="group___d_s_m_i_f.html#ga0291812ebf08c4fba5cb2a96b9bb4736">R_DSMIF_Close</a>(&amp;g_dsmif_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">}</div><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> r_dsmif_callback (<a class="code" href="group___a_d_c___a_p_i.html#structst__adc__callback__args">adc_callback_args_t</a> * p_args)</div><div class="line">{</div><div class="line">    <span class="keywordflow">switch</span> (p_args-&gt;<a class="code" href="group___a_d_c___a_p_i.html#a43ff5c25225788d58b4e60463a253c67">event</a>)</div><div class="line">    {</div><div class="line">        <span class="keywordflow">case</span> <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#gga897c9659a7b3c880ab53e6efed651c29a5814b8d047cad5fe7f36ac7d88430ad6">ADC_EVENT_SCAN_COMPLETE_GROUP_0</a>:</div><div class="line">        {</div><div class="line">            uint32_t  conversion;</div><div class="line">            <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = <a class="code" href="group___d_s_m_i_f.html#gad0c435ecd7419eb64f203d746002f172">R_DSMIF_Read32</a>(&amp;g_dsmif_ctrl, p_args-&gt;<a class="code" href="group___a_d_c___a_p_i.html#abb99567c5c9fd61d599a3523cec73b2b">channel</a>, &amp;conversion);</div><div class="line">            <span class="keywordflow">if</span> (FSP_SUCCESS == err)</div><div class="line">            {</div><div class="line">                <span class="comment">/* Application process the converted data. */</span></div><div class="line">                r_dsmif_data_process(p_args-&gt;<a class="code" href="group___a_d_c___a_p_i.html#abb99567c5c9fd61d599a3523cec73b2b">channel</a>, conversion);</div><div class="line">            }</div><div class="line"></div><div class="line">            <span class="keywordflow">break</span>;</div><div class="line">        }</div><div class="line"></div><div class="line">        <span class="keywordflow">case</span> <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#gga897c9659a7b3c880ab53e6efed651c29afb1e8861ebe91e82454cea574144fba7">ADC_EVENT_UPPER_LOWER_LIMIT_ERROR</a>:</div><div class="line">        {</div><div class="line">            <a class="code" href="group___d_s_m_i_f.html#structst__dsmif__error__status">dsmif_error_status_t</a> error_status;</div><div class="line">            <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>            err = <a class="code" href="group___d_s_m_i_f.html#ga229d95cef2677fd1aa53112287ee4638">R_DSMIF_ErrorStatusGet</a>(&amp;g_dsmif_ctrl, &amp;error_status);</div><div class="line">            <span class="keywordflow">if</span> (FSP_SUCCESS == err)</div><div class="line">            {</div><div class="line">                <span class="comment">/* Application process the error status. */</span></div><div class="line">                r_dsmif_error_process(&amp;error_status);</div><div class="line">            }</div><div class="line"></div><div class="line">            <span class="keywordflow">break</span>;</div><div class="line">        }</div><div class="line"></div><div class="line">        <span class="keywordflow">default</span>:</div><div class="line">        {</div><div class="line">            <span class="comment">/* Invalid event. */</span></div><div class="line">            <span class="keywordflow">break</span>;</div><div class="line">        }</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2>Reading Current/Overcurrent/Capture data</h2>
+<p>This is a basic example of how to read the following types of data by OR'ing the appropriate channel mask:</p><ul>
+<li>Current Data</li>
+<li>Overcurrent Data</li>
+<li>Overcurrent Capture Data</li>
+</ul>
+<div class="fragment"><div class="line"></div><div class="line"><span class="keywordtype">void</span> r_dsmif_channel_data_masks_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">   <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err;</div><div class="line">   uint32_t  conversion;</div><div class="line"></div><div class="line">   <span class="keywordflow">if</span> (0U != (g_dsmif_extend.channel_mask &amp; (1U &lt;&lt; <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#gga11901dd9e433c4b14544d58bb3df29fca69dddf5b6edfe54ac25b653d8f62d104">ADC_CHANNEL_0</a>)))</div><div class="line">   {</div><div class="line">     err = <a class="code" href="group___d_s_m_i_f.html#gad0c435ecd7419eb64f203d746002f172">R_DSMIF_Read32</a>(&amp;g_dsmif_ctrl, <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_c_x.html#gga11901dd9e433c4b14544d58bb3df29fca69dddf5b6edfe54ac25b653d8f62d104">ADC_CHANNEL_0</a>, &amp;conversion);</div><div class="line">     assert(FSP_SUCCESS == err);</div><div class="line">   }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:unionu__dsmif__com__cfg"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#unionu__dsmif__com__cfg">u_dsmif_com_cfg</a></td></tr>
+<tr class="separator:unionu__dsmif__com__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:unionu__dsmif__com__int"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#unionu__dsmif__com__int">u_dsmif_com_int</a></td></tr>
+<tr class="separator:unionu__dsmif__com__int"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__filter__channel"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__filter__channel">st_dsmif_filter_channel</a></td></tr>
+<tr class="separator:structst__dsmif__filter__channel"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__cfg">st_dsmif_cfg</a></td></tr>
+<tr class="separator:structst__dsmif__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__filter__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__filter__cfg">st_dsmif_filter_cfg</a></td></tr>
+<tr class="separator:structst__dsmif__filter__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__error__detection__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__error__detection__cfg">st_dsmif_error_detection_cfg</a></td></tr>
+<tr class="separator:structst__dsmif__error__detection__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__clock__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__clock__cfg">st_dsmif_clock_cfg</a></td></tr>
+<tr class="separator:structst__dsmif__clock__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__error__status"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__error__status">st_dsmif_error_status</a></td></tr>
+<tr class="separator:structst__dsmif__error__status"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__interrupt__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__interrupt__cfg">st_dsmif_interrupt_cfg</a></td></tr>
+<tr class="separator:structst__dsmif__interrupt__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__channel__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__channel__cfg">st_dsmif_channel_cfg</a></td></tr>
+<tr class="separator:structst__dsmif__channel__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__extended__cfg">st_dsmif_extended_cfg</a></td></tr>
+<tr class="separator:structst__dsmif__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__dsmif__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#structst__dsmif__instance__ctrl">st_dsmif_instance_ctrl</a></td></tr>
+<tr class="separator:structst__dsmif__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga16c0fa9dbcc7fcb593ca8caac4cf7920"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga4647b6644fba58dcd82c64525d3b02ec">e_dsmif_clock_edge</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga16c0fa9dbcc7fcb593ca8caac4cf7920">dsmif_clock_edge_t</a></td></tr>
+<tr class="separator:ga16c0fa9dbcc7fcb593ca8caac4cf7920"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga77308cbfc807eab059f90b0bdf09aa8e"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga124ac0364626d62a2c6f09d7ddc3bda7">e_dsmif_filter_order</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga77308cbfc807eab059f90b0bdf09aa8e">dsmif_filter_order_t</a></td></tr>
+<tr class="separator:ga77308cbfc807eab059f90b0bdf09aa8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga68b871b0f4ea59f626e2dbaba998e254"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga317d677c0304576bccf904f2c61aac8b">e_dsmif_data_shift</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga68b871b0f4ea59f626e2dbaba998e254">dsmif_data_shift_t</a></td></tr>
+<tr class="separator:ga68b871b0f4ea59f626e2dbaba998e254"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadc84a07045c1e9a72f7929acf126324a"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga6993dce7fd69d89da6cfb551f46868d4">e_dsmif_filter</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gadc84a07045c1e9a72f7929acf126324a">dsmif_filter_t</a></td></tr>
+<tr class="separator:gadc84a07045c1e9a72f7929acf126324a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9c6a588db98e3b4f66360aa0caac9029"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga3555f098288aa8125739220731de628d">e_dsmif_filter_st</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga9c6a588db98e3b4f66360aa0caac9029">dsmif_filter_st_t</a></td></tr>
+<tr class="separator:ga9c6a588db98e3b4f66360aa0caac9029"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9eda4fb5e5c21f624ecc46a6a4a15a3a"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga14ea0d65510a9d4953ba628fab6816c4">e_dsmif_comparator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga9eda4fb5e5c21f624ecc46a6a4a15a3a">dsmif_comparator_t</a></td></tr>
+<tr class="separator:ga9eda4fb5e5c21f624ecc46a6a4a15a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga83869792d469f2d8be323492302009d9"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#gaabbfa905b0c85c7bf20bccd966245f15">e_dsmif_comparator_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga83869792d469f2d8be323492302009d9">dsmif_comparator_cfg_t</a></td></tr>
+<tr class="separator:ga83869792d469f2d8be323492302009d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga77500a42cea056633a99d584368abce6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#gad558f21ee0d967cfc197ad66e8f2026a">e_dsmif_overcurrent_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga77500a42cea056633a99d584368abce6">dsmif_overcurrent_status_t</a></td></tr>
+<tr class="separator:ga77500a42cea056633a99d584368abce6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga325dc696147db58cac9f5c2bef786c4b"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga114a8700dcaa939abb92eb6ba3d2805c">e_dsmif_extended_sampling_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga325dc696147db58cac9f5c2bef786c4b">dsmif_extended_sampling_mode_t</a></td></tr>
+<tr class="separator:ga325dc696147db58cac9f5c2bef786c4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga917edeba56deb4d6c8fdbb3f61b90dac"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga9656c89f5ce5052859eb23d5cf4401e1">e_dsmif_input_inversion_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga917edeba56deb4d6c8fdbb3f61b90dac">dsmif_input_inversion_mode_t</a></td></tr>
+<tr class="separator:ga917edeba56deb4d6c8fdbb3f61b90dac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabcd8fcf5149044ca2e5325acdd009605"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#gacf5f39c66c9f687c1e365334fa7bd040">e_dsmif_port_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gabcd8fcf5149044ca2e5325acdd009605">dsmif_port_sel_t</a></td></tr>
+<tr class="separator:gabcd8fcf5149044ca2e5325acdd009605"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga67d6658db79e6b3f22a3bb03a37a0729"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga05cdd6af39645a056f4dbc388914f7ce">e_dsmif_test_data_injection</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga67d6658db79e6b3f22a3bb03a37a0729">dsmif_test_data_injection_t</a></td></tr>
+<tr class="separator:ga67d6658db79e6b3f22a3bb03a37a0729"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga96f51b354fb6bdfc71e34251967760a6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga417d63684a0a8a8b773528fca970e3f1">e_dsmif_request_ouput_sel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga96f51b354fb6bdfc71e34251967760a6">dsmif_request_ouput_sel_t</a></td></tr>
+<tr class="separator:ga96f51b354fb6bdfc71e34251967760a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2897218d5509e8fd47e41bc44b81bc9c"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga3d7424a9f67b774e4c0b7f21b61bfb77">e_dsmif_filter_1_bypass</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga2897218d5509e8fd47e41bc44b81bc9c">dsmif_filter_1_bypass_t</a></td></tr>
+<tr class="separator:ga2897218d5509e8fd47e41bc44b81bc9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4dd4409df451cab5ddccf1e4eedeb16f"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga4c7ed7fe78896940e0eaceb27aed7524">e_dsmif_filter_0_bypass</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga4dd4409df451cab5ddccf1e4eedeb16f">dsmif_filter_0_bypass_t</a></td></tr>
+<tr class="separator:ga4dd4409df451cab5ddccf1e4eedeb16f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4b66ca212e20b23a466f9d4a193f933b"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga003960c0eff69a5ebe035570b5069d2d">e_dsmif_filter_1_decimation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga4b66ca212e20b23a466f9d4a193f933b">dsmif_filter_1_decimation_t</a></td></tr>
+<tr class="separator:ga4b66ca212e20b23a466f9d4a193f933b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac1cf717b2f63f4c858998272b68e3578"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga0fad69f9700e7c4456cecd5fe8dc019b">e_dsmif_filter_0_decimation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gac1cf717b2f63f4c858998272b68e3578">dsmif_filter_0_decimation_t</a></td></tr>
+<tr class="separator:gac1cf717b2f63f4c858998272b68e3578"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab514b0a2827e13021a625e5e8feb02fd"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga128b50324d31acdfd22bfd4f716aa1bc">e_dsmif_compare_error_int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gab514b0a2827e13021a625e5e8feb02fd">dsmif_compare_error_int_t</a></td></tr>
+<tr class="separator:gab514b0a2827e13021a625e5e8feb02fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2adc48ee8a9f47180a3294a24a971f5d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga42a19fe30d2c436fce961914e73e4f93">e_dsmif_timming_error0_int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga2adc48ee8a9f47180a3294a24a971f5d">dsmif_timming_error0_int_t</a></td></tr>
+<tr class="separator:ga2adc48ee8a9f47180a3294a24a971f5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga41f9047c4ef139924b2bb6943c973370"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___d_s_m_i_f.html#gab0ab859f2e2ef20ea20720f652dc7860">e_dsmif_timming_error1_int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga41f9047c4ef139924b2bb6943c973370">dsmif_timming_error1_int_t</a></td></tr>
+<tr class="separator:ga41f9047c4ef139924b2bb6943c973370"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2adc435850dabca99274869e84a82bae"><td class="memItemLeft" align="right" valign="top">typedef union <a class="el" href="group___d_s_m_i_f.html#unionu__dsmif__com__cfg">u_dsmif_com_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga2adc435850dabca99274869e84a82bae">dsmif_com_cfg_t</a></td></tr>
+<tr class="separator:ga2adc435850dabca99274869e84a82bae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa8662442ff11807ee65c8e03a4c6925d"><td class="memItemLeft" align="right" valign="top">typedef union <a class="el" href="group___d_s_m_i_f.html#unionu__dsmif__com__int">u_dsmif_com_int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gaa8662442ff11807ee65c8e03a4c6925d">dsmif_com_int_t</a></td></tr>
+<tr class="separator:gaa8662442ff11807ee65c8e03a4c6925d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2cc300a029ceb15453ae569c08ae931b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__filter__channel">st_dsmif_filter_channel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga2cc300a029ceb15453ae569c08ae931b">dsmif_filter_channel_t</a></td></tr>
+<tr class="separator:ga2cc300a029ceb15453ae569c08ae931b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga87f6ce4a9bf8100d86ffca1b313be5a1"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__cfg">st_dsmif_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga87f6ce4a9bf8100d86ffca1b313be5a1">dsmif_cfg_t</a></td></tr>
+<tr class="separator:ga87f6ce4a9bf8100d86ffca1b313be5a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gade6c3a4786191c4195cf8911c3103b49"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__filter__cfg">st_dsmif_filter_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gade6c3a4786191c4195cf8911c3103b49">dsmif_filter_cfg_t</a></td></tr>
+<tr class="separator:gade6c3a4786191c4195cf8911c3103b49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabf79f1949120cd14e2812e7e617a05df"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__error__detection__cfg">st_dsmif_error_detection_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gabf79f1949120cd14e2812e7e617a05df">dsmif_error_detection_cfg_t</a></td></tr>
+<tr class="separator:gabf79f1949120cd14e2812e7e617a05df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7d25cb0ae8e24eae2b1e14498ccd4c68"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__clock__cfg">st_dsmif_clock_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga7d25cb0ae8e24eae2b1e14498ccd4c68">dsmif_clock_cfg_t</a></td></tr>
+<tr class="separator:ga7d25cb0ae8e24eae2b1e14498ccd4c68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab6912f60ad45989d64733f6309261a75"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__error__status">st_dsmif_error_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gab6912f60ad45989d64733f6309261a75">dsmif_error_status_t</a></td></tr>
+<tr class="separator:gab6912f60ad45989d64733f6309261a75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9da5118d576cef92cb22a591dbb7a3c2"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__interrupt__cfg">st_dsmif_interrupt_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga9da5118d576cef92cb22a591dbb7a3c2">dsmif_interrupt_cfg_t</a></td></tr>
+<tr class="separator:ga9da5118d576cef92cb22a591dbb7a3c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa2a4102bcb22c9260569205e6b27c1a9"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__channel__cfg">st_dsmif_channel_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gaa2a4102bcb22c9260569205e6b27c1a9">dsmif_channel_cfg_t</a></td></tr>
+<tr class="separator:gaa2a4102bcb22c9260569205e6b27c1a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga06bc1d95694c88e6d19b96f796138250"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__extended__cfg">st_dsmif_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga06bc1d95694c88e6d19b96f796138250">dsmif_extended_cfg_t</a></td></tr>
+<tr class="separator:ga06bc1d95694c88e6d19b96f796138250"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaeb03d316e1c34a4290c2f140d8e761c1"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__instance__ctrl">st_dsmif_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gaeb03d316e1c34a4290c2f140d8e761c1">dsmif_instance_ctrl_t</a></td></tr>
+<tr class="separator:gaeb03d316e1c34a4290c2f140d8e761c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gabe646ca4065c50f8d7f064086439f3e4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gabe646ca4065c50f8d7f064086439f3e4">e_dsmif_current_data</a> </td></tr>
+<tr class="separator:gabe646ca4065c50f8d7f064086439f3e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8639f193acb80b03b4820e973dc4e5c8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga8639f193acb80b03b4820e973dc4e5c8">e_dsmif_clock_direction</a> </td></tr>
+<tr class="separator:ga8639f193acb80b03b4820e973dc4e5c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4647b6644fba58dcd82c64525d3b02ec"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga4647b6644fba58dcd82c64525d3b02ec">e_dsmif_clock_edge</a> </td></tr>
+<tr class="separator:ga4647b6644fba58dcd82c64525d3b02ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga124ac0364626d62a2c6f09d7ddc3bda7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga124ac0364626d62a2c6f09d7ddc3bda7">e_dsmif_filter_order</a> </td></tr>
+<tr class="separator:ga124ac0364626d62a2c6f09d7ddc3bda7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga317d677c0304576bccf904f2c61aac8b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga317d677c0304576bccf904f2c61aac8b">e_dsmif_data_shift</a> </td></tr>
+<tr class="separator:ga317d677c0304576bccf904f2c61aac8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6993dce7fd69d89da6cfb551f46868d4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga6993dce7fd69d89da6cfb551f46868d4">e_dsmif_filter</a> </td></tr>
+<tr class="separator:ga6993dce7fd69d89da6cfb551f46868d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3555f098288aa8125739220731de628d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga3555f098288aa8125739220731de628d">e_dsmif_filter_st</a> </td></tr>
+<tr class="separator:ga3555f098288aa8125739220731de628d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga14ea0d65510a9d4953ba628fab6816c4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga14ea0d65510a9d4953ba628fab6816c4">e_dsmif_comparator</a> </td></tr>
+<tr class="separator:ga14ea0d65510a9d4953ba628fab6816c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaabbfa905b0c85c7bf20bccd966245f15"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gaabbfa905b0c85c7bf20bccd966245f15">e_dsmif_comparator_cfg</a> </td></tr>
+<tr class="separator:gaabbfa905b0c85c7bf20bccd966245f15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad558f21ee0d967cfc197ad66e8f2026a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gad558f21ee0d967cfc197ad66e8f2026a">e_dsmif_overcurrent_status</a> </td></tr>
+<tr class="separator:gad558f21ee0d967cfc197ad66e8f2026a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga114a8700dcaa939abb92eb6ba3d2805c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga114a8700dcaa939abb92eb6ba3d2805c">e_dsmif_extended_sampling_mode</a> </td></tr>
+<tr class="separator:ga114a8700dcaa939abb92eb6ba3d2805c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9656c89f5ce5052859eb23d5cf4401e1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga9656c89f5ce5052859eb23d5cf4401e1">e_dsmif_input_inversion_mode</a> </td></tr>
+<tr class="separator:ga9656c89f5ce5052859eb23d5cf4401e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacf5f39c66c9f687c1e365334fa7bd040"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gacf5f39c66c9f687c1e365334fa7bd040">e_dsmif_port_sel</a> </td></tr>
+<tr class="separator:gacf5f39c66c9f687c1e365334fa7bd040"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga05cdd6af39645a056f4dbc388914f7ce"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga05cdd6af39645a056f4dbc388914f7ce">e_dsmif_test_data_injection</a> </td></tr>
+<tr class="separator:ga05cdd6af39645a056f4dbc388914f7ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga417d63684a0a8a8b773528fca970e3f1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga417d63684a0a8a8b773528fca970e3f1">e_dsmif_request_ouput_sel</a> </td></tr>
+<tr class="separator:ga417d63684a0a8a8b773528fca970e3f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3d7424a9f67b774e4c0b7f21b61bfb77"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga3d7424a9f67b774e4c0b7f21b61bfb77">e_dsmif_filter_1_bypass</a> </td></tr>
+<tr class="separator:ga3d7424a9f67b774e4c0b7f21b61bfb77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4c7ed7fe78896940e0eaceb27aed7524"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga4c7ed7fe78896940e0eaceb27aed7524">e_dsmif_filter_0_bypass</a> </td></tr>
+<tr class="separator:ga4c7ed7fe78896940e0eaceb27aed7524"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga003960c0eff69a5ebe035570b5069d2d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga003960c0eff69a5ebe035570b5069d2d">e_dsmif_filter_1_decimation</a> </td></tr>
+<tr class="separator:ga003960c0eff69a5ebe035570b5069d2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0fad69f9700e7c4456cecd5fe8dc019b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga0fad69f9700e7c4456cecd5fe8dc019b">e_dsmif_filter_0_decimation</a> </td></tr>
+<tr class="separator:ga0fad69f9700e7c4456cecd5fe8dc019b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga128b50324d31acdfd22bfd4f716aa1bc"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga128b50324d31acdfd22bfd4f716aa1bc">e_dsmif_compare_error_int</a> </td></tr>
+<tr class="separator:ga128b50324d31acdfd22bfd4f716aa1bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga42a19fe30d2c436fce961914e73e4f93"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ga42a19fe30d2c436fce961914e73e4f93">e_dsmif_timming_error0_int</a> </td></tr>
+<tr class="separator:ga42a19fe30d2c436fce961914e73e4f93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab0ab859f2e2ef20ea20720f652dc7860"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#gab0ab859f2e2ef20ea20720f652dc7860">e_dsmif_timming_error1_int</a> </td></tr>
+<tr class="separator:gab0ab859f2e2ef20ea20720f652dc7860"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="unionu__dsmif__com__cfg" id="unionu__dsmif__com__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#unionu__dsmif__com__cfg">&#9670;&nbsp;</a></span>u_dsmif_com_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">union u_dsmif_com_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Comparator config for DSMIFnCCFG. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="aee872d01c244a1503e814c05acdf07ad"></a>uint32_t</td>
+<td class="fieldname">
+comcfg</td>
+<td class="fielddoc">
+Raw comcfg register value. </td></tr>
+<tr><td class="fieldtype">
+<a id="a98a6253a86d0b60f948b5a7eed92a60a"></a>struct <a class="el" href="group___d_s_m_i_f.html#structu__dsmif__com__cfg_8comcfg__b">u_dsmif_com_cfg</a></td>
+<td class="fieldname">
+comcfg_b</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="unionu__dsmif__com__int" id="unionu__dsmif__com__int"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#unionu__dsmif__com__int">&#9670;&nbsp;</a></span>u_dsmif_com_int</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">union u_dsmif_com_int</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Comparator Interrupt. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ab8840cb42ce264363aadc939d0ee22e4"></a>uint32_t</td>
+<td class="fieldname">
+comint</td>
+<td class="fielddoc">
+Raw comint register value. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2844506e10f2b4dbf67cc30d7645de0e"></a>struct <a class="el" href="group___d_s_m_i_f.html#structu__dsmif__com__int_8comint__b">u_dsmif_com_int</a></td>
+<td class="fieldname">
+comint_b</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__filter__channel" id="structst__dsmif__filter__channel"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__filter__channel">&#9670;&nbsp;</a></span>st_dsmif_filter_channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_filter_channel</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>filter enable register channel for DSMIFnFERm and DSMIFnTAGm. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a79c376c0ef47ec123816b9ee8cd12e11"></a><a class="el" href="group___d_s_m_i_f.html#gadc84a07045c1e9a72f7929acf126324a">dsmif_filter_t</a></td>
+<td class="fieldname">
+filen</td>
+<td class="fielddoc">
+Enable or disable the channel filter. </td></tr>
+<tr><td class="fieldtype">
+<a id="a99c597574c08af45adda155bfc243058"></a>uint32_t</td>
+<td class="fieldname">
+dfetag</td>
+<td class="fielddoc">
+DFE tag associated with this channel output. </td></tr>
+<tr><td class="fieldtype">
+<a id="a87d75734f6cdcf47cbb0146e27fe35bf"></a>uint32_t</td>
+<td class="fieldname">
+input_offset</td>
+<td class="fielddoc">
+Input offset applied before filtering. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__cfg" id="structst__dsmif__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__cfg">&#9670;&nbsp;</a></span>st_dsmif_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Config register channel for DSMIFnCFGm. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a5f4623ced562a6d3777b2468187553e7"></a><a class="el" href="group___d_s_m_i_f.html#ga4dd4409df451cab5ddccf1e4eedeb16f">dsmif_filter_0_bypass_t</a></td>
+<td class="fieldname">
+filter_0_bypass</td>
+<td class="fielddoc">
+Filter 0 bypass selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="a78588c687b4e6b44e30c992030aee272"></a><a class="el" href="group___d_s_m_i_f.html#ga2897218d5509e8fd47e41bc44b81bc9c">dsmif_filter_1_bypass_t</a></td>
+<td class="fieldname">
+filter_1_bypass</td>
+<td class="fielddoc">
+Filter 1 bypass selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae964b101cf8abd7ff56e2295a018751c"></a><a class="el" href="group___d_s_m_i_f.html#ga96f51b354fb6bdfc71e34251967760a6">dsmif_request_ouput_sel_t</a></td>
+<td class="fieldname">
+request_output_sel</td>
+<td class="fielddoc">
+DFE request and interrupt output selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="a431e24adc4c186d31658325ada2dfbf4"></a><a class="el" href="group___d_s_m_i_f.html#ga67d6658db79e6b3f22a3bb03a37a0729">dsmif_test_data_injection_t</a></td>
+<td class="fieldname">
+test_data_injection</td>
+<td class="fielddoc">
+Test-data injection selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="a6346a7fade469dd114b8fff49e902021"></a><a class="el" href="group___d_s_m_i_f.html#gac1cf717b2f63f4c858998272b68e3578">dsmif_filter_0_decimation_t</a></td>
+<td class="fieldname">
+filter_0_decimation</td>
+<td class="fielddoc">
+Filter 0 decimation selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac2e6d092a7d6869881ad517480b6a8e7"></a><a class="el" href="group___d_s_m_i_f.html#ga4b66ca212e20b23a466f9d4a193f933b">dsmif_filter_1_decimation_t</a></td>
+<td class="fieldname">
+filter_1_decimation</td>
+<td class="fielddoc">
+Filter 1 decimation selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="aad285ea0df0918174333cba59ce275a4"></a><a class="el" href="group___d_s_m_i_f.html#gabcd8fcf5149044ca2e5325acdd009605">dsmif_port_sel_t</a></td>
+<td class="fieldname">
+port_sel</td>
+<td class="fielddoc">
+Extended input-port selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8ed9363529de4bfb7d60c5b84c5088fc"></a><a class="el" href="group___d_s_m_i_f.html#ga917edeba56deb4d6c8fdbb3f61b90dac">dsmif_input_inversion_mode_t</a></td>
+<td class="fieldname">
+input_version_mode</td>
+<td class="fielddoc">
+Input polarity inversion selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7bbf4ba1ed7c9c32b9c253624a0257d5"></a><a class="el" href="group___d_s_m_i_f.html#ga325dc696147db58cac9f5c2bef786c4b">dsmif_extended_sampling_mode_t</a></td>
+<td class="fieldname">
+extended_sampling_mode</td>
+<td class="fielddoc">
+Normal or DDR sampling mode selection. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__filter__cfg" id="structst__dsmif__filter__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__filter__cfg">&#9670;&nbsp;</a></span>st_dsmif_filter_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_filter_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Filter configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a319d656c90d66ae12080620000d9cdac"></a><a class="el" href="group___d_s_m_i_f.html#ga77308cbfc807eab059f90b0bdf09aa8e">dsmif_filter_order_t</a></td>
+<td class="fieldname">
+filter_order</td>
+<td class="fielddoc">
+Sinc filter order (1st, 2nd, or 3rd) </td></tr>
+<tr><td class="fieldtype">
+<a id="a1b46853fe02ec3a70bd04313dda848d7"></a><a class="el" href="group___d_s_m_i_f.html#ga68b871b0f4ea59f626e2dbaba998e254">dsmif_data_shift_t</a></td>
+<td class="fieldname">
+data_shift</td>
+<td class="fielddoc">
+Data shift setting. </td></tr>
+<tr><td class="fieldtype">
+<a id="ab78fb07d34776cb15ed6724f7048fd36"></a>uint8_t</td>
+<td class="fieldname">
+decimation_count</td>
+<td class="fielddoc">
+Decimation count [0,255]. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__error__detection__cfg" id="structst__dsmif__error__detection__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__error__detection__cfg">&#9670;&nbsp;</a></span>st_dsmif_error_detection_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_error_detection_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel error configuration:</p><ul>
+<li>Overcurrent upper/lower limit error detection </li>
+</ul>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a3a0409cb408098d8db892fc2dc459fbb"></a>union <a class="el" href="group___d_s_m_i_f.html#unionst__dsmif__error__detection__cfg_8overcurrent__detection__enable__cfg">st_dsmif_error_detection_cfg</a></td>
+<td class="fieldname">
+overcurrent_detection_enable_cfg</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a8b7ed19f8032aa8bd4284493206ee526"></a>uint32_t</td>
+<td class="fieldname">
+overcurrent_lower_limit[2]</td>
+<td class="fielddoc">
+Overcurrent lower limit settings. </td></tr>
+<tr><td class="fieldtype">
+<a id="a7278cb5bb6f0a92a725284066d897fa8"></a>uint32_t</td>
+<td class="fieldname">
+overcurrent_upper_limit[2]</td>
+<td class="fielddoc">
+Overcurrent upper limit settings. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2cecd93ade828841d3c71766811de7e0"></a><a class="el" href="group___d_s_m_i_f.html#gade6c3a4786191c4195cf8911c3103b49">dsmif_filter_cfg_t</a></td>
+<td class="fieldname">
+overcurrent_filter_cfg</td>
+<td class="fielddoc">
+Sinc filter configuration for overcurrent detection. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__clock__cfg" id="structst__dsmif__clock__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__clock__cfg">&#9670;&nbsp;</a></span>st_dsmif_clock_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_clock_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel clock configuration </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a3251bd0a0539639ab62d32a5b32c4139"></a>dsmif_clock_direction_t</td>
+<td class="fieldname">
+direction</td>
+<td class="fielddoc">
+A/D conversion clock master/slave switching. </td></tr>
+<tr><td class="fieldtype">
+<a id="a93aee0e046ade7839bd6b8508ee6f8a5"></a><a class="el" href="group___d_s_m_i_f.html#ga16c0fa9dbcc7fcb593ca8caac4cf7920">dsmif_clock_edge_t</a></td>
+<td class="fieldname">
+edge</td>
+<td class="fielddoc">
+Sampling edge selection. </td></tr>
+<tr><td class="fieldtype">
+<a id="a93cb582abb3bc198c473838852f13ebd"></a>uint32_t</td>
+<td class="fieldname">
+divider</td>
+<td class="fielddoc">
+A/D conversion clock division ratio. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__error__status" id="structst__dsmif__error__status"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__error__status">&#9670;&nbsp;</a></span>st_dsmif_error_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_error_status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Error status. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ae3e9dbe0f1e923be89527c9efa3df7e4"></a><a class="el" href="group___d_s_m_i_f.html#ga77500a42cea056633a99d584368abce6">dsmif_overcurrent_status_t</a></td>
+<td class="fieldname">
+channel_overcurrent_status</td>
+<td class="fielddoc">
+Channel Overcurrent state. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__interrupt__cfg" id="structst__dsmif__interrupt__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__interrupt__cfg">&#9670;&nbsp;</a></span>st_dsmif_interrupt_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_interrupt_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel interrupt configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a87523e970d34e2ae8cd5ee1b4beaa1f6"></a><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a></td>
+<td class="fieldname">
+error_irq</td>
+<td class="fielddoc">
+Channel capture data interrupt request. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3e75f5fc3497809be616ac742771472c"></a>uint8_t</td>
+<td class="fieldname">
+error_ipl</td>
+<td class="fielddoc">
+Channel capture data interrupt priority. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac671e44e79c4ff95f6c05067dd5b0d79"></a><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a></td>
+<td class="fieldname">
+data_update_irq</td>
+<td class="fielddoc">
+Channel current data update interrupt request. </td></tr>
+<tr><td class="fieldtype">
+<a id="a72332024f7a031d36d5048555136887d"></a>uint8_t</td>
+<td class="fieldname">
+data_update_ipl</td>
+<td class="fielddoc">
+Channel current data update interrupt priority. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__channel__cfg" id="structst__dsmif__channel__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__channel__cfg">&#9670;&nbsp;</a></span>st_dsmif_channel_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_channel_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Channel configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ab87801cfb02c4abbf744de147e391afc"></a><a class="el" href="group___d_s_m_i_f.html#ga7d25cb0ae8e24eae2b1e14498ccd4c68">dsmif_clock_cfg_t</a></td>
+<td class="fieldname">
+clock_cfg</td>
+<td class="fielddoc">
+Channel clock configuration. </td></tr>
+<tr><td class="fieldtype">
+<a id="a13a45cfb46bddfa34b3047dfa1502fce"></a><a class="el" href="group___d_s_m_i_f.html#gade6c3a4786191c4195cf8911c3103b49">dsmif_filter_cfg_t</a></td>
+<td class="fieldname">
+filter_cfg</td>
+<td class="fielddoc">
+Channel sinc filter configuration. </td></tr>
+<tr><td class="fieldtype">
+<a id="aac20ec68b6b3d50d997896cb65162cbf"></a><a class="el" href="group___d_s_m_i_f.html#ga9da5118d576cef92cb22a591dbb7a3c2">dsmif_interrupt_cfg_t</a></td>
+<td class="fieldname">
+irq_cfg</td>
+<td class="fielddoc">
+Channel interrupt configuration. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__extended__cfg" id="structst__dsmif__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__extended__cfg">&#9670;&nbsp;</a></span>st_dsmif_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>DSMIF configuration extension. This extension is required and must be provided in dsmif_cfg_t::p_extend. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="af306e15cbdeb6034cc12ade18360ad18"></a><a class="el" href="group___d_s_m_i_f.html#ga2adc435850dabca99274869e84a82bae">dsmif_com_cfg_t</a></td>
+<td class="fieldname">
+com_cfg</td>
+<td class="fielddoc">
+Comparator configuration. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad3d9d9fdc288b4b4f71269e1534f1580"></a><a class="el" href="group___d_s_m_i_f.html#gaa8662442ff11807ee65c8e03a4c6925d">dsmif_com_int_t</a></td>
+<td class="fieldname">
+com_int</td>
+<td class="fielddoc">
+DSMIFnCIEN. </td></tr>
+<tr><td class="fieldtype">
+<a id="a9f419f77eeeb4fa0993ee5f9bd5b05f8"></a><a class="el" href="group___d_s_m_i_f.html#gaa8662442ff11807ee65c8e03a4c6925d">dsmif_com_int_t</a></td>
+<td class="fieldname">
+com_int_mask</td>
+<td class="fielddoc">
+DSMIFnCIMK. </td></tr>
+<tr><td class="fieldtype">
+<a id="a12ad3aac764abd922e925fd2f602b836"></a><a class="el" href="group___d_s_m_i_f.html#gaa8662442ff11807ee65c8e03a4c6925d">dsmif_com_int_t</a></td>
+<td class="fieldname">
+com_error_mask</td>
+<td class="fielddoc">
+DSMIFnCERM. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac8aaed2257d9ddc0277d898db8fd9bcd"></a>uint32_t</td>
+<td class="fieldname">
+compare_monitor</td>
+<td class="fielddoc">
+Comparator monitor. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3acf7fe74040cadc40d0de5a8fd4ef40"></a>uint32_t</td>
+<td class="fieldname">
+channel_mask</td>
+<td class="fielddoc">
+Channel bitmask. </td></tr>
+<tr><td class="fieldtype">
+<a id="acc38d3b33f71c54678de37b90e4a32f0"></a><a class="el" href="group___d_s_m_i_f.html#gaa2a4102bcb22c9260569205e6b27c1a9">dsmif_channel_cfg_t</a> const  *</td>
+<td class="fieldname">
+p_channel_cfgs[DSMIF_MAX_NUM_CHANNELS]</td>
+<td class="fielddoc">
+Configuration for each channel, set to NULL if unused. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__dsmif__instance__ctrl" id="structst__dsmif__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__dsmif__instance__ctrl">&#9670;&nbsp;</a></span>st_dsmif_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_dsmif_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>DSMIF instance control block. DO NOT INITIALIZE. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:ad79f099e9fce9c9701fcac71e2b5f125"><td class="memItemLeft" align="right" valign="top"><a id="ad79f099e9fce9c9701fcac71e2b5f125"></a>
+R_DSMIF0_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#ad79f099e9fce9c9701fcac71e2b5f125">p_reg</a></td></tr>
+<tr class="memdesc:ad79f099e9fce9c9701fcac71e2b5f125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base register for this unit. <br /></td></tr>
+<tr class="separator:ad79f099e9fce9c9701fcac71e2b5f125"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d0beaf74d6510b905afc90b7272ff09"><td class="memItemLeft" align="right" valign="top"><a id="a7d0beaf74d6510b905afc90b7272ff09"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#gafa22457737b081782b0e10c811b29360">adc_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#a7d0beaf74d6510b905afc90b7272ff09">p_cfg</a></td></tr>
+<tr class="memdesc:a7d0beaf74d6510b905afc90b7272ff09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the configuration passed to Open. <br /></td></tr>
+<tr class="separator:a7d0beaf74d6510b905afc90b7272ff09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4535e266adbdd0cd154fa27f13fc17de"><td class="memItemLeft" align="right" valign="top"><a id="a4535e266adbdd0cd154fa27f13fc17de"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#a4535e266adbdd0cd154fa27f13fc17de">open</a></td></tr>
+<tr class="memdesc:a4535e266adbdd0cd154fa27f13fc17de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether the <a class="el" href="group___d_s_m_i_f.html#a4535e266adbdd0cd154fa27f13fc17de" title="Indicates whether the open() API has been successfully called. ">open()</a> API has been successfully called. <br /></td></tr>
+<tr class="separator:a4535e266adbdd0cd154fa27f13fc17de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f4ad1ed71cc759e55700f477a723a89"><td class="memItemLeft" align="right" valign="top"><a id="a5f4ad1ed71cc759e55700f477a723a89"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#a5f4ad1ed71cc759e55700f477a723a89">p_callback</a> )(<a class="el" href="group___a_d_c___a_p_i.html#ga026e14fefc287fa7976db2b6db0b4710">adc_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:a5f4ad1ed71cc759e55700f477a723a89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback that is called when an dsmif_event_t occurs. <br /></td></tr>
+<tr class="separator:a5f4ad1ed71cc759e55700f477a723a89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44a6bb83e47a83a42e8ef458e55bf387"><td class="memItemLeft" align="right" valign="top"><a id="a44a6bb83e47a83a42e8ef458e55bf387"></a>
+<a class="el" href="group___a_d_c___a_p_i.html#ga026e14fefc287fa7976db2b6db0b4710">adc_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___d_s_m_i_f.html#a44a6bb83e47a83a42e8ef458e55bf387">p_callback_memory</a></td></tr>
+<tr class="memdesc:a44a6bb83e47a83a42e8ef458e55bf387"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to non-secure memory that can be used to pass arguments to a callback in non-secure memory. <br /></td></tr>
+<tr class="separator:a44a6bb83e47a83a42e8ef458e55bf387"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga16c0fa9dbcc7fcb593ca8caac4cf7920"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga16c0fa9dbcc7fcb593ca8caac4cf7920">&#9670;&nbsp;</a></span>dsmif_clock_edge_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga4647b6644fba58dcd82c64525d3b02ec">e_dsmif_clock_edge</a>  <a class="el" href="group___d_s_m_i_f.html#ga16c0fa9dbcc7fcb593ca8caac4cf7920">dsmif_clock_edge_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the clock edge for sampling DSMIF data. </p>
+
+</div>
+</div>
+<a id="ga77308cbfc807eab059f90b0bdf09aa8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga77308cbfc807eab059f90b0bdf09aa8e">&#9670;&nbsp;</a></span>dsmif_filter_order_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga124ac0364626d62a2c6f09d7ddc3bda7">e_dsmif_filter_order</a>  <a class="el" href="group___d_s_m_i_f.html#ga77308cbfc807eab059f90b0bdf09aa8e">dsmif_filter_order_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the DSMIF filter order. </p>
+
+</div>
+</div>
+<a id="ga68b871b0f4ea59f626e2dbaba998e254"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga68b871b0f4ea59f626e2dbaba998e254">&#9670;&nbsp;</a></span>dsmif_data_shift_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga317d677c0304576bccf904f2c61aac8b">e_dsmif_data_shift</a>  <a class="el" href="group___d_s_m_i_f.html#ga68b871b0f4ea59f626e2dbaba998e254">dsmif_data_shift_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the [MSB,LSB] that are copied from the filter output into the data register. </p>
+
+</div>
+</div>
+<a id="gadc84a07045c1e9a72f7929acf126324a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadc84a07045c1e9a72f7929acf126324a">&#9670;&nbsp;</a></span>dsmif_filter_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga6993dce7fd69d89da6cfb551f46868d4">e_dsmif_filter</a>  <a class="el" href="group___d_s_m_i_f.html#gadc84a07045c1e9a72f7929acf126324a">dsmif_filter_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter enable for DSMIFnFERm. </p>
+
+</div>
+</div>
+<a id="ga9c6a588db98e3b4f66360aa0caac9029"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9c6a588db98e3b4f66360aa0caac9029">&#9670;&nbsp;</a></span>dsmif_filter_st_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga3555f098288aa8125739220731de628d">e_dsmif_filter_st</a>  <a class="el" href="group___d_s_m_i_f.html#ga9c6a588db98e3b4f66360aa0caac9029">dsmif_filter_st_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter status for DSMIFnFERm. </p>
+
+</div>
+</div>
+<a id="ga9eda4fb5e5c21f624ecc46a6a4a15a3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9eda4fb5e5c21f624ecc46a6a4a15a3a">&#9670;&nbsp;</a></span>dsmif_comparator_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga14ea0d65510a9d4953ba628fab6816c4">e_dsmif_comparator</a>  <a class="el" href="group___d_s_m_i_f.html#ga9eda4fb5e5c21f624ecc46a6a4a15a3a">dsmif_comparator_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select enable comparator for DSMIFnCCFG. </p>
+
+</div>
+</div>
+<a id="ga83869792d469f2d8be323492302009d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga83869792d469f2d8be323492302009d9">&#9670;&nbsp;</a></span>dsmif_comparator_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#gaabbfa905b0c85c7bf20bccd966245f15">e_dsmif_comparator_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#ga83869792d469f2d8be323492302009d9">dsmif_comparator_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the comparator config register for DSMIFnCCFG. </p>
+
+</div>
+</div>
+<a id="ga77500a42cea056633a99d584368abce6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga77500a42cea056633a99d584368abce6">&#9670;&nbsp;</a></span>dsmif_overcurrent_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#gad558f21ee0d967cfc197ad66e8f2026a">e_dsmif_overcurrent_status</a>  <a class="el" href="group___d_s_m_i_f.html#ga77500a42cea056633a99d584368abce6">dsmif_overcurrent_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DSMIF Channel overcurrent status. </p>
+
+</div>
+</div>
+<a id="ga325dc696147db58cac9f5c2bef786c4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga325dc696147db58cac9f5c2bef786c4b">&#9670;&nbsp;</a></span>dsmif_extended_sampling_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga114a8700dcaa939abb92eb6ba3d2805c">e_dsmif_extended_sampling_mode</a>  <a class="el" href="group___d_s_m_i_f.html#ga325dc696147db58cac9f5c2bef786c4b">dsmif_extended_sampling_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select extended sampling mode for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="ga917edeba56deb4d6c8fdbb3f61b90dac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga917edeba56deb4d6c8fdbb3f61b90dac">&#9670;&nbsp;</a></span>dsmif_input_inversion_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga9656c89f5ce5052859eb23d5cf4401e1">e_dsmif_input_inversion_mode</a>  <a class="el" href="group___d_s_m_i_f.html#ga917edeba56deb4d6c8fdbb3f61b90dac">dsmif_input_inversion_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select port inversion for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="gabcd8fcf5149044ca2e5325acdd009605"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabcd8fcf5149044ca2e5325acdd009605">&#9670;&nbsp;</a></span>dsmif_port_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#gacf5f39c66c9f687c1e365334fa7bd040">e_dsmif_port_sel</a>  <a class="el" href="group___d_s_m_i_f.html#gabcd8fcf5149044ca2e5325acdd009605">dsmif_port_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select extended port for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="ga67d6658db79e6b3f22a3bb03a37a0729"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga67d6658db79e6b3f22a3bb03a37a0729">&#9670;&nbsp;</a></span>dsmif_test_data_injection_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga05cdd6af39645a056f4dbc388914f7ce">e_dsmif_test_data_injection</a>  <a class="el" href="group___d_s_m_i_f.html#ga67d6658db79e6b3f22a3bb03a37a0729">dsmif_test_data_injection_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select test data injection for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="ga96f51b354fb6bdfc71e34251967760a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga96f51b354fb6bdfc71e34251967760a6">&#9670;&nbsp;</a></span>dsmif_request_ouput_sel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga417d63684a0a8a8b773528fca970e3f1">e_dsmif_request_ouput_sel</a>  <a class="el" href="group___d_s_m_i_f.html#ga96f51b354fb6bdfc71e34251967760a6">dsmif_request_ouput_sel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select extended port for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="ga2897218d5509e8fd47e41bc44b81bc9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2897218d5509e8fd47e41bc44b81bc9c">&#9670;&nbsp;</a></span>dsmif_filter_1_bypass_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga3d7424a9f67b774e4c0b7f21b61bfb77">e_dsmif_filter_1_bypass</a>  <a class="el" href="group___d_s_m_i_f.html#ga2897218d5509e8fd47e41bc44b81bc9c">dsmif_filter_1_bypass_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 1 bypass for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="ga4dd4409df451cab5ddccf1e4eedeb16f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4dd4409df451cab5ddccf1e4eedeb16f">&#9670;&nbsp;</a></span>dsmif_filter_0_bypass_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga4c7ed7fe78896940e0eaceb27aed7524">e_dsmif_filter_0_bypass</a>  <a class="el" href="group___d_s_m_i_f.html#ga4dd4409df451cab5ddccf1e4eedeb16f">dsmif_filter_0_bypass_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 0 bypass for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="ga4b66ca212e20b23a466f9d4a193f933b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b66ca212e20b23a466f9d4a193f933b">&#9670;&nbsp;</a></span>dsmif_filter_1_decimation_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga003960c0eff69a5ebe035570b5069d2d">e_dsmif_filter_1_decimation</a>  <a class="el" href="group___d_s_m_i_f.html#ga4b66ca212e20b23a466f9d4a193f933b">dsmif_filter_1_decimation_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 1 decimation for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="gac1cf717b2f63f4c858998272b68e3578"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac1cf717b2f63f4c858998272b68e3578">&#9670;&nbsp;</a></span>dsmif_filter_0_decimation_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga0fad69f9700e7c4456cecd5fe8dc019b">e_dsmif_filter_0_decimation</a>  <a class="el" href="group___d_s_m_i_f.html#gac1cf717b2f63f4c858998272b68e3578">dsmif_filter_0_decimation_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 0 decimation for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="gab514b0a2827e13021a625e5e8feb02fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab514b0a2827e13021a625e5e8feb02fd">&#9670;&nbsp;</a></span>dsmif_compare_error_int_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga128b50324d31acdfd22bfd4f716aa1bc">e_dsmif_compare_error_int</a>  <a class="el" href="group___d_s_m_i_f.html#gab514b0a2827e13021a625e5e8feb02fd">dsmif_compare_error_int_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select compare error interrupt for DSMIFnCIEN. </p>
+
+</div>
+</div>
+<a id="ga2adc48ee8a9f47180a3294a24a971f5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2adc48ee8a9f47180a3294a24a971f5d">&#9670;&nbsp;</a></span>dsmif_timming_error0_int_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#ga42a19fe30d2c436fce961914e73e4f93">e_dsmif_timming_error0_int</a>  <a class="el" href="group___d_s_m_i_f.html#ga2adc48ee8a9f47180a3294a24a971f5d">dsmif_timming_error0_int_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select timing error 0 interrupt for DSMIFnCIEN. </p>
+
+</div>
+</div>
+<a id="ga41f9047c4ef139924b2bb6943c973370"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga41f9047c4ef139924b2bb6943c973370">&#9670;&nbsp;</a></span>dsmif_timming_error1_int_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___d_s_m_i_f.html#gab0ab859f2e2ef20ea20720f652dc7860">e_dsmif_timming_error1_int</a>  <a class="el" href="group___d_s_m_i_f.html#ga41f9047c4ef139924b2bb6943c973370">dsmif_timming_error1_int_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select timing error 0 interrupt for DSMIFnCIEN. </p>
+
+</div>
+</div>
+<a id="ga2adc435850dabca99274869e84a82bae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2adc435850dabca99274869e84a82bae">&#9670;&nbsp;</a></span>dsmif_com_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef union <a class="el" href="group___d_s_m_i_f.html#unionu__dsmif__com__cfg">u_dsmif_com_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#ga2adc435850dabca99274869e84a82bae">dsmif_com_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Comparator config for DSMIFnCCFG. </p>
+
+</div>
+</div>
+<a id="gaa8662442ff11807ee65c8e03a4c6925d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa8662442ff11807ee65c8e03a4c6925d">&#9670;&nbsp;</a></span>dsmif_com_int_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef union <a class="el" href="group___d_s_m_i_f.html#unionu__dsmif__com__int">u_dsmif_com_int</a>  <a class="el" href="group___d_s_m_i_f.html#gaa8662442ff11807ee65c8e03a4c6925d">dsmif_com_int_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Comparator Interrupt. </p>
+
+</div>
+</div>
+<a id="ga2cc300a029ceb15453ae569c08ae931b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2cc300a029ceb15453ae569c08ae931b">&#9670;&nbsp;</a></span>dsmif_filter_channel_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__filter__channel">st_dsmif_filter_channel</a>  <a class="el" href="group___d_s_m_i_f.html#ga2cc300a029ceb15453ae569c08ae931b">dsmif_filter_channel_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>filter enable register channel for DSMIFnFERm and DSMIFnTAGm. </p>
+
+</div>
+</div>
+<a id="ga87f6ce4a9bf8100d86ffca1b313be5a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga87f6ce4a9bf8100d86ffca1b313be5a1">&#9670;&nbsp;</a></span>dsmif_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__cfg">st_dsmif_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#ga87f6ce4a9bf8100d86ffca1b313be5a1">dsmif_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Config register channel for DSMIFnCFGm. </p>
+
+</div>
+</div>
+<a id="gade6c3a4786191c4195cf8911c3103b49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade6c3a4786191c4195cf8911c3103b49">&#9670;&nbsp;</a></span>dsmif_filter_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__filter__cfg">st_dsmif_filter_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#gade6c3a4786191c4195cf8911c3103b49">dsmif_filter_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Filter configuration </p>
+
+</div>
+</div>
+<a id="gabf79f1949120cd14e2812e7e617a05df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabf79f1949120cd14e2812e7e617a05df">&#9670;&nbsp;</a></span>dsmif_error_detection_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__error__detection__cfg">st_dsmif_error_detection_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#gabf79f1949120cd14e2812e7e617a05df">dsmif_error_detection_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel error configuration:</p><ul>
+<li>Overcurrent upper/lower limit error detection </li>
+</ul>
+
+</div>
+</div>
+<a id="ga7d25cb0ae8e24eae2b1e14498ccd4c68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7d25cb0ae8e24eae2b1e14498ccd4c68">&#9670;&nbsp;</a></span>dsmif_clock_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__clock__cfg">st_dsmif_clock_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#ga7d25cb0ae8e24eae2b1e14498ccd4c68">dsmif_clock_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel clock configuration </p>
+
+</div>
+</div>
+<a id="gab6912f60ad45989d64733f6309261a75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6912f60ad45989d64733f6309261a75">&#9670;&nbsp;</a></span>dsmif_error_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__error__status">st_dsmif_error_status</a>  <a class="el" href="group___d_s_m_i_f.html#gab6912f60ad45989d64733f6309261a75">dsmif_error_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Error status. </p>
+
+</div>
+</div>
+<a id="ga9da5118d576cef92cb22a591dbb7a3c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9da5118d576cef92cb22a591dbb7a3c2">&#9670;&nbsp;</a></span>dsmif_interrupt_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__interrupt__cfg">st_dsmif_interrupt_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#ga9da5118d576cef92cb22a591dbb7a3c2">dsmif_interrupt_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel interrupt configuration. </p>
+
+</div>
+</div>
+<a id="gaa2a4102bcb22c9260569205e6b27c1a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa2a4102bcb22c9260569205e6b27c1a9">&#9670;&nbsp;</a></span>dsmif_channel_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__channel__cfg">st_dsmif_channel_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#gaa2a4102bcb22c9260569205e6b27c1a9">dsmif_channel_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Channel configuration. </p>
+
+</div>
+</div>
+<a id="ga06bc1d95694c88e6d19b96f796138250"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga06bc1d95694c88e6d19b96f796138250">&#9670;&nbsp;</a></span>dsmif_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__extended__cfg">st_dsmif_extended_cfg</a>  <a class="el" href="group___d_s_m_i_f.html#ga06bc1d95694c88e6d19b96f796138250">dsmif_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DSMIF configuration extension. This extension is required and must be provided in dsmif_cfg_t::p_extend. </p>
+
+</div>
+</div>
+<a id="gaeb03d316e1c34a4290c2f140d8e761c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeb03d316e1c34a4290c2f140d8e761c1">&#9670;&nbsp;</a></span>dsmif_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___d_s_m_i_f.html#structst__dsmif__instance__ctrl">st_dsmif_instance_ctrl</a>  <a class="el" href="group___d_s_m_i_f.html#gaeb03d316e1c34a4290c2f140d8e761c1">dsmif_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DSMIF instance control block. DO NOT INITIALIZE. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gabe646ca4065c50f8d7f064086439f3e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabe646ca4065c50f8d7f064086439f3e4">&#9670;&nbsp;</a></span>e_dsmif_current_data</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#gabe646ca4065c50f8d7f064086439f3e4">e_dsmif_current_data</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggabe646ca4065c50f8d7f064086439f3e4ab0f51ce68941add41e665d1b19dd54f5"></a>DSMIF_CURRENT_DATA&#160;</td><td class="fielddoc"><p>DSCDRCHm: raw SINC current data. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabe646ca4065c50f8d7f064086439f3e4aa4b117bd6ce82cd98aa34c2f2d866950"></a>DSMIF_OVERCURRENT_DATA&#160;</td><td class="fielddoc"><p>DSOCDRCHm: overcurrent data. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabe646ca4065c50f8d7f064086439f3e4a134ca40f499933394ac0f3cca3983436"></a>DSMIF_OVERCURRENT_CAPTURE_DATA&#160;</td><td class="fielddoc"><p>DSCOCDRCHm: captured overcurrent data. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga8639f193acb80b03b4820e973dc4e5c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8639f193acb80b03b4820e973dc4e5c8">&#9670;&nbsp;</a></span>e_dsmif_clock_direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga8639f193acb80b03b4820e973dc4e5c8">e_dsmif_clock_direction</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga8639f193acb80b03b4820e973dc4e5c8afc85db51294554056f469044cab09ecd"></a>DSMIF_CLOCK_DIRECTION_SLAVE&#160;</td><td class="fielddoc"><p>Clock signal is input (slave operation) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8639f193acb80b03b4820e973dc4e5c8a4dbf33bbe52211f10c2c69c63ac165a8"></a>DSMIF_CLOCK_DIRECTION_MASTER&#160;</td><td class="fielddoc"><p>Clock signal is output (master operation) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4647b6644fba58dcd82c64525d3b02ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4647b6644fba58dcd82c64525d3b02ec">&#9670;&nbsp;</a></span>e_dsmif_clock_edge</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga4647b6644fba58dcd82c64525d3b02ec">e_dsmif_clock_edge</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the clock edge for sampling DSMIF data. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga4647b6644fba58dcd82c64525d3b02eca146df8aeb64b02dac1402e88d440cd40"></a>DSMIF_CLOCK_EDGE_NEGATIVE&#160;</td><td class="fielddoc"><p>Data is sampled on the negative edge of clock signal. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4647b6644fba58dcd82c64525d3b02eca7716ddb133a052e23154780b595e764b"></a>DSMIF_CLOCK_EDGE_POSITIVE&#160;</td><td class="fielddoc"><p>Data is sampled on the positive edge of clock signal. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga124ac0364626d62a2c6f09d7ddc3bda7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga124ac0364626d62a2c6f09d7ddc3bda7">&#9670;&nbsp;</a></span>e_dsmif_filter_order</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga124ac0364626d62a2c6f09d7ddc3bda7">e_dsmif_filter_order</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the DSMIF filter order. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga124ac0364626d62a2c6f09d7ddc3bda7a09e42a6299cb69c97bd693fab40a5fa7"></a>DSMIF_FILTER_ORDER_3RD&#160;</td><td class="fielddoc"><p>Filter order setting 3rd order. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga124ac0364626d62a2c6f09d7ddc3bda7ad259c890b8887d2f816ba82e3973df26"></a>DSMIF_FILTER_ORDER_1ST&#160;</td><td class="fielddoc"><p>Filter order setting 1st order. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga124ac0364626d62a2c6f09d7ddc3bda7a64e57dd80622dd4f6379a74caa7bdf36"></a>DSMIF_FILTER_ORDER_2ND&#160;</td><td class="fielddoc"><p>Filter order setting 2nd order. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga317d677c0304576bccf904f2c61aac8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga317d677c0304576bccf904f2c61aac8b">&#9670;&nbsp;</a></span>e_dsmif_data_shift</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga317d677c0304576bccf904f2c61aac8b">e_dsmif_data_shift</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the [MSB,LSB] that are copied from the filter output into the data register. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba72ada7f1017cd206f1a328e8e7cfd1f9"></a>DSMIF_DATA_SHIFT_23_8&#160;</td><td class="fielddoc"><p>Data shift setting [23:8]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba033ae0ed573b4cc03c9eff4edb9f7831"></a>DSMIF_DATA_SHIFT_22_7&#160;</td><td class="fielddoc"><p>Data shift setting [22:7]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba9f203dd4d6d835e4f07039deba944a41"></a>DSMIF_DATA_SHIFT_21_6&#160;</td><td class="fielddoc"><p>Data shift setting [21:6]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba3577fb20635087cabcd343dd20af0646"></a>DSMIF_DATA_SHIFT_20_5&#160;</td><td class="fielddoc"><p>Data shift setting [20:5]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba1be93243daa9910b7c462bc86f76e884"></a>DSMIF_DATA_SHIFT_19_4&#160;</td><td class="fielddoc"><p>Data shift setting [19:4]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba7d006f071c6965b4aef134210da2ae79"></a>DSMIF_DATA_SHIFT_18_3&#160;</td><td class="fielddoc"><p>Data shift setting [18:3]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba2a32ff0df35faf6f804178bdc414cf10"></a>DSMIF_DATA_SHIFT_17_2&#160;</td><td class="fielddoc"><p>Data shift setting [17:2]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba73d33b8f8c34dfad451efb6874adbef9"></a>DSMIF_DATA_SHIFT_16_1&#160;</td><td class="fielddoc"><p>Data shift setting [16:1]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba3a69913bdcd1c0d339dd8f87eff5f533"></a>DSMIF_DATA_SHIFT_15_0&#160;</td><td class="fielddoc"><p>Data shift setting [15:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba9a5308492813b04b892a06bcc4eea1b7"></a>DSMIF_DATA_SHIFT_14_0&#160;</td><td class="fielddoc"><p>Data shift setting [14:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8babc126d4902ff1cf81cdd9b0973825278"></a>DSMIF_DATA_SHIFT_13_0&#160;</td><td class="fielddoc"><p>Data shift setting [13:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba36a74ab4f161cdca023e8e44e84dd793"></a>DSMIF_DATA_SHIFT_12_0&#160;</td><td class="fielddoc"><p>Data shift setting [12:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8baa4ef9effc19874ea1f8b241c29718586"></a>DSMIF_DATA_SHIFT_11_0&#160;</td><td class="fielddoc"><p>Data shift setting [11:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8bacaab2319def7003df14a1a3a0c33a6b2"></a>DSMIF_DATA_SHIFT_10_0&#160;</td><td class="fielddoc"><p>Data shift setting [10:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8bafb82664cf14920c0879a207150649c3d"></a>DSMIF_DATA_SHIFT_9_0&#160;</td><td class="fielddoc"><p>Data shift setting [9:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8baf70cdeae4171f05069173f7a7d46d613"></a>DSMIF_DATA_SHIFT_8_0&#160;</td><td class="fielddoc"><p>Data shift setting [8:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba7f6445317c4efa81b4de749f243e9bdd"></a>DSMIF_DATA_SHIFT_7_0&#160;</td><td class="fielddoc"><p>Data shift setting [7:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba0086478abbaa300c2a97ceb39ef1f789"></a>DSMIF_DATA_SHIFT_6_0&#160;</td><td class="fielddoc"><p>Data shift setting [6:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8ba531a9c7ae79027fd6fe16fe9b8d907df"></a>DSMIF_DATA_SHIFT_5_0&#160;</td><td class="fielddoc"><p>Data shift setting [5:0]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga317d677c0304576bccf904f2c61aac8baff5a69218f376840395444d4076e28ea"></a>DSMIF_DATA_SHIFT_4_0&#160;</td><td class="fielddoc"><p>Data shift setting [4:0]. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga6993dce7fd69d89da6cfb551f46868d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6993dce7fd69d89da6cfb551f46868d4">&#9670;&nbsp;</a></span>e_dsmif_filter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga6993dce7fd69d89da6cfb551f46868d4">e_dsmif_filter</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter enable for DSMIFnFERm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6993dce7fd69d89da6cfb551f46868d4a5e5248d0d771e148a7f847ff6edd4308"></a>DSMIF_FILTER_DISABLE&#160;</td><td class="fielddoc"><p>Disable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6993dce7fd69d89da6cfb551f46868d4adb652f89cb0089332222731534bd4085"></a>DSMIF_FILTER_ENABLE&#160;</td><td class="fielddoc"><p>Enable. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga3555f098288aa8125739220731de628d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3555f098288aa8125739220731de628d">&#9670;&nbsp;</a></span>e_dsmif_filter_st</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga3555f098288aa8125739220731de628d">e_dsmif_filter_st</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter status for DSMIFnFERm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3555f098288aa8125739220731de628daab6ba3dfeef7d5c896ca06bc0b53e798"></a>DSMIF_FILTER_STATUS_NOT_OPERATING&#160;</td><td class="fielddoc"><p>Filter not operating. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3555f098288aa8125739220731de628da691f88c587cd4656d16032eeb41b8bdf"></a>DSMIF_FILTER_STATUS_OPERATING&#160;</td><td class="fielddoc"><p>Filter operating. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga14ea0d65510a9d4953ba628fab6816c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga14ea0d65510a9d4953ba628fab6816c4">&#9670;&nbsp;</a></span>e_dsmif_comparator</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga14ea0d65510a9d4953ba628fab6816c4">e_dsmif_comparator</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select enable comparator for DSMIFnCCFG. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga14ea0d65510a9d4953ba628fab6816c4afa0c1c1d94d6203e3b2e9693a90c2713"></a>DSMIF_COMPARATION_DISABLE&#160;</td><td class="fielddoc"><p>Disable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga14ea0d65510a9d4953ba628fab6816c4a6b26cb1d9ea3221266b859b2fd6c2249"></a>DSMIF_COMPARATION_ENABLE&#160;</td><td class="fielddoc"><p>Enable. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaabbfa905b0c85c7bf20bccd966245f15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaabbfa905b0c85c7bf20bccd966245f15">&#9670;&nbsp;</a></span>e_dsmif_comparator_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#gaabbfa905b0c85c7bf20bccd966245f15">e_dsmif_comparator_cfg</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select the comparator config register for DSMIFnCCFG. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15afcbb52efa3a9fd2f925d91e01d2a4dd4"></a>DSMIF_COMPARATOR_CONFIG_0&#160;</td><td class="fielddoc"><p>Counter disable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15a29fdb1b6240ea987a0a224c509843ddd"></a>DSMIF_COMPARATOR_CONFIG_1&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 1 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15ada6db5c61b0ac54a5e8d31fbdc2f9ab1"></a>DSMIF_COMPARATOR_CONFIG_2&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 2 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15af47476a1e5bfb49b64300aefcfcc04bb"></a>DSMIF_COMPARATOR_CONFIG_3&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 3 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15a8d4468c315652370619ff157291365b2"></a>DSMIF_COMPARATOR_CONFIG_4&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 4 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15ae5daff7d383a6095513e42e438c724c5"></a>DSMIF_COMPARATOR_CONFIG_5&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 5 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15a6402af18dd48c69a9273263fe220252c"></a>DSMIF_COMPARATOR_CONFIG_6&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 6 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15a3f258fab95e04cbba59e7380f4da8856"></a>DSMIF_COMPARATOR_CONFIG_7&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 7 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15a3cec1e2c0caaa858071c44360c436ae1"></a>DSMIF_COMPARATOR_CONFIG_8&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 8 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15a2c915752b64118533d2f7410aca0c4ad"></a>DSMIF_COMPARATOR_CONFIG_9&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 9 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15ab8af16fb24fd37adae02926ba06046e8"></a>DSMIF_COMPARATOR_CONFIG_10&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 10 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15aa9eec06d79698c36575b3b0311aa7341"></a>DSMIF_COMPARATOR_CONFIG_11&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 11 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15af4f365c416254194124f2d5c4dcec28c"></a>DSMIF_COMPARATOR_CONFIG_12&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 12 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15ae6deeb091b7d0cbe5c1484d79748c7ee"></a>DSMIF_COMPARATOR_CONFIG_13&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 13 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15a36bddb0aacf1f58e0d28de9d59cd62a7"></a>DSMIF_COMPARATOR_CONFIG_14&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 14 time in range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaabbfa905b0c85c7bf20bccd966245f15ae82281f7f5c5f7659d41e70142a1af31"></a>DSMIF_COMPARATOR_CONFIG_15&#160;</td><td class="fielddoc"><p>Clear the threshold over counter if the CTHV setting is continuously 15 time in range. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gad558f21ee0d967cfc197ad66e8f2026a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad558f21ee0d967cfc197ad66e8f2026a">&#9670;&nbsp;</a></span>e_dsmif_overcurrent_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#gad558f21ee0d967cfc197ad66e8f2026a">e_dsmif_overcurrent_status</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>DSMIF Channel overcurrent status. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad558f21ee0d967cfc197ad66e8f2026aad668cafb730899cf7cf7cff41f6449ea"></a>DSMIF_OVERCURRENT_STATUS_CH0_LOWER_LIMIT&#160;</td><td class="fielddoc"><p>Channel 0 overcurrent lower limit detection flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad558f21ee0d967cfc197ad66e8f2026aaa1799aa676e43854dfd1cf757faf4671"></a>DSMIF_OVERCURRENT_STATUS_CH1_LOWER_LIMIT&#160;</td><td class="fielddoc"><p>Channel 1 overcurrent lower limit detection flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad558f21ee0d967cfc197ad66e8f2026aaf77086ea3a3c2fd459aa9a5a99c5627a"></a>DSMIF_OVERCURRENT_STATUS_CH0_UPPER_LIMIT&#160;</td><td class="fielddoc"><p>Channel 0 overcurrent upper limit exceeded flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad558f21ee0d967cfc197ad66e8f2026aaf0dca4c5b5047849b8a063cfd3b0cdbf"></a>DSMIF_OVERCURRENT_STATUS_CH1_UPPER_LIMIT&#160;</td><td class="fielddoc"><p>Channel 1 overcurrent upper limit exceeded flag. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga114a8700dcaa939abb92eb6ba3d2805c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga114a8700dcaa939abb92eb6ba3d2805c">&#9670;&nbsp;</a></span>e_dsmif_extended_sampling_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga114a8700dcaa939abb92eb6ba3d2805c">e_dsmif_extended_sampling_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select extended sampling mode for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga114a8700dcaa939abb92eb6ba3d2805ca92445fbd81068dd27339bed51051bec0"></a>DSMIF_EXTENDED_SAMPLING_MODE_NORMAL&#160;</td><td class="fielddoc"><p>Normal mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga114a8700dcaa939abb92eb6ba3d2805cacda007bf5ac1edc9903899ba9ba357f2"></a>DSMIF_EXTENDED_SAMPLING_MODE_DDR&#160;</td><td class="fielddoc"><p>DDR mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga9656c89f5ce5052859eb23d5cf4401e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9656c89f5ce5052859eb23d5cf4401e1">&#9670;&nbsp;</a></span>e_dsmif_input_inversion_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga9656c89f5ce5052859eb23d5cf4401e1">e_dsmif_input_inversion_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select port inversion for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga9656c89f5ce5052859eb23d5cf4401e1a3bd815ee6f929863848341417d0ddc09"></a>DSMIF_INPUT_INVERSION_MODE_NORMAL&#160;</td><td class="fielddoc"><p>Normal mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9656c89f5ce5052859eb23d5cf4401e1a30cac350af1b0a0e4537b5348397ea64"></a>DSMIF_INPUT_INVERSION_MODE_INVERSION&#160;</td><td class="fielddoc"><p>Inversion mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gacf5f39c66c9f687c1e365334fa7bd040"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf5f39c66c9f687c1e365334fa7bd040">&#9670;&nbsp;</a></span>e_dsmif_port_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#gacf5f39c66c9f687c1e365334fa7bd040">e_dsmif_port_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select extended port for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggacf5f39c66c9f687c1e365334fa7bd040ac3d36119c51b26a677a26d695750b4ca"></a>DSMIF_PORT_SEL_0&#160;</td><td class="fielddoc"><p>Port group 0 select. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggacf5f39c66c9f687c1e365334fa7bd040aa22d77adb647044c15a4df8be62ee71c"></a>DSMIF_PORT_SEL_1&#160;</td><td class="fielddoc"><p>Port group 1 select. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga05cdd6af39645a056f4dbc388914f7ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga05cdd6af39645a056f4dbc388914f7ce">&#9670;&nbsp;</a></span>e_dsmif_test_data_injection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga05cdd6af39645a056f4dbc388914f7ce">e_dsmif_test_data_injection</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select test data injection for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga05cdd6af39645a056f4dbc388914f7ceac2681c8927566af4d128318721942ddd"></a>DSMIF_TEST_DATA_INJECTION_NORMAL&#160;</td><td class="fielddoc"><p>Normal mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga05cdd6af39645a056f4dbc388914f7ceaaa60324e6931216a72b293b74585e37d"></a>DSMIF_TEST_DATA_INJECTION_ENABLE&#160;</td><td class="fielddoc"><p>Inversion mode. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga417d63684a0a8a8b773528fca970e3f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga417d63684a0a8a8b773528fca970e3f1">&#9670;&nbsp;</a></span>e_dsmif_request_ouput_sel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga417d63684a0a8a8b773528fca970e3f1">e_dsmif_request_ouput_sel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select extended port for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga417d63684a0a8a8b773528fca970e3f1a04fad807cdcc8cbee7c7d1c980a6f775"></a>DSMIF_REQUEST_OUPUT_SEL_BOTH_GENERATE&#160;</td><td class="fielddoc"><p>Both (DFE request and Interrupt) generate. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga417d63684a0a8a8b773528fca970e3f1ac152a5d4a2fb4e660e7ce0abb5717dab"></a>DSMIF_REQUEST_OUPUT_SEL_INTERRUPT_GENERATE&#160;</td><td class="fielddoc"><p>DFE request masked. Interrupt generates. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga417d63684a0a8a8b773528fca970e3f1ae8f2d553e76121de0f1b0a2f4c2f2d12"></a>DSMIF_REQUEST_OUPUT_SEL_INTERRUPT_MASKED&#160;</td><td class="fielddoc"><p>DFE request generate. Interrupt masked. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga417d63684a0a8a8b773528fca970e3f1a25fe18ef7776b183c54d32af38981679"></a>DSMIF_REQUEST_OUPUT_SEL_REQUEST_AND_INTERRUPT_MASKED&#160;</td><td class="fielddoc"><p>DFE request and interrupt masked. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga3d7424a9f67b774e4c0b7f21b61bfb77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3d7424a9f67b774e4c0b7f21b61bfb77">&#9670;&nbsp;</a></span>e_dsmif_filter_1_bypass</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga3d7424a9f67b774e4c0b7f21b61bfb77">e_dsmif_filter_1_bypass</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 1 bypass for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3d7424a9f67b774e4c0b7f21b61bfb77a067abd11a1b66683da620511bb0e7321"></a>DSMIF_FILTER_1_BYPASS_ENABLE&#160;</td><td class="fielddoc"><p>Filter 1 enable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3d7424a9f67b774e4c0b7f21b61bfb77ad1c8ddf612e28333c530cb41265d48a8"></a>DSMIF_FILTER_1_BYPASS_DISABLE&#160;</td><td class="fielddoc"><p>Filter 1 disable and bypass. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4c7ed7fe78896940e0eaceb27aed7524"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4c7ed7fe78896940e0eaceb27aed7524">&#9670;&nbsp;</a></span>e_dsmif_filter_0_bypass</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga4c7ed7fe78896940e0eaceb27aed7524">e_dsmif_filter_0_bypass</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 0 bypass for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga4c7ed7fe78896940e0eaceb27aed7524ae1c7d1817221970190055246d617678a"></a>DSMIF_FILTER_0_BYPASS_ENABLE&#160;</td><td class="fielddoc"><p>Filter 0 enable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4c7ed7fe78896940e0eaceb27aed7524aa3b18f2cdd94f3d946af17ceb9d24ccb"></a>DSMIF_FILTER_0_BYPASS_DISABLE&#160;</td><td class="fielddoc"><p>Filter 0 disable and bypass. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga003960c0eff69a5ebe035570b5069d2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga003960c0eff69a5ebe035570b5069d2d">&#9670;&nbsp;</a></span>e_dsmif_filter_1_decimation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga003960c0eff69a5ebe035570b5069d2d">e_dsmif_filter_1_decimation</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 1 decimation for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga003960c0eff69a5ebe035570b5069d2dab20dd622d048fac975858ea9c87bdaf2"></a>DSMIF_FILTER_1_DECIMATION_NO&#160;</td><td class="fielddoc"><p>No decimation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga003960c0eff69a5ebe035570b5069d2dab3c3b123897b0bae4bfc06eb9a9f2d3d"></a>DSMIF_FILTER_1_DECIMATION_2_1&#160;</td><td class="fielddoc"><p>Filter 1 output decimation is 2:1. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0fad69f9700e7c4456cecd5fe8dc019b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0fad69f9700e7c4456cecd5fe8dc019b">&#9670;&nbsp;</a></span>e_dsmif_filter_0_decimation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga0fad69f9700e7c4456cecd5fe8dc019b">e_dsmif_filter_0_decimation</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select filter 0 decimation for DSMIFnCFGm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0fad69f9700e7c4456cecd5fe8dc019ba887db48c44f1c9dcf5b2a96ba9999930"></a>DSMIF_FILTER_0_DECIMATION_NO&#160;</td><td class="fielddoc"><p>No decimation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0fad69f9700e7c4456cecd5fe8dc019ba74a5f0f090995dfe6ee4cd7c14a2d004"></a>DSMIF_FILTER_0_DECIMATION_2_1&#160;</td><td class="fielddoc"><p>Filter 0 output decimation is 2:1. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga128b50324d31acdfd22bfd4f716aa1bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga128b50324d31acdfd22bfd4f716aa1bc">&#9670;&nbsp;</a></span>e_dsmif_compare_error_int</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga128b50324d31acdfd22bfd4f716aa1bc">e_dsmif_compare_error_int</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select compare error interrupt for DSMIFnCIEN. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga128b50324d31acdfd22bfd4f716aa1bca4306e7989d7a7ef32dcdea69db166571"></a>DSMIF_COMPARE_ERROR_INT_DISABLE&#160;</td><td class="fielddoc"><p>Disable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga128b50324d31acdfd22bfd4f716aa1bca68363e6759284f930e3762a1fda99d5b"></a>DSMIF_COMPARE_ERROR_INT_ENABLE&#160;</td><td class="fielddoc"><p>Enable. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga42a19fe30d2c436fce961914e73e4f93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga42a19fe30d2c436fce961914e73e4f93">&#9670;&nbsp;</a></span>e_dsmif_timming_error0_int</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#ga42a19fe30d2c436fce961914e73e4f93">e_dsmif_timming_error0_int</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select timing error 0 interrupt for DSMIFnCIEN. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga42a19fe30d2c436fce961914e73e4f93a9c80b4eef8b73800464ff9318ccd0573"></a>DSMIF_TIMING_ERROR0_INT_DISABLE&#160;</td><td class="fielddoc"><p>Disable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga42a19fe30d2c436fce961914e73e4f93aed0847fc9cba25d340f8521684cdff3f"></a>DSMIF_TIMING_ERROR0_INT_ENABLE&#160;</td><td class="fielddoc"><p>Enable. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gab0ab859f2e2ef20ea20720f652dc7860"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab0ab859f2e2ef20ea20720f652dc7860">&#9670;&nbsp;</a></span>e_dsmif_timming_error1_int</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___d_s_m_i_f.html#gab0ab859f2e2ef20ea20720f652dc7860">e_dsmif_timming_error1_int</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Select timing error 0 interrupt for DSMIFnCIEN. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggab0ab859f2e2ef20ea20720f652dc7860af3667a0dfff5b51cf6c5cc13e860a032"></a>DSMIF_TIMING_ERROR1_INT_DISABLE&#160;</td><td class="fielddoc"><p>Disable. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab0ab859f2e2ef20ea20720f652dc7860a3fda36b52afaa23b304d1cdc8b56c480"></a>DSMIF_TIMING_ERROR1_INT_ENABLE&#160;</td><td class="fielddoc"><p>Enable. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga74d4453017c0f52214f7624872dbb9b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga74d4453017c0f52214f7624872dbb9b4">&#9670;&nbsp;</a></span>R_DSMIF_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gafa22457737b081782b0e10c811b29360">adc_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Applies power to the DSMIF and initializes the hardware based on the user configuration. As part of this initialization, set interrupts, set DSMIF error interrupt registers, etc.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Configuration successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer is NULL or an input parameter is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Control block is already open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IP_UNIT_NOT_PRESENT</td><td>The Unit requested in the p_cfg parameter is not available on this device. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6ab813d5df678af4f9a4045393966674"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6ab813d5df678af4f9a4045393966674">&#9670;&nbsp;</a></span>R_DSMIF_ScanCfg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_ScanCfg </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const&#160;</td>
+          <td class="paramname"><em>p_extend</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___a_d_c___a_p_i.html#a0a2403f2f46b2325da607a8cf937151e">adc_api_t::scanCfg</a> is not supported on DSMIF.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>This function is not supported by the DSMIF instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1103d4ad1679f689179bafdda2aada04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1103d4ad1679f689179bafdda2aada04">&#9670;&nbsp;</a></span>R_DSMIF_ScanStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_ScanStart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Starts all configured DSMIF channels</p>
+<dl class="section note"><dt>Note</dt><dd>After executing R_DSMIF_ScanStart, it is necessary to wait until the filter result is output stably.</dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Scan started or hardware triggers enabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_STATE</td><td>State not valid </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5f217337a9da7e67a8192fa51ee86ab3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5f217337a9da7e67a8192fa51ee86ab3">&#9670;&nbsp;</a></span>R_DSMIF_ScanGroupStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_ScanGroupStart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">adc_group_mask_t&#160;</td>
+          <td class="paramname"><em>group_mask</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___a_d_c___a_p_i.html#a995389dbb2783cab74e9ddbf83ec4e18">adc_api_t::scanGroupStart</a> is not supported on DSMIF.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>This function is not supported by the DSMIF instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf03d6083c4c81193398f21a2f3978662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf03d6083c4c81193398f21a2f3978662">&#9670;&nbsp;</a></span>R_DSMIF_ScanStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_ScanStop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stops any in-progress scan started by software.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Scan stopped or hardware triggers disabled successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TIMEOUT</td><td>Timeout error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gafd05c0c487b24fa124d21fc02ff9ffda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafd05c0c487b24fa124d21fc02ff9ffda">&#9670;&nbsp;</a></span>R_DSMIF_ScanStatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_ScanStatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gad9fb16ddd1f2528d113b8de93abaed40">adc_status_t</a> *&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Returns the status of a scan started by software.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>No software scan is in progress. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab8eb4f41d746b40ac04e42efb67c3f55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab8eb4f41d746b40ac04e42efb67c3f55">&#9670;&nbsp;</a></span>R_DSMIF_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a> const&#160;</td>
+          <td class="paramname"><em>reg_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t *const&#160;</td>
+          <td class="paramname"><em>p_data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reads the most recent result from a channel.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Result in p_data. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL or an input parameter was invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupport read data </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad0c435ecd7419eb64f203d746002f172"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad0c435ecd7419eb64f203d746002f172">&#9670;&nbsp;</a></span>R_DSMIF_Read32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_Read32 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a> const&#160;</td>
+          <td class="paramname"><em>reg_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *const&#160;</td>
+          <td class="paramname"><em>p_data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reads the most recent conversion result from a single channel into a 32-bit result.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Result in p_data. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL or an input parameter was invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupport read data </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaddcfcf600e52989c14a6ad785613a23e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaddcfcf600e52989c14a6ad785613a23e">&#9670;&nbsp;</a></span>R_DSMIF_Calibrate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_Calibrate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *&#160;</td>
+          <td class="paramname"><em>p_extend</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___a_d_c___a_p_i.html#af4d198f9ddec2fa589eaecad959fd190">adc_api_t::calibrate</a> is not supported on DSMIF.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>This function is not supported by the DSMIF instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4c10bf412590828b93e732b12f8d1692"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4c10bf412590828b93e732b12f8d1692">&#9670;&nbsp;</a></span>R_DSMIF_OffsetSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_OffsetSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#ga0dc8b5b9c46988383bd8187fa6cca1b3">adc_channel_t</a> const&#160;</td>
+          <td class="paramname"><em>reg_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t const&#160;</td>
+          <td class="paramname"><em>offset</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___a_d_c___a_p_i.html#a44b5b1499d02d09a644016abb88a5cf1">adc_api_t::offsetSet</a> is not supported on DSMIF.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>This function is not supported by the DSMIF instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga31a151d9709dce7d4e13b1c509ba0e65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga31a151d9709dce7d4e13b1c509ba0e65">&#9670;&nbsp;</a></span>R_DSMIF_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___a_d_c___a_p_i.html#ga026e14fefc287fa7976db2b6db0b4710">adc_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#ga026e14fefc287fa7976db2b6db0b4710">adc_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback with the option to provide memory for the callback argument structure.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga0291812ebf08c4fba5cb2a96b9bb4736"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0291812ebf08c4fba5cb2a96b9bb4736">&#9670;&nbsp;</a></span>R_DSMIF_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stops any scan in progress, disables interrupts, and powers down the DSMIF peripheral.</p>
+<dl class="section note"><dt>Note</dt><dd>This function is delayed at least until the outage is complete, as required by the DSMIF outage procedure.</dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Instance control block closed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7f03e6bf4903a0899fb834a23fbb3aa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7f03e6bf4903a0899fb834a23fbb3aa3">&#9670;&nbsp;</a></span>R_DSMIF_InfoGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_InfoGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#ga6cf9d0bbfc86b4d4e5945690ca76ff7b">adc_info_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_adc_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___a_d_c___a_p_i.html#a0088de71c499848598a32ecfea78e4a4">adc_api_t::infoGet</a> is not supported on DSMIF.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>This function is not supported by the DSMIF instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf4c92adf15725cac8dec286c364e410f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4c92adf15725cac8dec286c364e410f">&#9670;&nbsp;</a></span>R_DSMIF_ErrorDetectionEnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_ErrorDetectionEnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable error detection.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Configuration setting successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupport error dectection enable </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga229d95cef2677fd1aa53112287ee4638"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga229d95cef2677fd1aa53112287ee4638">&#9670;&nbsp;</a></span>R_DSMIF_ErrorStatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_DSMIF_ErrorStatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___a_d_c___a_p_i.html#gaff9488cd90102a90e5c5cbd45394d426">adc_ctrl_t</a> *&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___d_s_m_i_f.html#gab6912f60ad45989d64733f6309261a75">dsmif_error_status_t</a> *&#160;</td>
+          <td class="paramname"><em>p_error_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Returns the error status of a scan started by software.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>No software scan is in progress. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>An input pointer was NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Instance control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Unsupport error status get </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>

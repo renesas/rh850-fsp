@@ -1,0 +1,1950 @@
+<!-- HTML header for doxygen 1.8.7-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.13"/>
+<title>RH850 Flexible Software Package Documentation: Timer Pattern Buffer (r_tpba)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript">
+  $(document).ready(initResizable);
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <script type="text/javascript" src="search/lunr.js"></script>
+    <link href="search/lunrsearch.css" rel="stylesheet" type="text/css">
+    <script src="search/lunr_index.js"></script>
+    <script src="search/lunrclient.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() { init_search(); });
+</script>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">RH850 Flexible Software Package Documentation
+   &#160;<span id="projectnumber">Release v1.1.0</span>
+   </div>
+  </td>
+   <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
+
+    <form id="lunrSearchForm" name="lunrSearchForm">
+      <span class="left" >
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               alt=""/>
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
+      </span>
+      <span class="right">
+          &nbsp;
+      </span>
+        <!--<input type="submit" value="Search">-->
+    </form>
+</div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.8.13 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search",false,'Search');
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){initNavTree('group___t_p_b_a.html','');});
+</script>
+
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    var options = {         // allows highlighting across element boundaries.
+      "acrossElements": true
+    };
+    var bodyText = $("div.contents").text(); // try contents instead of body.
+    // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
+    // If using div.contents - works
+    var fullURL = $(location).attr('href');
+    var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
+    if (splitURL.length > 1) {          // If any content after "?"
+      var paramStr = splitURL[1];
+      var params = paramStr.split("&"); // Split params on "&"
+      for (i = 0; i < params.length; i++) {
+        var paramPair = params[i].split("=");
+        if (paramPair[0] == "pos") {     // If any param starts "pos", get the content after "="
+          posStr = paramPair[1];
+          var splitPos = posStr.split(",");
+          var termArray = [];
+        // termArray will have the search terms
+            for (i=0; i < splitPos.length; i += 2) {
+            start = splitPos[i];
+            len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
+            term = bodyText.substr(start,len);
+            if (termArray.includes(term) == false) {     // List all unique terms
+                termArray.push(bodyText.substr(start,len));
+            }
+          }
+    //      console.log(termArray);
+          var context = document.querySelector("div.contents");
+          var instance = new Mark(context);
+          for(i=0;i<termArray.length; i+=1) {
+            instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
+            }
+          var firstMark = document.querySelector("mark");
+          firstMark.scrollIntoView(true);
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
+        }
+            }
+    }
+  });
+</script>
+
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css" />
+
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+
+<!-- Lunr search results -->
+<div id="lunrResultBox" style="
+        position: fixed;
+        border: 1px solid black;
+        background-color: WhiteSmoke;
+        padding: 10px;
+        width: 500px;
+        height: 500px;
+        top: 30;
+        right: 0;
+        overflow: auto;
+        display: none">
+    <button onclick="closeLunrResults()" style="float: right;">X</button>
+    <div class="resultCount" id="resultCount"></div>
+    <div id="searchResults"></div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle">
+<div class="title">Timer Pattern Buffer (r_tpba)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___t_i_m_e_r_s___m_o_d_u_l_e_s.html">Timers</a></div></div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gab6fc1174d1457bd41c1a4ef0d83c7122"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gab6fc1174d1457bd41c1a4ef0d83c7122">R_TPBA_Open</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="separator:gab6fc1174d1457bd41c1a4ef0d83c7122"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga94c0f274a7b9cd0fd9e10a09dc1d8648"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga94c0f274a7b9cd0fd9e10a09dc1d8648">R_TPBA_Start</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga94c0f274a7b9cd0fd9e10a09dc1d8648"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab3c9a36f67cc65d3041a4f140964c603"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gab3c9a36f67cc65d3041a4f140964c603">R_TPBA_Stop</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gab3c9a36f67cc65d3041a4f140964c603"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaed225d17bd5495d6e845acd1262f4ed5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaed225d17bd5495d6e845acd1262f4ed5">R_TPBA_Enable</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:gaed225d17bd5495d6e845acd1262f4ed5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4e265c9abc17537bfe801af763e57332"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga4e265c9abc17537bfe801af763e57332">R_TPBA_Disable</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga4e265c9abc17537bfe801af763e57332"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1c5863ef135ac89c2aa5d325ea2325b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga1c5863ef135ac89c2aa5d325ea2325b3">R_TPBA_Reset</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga1c5863ef135ac89c2aa5d325ea2325b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8c3178af971e8023fbbb2ddef50a06f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga8c3178af971e8023fbbb2ddef50a06f9">R_TPBA_PeriodSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const period_counts)</td></tr>
+<tr class="separator:ga8c3178af971e8023fbbb2ddef50a06f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacaf6de46fb14e28d4a810c54aa2fb1b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gacaf6de46fb14e28d4a810c54aa2fb1b1">R_TPBA_DutyCycleSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const duty_cycle_counts, uint32_t const pin)</td></tr>
+<tr class="separator:gacaf6de46fb14e28d4a810c54aa2fb1b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf677b2c0617e1c63efb1a41302a52a60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaf677b2c0617e1c63efb1a41302a52a60">R_TPBA_CompareMatchSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint32_t const compare_match_value, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga3186be121118132f75791c6cc5e453dd">timer_compare_match_t</a> const match_channel)</td></tr>
+<tr class="separator:gaf677b2c0617e1c63efb1a41302a52a60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaa1dc4a0815568b4e1787c1e2767a2e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaaa1dc4a0815568b4e1787c1e2767a2e9">R_TPBA_InfoGet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga45fd5ffb3c3628d334143019d928bf6b">timer_info_t</a> *const p_info)</td></tr>
+<tr class="separator:gaaa1dc4a0815568b4e1787c1e2767a2e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab9ae3ec5d7c8647d74340945d3be96df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gab9ae3ec5d7c8647d74340945d3be96df">R_TPBA_StatusGet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga70216fe7789a7638f1e9b82a0108b90a">timer_status_t</a> *const p_status)</td></tr>
+<tr class="separator:gab9ae3ec5d7c8647d74340945d3be96df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8abadc1447ea558a2c0adbfccc67b568"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga8abadc1447ea558a2c0adbfccc67b568">R_TPBA_Close</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="separator:ga8abadc1447ea558a2c0adbfccc67b568"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae64c9605634c37e1e451afd3f8feddee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gae64c9605634c37e1e451afd3f8feddee">R_TPBA_CallbackSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *p_args), void *const p_context, <a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="separator:gae64c9605634c37e1e451afd3f8feddee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9373e1c1f1cf087cfe25a53b2aa8fc16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga9373e1c1f1cf087cfe25a53b2aa8fc16">R_TPBA_PatternDutySet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint16_t const pattern_index, uint16_t const duty_cycle_counts)</td></tr>
+<tr class="separator:ga9373e1c1f1cf087cfe25a53b2aa8fc16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacd03ac87061c9db7338ad9bb07d13a6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gacd03ac87061c9db7338ad9bb07d13a6d">R_TPBA_PatternCountSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, uint16_t const pattern_count)</td></tr>
+<tr class="separator:gacd03ac87061c9db7338ad9bb07d13a6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga440b406b45b2f189f37c409051b427b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga440b406b45b2f189f37c409051b427b0">R_TPBA_OutputControlSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_p_b_a.html#gaaffbf4b1c7bb1dce86350e7155886527">tpba_output_control_t</a> const output_control)</td></tr>
+<tr class="separator:ga440b406b45b2f189f37c409051b427b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga222324b190d7ca75962186f2d995c9cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga222324b190d7ca75962186f2d995c9cf">R_TPBA_OutputLevelSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_p_b_a.html#ga5557788ff0d41fb5f701a474ff34a87f">tpba_output_level_t</a> const output_level)</td></tr>
+<tr class="separator:ga222324b190d7ca75962186f2d995c9cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa901c05bf1d733c2b6cfa0b11b6044ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaa901c05bf1d733c2b6cfa0b11b6044ad">R_TPBA_ActiveLevelSet</a> (<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const p_ctrl, <a class="el" href="group___t_p_b_a.html#ga58bb33faa51213d53902709c3b3d09f4">tpba_active_level_t</a> const active_level)</td></tr>
+<tr class="separator:gaa901c05bf1d733c2b6cfa0b11b6044ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<p>Driver for the Timer Pattern Buffer (TPBA) peripheral on RH850 U2x MCUs. This module implements the <a class="el" href="group___t_i_m_e_r___a_p_i.html">Timer Interface</a> and provides TPBA-specific APIs for runtime pattern and output control. </p>
+<h1><a class="anchor" id="r-tpba-overview"></a>
+Overview</h1>
+<p>The Timer Pattern Buffer generates PWM output using a programmable sequence of duty values. Each TPBA unit contains one 16-bit PWM counter, one pattern counter, one output, and a duty-pattern buffer. The pattern counter selects the next duty value at each PWM period boundary so that a repeating PWM duty sequence can be generated without CPU intervention.</p>
+<p>RH850 U2x devices provide two independent TPBA units:</p>
+<ul>
+<li>TPBA0 with output TPBA0O.</li>
+<li>TPBA1 with output TPBA1O.</li>
+</ul>
+<p>Each unit supports one output channel. The unit is selected with <a class="el" href="group___t_i_m_e_r___a_p_i.html#a1e63a2965bff42c6dbb330c7a1c6f134">timer_cfg_t::channel</a>:</p>
+<ul>
+<li>Channel 0 selects TPBA0.</li>
+<li>Channel 1 selects TPBA1.</li>
+</ul>
+<h2><a class="anchor" id="r-tpba-features"></a>
+Features</h2>
+<p><a class="anchor" id="um_tpba_open_16bit_initialization"></a><a class="anchor" id="um_tpba_8bit_open_initialization"></a><a class="anchor" id="um_tpba_output_control_selection"></a><a class="anchor" id="um_tpba_software_output_level"></a><a class="anchor" id="um_tpba_active_level_update_stopped"></a> The TPBA module has the following features:</p>
+<ul>
+<li>PWM output using a hardware duty-pattern sequencer.</li>
+<li>Two duty-pattern storage modes:<ul>
+<li>16-bit x 64 logical patterns.</li>
+<li>8-bit x 128 logical patterns.</li>
+</ul>
+</li>
+<li>Configurable TPBA source-clock divider:<ul>
+<li>PCLK divided by 1.</li>
+<li>PCLK divided by 2.</li>
+<li>PCLK divided by 4.</li>
+<li>PCLK divided by 8.</li>
+</ul>
+</li>
+<li>Configurable PWM period.</li>
+<li>Configurable active-high or active-low PWM output.</li>
+<li>Configurable timer-controlled or software-controlled output at initialization.</li>
+<li>Runtime PWM period update using the CMP0/TOL reload group.</li>
+<li>Runtime update of individual duty-pattern entries.</li>
+<li>Runtime update of the active pattern count using the CMP1 reload group.</li>
+<li>Runtime selection between timer-controlled and software-controlled output.</li>
+<li>Runtime software output level control.</li>
+<li>Runtime PWM active-level update using the CMP0/TOL reload group.</li>
+<li>Period-match, duty-match, and pattern-match interrupts.</li>
+<li>APIs to start and stop counting.</li>
+<li>APIs to get the source clock frequency, period, count direction, current counter value, and timer state.</li>
+</ul>
+<h2><a class="anchor" id="r-tpba-supported-devices"></a>
+Supported Devices</h2>
+<p><table class="doxtable">
+<tr>
+<th>Device Group</th><th>Device</th><th>Variants </th></tr>
+<tr>
+<td rowspan="3">RH850U2A</td><td>RH850U2A16</td><td>R7F702300AEBBB-C, R7F702300AEBBC-C, R7F702300AFABA-C, R7F702300BEBBB-C, R7F702300BEBBC-C, R7F702300BFABA-C, R7F702300EABA-C, R7F702300EBBB-C, R7F702300EBBG-C </td></tr>
+<tr>
+<td>RH850U2A6</td><td>R7F702302FABB-C, R7F702302FABD-C, R7F702302FAFK-C, R7F702302FAFM-C </td></tr>
+<tr>
+<td>RH850U2A8</td><td>R7F702301AEBBA-C, R7F702301AFABG-C, R7F702301BEBBA-C, R7F702301BFABG-C, R7F702301EABG-C, R7F702301EBBA-C </td></tr>
+<tr>
+<td rowspan="2">RH850U2B</td><td>RH850U2B10</td><td>R7F70254xAFABA-C, R7F70254xAFABB-C, R7F70254xAFABG-C, R7F70254xFABA-C, R7F70254xFABB-C, R7F70254xFABG-C </td></tr>
+<tr>
+<td>RH850U2B6</td><td>R7F70255xAFABB-C, R7F70255xBFABB-C, R7F70255xFABB-C </td></tr>
+</table>
+</p>
+<h1><a class="anchor" id="r-tpba-configuration"></a>
+Configuration</h1>
+<p><h2>Build Time Configurations for r_tpba</h2>
+The following build time configurations are defined in fsp_cfg/r_tpba_cfg.h:<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build. </td></tr>
+</table>
+ <h2>Configurations for Timers &gt; Timer Driver on r_tpba</h2>
+This module can be added to the Stacks tab via New Stack &gt; Timers &gt; Timer Driver on r_tpba.<br />
+</p><table class="doxtable">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description </th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_timer0 </td><td>Module name. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Unit</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+TPBA0</li>
+<li>
+TPBA1</li>
+</ul>
+</td><td>TPBA0 </td><td>Specify the TPBA hardware unit. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Clock Prescaler</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+PCLK / 1</li>
+<li>
+PCLK / 2</li>
+<li>
+PCLK / 4</li>
+<li>
+PCLK / 8</li>
+</ul>
+</td><td>PCLK / 1 </td><td>Select the TPBA count-clock prescaler. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Period Counts</td><td>Period Counts must be between 1 and 65536</td><td>1000 </td><td>Specify the PWM period in count-clock cycles. Hardware CMP0 receives Period Counts minus one. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Duty Pattern  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Duty Pattern Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+16-bit, up to 64 patterns</li>
+<li>
+8-bit, up to 128 patterns</li>
+</ul>
+</td><td>16-bit, up to 64 patterns </td><td>Select 64 unpacked 16-bit patterns or 128 unpacked 8-bit patterns. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern Count</td><td>Pattern Count must be between 1 and 128</td><td>4 </td><td>Number of active indexed duty entries. Hardware CMP1 receives Pattern Count minus one. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 000 Duty Counts</td><td>Pattern 0 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 0. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 001 Duty Counts</td><td>Pattern 1 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 1. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 002 Duty Counts</td><td>Pattern 2 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 2. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 003 Duty Counts</td><td>Pattern 3 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 3. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 004 Duty Counts</td><td>Pattern 4 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 4. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 005 Duty Counts</td><td>Pattern 5 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 5. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 006 Duty Counts</td><td>Pattern 6 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 6. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 007 Duty Counts</td><td>Pattern 7 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 7. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 008 Duty Counts</td><td>Pattern 8 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 8. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 009 Duty Counts</td><td>Pattern 9 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 9. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 010 Duty Counts</td><td>Pattern 10 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 10. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 011 Duty Counts</td><td>Pattern 11 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 11. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 012 Duty Counts</td><td>Pattern 12 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 12. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 013 Duty Counts</td><td>Pattern 13 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 13. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 014 Duty Counts</td><td>Pattern 14 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 14. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 015 Duty Counts</td><td>Pattern 15 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 15. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 016 Duty Counts</td><td>Pattern 16 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 16. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 017 Duty Counts</td><td>Pattern 17 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 17. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 018 Duty Counts</td><td>Pattern 18 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 18. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 019 Duty Counts</td><td>Pattern 19 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 19. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 020 Duty Counts</td><td>Pattern 20 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 20. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 021 Duty Counts</td><td>Pattern 21 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 21. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 022 Duty Counts</td><td>Pattern 22 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 22. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 023 Duty Counts</td><td>Pattern 23 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 23. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 024 Duty Counts</td><td>Pattern 24 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 24. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 025 Duty Counts</td><td>Pattern 25 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 25. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 026 Duty Counts</td><td>Pattern 26 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 26. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 027 Duty Counts</td><td>Pattern 27 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 27. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 028 Duty Counts</td><td>Pattern 28 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 28. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 029 Duty Counts</td><td>Pattern 29 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 29. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 030 Duty Counts</td><td>Pattern 30 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 30. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 031 Duty Counts</td><td>Pattern 31 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 31. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 032 Duty Counts</td><td>Pattern 32 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 32. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 033 Duty Counts</td><td>Pattern 33 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 33. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 034 Duty Counts</td><td>Pattern 34 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 34. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 035 Duty Counts</td><td>Pattern 35 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 35. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 036 Duty Counts</td><td>Pattern 36 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 36. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 037 Duty Counts</td><td>Pattern 37 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 37. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 038 Duty Counts</td><td>Pattern 38 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 38. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 039 Duty Counts</td><td>Pattern 39 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 39. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 040 Duty Counts</td><td>Pattern 40 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 40. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 041 Duty Counts</td><td>Pattern 41 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 41. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 042 Duty Counts</td><td>Pattern 42 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 42. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 043 Duty Counts</td><td>Pattern 43 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 43. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 044 Duty Counts</td><td>Pattern 44 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 44. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 045 Duty Counts</td><td>Pattern 45 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 45. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 046 Duty Counts</td><td>Pattern 46 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 46. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 047 Duty Counts</td><td>Pattern 47 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 47. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 048 Duty Counts</td><td>Pattern 48 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 48. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 049 Duty Counts</td><td>Pattern 49 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 49. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 050 Duty Counts</td><td>Pattern 50 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 50. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 051 Duty Counts</td><td>Pattern 51 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 51. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 052 Duty Counts</td><td>Pattern 52 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 52. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 053 Duty Counts</td><td>Pattern 53 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 53. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 054 Duty Counts</td><td>Pattern 54 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 54. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 055 Duty Counts</td><td>Pattern 55 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 55. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 056 Duty Counts</td><td>Pattern 56 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 56. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 057 Duty Counts</td><td>Pattern 57 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 57. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 058 Duty Counts</td><td>Pattern 58 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 58. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 059 Duty Counts</td><td>Pattern 59 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 59. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 060 Duty Counts</td><td>Pattern 60 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 60. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 061 Duty Counts</td><td>Pattern 61 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 61. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 062 Duty Counts</td><td>Pattern 62 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 62. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 063 Duty Counts</td><td>Pattern 63 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 63. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 064 Duty Counts</td><td>Pattern 64 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 64. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 065 Duty Counts</td><td>Pattern 65 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 65. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 066 Duty Counts</td><td>Pattern 66 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 66. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 067 Duty Counts</td><td>Pattern 67 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 67. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 068 Duty Counts</td><td>Pattern 68 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 68. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 069 Duty Counts</td><td>Pattern 69 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 69. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 070 Duty Counts</td><td>Pattern 70 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 70. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 071 Duty Counts</td><td>Pattern 71 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 71. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 072 Duty Counts</td><td>Pattern 72 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 72. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 073 Duty Counts</td><td>Pattern 73 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 73. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 074 Duty Counts</td><td>Pattern 74 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 74. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 075 Duty Counts</td><td>Pattern 75 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 75. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 076 Duty Counts</td><td>Pattern 76 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 76. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 077 Duty Counts</td><td>Pattern 77 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 77. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 078 Duty Counts</td><td>Pattern 78 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 78. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 079 Duty Counts</td><td>Pattern 79 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 79. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 080 Duty Counts</td><td>Pattern 80 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 80. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 081 Duty Counts</td><td>Pattern 81 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 81. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 082 Duty Counts</td><td>Pattern 82 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 82. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 083 Duty Counts</td><td>Pattern 83 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 83. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 084 Duty Counts</td><td>Pattern 84 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 84. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 085 Duty Counts</td><td>Pattern 85 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 85. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 086 Duty Counts</td><td>Pattern 86 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 86. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 087 Duty Counts</td><td>Pattern 87 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 87. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 088 Duty Counts</td><td>Pattern 88 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 88. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 089 Duty Counts</td><td>Pattern 89 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 89. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 090 Duty Counts</td><td>Pattern 90 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 90. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 091 Duty Counts</td><td>Pattern 91 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 91. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 092 Duty Counts</td><td>Pattern 92 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 92. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 093 Duty Counts</td><td>Pattern 93 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 93. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 094 Duty Counts</td><td>Pattern 94 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 94. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 095 Duty Counts</td><td>Pattern 95 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 95. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 096 Duty Counts</td><td>Pattern 96 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 96. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 097 Duty Counts</td><td>Pattern 97 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 97. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 098 Duty Counts</td><td>Pattern 98 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 98. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 099 Duty Counts</td><td>Pattern 99 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 99. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 100 Duty Counts</td><td>Pattern 100 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 100. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 101 Duty Counts</td><td>Pattern 101 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 101. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 102 Duty Counts</td><td>Pattern 102 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 102. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 103 Duty Counts</td><td>Pattern 103 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 103. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 104 Duty Counts</td><td>Pattern 104 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 104. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 105 Duty Counts</td><td>Pattern 105 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 105. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 106 Duty Counts</td><td>Pattern 106 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 106. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 107 Duty Counts</td><td>Pattern 107 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 107. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 108 Duty Counts</td><td>Pattern 108 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 108. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 109 Duty Counts</td><td>Pattern 109 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 109. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 110 Duty Counts</td><td>Pattern 110 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 110. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 111 Duty Counts</td><td>Pattern 111 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 111. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 112 Duty Counts</td><td>Pattern 112 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 112. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 113 Duty Counts</td><td>Pattern 113 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 113. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 114 Duty Counts</td><td>Pattern 114 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 114. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 115 Duty Counts</td><td>Pattern 115 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 115. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 116 Duty Counts</td><td>Pattern 116 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 116. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 117 Duty Counts</td><td>Pattern 117 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 117. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 118 Duty Counts</td><td>Pattern 118 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 118. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 119 Duty Counts</td><td>Pattern 119 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 119. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 120 Duty Counts</td><td>Pattern 120 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 120. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 121 Duty Counts</td><td>Pattern 121 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 121. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 122 Duty Counts</td><td>Pattern 122 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 122. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 123 Duty Counts</td><td>Pattern 123 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 123. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 124 Duty Counts</td><td>Pattern 124 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 124. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 125 Duty Counts</td><td>Pattern 125 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 125. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 126 Duty Counts</td><td>Pattern 126 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 126. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern 127 Duty Counts</td><td>Pattern 127 duty must be between 0 and 65535 when active</td><td>0 </td><td>Duty count for logical pattern 127. Only entries below Pattern Count are generated. The driver handles 8-bit hardware packing automatically. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Output  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Active Output Level</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Active High (inactive Low)</li>
+<li>
+Active Low (inactive High)</li>
+</ul>
+</td><td>Active High (inactive Low) </td><td>Select the TPBA active output level. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Enable Timer-Controlled Output</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Enabled </td><td>Enable TPBAnO timer control after Open. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Extra Features  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Period/Polarity Reload Timing</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+End of Complete Pattern Sequence (IPAT)</li>
+<li>
+End of Current PWM Period (IPRD)</li>
+</ul>
+</td><td>End of Complete Pattern Sequence (IPAT) </td><td>Select when runtime CMP0 and TOL changes become active. </td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts  </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>User callback invoked for enabled TPBA interrupts. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Period Match Interrupt Number</td><td>MCU Specific Options</td><td></td><td>Select the interrupt number for INTTPBAnIPRD. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Period Match Priority Level</td><td>MCU Specific Options</td><td></td><td>Select the priority level for INTTPBAnIPRD. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Duty Match Interrupt Number</td><td>MCU Specific Options</td><td></td><td>Select the interrupt number for INTTPBAnIDTY. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Duty Match Priority Level</td><td>MCU Specific Options</td><td></td><td>Select the priority level for INTTPBAnIDTY. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern Match Interrupt Number</td><td>MCU Specific Options</td><td></td><td>Select the interrupt number for INTTPBAnIPAT. </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pattern Match Priority Level</td><td>MCU Specific Options</td><td></td><td>Select the priority level for INTTPBAnIPAT. </td></tr>
+</table>
+</p>
+<h2><a class="anchor" id="r-tpba-clock-configuration"></a>
+Clock Configuration</h2>
+<p><a class="anchor" id="um_tpba_8bit_info_get_prescalers"></a> The TPBA peripheral uses PCLK supplied by the device HSB clock domain. Configure the TPBA clock in the <b>Clocks</b> tab of the RH850 Configuration editor. In the TPBA stack, use <b>Clock Prescaler</b> to divide this clock by 1, 2, 4, or 8.</p>
+<p>The resulting count-clock frequency is the TPBA peripheral clock divided by the selected clock prescaler.</p>
+<h2><a class="anchor" id="r-tpba-pin-configuration"></a>
+Pin Configuration</h2>
+<p>Configure the applicable TPBA output pin in the Pins tab of the RH850 U2x Configuration editor:</p>
+<ul>
+<li>TPBA0O for TPBA0.</li>
+<li>TPBA1O for TPBA1.</li>
+</ul>
+<h2><a class="anchor" id="r-tpba-interrupt-configuration"></a>
+Interrupt Configuration</h2>
+<p><a class="anchor" id="um_tpba_callback_dispatch"></a><a class="anchor" id="um_tpba_interrupt_relationship"></a> Configure the required interrupt number and priority in the <b>Interrupts</b> section of the TPBA stack. The callback event for each interrupt source is:</p>
+<ul>
+<li>Period match (IPRD): TIMER_EVENT_CYCLE_END.</li>
+<li>Duty match (IDTY): TIMER_EVENT_COMPARE_MATCH_0.</li>
+<li>Pattern match (IPAT): TIMER_EVENT_COMPARE_MATCH_1.</li>
+</ul>
+<h1><a class="anchor" id="r-tpba-usage-notes"></a>
+Usage Notes</h1>
+<h2><a class="anchor" id="r-tpba-pwm-timing-duty"></a>
+PWM Timing and Duty</h2>
+<p><a class="anchor" id="um_tpba_16bit_duty_boundary"></a><a class="anchor" id="um_tpba_8bit_duty_boundary"></a><a class="anchor" id="um_tpba_8bit_packed_duty_update"></a><a class="anchor" id="um_tpba_counter_pattern_mapping"></a> <a class="el" href="group___t_i_m_e_r___a_p_i.html#acd918f2163a6c4b617e53e80f07b771c" title="Period in raw timer counts. ">timer_cfg_t::period_counts</a> is the number of TPBA count-clock cycles in one PWM period. The PWM period is period_counts divided by the count-clock frequency, and the PWM frequency is the count-clock frequency divided by period_counts.</p>
+<p>The valid period range is 1 to 256 counts in 8-bit pattern mode and 1 to 65536 counts in 16-bit pattern mode. For each pattern, the active duty ratio is duty_counts divided by period_counts.</p>
+<p>Duty boundary behavior is:</p>
+<ul>
+<li>0 counts produces 0 percent active duty.</li>
+<li>period_counts produces 100 percent active duty.</li>
+<li>A value greater than period_counts is limited by hardware to 100 percent active duty.</li>
+<li>In active-low mode, the duty value specifies the low-active portion of the PWM period.</li>
+</ul>
+<p>An exact 100 percent duty setting requires period_counts to fit in the duty field. The maximum period that supports exactly 100 percent duty is 255 counts in 8-bit pattern mode and 65535 counts in 16-bit pattern mode.</p>
+<h2><a class="anchor" id="r-tpba-runtime-update-behavior"></a>
+Runtime Update Behavior</h2>
+<p><a class="anchor" id="um_tpba_8bit_pattern_count_stopped"></a><a class="anchor" id="um_tpba_pattern_count_runtime_update"></a><a class="anchor" id="um_tpba_period_runtime_update"></a><a class="anchor" id="um_tpba_period_reload_in_use_guard"></a><a class="anchor" id="um_tpba_active_level_reload_in_use_guard"></a><a class="anchor" id="um_tpba_pattern_reload_in_use_guard"></a><a class="anchor" id="um_tpba_period_reload_timing"></a> Pattern-count updates use the CMP1 reload group. An inactive duty entry can be initialized before increasing the active pattern count while stopped; while running, the new count becomes active at the configured pattern reload boundary.</p>
+<p>Period and active-level updates share the CMP0/TOL reload group. A new request is rejected while the corresponding reload group is pending, and the update is applied at the configured period-end or pattern-end reload timing.</p>
+<h1><a class="anchor" id="r-tpba-limitations"></a>
+Limitations</h1>
+<p>Developers should be aware of the following limitations when using TPBA:</p>
+<ul>
+<li>External simultaneous-start routing and DMA or DTS transfer setup are outside the scope of this driver.</li>
+</ul>
+<h1><a class="anchor" id="r-tpba-examples"></a>
+Examples</h1>
+<h2><a class="anchor" id="r-tpba-examples-16bit-interrupt"></a>
+TPBA 16-bit Waveform and Interrupt Example</h2>
+<p>This example demonstrates 16-bit duty-pattern mode, PWM waveform generation, period-match, duty-match, and pattern-match callback events, InfoGet, and StatusGet.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> tpba_16bit_waveform_interrupt_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a>      err = FSP_SUCCESS;</div><div class="line">    <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#structst__timer__info">timer_info_t</a>   info;</div><div class="line">    <a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#structst__timer__status">timer_status_t</a> status;</div><div class="line"></div><div class="line">    g_tpba_period_irq_count     = 0U;</div><div class="line">    g_tpba_duty_irq_count       = 0U;</div><div class="line">    g_tpba_pattern_irq_count    = 0U;</div><div class="line">    g_tpba_last_event           = (<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga069bbdbc00e0e08c2c5713f0b1c36091">timer_event_t</a>) 0U;</div><div class="line">    g_tpba_last_capture         = 0U;</div><div class="line">    g_tpba_period_irq_snapshot  = 0U;</div><div class="line">    g_tpba_duty_irq_snapshot    = 0U;</div><div class="line">    g_tpba_pattern_irq_snapshot = 0U;</div><div class="line">    g_tpba_interrupt_test_pass  = <span class="keyword">false</span>;</div><div class="line"></div><div class="line">    <span class="comment">/* Open IOPORT and configure P00_3 as TPBA1O. */</span></div><div class="line">    err = <a class="code" href="group___i_o_p_o_r_t.html#ga24938047dccc62c4426ff543489454de">R_IOPORT_Open</a>(&amp;g_ioport_ctrl, &amp;g_bsp_pin_16bit_waveform_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Open TPBA1 using the generated 16-bit pattern configuration. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab6fc1174d1457bd41c1a4ef0d83c7122">R_TPBA_Open</a>(&amp;g_timer0_ctrl, &amp;g_timer0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Set the callback explicitly, matching the PEAK ATU example style. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gae64c9605634c37e1e451afd3f8feddee">R_TPBA_CallbackSet</a>(&amp;g_timer0_ctrl, tpba_callback, NULL, NULL);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Open the 1 ms OSTM time base. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_timer_ostm_1ms_ctrl, &amp;g_timer_ostm_1ms_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* StatusGet before start. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab9ae3ec5d7c8647d74340945d3be96df">R_TPBA_StatusGet</a>(&amp;g_timer0_ctrl, &amp;status);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(<a class="code" href="group___t_i_m_e_r___a_p_i.html#ggab622428f6e36af4c871c8b7edcfbd0c0a92e859c83369128798902fd7a86a3320">TIMER_STATE_STOPPED</a> == status.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a17446c58933e83771f22a52debf9a7e1">state</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* InfoGet */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gaaa1dc4a0815568b4e1787c1e2767a2e9">R_TPBA_InfoGet</a>(&amp;g_timer0_ctrl, &amp;info);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    assert(<a class="code" href="group___t_i_m_e_r___a_p_i.html#gga3dd49ba8c9a73d697cd48b0efe5cdc10aa6e92d4dfd3483ec2ca281fae716c3db">TIMER_DIRECTION_UP</a> == info.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a07af3eb0f6ae23a289b23e143c25f6ce">count_direction</a>);</div><div class="line">    assert(0U &lt; info.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a44bd265bfbfba0cbc836d8822e761801">clock_frequency</a>);</div><div class="line">    assert(info.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a9e7d3374da4901d37cd37b826938b7b6">period_counts</a> == g_timer0_cfg.period_counts);</div><div class="line"></div><div class="line">    <span class="comment">/* Start TPBA1 waveform generation and all three TPBA interrupt sources. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga94c0f274a7b9cd0fd9e10a09dc1d8648">R_TPBA_Start</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* StatusGet after start. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab9ae3ec5d7c8647d74340945d3be96df">R_TPBA_StatusGet</a>(&amp;g_timer0_ctrl, &amp;status);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(<a class="code" href="group___t_i_m_e_r___a_p_i.html#ggab622428f6e36af4c871c8b7edcfbd0c0aba4825c92c8291b64e827943330007b7">TIMER_STATE_COUNTING</a> == status.<a class="code" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#a17446c58933e83771f22a52debf9a7e1">state</a>);</div><div class="line"></div><div class="line">    <span class="comment">/* Count TPBA interrupts over an OSTM-measured 1000 ms interval. */</span></div><div class="line">    ostm_delay_1(TPBA_INTERRUPT_TEST_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/* Stop TPBA before taking the snapshots so that the values remain stable. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab3c9a36f67cc65d3041a4f140964c603">R_TPBA_Stop</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    g_tpba_period_irq_snapshot  = g_tpba_period_irq_count;</div><div class="line">    g_tpba_duty_irq_snapshot    = g_tpba_duty_irq_count;</div><div class="line">    g_tpba_pattern_irq_snapshot = g_tpba_pattern_irq_count;</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * NOTE:</span></div><div class="line"><span class="comment">     * TPBA interrupt counts are not expected to match exactly due to:</span></div><div class="line"><span class="comment">     * - Start phase offset between TPBA and OSTM</span></div><div class="line"><span class="comment">     * - Stop timing after delay loop exit</span></div><div class="line"><span class="comment">     * - Interrupt latency and pending IRQs</span></div><div class="line"><span class="comment">     *</span></div><div class="line"><span class="comment">     * Therefore:</span></div><div class="line"><span class="comment">     * - IPRD is approximately equal to IDTY (within small tolerance)</span></div><div class="line"><span class="comment">     * - IPRD is approximately equal to IPAT * pattern_count (within small tolerance)</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    uint32_t period   = g_tpba_period_irq_snapshot;</div><div class="line">    uint32_t duty     = g_tpba_duty_irq_snapshot;</div><div class="line">    uint32_t expected = g_tpba_pattern_irq_snapshot * TPBA_PATTERN_COUNT;</div><div class="line"></div><div class="line">    uint32_t diff_period =</div><div class="line">        (period &gt; expected) ? (period - expected) : (expected - period);</div><div class="line"></div><div class="line">    uint32_t diff_duty =</div><div class="line">        (duty &gt; period) ? (duty - period) : (period - duty);</div><div class="line"></div><div class="line">    g_tpba_interrupt_test_pass =</div><div class="line">        ((period &gt; 0U) &amp;&amp;</div><div class="line">         (diff_duty &lt;= 5U) &amp;&amp;</div><div class="line">         (diff_period &lt;= 5U));</div><div class="line"></div><div class="line">    assert(<span class="keyword">true</span> == g_tpba_interrupt_test_pass);</div><div class="line"></div><div class="line">    <span class="comment">/* Close OSTM after the interrupt measurement is complete. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_timer_ostm_1ms_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Close TPBA. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga8abadc1447ea558a2c0adbfccc67b568">R_TPBA_Close</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2><a class="anchor" id="r-tpba-examples-8bit-runtime"></a>
+TPBA 8-bit Runtime Pattern and Period Example</h2>
+<p>This example demonstrates packed 8-bit duty patterns, runtime duty-pattern update, initialization of inactive pattern entries, runtime active-pattern-count update, and runtime period update.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> tpba_8bit_pattern_period_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err;</div><div class="line"></div><div class="line">    g_periodic_ostm_timer_count = 0U;</div><div class="line"></div><div class="line">    <span class="comment">/* Configure the generated PEAK pin as TPBA0O. */</span></div><div class="line">    err = <a class="code" href="group___i_o_p_o_r_t.html#ga24938047dccc62c4426ff543489454de">R_IOPORT_Open</a>(&amp;g_ioport_ctrl, &amp;g_bsp_pin_8bit_waveform_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Open TPBA0 using the generated 8-bit pattern configuration. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab6fc1174d1457bd41c1a4ef0d83c7122">R_TPBA_Open</a>(&amp;g_tpba_8bit_ctrl, &amp;g_tpba_8bit_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Verify the initial data-register and packed-buffer configuration. */</span></div><div class="line">    assert((TPBA_INITIAL_PERIOD_COUNTS - 1U) == g_tpba_8bit_ctrl.p_reg-&gt;CMP0_b.CMP0);</div><div class="line">    assert((5U - 1U) == g_tpba_8bit_ctrl.p_reg-&gt;CMP1_b.CMP1);</div><div class="line">    assert(0x3214U == g_tpba_8bit_ctrl.p_reg-&gt;DUTY_BUF[0].BUF);</div><div class="line">    assert(0x9664U == g_tpba_8bit_ctrl.p_reg-&gt;DUTY_BUF[1].BUF);</div><div class="line">    assert(0x00BEU == g_tpba_8bit_ctrl.p_reg-&gt;DUTY_BUF[2].BUF);</div><div class="line"></div><div class="line">    <span class="comment">/* Open the OSTM 1 ms time base. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_timer_ostm_1ms_ctrl, &amp;g_timer_ostm_1ms_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start waveform generation. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga94c0f274a7b9cd0fd9e10a09dc1d8648">R_TPBA_Start</a>(&amp;g_tpba_8bit_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 1: Initial waveform.</span></div><div class="line"><span class="comment">     * Period = 200, pattern count = 5.</span></div><div class="line"><span class="comment">     * Expected sequence = 10%, 25%, 50%, 75%, 95%.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    ostm_delay_1(TPBA_WAVEFORM_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 2: Rewrite both bytes of DUTY_BUF[1] immediately.</span></div><div class="line"><span class="comment">     * Pattern 2: 100 -&gt; 40 counts; pattern 3: 150 -&gt; 180 counts.</span></div><div class="line"><span class="comment">     * Expected sequence = 10%, 25%, 20%, 90%, 95%.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga9373e1c1f1cf087cfe25a53b2aa8fc16">R_TPBA_PatternDutySet</a>(&amp;g_tpba_8bit_ctrl, TPBA_PATTERN_2_INDEX, TPBA_PATTERN_2_UPDATED_DUTY);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga9373e1c1f1cf087cfe25a53b2aa8fc16">R_TPBA_PatternDutySet</a>(&amp;g_tpba_8bit_ctrl, TPBA_PATTERN_3_INDEX, TPBA_PATTERN_3_UPDATED_DUTY);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    assert(0xB428U == g_tpba_8bit_ctrl.p_reg-&gt;DUTY_BUF[1].BUF);</div><div class="line">    ostm_delay_1(TPBA_WAVEFORM_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 3: Initialize inactive pattern 5 before expanding the active range.</span></div><div class="line"><span class="comment">     * DUTY_BUF[2] becomes 0x3CBE, but CMP1 remains 4 and the five-pattern sequence is unchanged.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga9373e1c1f1cf087cfe25a53b2aa8fc16">R_TPBA_PatternDutySet</a>(&amp;g_tpba_8bit_ctrl, TPBA_PATTERN_5_INDEX, TPBA_PATTERN_5_DUTY);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(0x3CBEU == g_tpba_8bit_ctrl.p_reg-&gt;DUTY_BUF[2].BUF);</div><div class="line">    assert((5U - 1U) == g_tpba_8bit_ctrl.p_reg-&gt;CMP1_b.CMP1);</div><div class="line">    ostm_delay_1(TPBA_WAVEFORM_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 4: Expand the active pattern count from 5 to 6.</span></div><div class="line"><span class="comment">     * CMP1 = 5; RDT1 requests transfer to CB1 at the next IPAT timing.</span></div><div class="line"><span class="comment">     * Expected sequence = 10%, 25%, 20%, 90%, 95%, 30%.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gacd03ac87061c9db7338ad9bb07d13a6d">R_TPBA_PatternCountSet</a>(&amp;g_tpba_8bit_ctrl, TPBA_EXPANDED_PATTERN_COUNT);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert((TPBA_EXPANDED_PATTERN_COUNT - 1U) == g_tpba_8bit_ctrl.p_reg-&gt;CMP1_b.CMP1);</div><div class="line">    tpba_wait_pattern_reload_complete(&amp;g_tpba_8bit_ctrl);</div><div class="line">    ostm_delay_1(TPBA_WAVEFORM_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 5: Update the period from 200 to 250 while TPBA is running.</span></div><div class="line"><span class="comment">     * CMP0 = 249; RDT0 requests transfer at the next IPRD timing.</span></div><div class="line"><span class="comment">     * Expected sequence = 8%, 20%, 16%, 72%, 76%, 24%.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga8c3178af971e8023fbbb2ddef50a06f9">R_TPBA_PeriodSet</a>(&amp;g_tpba_8bit_ctrl, TPBA_UPDATED_PERIOD_COUNTS);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert((TPBA_UPDATED_PERIOD_COUNTS - 1U) == g_tpba_8bit_ctrl.p_reg-&gt;CMP0_b.CMP0);</div><div class="line">    tpba_wait_period_reload_complete(&amp;g_tpba_8bit_ctrl);</div><div class="line">    ostm_delay_1(TPBA_WAVEFORM_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 6: Reduce the active pattern count from 6 to 3.</span></div><div class="line"><span class="comment">     * CMP1 = 2; patterns 3, 4, and 5 remain in DUTY_BUF but are no longer sequenced.</span></div><div class="line"><span class="comment">     * Expected sequence = 8%, 20%, 16%.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gacd03ac87061c9db7338ad9bb07d13a6d">R_TPBA_PatternCountSet</a>(&amp;g_tpba_8bit_ctrl, TPBA_REDUCED_PATTERN_COUNT);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert((TPBA_REDUCED_PATTERN_COUNT - 1U) == g_tpba_8bit_ctrl.p_reg-&gt;CMP1_b.CMP1);</div><div class="line">    tpba_wait_pattern_reload_complete(&amp;g_tpba_8bit_ctrl);</div><div class="line">    ostm_delay_1(TPBA_WAVEFORM_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/* Stop and close the modules after completing all six phases. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab3c9a36f67cc65d3041a4f140964c603">R_TPBA_Stop</a>(&amp;g_tpba_8bit_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_timer_ostm_1ms_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga8abadc1447ea558a2c0adbfccc67b568">R_TPBA_Close</a>(&amp;g_tpba_8bit_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <h2><a class="anchor" id="r-tpba-examples-output-control"></a>
+TPBA Software Output Control and Runtime Polarity Example</h2>
+<p>This example demonstrates switching between timer-controlled PWM and software-controlled low or high output. It also demonstrates runtime switching between active-high and active-low PWM while counter operation continues.</p>
+<div class="fragment"><div class="line"></div><div class="line"><span class="comment">/*******************************************************************************************************************/</span></div><div class="line"><span class="keywordtype">void</span> tpba_runtime_output_control_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <a class="code" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> err = FSP_SUCCESS;</div><div class="line"></div><div class="line">    <span class="comment">/* Open IOPORT and configure P00_3 as TPBA1O. */</span></div><div class="line">    err = <a class="code" href="group___i_o_p_o_r_t.html#ga24938047dccc62c4426ff543489454de">R_IOPORT_Open</a>(&amp;g_ioport_ctrl, &amp;g_bsp_pin_16bit_waveform_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Open TPBA1 using the generated 16-bit pattern configuration. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab6fc1174d1457bd41c1a4ef0d83c7122">R_TPBA_Open</a>(&amp;g_timer0_ctrl, &amp;g_timer0_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Open the 1 ms OSTM time base. */</span></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga5728e3a77eb379828caa82ea0b4b616b">R_OSTM_Open</a>(&amp;g_timer_ostm_1ms_ctrl, &amp;g_timer_ostm_1ms_cfg);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    <span class="comment">/* Start TPBA counter operation. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga94c0f274a7b9cd0fd9e10a09dc1d8648">R_TPBA_Start</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 1: Timer-controlled active-high PWM.</span></div><div class="line"><span class="comment">     * Expected: TOE0 = 1, TOL0 = 0, TE0 = 1.</span></div><div class="line"><span class="comment">     * Waveform: 10, 25, 50, and 75 percent active-high.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TOE_b.TOE0);</div><div class="line">    assert(<a class="code" href="group___t_p_b_a.html#gga53bf731da023672c2d1d6152b867800aaffbcc40e276bb962486056a129a1727b">TPBA_ACTIVE_LEVEL_HIGH</a> == g_timer0_ctrl.p_reg-&gt;TOL_b.TOL0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line">    ostm_delay_1(TPBA_OUTPUT_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 2: Transfer TPBA1O to software control and force it low.</span></div><div class="line"><span class="comment">     * Expected: TOE0 = 0, TO0 = 0, TE0 = 1, pin continuously low.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga440b406b45b2f189f37c409051b427b0">R_TPBA_OutputControlSet</a>(&amp;g_timer0_ctrl, <a class="code" href="group___t_p_b_a.html#gga0a8a5ae6c391d67db316f15ed94d24c7ac47c81963e64559e5eef976a4df3b41e">TPBA_OUTPUT_CONTROL_SOFTWARE</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(0U == g_timer0_ctrl.p_reg-&gt;TOE_b.TOE0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga222324b190d7ca75962186f2d995c9cf">R_TPBA_OutputLevelSet</a>(&amp;g_timer0_ctrl, <a class="code" href="group___t_p_b_a.html#gga63aeb14f3680e3b3e28e396cef182ef5af42b588239a13e19227cd74c55e05a9b">TPBA_OUTPUT_LEVEL_LOW</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(0U == g_timer0_ctrl.p_reg-&gt;TO_b.TO0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line">    ostm_delay_1(TPBA_OUTPUT_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 3: Change the software-controlled output from low to high.</span></div><div class="line"><span class="comment">     * Expected: TOE0 = 0, TO0 = 1, TE0 = 1, pin continuously high.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga222324b190d7ca75962186f2d995c9cf">R_TPBA_OutputLevelSet</a>(&amp;g_timer0_ctrl, <a class="code" href="group___t_p_b_a.html#gga63aeb14f3680e3b3e28e396cef182ef5a81864b81a4ea46cdf86b3f2fed62aae7">TPBA_OUTPUT_LEVEL_HIGH</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(0U == g_timer0_ctrl.p_reg-&gt;TOE_b.TOE0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TO_b.TO0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line">    ostm_delay_1(TPBA_OUTPUT_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 4: Return TPBA1O control to timer operation.</span></div><div class="line"><span class="comment">     * Expected: TOE0 = 1, TE0 = 1, active-high PWM restored.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga440b406b45b2f189f37c409051b427b0">R_TPBA_OutputControlSet</a>(&amp;g_timer0_ctrl, <a class="code" href="group___t_p_b_a.html#gga0a8a5ae6c391d67db316f15ed94d24c7ae6810da9329003d7170d960fb455b88d">TPBA_OUTPUT_CONTROL_TIMER</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TOE_b.TOE0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line">    ostm_delay_1(TPBA_OUTPUT_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 5: Change timer-controlled PWM from active-high to active-low.</span></div><div class="line"><span class="comment">     * TOL shares reload group 0 with CMP0; RDT0 applies the change at the configured reload timing.</span></div><div class="line"><span class="comment">     * Expected after reload: TOE0 = 1, TOL0 = 1, RSF0 = 0, TE0 = 1.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gaa901c05bf1d733c2b6cfa0b11b6044ad">R_TPBA_ActiveLevelSet</a>(&amp;g_timer0_ctrl, <a class="code" href="group___t_p_b_a.html#gga53bf731da023672c2d1d6152b867800aaa41bde7ab635df6f455ad31a3e8909b0">TPBA_ACTIVE_LEVEL_LOW</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(<a class="code" href="group___t_p_b_a.html#gga53bf731da023672c2d1d6152b867800aaa41bde7ab635df6f455ad31a3e8909b0">TPBA_ACTIVE_LEVEL_LOW</a> == g_timer0_ctrl.p_reg-&gt;TOL_b.TOL0);</div><div class="line">    tpba_wait_output_level_reload_complete(&amp;g_timer0_ctrl);</div><div class="line">    assert(0U == g_timer0_ctrl.p_reg-&gt;RSF_b.RSF0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TOE_b.TOE0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line">    ostm_delay_1(TPBA_OUTPUT_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/*</span></div><div class="line"><span class="comment">     * Phase 6: Restore timer-controlled PWM to active-high.</span></div><div class="line"><span class="comment">     * Expected after reload: TOE0 = 1, TOL0 = 0, RSF0 = 0, TE0 = 1.</span></div><div class="line"><span class="comment">     */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gaa901c05bf1d733c2b6cfa0b11b6044ad">R_TPBA_ActiveLevelSet</a>(&amp;g_timer0_ctrl, <a class="code" href="group___t_p_b_a.html#gga53bf731da023672c2d1d6152b867800aaffbcc40e276bb962486056a129a1727b">TPBA_ACTIVE_LEVEL_HIGH</a>);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">    assert(<a class="code" href="group___t_p_b_a.html#gga53bf731da023672c2d1d6152b867800aaffbcc40e276bb962486056a129a1727b">TPBA_ACTIVE_LEVEL_HIGH</a> == g_timer0_ctrl.p_reg-&gt;TOL_b.TOL0);</div><div class="line">    tpba_wait_output_level_reload_complete(&amp;g_timer0_ctrl);</div><div class="line">    assert(0U == g_timer0_ctrl.p_reg-&gt;RSF_b.RSF0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TOE_b.TOE0);</div><div class="line">    assert(1U == g_timer0_ctrl.p_reg-&gt;TE_b.TE0);</div><div class="line">    ostm_delay_1(TPBA_OUTPUT_PHASE_TIME_MS);</div><div class="line"></div><div class="line">    <span class="comment">/* Stop and close all resources after the observation phases. */</span></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#gab3c9a36f67cc65d3041a4f140964c603">R_TPBA_Stop</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___o_s_t_m.html#ga93cd91d4442a885a9cea71a01c6e7eb7">R_OSTM_Close</a>(&amp;g_timer_ostm_1ms_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___t_p_b_a.html#ga8abadc1447ea558a2c0adbfccc67b568">R_TPBA_Close</a>(&amp;g_timer0_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line"></div><div class="line">    err = <a class="code" href="group___i_o_p_o_r_t.html#ga91d4fde6e5f7cdf57b99af5b5f89f1cc">R_IOPORT_Close</a>(&amp;g_ioport_ctrl);</div><div class="line">    assert(FSP_SUCCESS == err);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structst__tpba__instance__ctrl"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#structst__tpba__instance__ctrl">st_tpba_instance_ctrl</a></td></tr>
+<tr class="separator:structst__tpba__instance__ctrl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:structst__tpba__extended__cfg"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#structst__tpba__extended__cfg">st_tpba_extended_cfg</a></td></tr>
+<tr class="separator:structst__tpba__extended__cfg"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gaf241772074541a3b1f9daa754e378dde"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaf241772074541a3b1f9daa754e378dde">TPBA_PATTERN_COUNT_16BIT_MAX</a></td></tr>
+<tr class="separator:gaf241772074541a3b1f9daa754e378dde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac1bd2f9f8606534486318450cb613108"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gac1bd2f9f8606534486318450cb613108">TPBA_PATTERN_COUNT_8BIT_MAX</a></td></tr>
+<tr class="separator:gac1bd2f9f8606534486318450cb613108"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaebfed182f73bd6fe73963ea116fa9a4e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaebfed182f73bd6fe73963ea116fa9a4e">TPBA_BUFFER_WORD_COUNT</a></td></tr>
+<tr class="separator:gaebfed182f73bd6fe73963ea116fa9a4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4ab72dc4fae72b2698eeb0aa4b71f643"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga4ab72dc4fae72b2698eeb0aa4b71f643">TPBA_PERIOD_COUNTS_16BIT_MAX</a></td></tr>
+<tr class="separator:ga4ab72dc4fae72b2698eeb0aa4b71f643"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5903f0e2ec545ab9a75e8042d23ca1b8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga5903f0e2ec545ab9a75e8042d23ca1b8">TPBA_PERIOD_COUNTS_8BIT_MAX</a></td></tr>
+<tr class="separator:ga5903f0e2ec545ab9a75e8042d23ca1b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga814a193e5e2f6d7d62a1f556a6729a58"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga814a193e5e2f6d7d62a1f556a6729a58">TPBA_DUTY_COUNTS_16BIT_MAX</a></td></tr>
+<tr class="separator:ga814a193e5e2f6d7d62a1f556a6729a58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8e0984ee3f77b00ca910aa96fc7f75da"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga8e0984ee3f77b00ca910aa96fc7f75da">TPBA_DUTY_COUNTS_8BIT_MAX</a></td></tr>
+<tr class="separator:ga8e0984ee3f77b00ca910aa96fc7f75da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ga70c76c73d9d0a496128e8dc3dee1299d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_p_b_a.html#ga3913844d2871143204f2eb1a81535a40">e_tpba_pattern_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga70c76c73d9d0a496128e8dc3dee1299d">tpba_pattern_mode_t</a></td></tr>
+<tr class="separator:ga70c76c73d9d0a496128e8dc3dee1299d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga58bb33faa51213d53902709c3b3d09f4"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_p_b_a.html#ga53bf731da023672c2d1d6152b867800a">e_tpba_active_level</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga58bb33faa51213d53902709c3b3d09f4">tpba_active_level_t</a></td></tr>
+<tr class="separator:ga58bb33faa51213d53902709c3b3d09f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7d300fc98557de98ad2105aa8fc263d6"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_p_b_a.html#gaaa6f4fc008920b07c1ec74f4109f132d">e_tpba_reload_timing</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga7d300fc98557de98ad2105aa8fc263d6">tpba_reload_timing_t</a></td></tr>
+<tr class="separator:ga7d300fc98557de98ad2105aa8fc263d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaffbf4b1c7bb1dce86350e7155886527"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_p_b_a.html#ga0a8a5ae6c391d67db316f15ed94d24c7">e_tpba_output_control</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaaffbf4b1c7bb1dce86350e7155886527">tpba_output_control_t</a></td></tr>
+<tr class="separator:gaaffbf4b1c7bb1dce86350e7155886527"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5557788ff0d41fb5f701a474ff34a87f"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="group___t_p_b_a.html#ga63aeb14f3680e3b3e28e396cef182ef5">e_tpba_output_level</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga5557788ff0d41fb5f701a474ff34a87f">tpba_output_level_t</a></td></tr>
+<tr class="separator:ga5557788ff0d41fb5f701a474ff34a87f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac311d2d8e54aa133583617f3a0d87d2f"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_p_b_a.html#structst__tpba__instance__ctrl">st_tpba_instance_ctrl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gac311d2d8e54aa133583617f3a0d87d2f">tpba_instance_ctrl_t</a></td></tr>
+<tr class="separator:gac311d2d8e54aa133583617f3a0d87d2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga49af8041872bb21407af7eb9996d964f"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="group___t_p_b_a.html#structst__tpba__extended__cfg">st_tpba_extended_cfg</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga49af8041872bb21407af7eb9996d964f">tpba_extended_cfg_t</a></td></tr>
+<tr class="separator:ga49af8041872bb21407af7eb9996d964f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga3913844d2871143204f2eb1a81535a40"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga3913844d2871143204f2eb1a81535a40">e_tpba_pattern_mode</a> </td></tr>
+<tr class="separator:ga3913844d2871143204f2eb1a81535a40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga53bf731da023672c2d1d6152b867800a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga53bf731da023672c2d1d6152b867800a">e_tpba_active_level</a> </td></tr>
+<tr class="separator:ga53bf731da023672c2d1d6152b867800a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaa6f4fc008920b07c1ec74f4109f132d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#gaaa6f4fc008920b07c1ec74f4109f132d">e_tpba_reload_timing</a> </td></tr>
+<tr class="separator:gaaa6f4fc008920b07c1ec74f4109f132d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0a8a5ae6c391d67db316f15ed94d24c7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga0a8a5ae6c391d67db316f15ed94d24c7">e_tpba_output_control</a> </td></tr>
+<tr class="separator:ga0a8a5ae6c391d67db316f15ed94d24c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga63aeb14f3680e3b3e28e396cef182ef5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ga63aeb14f3680e3b3e28e396cef182ef5">e_tpba_output_level</a> </td></tr>
+<tr class="separator:ga63aeb14f3680e3b3e28e396cef182ef5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structst__tpba__instance__ctrl" id="structst__tpba__instance__ctrl"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__tpba__instance__ctrl">&#9670;&nbsp;</a></span>st_tpba_instance_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_tpba_instance_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>TPBA channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> is called. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:ae0e1b48bb44c93d8798693a55f0434c4"><td class="memItemLeft" align="right" valign="top"><a id="ae0e1b48bb44c93d8798693a55f0434c4"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ae0e1b48bb44c93d8798693a55f0434c4">open</a></td></tr>
+<tr class="memdesc:ae0e1b48bb44c93d8798693a55f0434c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether or not the instance is open. <br /></td></tr>
+<tr class="separator:ae0e1b48bb44c93d8798693a55f0434c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a741f81261ca19a77a82c4ab897c807eb"><td class="memItemLeft" align="right" valign="top"><a id="a741f81261ca19a77a82c4ab897c807eb"></a>
+<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#a741f81261ca19a77a82c4ab897c807eb">p_cfg</a></td></tr>
+<tr class="memdesc:a741f81261ca19a77a82c4ab897c807eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the initial configuration. <br /></td></tr>
+<tr class="separator:a741f81261ca19a77a82c4ab897c807eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40913f9760e169fff08863afafc8fb56"><td class="memItemLeft" align="right" valign="top"><a id="a40913f9760e169fff08863afafc8fb56"></a>
+R_TPBA_Type *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#a40913f9760e169fff08863afafc8fb56">p_reg</a></td></tr>
+<tr class="memdesc:a40913f9760e169fff08863afafc8fb56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to TPBA unit registers. <br /></td></tr>
+<tr class="separator:a40913f9760e169fff08863afafc8fb56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d14ece4d8bcc215ba634b7000662c2d"><td class="memItemLeft" align="right" valign="top"><a id="a3d14ece4d8bcc215ba634b7000662c2d"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#a3d14ece4d8bcc215ba634b7000662c2d">p_callback</a> )(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *p_arg)</td></tr>
+<tr class="memdesc:a3d14ece4d8bcc215ba634b7000662c2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the callback function. <br /></td></tr>
+<tr class="separator:a3d14ece4d8bcc215ba634b7000662c2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5c511839de49332d5af619dcaf119c1"><td class="memItemLeft" align="right" valign="top"><a id="ab5c511839de49332d5af619dcaf119c1"></a>
+<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#ab5c511839de49332d5af619dcaf119c1">p_callback_memory</a></td></tr>
+<tr class="memdesc:ab5c511839de49332d5af619dcaf119c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to optional callback argument memory. <br /></td></tr>
+<tr class="separator:ab5c511839de49332d5af619dcaf119c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79eaa43b5876a498c9c01630a3fbd039"><td class="memItemLeft" align="right" valign="top"><a id="a79eaa43b5876a498c9c01630a3fbd039"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___t_p_b_a.html#a79eaa43b5876a498c9c01630a3fbd039">p_context</a></td></tr>
+<tr class="memdesc:a79eaa43b5876a498c9c01630a3fbd039"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context passed to the callback. <br /></td></tr>
+<tr class="separator:a79eaa43b5876a498c9c01630a3fbd039"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structst__tpba__extended__cfg" id="structst__tpba__extended__cfg"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structst__tpba__extended__cfg">&#9670;&nbsp;</a></span>st_tpba_extended_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct st_tpba_extended_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Optional TPBA extension configuration. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="ad49d8c7160801d55adf73dcd71737793"></a><a class="el" href="group___t_p_b_a.html#ga70c76c73d9d0a496128e8dc3dee1299d">tpba_pattern_mode_t</a></td>
+<td class="fieldname">
+pattern_mode</td>
+<td class="fielddoc">
+Duty-pattern storage mode. </td></tr>
+<tr><td class="fieldtype">
+<a id="aeb9a890bdf03a374a30cddf4436db378"></a>uint16_t</td>
+<td class="fieldname">
+pattern_count</td>
+<td class="fielddoc">
+Number of active logical patterns, CMP1 receives this value minus one. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4d84b6e6d6a93dbeb8705c2a850c6205"></a>uint16_t const  *</td>
+<td class="fieldname">
+p_pattern</td>
+<td class="fielddoc">
+Pointer to unpacked logical duty-pattern values. </td></tr>
+<tr><td class="fieldtype">
+<a id="ad6c26598ef6fb4c60cf526cd579c45f6"></a><a class="el" href="group___t_p_b_a.html#ga58bb33faa51213d53902709c3b3d09f4">tpba_active_level_t</a></td>
+<td class="fieldname">
+active_level</td>
+<td class="fielddoc">
+Active output level selected by TOL. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8c05f6e1d85cdafa26b66fac56068d66"></a>bool</td>
+<td class="fieldname">
+output_enable</td>
+<td class="fielddoc">
+Enable timer-controlled TPBAnO output. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac8e432df3cecccf071175d4af71c3a61"></a><a class="el" href="group___t_p_b_a.html#ga7d300fc98557de98ad2105aa8fc263d6">tpba_reload_timing_t</a></td>
+<td class="fieldname">
+reload_timing</td>
+<td class="fielddoc">
+Runtime CMP0 and TOL reload timing selected by RDM0. </td></tr>
+<tr><td class="fieldtype">
+<a id="af5a16338a29aca6e2d7071df72bd1928"></a><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a></td>
+<td class="fieldname">
+duty_match_irq</td>
+<td class="fielddoc">
+INTTPBAnIDTY interrupt vector. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa7bfdd4f2fbcb21a848d4de512d2dc12"></a>uint8_t</td>
+<td class="fieldname">
+duty_match_ipl</td>
+<td class="fielddoc">
+INTTPBAnIDTY interrupt priority. </td></tr>
+<tr><td class="fieldtype">
+<a id="ae8f9a224500c17276ec1e8b13588f464"></a><a class="el" href="group___b_s_p___m_c_u.html#gac3af4a32370fb28c4ade8bf2add80251">IRQn_Type</a></td>
+<td class="fieldname">
+pattern_match_irq</td>
+<td class="fielddoc">
+INTTPBAnIPAT interrupt vector. </td></tr>
+<tr><td class="fieldtype">
+<a id="af7f7c4fb641c5598a4181e74eb27f324"></a>uint8_t</td>
+<td class="fieldname">
+pattern_match_ipl</td>
+<td class="fielddoc">
+INTTPBAnIPAT interrupt priority. </td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="gaf241772074541a3b1f9daa754e378dde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf241772074541a3b1f9daa754e378dde">&#9670;&nbsp;</a></span>TPBA_PATTERN_COUNT_16BIT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TPBA_PATTERN_COUNT_16BIT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum number of logical patterns in 16-bit pattern mode. </p>
+
+</div>
+</div>
+<a id="gac1bd2f9f8606534486318450cb613108"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac1bd2f9f8606534486318450cb613108">&#9670;&nbsp;</a></span>TPBA_PATTERN_COUNT_8BIT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TPBA_PATTERN_COUNT_8BIT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum number of logical patterns in 8-bit pattern mode. </p>
+
+</div>
+</div>
+<a id="gaebfed182f73bd6fe73963ea116fa9a4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaebfed182f73bd6fe73963ea116fa9a4e">&#9670;&nbsp;</a></span>TPBA_BUFFER_WORD_COUNT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TPBA_BUFFER_WORD_COUNT</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Number of physical 16-bit TPBA duty buffer registers. </p>
+
+</div>
+</div>
+<a id="ga4ab72dc4fae72b2698eeb0aa4b71f643"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4ab72dc4fae72b2698eeb0aa4b71f643">&#9670;&nbsp;</a></span>TPBA_PERIOD_COUNTS_16BIT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TPBA_PERIOD_COUNTS_16BIT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum period count in 16-bit pattern mode. </p>
+
+</div>
+</div>
+<a id="ga5903f0e2ec545ab9a75e8042d23ca1b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5903f0e2ec545ab9a75e8042d23ca1b8">&#9670;&nbsp;</a></span>TPBA_PERIOD_COUNTS_8BIT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TPBA_PERIOD_COUNTS_8BIT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum period count in 8-bit pattern mode. </p>
+
+</div>
+</div>
+<a id="ga814a193e5e2f6d7d62a1f556a6729a58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga814a193e5e2f6d7d62a1f556a6729a58">&#9670;&nbsp;</a></span>TPBA_DUTY_COUNTS_16BIT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TPBA_DUTY_COUNTS_16BIT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum duty count in 16-bit pattern mode. </p>
+
+</div>
+</div>
+<a id="ga8e0984ee3f77b00ca910aa96fc7f75da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8e0984ee3f77b00ca910aa96fc7f75da">&#9670;&nbsp;</a></span>TPBA_DUTY_COUNTS_8BIT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TPBA_DUTY_COUNTS_8BIT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum duty count in 8-bit pattern mode. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga70c76c73d9d0a496128e8dc3dee1299d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga70c76c73d9d0a496128e8dc3dee1299d">&#9670;&nbsp;</a></span>tpba_pattern_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_p_b_a.html#ga3913844d2871143204f2eb1a81535a40">e_tpba_pattern_mode</a>  <a class="el" href="group___t_p_b_a.html#ga70c76c73d9d0a496128e8dc3dee1299d">tpba_pattern_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA duty-pattern storage mode. </p>
+
+</div>
+</div>
+<a id="ga58bb33faa51213d53902709c3b3d09f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga58bb33faa51213d53902709c3b3d09f4">&#9670;&nbsp;</a></span>tpba_active_level_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_p_b_a.html#ga53bf731da023672c2d1d6152b867800a">e_tpba_active_level</a>  <a class="el" href="group___t_p_b_a.html#ga58bb33faa51213d53902709c3b3d09f4">tpba_active_level_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA active output level. </p>
+
+</div>
+</div>
+<a id="ga7d300fc98557de98ad2105aa8fc263d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7d300fc98557de98ad2105aa8fc263d6">&#9670;&nbsp;</a></span>tpba_reload_timing_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_p_b_a.html#gaaa6f4fc008920b07c1ec74f4109f132d">e_tpba_reload_timing</a>  <a class="el" href="group___t_p_b_a.html#ga7d300fc98557de98ad2105aa8fc263d6">tpba_reload_timing_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timing used to transfer runtime CMP0 and TOL changes to the internal reload buffer. </p>
+
+</div>
+</div>
+<a id="gaaffbf4b1c7bb1dce86350e7155886527"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaffbf4b1c7bb1dce86350e7155886527">&#9670;&nbsp;</a></span>tpba_output_control_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_p_b_a.html#ga0a8a5ae6c391d67db316f15ed94d24c7">e_tpba_output_control</a>  <a class="el" href="group___t_p_b_a.html#gaaffbf4b1c7bb1dce86350e7155886527">tpba_output_control_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA output control source. </p>
+
+</div>
+</div>
+<a id="ga5557788ff0d41fb5f701a474ff34a87f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5557788ff0d41fb5f701a474ff34a87f">&#9670;&nbsp;</a></span>tpba_output_level_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="group___t_p_b_a.html#ga63aeb14f3680e3b3e28e396cef182ef5">e_tpba_output_level</a>  <a class="el" href="group___t_p_b_a.html#ga5557788ff0d41fb5f701a474ff34a87f">tpba_output_level_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA software-controlled output level. </p>
+
+</div>
+</div>
+<a id="gac311d2d8e54aa133583617f3a0d87d2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac311d2d8e54aa133583617f3a0d87d2f">&#9670;&nbsp;</a></span>tpba_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_p_b_a.html#structst__tpba__instance__ctrl">st_tpba_instance_ctrl</a>  <a class="el" href="group___t_p_b_a.html#gac311d2d8e54aa133583617f3a0d87d2f">tpba_instance_ctrl_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA channel control block. DO NOT INITIALIZE. Initialization occurs when <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a> is called. </p>
+
+</div>
+</div>
+<a id="ga49af8041872bb21407af7eb9996d964f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga49af8041872bb21407af7eb9996d964f">&#9670;&nbsp;</a></span>tpba_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="group___t_p_b_a.html#structst__tpba__extended__cfg">st_tpba_extended_cfg</a>  <a class="el" href="group___t_p_b_a.html#ga49af8041872bb21407af7eb9996d964f">tpba_extended_cfg_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Optional TPBA extension configuration. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga3913844d2871143204f2eb1a81535a40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3913844d2871143204f2eb1a81535a40">&#9670;&nbsp;</a></span>e_tpba_pattern_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_b_a.html#ga3913844d2871143204f2eb1a81535a40">e_tpba_pattern_mode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA duty-pattern storage mode. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3913844d2871143204f2eb1a81535a40aa8b4203e4d676d47d2f3a7e51180f34e"></a>TPBA_PATTERN_MODE_16BIT_64&#160;</td><td class="fielddoc"><p>64 logical duty patterns, each stored as one 16-bit BUF entry. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3913844d2871143204f2eb1a81535a40ac66000c38263e3639bc6de7fe4025a57"></a>TPBA_PATTERN_MODE_8BIT_128&#160;</td><td class="fielddoc"><p>128 logical duty patterns, packed as two 8-bit values per BUF entry. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga53bf731da023672c2d1d6152b867800a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga53bf731da023672c2d1d6152b867800a">&#9670;&nbsp;</a></span>e_tpba_active_level</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_b_a.html#ga53bf731da023672c2d1d6152b867800a">e_tpba_active_level</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA active output level. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga53bf731da023672c2d1d6152b867800aaffbcc40e276bb962486056a129a1727b"></a>TPBA_ACTIVE_LEVEL_HIGH&#160;</td><td class="fielddoc"><p>Active high, inactive low. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga53bf731da023672c2d1d6152b867800aaa41bde7ab635df6f455ad31a3e8909b0"></a>TPBA_ACTIVE_LEVEL_LOW&#160;</td><td class="fielddoc"><p>Active low, inactive high. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaaa6f4fc008920b07c1ec74f4109f132d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaa6f4fc008920b07c1ec74f4109f132d">&#9670;&nbsp;</a></span>e_tpba_reload_timing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_b_a.html#gaaa6f4fc008920b07c1ec74f4109f132d">e_tpba_reload_timing</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timing used to transfer runtime CMP0 and TOL changes to the internal reload buffer. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaaa6f4fc008920b07c1ec74f4109f132dafce8959eb76d93f9ea050486f1d7c826"></a>TPBA_RELOAD_TIMING_PATTERN_END&#160;</td><td class="fielddoc"><p>Apply CMP0 and TOL changes at pattern match (IPAT). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaa6f4fc008920b07c1ec74f4109f132dacf88859222e419798cdc63849fccae41"></a>TPBA_RELOAD_TIMING_PERIOD_END&#160;</td><td class="fielddoc"><p>Apply CMP0 and TOL changes at period match (IPRD). </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0a8a5ae6c391d67db316f15ed94d24c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0a8a5ae6c391d67db316f15ed94d24c7">&#9670;&nbsp;</a></span>e_tpba_output_control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_b_a.html#ga0a8a5ae6c391d67db316f15ed94d24c7">e_tpba_output_control</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA output control source. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0a8a5ae6c391d67db316f15ed94d24c7ac47c81963e64559e5eef976a4df3b41e"></a>TPBA_OUTPUT_CONTROL_SOFTWARE&#160;</td><td class="fielddoc"><p>TPBAnO output level is controlled by TPBAnTO. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0a8a5ae6c391d67db316f15ed94d24c7ae6810da9329003d7170d960fb455b88d"></a>TPBA_OUTPUT_CONTROL_TIMER&#160;</td><td class="fielddoc"><p>TPBAnO output level is controlled by timer operation. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga63aeb14f3680e3b3e28e396cef182ef5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga63aeb14f3680e3b3e28e396cef182ef5">&#9670;&nbsp;</a></span>e_tpba_output_level</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___t_p_b_a.html#ga63aeb14f3680e3b3e28e396cef182ef5">e_tpba_output_level</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TPBA software-controlled output level. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga63aeb14f3680e3b3e28e396cef182ef5af42b588239a13e19227cd74c55e05a9b"></a>TPBA_OUTPUT_LEVEL_LOW&#160;</td><td class="fielddoc"><p>Output low level. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga63aeb14f3680e3b3e28e396cef182ef5a81864b81a4ea46cdf86b3f2fed62aae7"></a>TPBA_OUTPUT_LEVEL_HIGH&#160;</td><td class="fielddoc"><p>Output high level. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gab6fc1174d1457bd41c1a4ef0d83c7122"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6fc1174d1457bd41c1a4ef0d83c7122">&#9670;&nbsp;</a></span>R_TPBA_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga407f33925835380d1fd46a6e5338d836">timer_cfg_t</a> const *const&#160;</td>
+          <td class="paramname"><em>p_cfg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Initializes the TPBA module and applies the configuration.</p>
+<p>The TPBA implementation of the general timer accepts a <a class="el" href="group___t_p_b_a.html#ga49af8041872bb21407af7eb9996d964f">tpba_extended_cfg_t</a> extension parameter.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#a3548b3092de1678abe7064889db0a1a9">timer_api_t::open</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Initialization was successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required input pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>The control block is already open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>A configuration value is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TIMEOUT</td><td>Hardware did not enter the stopped state. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>Only TIMER_MODE_PWM is supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga94c0f274a7b9cd0fd9e10a09dc1d8648"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga94c0f274a7b9cd0fd9e10a09dc1d8648">&#9670;&nbsp;</a></span>R_TPBA_Start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_Start </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Starts TPBA counting.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#ae6838418306dad488b90edfe235573b2">timer_api_t::start</a>. </p>
+
+</div>
+</div>
+<a id="gab3c9a36f67cc65d3041a4f140964c603"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3c9a36f67cc65d3041a4f140964c603">&#9670;&nbsp;</a></span>R_TPBA_Stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_Stop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stops TPBA counting.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#a43c1c292183dd01fa92f986f2e3e31bb">timer_api_t::stop</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Timer stopped successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TIMEOUT</td><td>Hardware did not enter the stopped state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaed225d17bd5495d6e845acd1262f4ed5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed225d17bd5495d6e845acd1262f4ed5">&#9670;&nbsp;</a></span>R_TPBA_Enable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_Enable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___t_i_m_e_r___a_p_i.html#a1b0ae310342ea4207d44da0a4503069c">timer_api_t::enable</a> is not supported by TPBA.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4e265c9abc17537bfe801af763e57332"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4e265c9abc17537bfe801af763e57332">&#9670;&nbsp;</a></span>R_TPBA_Disable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_Disable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___t_i_m_e_r___a_p_i.html#a5ba4a92a54bed42261e5842127faa75c">timer_api_t::disable</a> is not supported by TPBA.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1c5863ef135ac89c2aa5d325ea2325b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1c5863ef135ac89c2aa5d325ea2325b3">&#9670;&nbsp;</a></span>R_TPBA_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___t_i_m_e_r___a_p_i.html#a73fd365bd4545d9198a5c96fa3efc9cd">timer_api_t::reset</a> is not supported by TPBA.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga8c3178af971e8023fbbb2ddef50a06f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8c3178af971e8023fbbb2ddef50a06f9">&#9670;&nbsp;</a></span>R_TPBA_PeriodSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_PeriodSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>period_counts</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the PWM period by generating a CMP0/TOL reload request.</p>
+<p>The new period is applied at the reload timing configured by RDM0.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#a236f234bcbfb977f227e1f21c58a52ba">timer_api_t::periodSet</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Period updated or reload request generated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>period_counts is outside the selected pattern-mode range. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A CMP0/TOL reload request is already pending. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacaf6de46fb14e28d4a810c54aa2fb1b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacaf6de46fb14e28d4a810c54aa2fb1b1">&#9670;&nbsp;</a></span>R_TPBA_DutyCycleSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_DutyCycleSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>duty_cycle_counts</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>pin</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___t_i_m_e_r___a_p_i.html#a602dcae2ad1e0a957351ad70b6da23e7">timer_api_t::dutyCycleSet</a> is not supported by TPBA.</p>
+<p>Use <a class="el" href="group___t_p_b_a.html#ga9373e1c1f1cf087cfe25a53b2aa8fc16">R_TPBA_PatternDutySet</a> to update an indexed TPBA duty pattern.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf677b2c0617e1c63efb1a41302a52a60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf677b2c0617e1c63efb1a41302a52a60">&#9670;&nbsp;</a></span>R_TPBA_CompareMatchSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_CompareMatchSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>compare_match_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga3186be121118132f75791c6cc5e453dd">timer_compare_match_t</a> const&#160;</td>
+          <td class="paramname"><em>match_channel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="group___t_i_m_e_r___a_p_i.html#af85a3c6e6becdea2e578b57041d90b24">timer_api_t::compareMatchSet</a> is not supported by TPBA.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_ERR_UNSUPPORTED</td><td>Function not supported in this implementation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaaa1dc4a0815568b4e1787c1e2767a2e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaa1dc4a0815568b4e1787c1e2767a2e9">&#9670;&nbsp;</a></span>R_TPBA_InfoGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_InfoGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga45fd5ffb3c3628d334143019d928bf6b">timer_info_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gets TPBA timer information.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#a31a4a58cb488d9fa5097d21823de07a9">timer_api_t::infoGet</a>. </p>
+
+</div>
+</div>
+<a id="gab9ae3ec5d7c8647d74340945d3be96df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab9ae3ec5d7c8647d74340945d3be96df">&#9670;&nbsp;</a></span>R_TPBA_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#ga70216fe7789a7638f1e9b82a0108b90a">timer_status_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_status</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gets the current TPBA state and counter value.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#a48b682e70623cd6378b75e159f6464c8">timer_api_t::statusGet</a>. </p>
+
+</div>
+</div>
+<a id="ga8abadc1447ea558a2c0adbfccc67b568"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8abadc1447ea558a2c0adbfccc67b568">&#9670;&nbsp;</a></span>R_TPBA_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Stops TPBA, clears writable configuration registers, and disables interrupts.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#aeb1dec8eda766fa1f94a4c95c3bbfdbc">timer_api_t::close</a>.</p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>TPBA closed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TIMEOUT</td><td>Hardware did not enter the stopped state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae64c9605634c37e1e451afd3f8feddee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae64c9605634c37e1e451afd3f8feddee">&#9670;&nbsp;</a></span>R_TPBA_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_api_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(<a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *p_args)&#160;</td>
+          <td class="paramname"><em>p_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const&#160;</td>
+          <td class="paramname"><em>p_context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___b_s_p___o_v_e_r_r_i_d_e___u2_a_x.html#gac0a610e777b787d7e1b920eca935759c">timer_callback_args_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_callback_memory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the callback and callback context.</p>
+<p>Implements <a class="el" href="group___t_i_m_e_r___a_p_i.html#a88dbb9da46dfb40d73070e398df53c60">timer_api_t::callbackSet</a>. </p>
+
+</div>
+</div>
+<a id="ga9373e1c1f1cf087cfe25a53b2aa8fc16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9373e1c1f1cf087cfe25a53b2aa8fc16">&#9670;&nbsp;</a></span>R_TPBA_PatternDutySet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_PatternDutySet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t const&#160;</td>
+          <td class="paramname"><em>pattern_index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t const&#160;</td>
+          <td class="paramname"><em>duty_cycle_counts</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates one logical duty-pattern entry while TPBA is running or stopped.</p>
+<p>In 16-bit mode, one logical pattern maps to one TPBAnBUF register. In 8-bit mode, two logical patterns are packed into one TPBAnBUF register. The driver uses read-modify-write in 8-bit mode to preserve the adjacent pattern.</p>
+<p>Pattern entries outside the currently active pattern count may be initialized before increasing the active pattern count with <a class="el" href="group___t_p_b_a.html#gacd03ac87061c9db7338ad9bb07d13a6d">R_TPBA_PatternCountSet</a>. When increasing the active pattern count, the application must initialize all newly activated pattern entries before calling <a class="el" href="group___t_p_b_a.html#gacd03ac87061c9db7338ad9bb07d13a6d">R_TPBA_PatternCountSet</a>.</p>
+<p>TPBAnBUF entries are rewritten immediately. When deterministic replacement of a running pattern sequence is required, the application is responsible for selecting an appropriate update point according to the TPBA CNT1/CMP1 operation described in the hardware user's manual.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pattern_index</td><td>Logical duty-pattern index. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">duty_cycle_counts</td><td>Duty value in timer counts.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Duty-pattern entry updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Pattern index or duty value is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacd03ac87061c9db7338ad9bb07d13a6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd03ac87061c9db7338ad9bb07d13a6d">&#9670;&nbsp;</a></span>R_TPBA_PatternCountSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_PatternCountSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t const&#160;</td>
+          <td class="paramname"><em>pattern_count</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the number of active duty patterns.</p>
+<p>When TPBA is running, the new pattern count is transferred to the internal CMP1 buffer at the next pattern match timing. The application must initialize any newly activated pattern entries with <a class="el" href="group___t_p_b_a.html#ga9373e1c1f1cf087cfe25a53b2aa8fc16">R_TPBA_PatternDutySet</a> before increasing the active pattern count.</p>
+<p>When TPBA is stopped, the CMP1 data register is updated without generating a reload request. The new pattern count is transferred to the internal CMP1 buffer when counting starts.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pattern_count</td><td>Number of active logical duty patterns.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Pattern count updated or reload request generated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>pattern_count is zero or exceeds the selected pattern-mode capacity. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A CMP1 reload request is already pending. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga440b406b45b2f189f37c409051b427b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga440b406b45b2f189f37c409051b427b0">&#9670;&nbsp;</a></span>R_TPBA_OutputControlSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_OutputControlSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_p_b_a.html#gaaffbf4b1c7bb1dce86350e7155886527">tpba_output_control_t</a> const&#160;</td>
+          <td class="paramname"><em>output_control</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Selects timer-controlled or software-controlled TPBA output.</p>
+<p>When <a class="el" href="group___t_p_b_a.html#gga0a8a5ae6c391d67db316f15ed94d24c7ae6810da9329003d7170d960fb455b88d">TPBA_OUTPUT_CONTROL_TIMER</a> is selected, TPBAnO is controlled by timer operation and outputs the configured PWM waveform.</p>
+<p>When <a class="el" href="group___t_p_b_a.html#gga0a8a5ae6c391d67db316f15ed94d24c7ac47c81963e64559e5eef976a4df3b41e">TPBA_OUTPUT_CONTROL_SOFTWARE</a> is selected, timer-controlled output is disabled and TPBAnO outputs the level specified by TPBAnTO. Use <a class="el" href="group___t_p_b_a.html#ga222324b190d7ca75962186f2d995c9cf">R_TPBA_OutputLevelSet</a> to update the software-controlled output level.</p>
+<p>This API does not start or stop counter operation and does not modify the TPBAnTO or TPBAnTOL setting.</p>
+<p>Switching from timer-controlled output to software-controlled output and subsequently setting a new output level require separate register writes. A transient output level may be observable between the two operations.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">output_control</td><td>Output control source.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Output control source updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>output_control is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga222324b190d7ca75962186f2d995c9cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga222324b190d7ca75962186f2d995c9cf">&#9670;&nbsp;</a></span>R_TPBA_OutputLevelSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_OutputLevelSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_p_b_a.html#ga5557788ff0d41fb5f701a474ff34a87f">tpba_output_level_t</a> const&#160;</td>
+          <td class="paramname"><em>output_level</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sets the TPBA software-controlled output level.</p>
+<p>The timer-controlled output must first be disabled by selecting <a class="el" href="group___t_p_b_a.html#gga0a8a5ae6c391d67db316f15ed94d24c7ac47c81963e64559e5eef976a4df3b41e">TPBA_OUTPUT_CONTROL_SOFTWARE</a> with <a class="el" href="group___t_p_b_a.html#ga440b406b45b2f189f37c409051b427b0">R_TPBA_OutputControlSet</a>.</p>
+<p>When timer-controlled output is disabled, TPBAnO outputs the level specified by TPBAnTO:</p>
+<ul>
+<li><a class="el" href="group___t_p_b_a.html#gga63aeb14f3680e3b3e28e396cef182ef5af42b588239a13e19227cd74c55e05a9b">TPBA_OUTPUT_LEVEL_LOW</a> sets TPBAnO to low.</li>
+<li><a class="el" href="group___t_p_b_a.html#gga63aeb14f3680e3b3e28e396cef182ef5a81864b81a4ea46cdf86b3f2fed62aae7">TPBA_OUTPUT_LEVEL_HIGH</a> sets TPBAnO to high.</li>
+</ul>
+<p>Writing TPBAnTO while timer-controlled output is enabled is ignored by the hardware. This API therefore returns FSP_ERR_IN_USE when TPBAnTOE0 is set.</p>
+<p>This API does not start or stop counter operation and does not modify the TPBAnTOE or TPBAnTOL setting.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">output_level</td><td>Software-controlled output level.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Software-controlled output level updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>output_level is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Timer-controlled output is enabled. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa901c05bf1d733c2b6cfa0b11b6044ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa901c05bf1d733c2b6cfa0b11b6044ad">&#9670;&nbsp;</a></span>R_TPBA_ActiveLevelSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ga93df184a86ca843d467fab5bb188135c">fsp_err_t</a> R_TPBA_ActiveLevelSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_i_m_e_r___a_p_i.html#ga2da99b474151cb687d5882ad21b09c2a">timer_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___t_p_b_a.html#ga58bb33faa51213d53902709c3b3d09f4">tpba_active_level_t</a> const&#160;</td>
+          <td class="paramname"><em>active_level</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the active level of the timer-controlled TPBA output.</p>
+<p>The new active level is written to TPBAnTOL. When TPBA is running, a CMP0/TOL reload request is generated and the new active level is applied at the reload timing configured by TPBAnRDM0.</p>
+<p>When TPBA is stopped, TPBAnTOL is updated without generating a reload request. The new active level is transferred to the internal output-level buffer when counting starts.</p>
+<p>TPBAnTOL shares the RSF0/RDT0 reload group with TPBAnCMP0. This API returns FSP_ERR_IN_USE if a previous period or active-level reload request is still pending.</p>
+<p>This setting affects timer-controlled output when TPBAnTOE0 is set. It does not change the software-controlled output level stored in TPBAnTO.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">active_level</td><td>Active level of the timer-controlled PWM output.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Active level updated or reload request generated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_ctrl is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>active_level is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A CMP0/TOL reload request is already pending. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.8.7-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+</body>
+</html>
