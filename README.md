@@ -1,12 +1,10 @@
 ## Overview
 
-Flexible Software Package (FSP) for Renesas RH850 MCU Family
+The Renesas Flexible Software Package (FSP) for the RH850 U2x Family of microcontrollers provides a quick and versatile way to create software for secure connected devices for automotive and is specifically optimized for the architecture of the RH850 U2x microcontrollers. It features ready-to-use middleware stacks and protocols. A board Support Package (BSP) provides start-up and initialization code for the MCUs and the development kits from Renesas, and Hardware Abstraction Layer (HAL) drivers for all peripherals. These drivers are not only high performance but also have a very small memory footprint.
 
-FSP is the next generation MCU software package from Renesas, that enables secure devices and IoT connectivity through production ready peripheral drivers, FreeRTOS, and portable middleware stacks.
-FSP includes best-in-class HAL drivers with high performance and low memory footprint. Middleware stacks with FreeRTOS integration are included to ease implementation of complex modules like communication and security.
-The e² studio IDE provides support with intuitive configurators and intelligent code generation to make programming and debugging easier and faster.
+All drivers and middleware functions can be accessed through an easy-to-use Application Programming Interfaces (APIs), allowing for effortless interchangeability, and working with Real-Time Operating Systems (RTOS) as well as with bare metal implementations. The source code of FSP package is fully public and open but is limited to Renesas hardware.
 
-FSP uses an open software ecosystem and provides flexibility in using your preferred RTOS, legacy code, and third-party ecosystem solutions.
+In addition to the software mentioned above, the FSP also includes FreeRTOS™ from Amazon as a Real-Time Operating System. This integration provides a standard interface that enables the flexibility to use any RTOS while maintaining the benefits of the FSP.
 
 ### Current Release
 
@@ -45,10 +43,10 @@ When using the zipped version of the packs the zip file should be extracted into
 1. Download the FSP with e² studio Installer from the Assets section of the [current release](https://github.com/renesas/rh850-fsp/releases/tag/v1.1.0).
 2. Run the installer. This will install the e² studio tool, FSP packs and other tools included in the installer. Make sure a supported compiler is installed, see the release notes of the current release for the supported compilers and versions.
 
-#### If using Renesas Advanced Smart Configurator (RASC) with IAR Embedded Workbench or Green Hills MULTI
+#### If using RH850 Smart Configurator with IAR Embedded Workbench or Green Hills MULTI and VS Code
 
-1. Download the RASC installer for your operating system from the Assets section of the [current release](https://github.com/renesas/rh850-fsp/releases/tag/v1.1.0).
-2. Read the FSP documentation (`fsp_documentation_v1.1.0.zip` in the Assets section) for the module user's guides.
+1. Download the RH850 Smart Configurator installer for your operating system from the Assets section of the [current release](https://github.com/renesas/rh850-fsp/releases/tag/v1.1.0).
+2. See Quick Start Guide (available from the RH850 Smart Configurator Help menu).
 
 ### Starting Development
 
@@ -61,11 +59,11 @@ FSP Releases : https://github.com/renesas/rh850-fsp/releases
 
 FSP Documentation : https://renesas.github.io/rh850-fsp
 
-RH850 Webpage: https://www.renesas.com/en/products/microcontrollers-microprocessors/rh850-automotive-mcus
+RH850 Webpage: http://renesas.com/rh850-fsp (Under Construction)
 
 RH850 Product Support Forum: https://community.renesas.com/mcu/rh850/
 
-RH850 Product Information (FSP webpage): https://www.renesas.com/us/en/products/microcontrollers-microprocessors/rh850-automotive-mcus
+RH850 Product Information : https://www.renesas.com/us/en/products/microcontrollers-microprocessors/rh850-automotive-mcus
 
 e² studio : https://www.renesas.com/us/en/software-tool/e-studio
 

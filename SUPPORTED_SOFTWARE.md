@@ -198,6 +198,6 @@
   * Storage
     * [LittleFS on SPI Flash (rm_littlefs_spi_flash)](https://renesas.github.io/rh850-fsp/group___r_m___l_i_t_t_l_e_f_s___s_p_i___f_l_a_s_h.html)
   * System
-    * RH RH850 Core
+    * [RH RH850 Core](https://github.com/renesas/rh850-fsp/releases/download/v1.1.0/RH850_core_user_manual_v1.0.0.zip)
   * Timers
     * [ATU TimerC PWM Channel Configuration (r_atu_timerc_pwm)](https://renesas.github.io/rh850-fsp/group___a_t_u___c___p_w_m.html)
